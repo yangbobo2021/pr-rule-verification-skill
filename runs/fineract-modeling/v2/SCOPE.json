@@ -1,0 +1,381 @@
+{
+  "E3-01": [
+    {
+      "inv": "DeleteSucceeds",
+      "probe": "DeleteUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DeleteEffects",
+      "probe": "DeleteEffectsUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-02": [],
+  "E3-03": [
+    {
+      "inv": "PayoffReverseReplaysAge",
+      "probe": "UnreachedPayoffReverse",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoLaterRejected",
+      "probe": "UnreachedUndoLater",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoSameDayRejected",
+      "probe": "UnreachedUndoSameDay",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoLaterPreserves",
+      "probe": "UnreachedUndoLater",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-04": [
+    {
+      "inv": "SuccessfulAccountRetained",
+      "probe": "UnreachedMixed",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PreviouslySuccessfulAccountNotRebooked",
+      "probe": "UnreachedRetry",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-05": [
+    {
+      "inv": "Allowed",
+      "probe": "UnreachedAllowed",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Rejected",
+      "probe": "UnreachedRejected",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "EndBalance",
+      "probe": "UnreachedEndBalance",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AvailableBalance",
+      "probe": "UnreachedAvailableBalance",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RunningBalance",
+      "probe": "UnreachedRunningBalance",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Totals",
+      "probe": "UnreachedTotals",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "HistoryCarry",
+      "probe": "UnreachedHistoryCarry",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "QuietEntity",
+      "probe": "UnreachedQuietEntity",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Accrued",
+      "probe": "UnreachedAccrued",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RetroPost",
+      "probe": "UnreachedRepost",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Entry",
+      "probe": "UnreachedEntry",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "WithdrawalFee",
+      "probe": "UnreachedFee",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ExplicitReverse",
+      "probe": "UnreachedExplicitReverse",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ZeroReversal",
+      "probe": "UnreachedZeroReversal",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JointCommits",
+      "probe": "UnreachedPair",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JobBalance",
+      "probe": "UnreachedJobOpen",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "SilentJob",
+      "probe": "UnreachedSilentJob",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JobTaxOnce",
+      "probe": "UnreachedJobTax",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JobGL",
+      "probe": "UnreachedJobGL",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "FeeTier",
+      "probe": "UnreachedFeeTier",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "FeeFunding",
+      "probe": "UnreachedFeeFunding",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JobFirst",
+      "probe": "UnreachedJobFirst",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CarryOrder",
+      "probe": "UnreachedCarryOrder",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "JobTaxDetails",
+      "probe": "UnreachedJobTaxDetails",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-06": [
+    {
+      "inv": "MixedInterest",
+      "probe": "MixedUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ZeroExcluded",
+      "probe": "ZeroUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "OpeningDays",
+      "probe": "OpenUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "OpeningAmounts",
+      "probe": "OpenUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ActualEod",
+      "probe": "MonthUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CalendarOwnership",
+      "probe": "CalendarUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CalendarInterest",
+      "probe": "CalendarUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LeapCompletes",
+      "probe": "LeapUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Idempotent",
+      "probe": "ReplayUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CorrectAmounts",
+      "probe": "CorrectionUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UnaffectedRetained",
+      "probe": "CorrectionUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UnchangedJournal",
+      "probe": "UnchangedJournalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LegacyWithAccounting",
+      "probe": "LegacyGlUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotRetainsAndPays",
+      "probe": "PivotUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotWithAccounting",
+      "probe": "PivotGlUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxTreatment",
+      "probe": "TaxUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RemoveZero",
+      "probe": "RemoveZeroUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotSummaryCorrect",
+      "probe": "PivotSummaryUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxCorrectionTreatment",
+      "probe": "TaxCorrectionUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-07": [
+    {
+      "inv": "RestrictedReversal",
+      "probe": "RestrictedReversalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ExactMirror",
+      "probe": "ExactMirrorUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CustomerBalance",
+      "probe": "CustomerBalanceUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RestrictedRecomputed",
+      "probe": "RestrictedRecomputedUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RestrictedRecomputedPivot",
+      "probe": "RestrictedRecomputedPivotUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TotalInterest",
+      "probe": "TotalInterestUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TotalGL",
+      "probe": "TotalGLUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CropInterest",
+      "probe": "CropInterestUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "SpanInterest",
+      "probe": "SpanInterestUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "EnumInterest",
+      "probe": "EnumInterestUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ]
+}
