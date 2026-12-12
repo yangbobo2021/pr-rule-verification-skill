@@ -1,0 +1,96 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "empty",
+            "st": {
+              "r": 1,
+              "balance": 0,
+              "posted": 0,
+              "rows": [],
+              "transfers": [],
+              "prior": [],
+              "phase": "ready",
+              "initial": [],
+              "priorBalance": 0,
+              "status": "initial"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "empty",
+            "st": {
+              "r": 1,
+              "balance": 0,
+              "posted": 0,
+              "rows": [],
+              "transfers": [],
+              "prior": [],
+              "phase": "observed",
+              "initial": [],
+              "priorBalance": 0,
+              "status": "readSkip"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "empty",
+          "st": {
+            "r": 1,
+            "balance": 0,
+            "posted": 0,
+            "rows": [],
+            "transfers": [],
+            "prior": [],
+            "phase": "ready",
+            "initial": [],
+            "priorBalance": 0,
+            "status": "initial"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "empty",
+          "st": {
+            "r": 1,
+            "balance": 0,
+            "posted": 0,
+            "rows": [],
+            "transfers": [],
+            "prior": [],
+            "phase": "observed",
+            "initial": [],
+            "priorBalance": 0,
+            "status": "readSkip"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "st"
+  ]
+}

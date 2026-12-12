@@ -1,0 +1,564 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "rounding",
+            "st": {
+              "r": 1,
+              "balance": 0,
+              "posted": 0,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 0,
+              "status": "initial"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "rounding",
+            "st": {
+              "r": 1,
+              "balance": 2,
+              "posted": 121,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 121,
+                  "submitted": 121,
+                  "amount": 2,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 2,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 3000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 3000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 119,
+                  "submitted": 119,
+                  "amount": 3500,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -500,
+                  "od": 500,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 500,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 0,
+                  "od": 500,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 0,
+              "status": "committed"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "rounding",
+          "st": {
+            "r": 1,
+            "balance": 0,
+            "posted": 0,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              }
+            ],
+            "phase": "ready",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              }
+            ],
+            "priorBalance": 0,
+            "status": "initial"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "rounding",
+          "st": {
+            "r": 1,
+            "balance": 2,
+            "posted": 121,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 7,
+                "date": 121,
+                "submitted": 121,
+                "amount": 2,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 2,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              }
+            ],
+            "phase": "observed",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 3000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 3000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 119,
+                "submitted": 119,
+                "amount": 3500,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -500,
+                "od": 500,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 500,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 0,
+                "od": 500,
+                "linked": false
+              }
+            ],
+            "priorBalance": 0,
+            "status": "committed"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "st"
+  ]
+}

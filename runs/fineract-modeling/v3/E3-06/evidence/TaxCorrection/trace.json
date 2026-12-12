@@ -1,0 +1,1446 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 1,
+              "balance": 20018,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20018,
+              "status": "initial"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 1,
+              "balance": 20018,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20018,
+              "status": "readSkip"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 1,
+              "balance": 20018,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20018,
+              "status": "readSkip"
+            }
+          }
+        ],
+        {
+          "name": "Repeat",
+          "location": {
+            "beginLine": 486,
+            "beginColumn": 5,
+            "endLine": 493,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 2,
+              "balance": 30018,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 10000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 30018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20018,
+              "status": "readSkip"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 2,
+              "balance": 30018,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 10000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 30018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20018,
+              "status": "readSkip"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "taxOld",
+            "st": {
+              "r": 2,
+              "balance": 30023,
+              "posted": 120,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": false,
+                  "running": 0,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": false,
+                  "running": 0,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 10000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 30000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 12,
+                  "date": 120,
+                  "submitted": 121,
+                  "amount": 23,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 30023,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 10000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 30018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 120,
+                  "submitted": 120,
+                  "amount": 2,
+                  "kind": "tax",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20018,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 30018,
+              "status": "committed"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "taxOld",
+          "st": {
+            "r": 1,
+            "balance": 20018,
+            "posted": 120,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "ready",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 20018,
+            "status": "initial"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "taxOld",
+          "st": {
+            "r": 1,
+            "balance": 20018,
+            "posted": 120,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "observed",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 20018,
+            "status": "readSkip"
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "taxOld",
+          "st": {
+            "r": 2,
+            "balance": 30018,
+            "posted": 120,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 7,
+                "date": 120,
+                "submitted": 120,
+                "amount": 10000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 30018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "ready",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 20018,
+            "status": "readSkip"
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "taxOld",
+          "st": {
+            "r": 2,
+            "balance": 30023,
+            "posted": 120,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": false,
+                "running": 0,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": false,
+                "running": 0,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 7,
+                "date": 120,
+                "submitted": 120,
+                "amount": 10000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 30000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 12,
+                "date": 120,
+                "submitted": 121,
+                "amount": 23,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 30023,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 7,
+                "date": 120,
+                "submitted": 120,
+                "amount": 10000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 30018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "observed",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 120,
+                "submitted": 120,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 120,
+                "submitted": 120,
+                "amount": 2,
+                "kind": "tax",
+                "source": "customer",
+                "live": true,
+                "running": 20018,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 30018,
+            "status": "committed"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "st"
+  ]
+}
