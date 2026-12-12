@@ -1,0 +1,18 @@
+[
+  {"invariant":"OrdinaryOnly","unreached":"OrdinaryOnlyUnreached","claim":"应收科目已配置且只有普通利息时，按应属付息日记录唯一有效普通利息和正确金额","option":0},
+  {"invariant":"OverdraftOnly","unreached":"OverdraftOnlyUnreached","claim":"应收科目已配置且只有透支利息时，按应属付息日记录唯一有效透支利息和正确金额","option":0},
+  {"invariant":"MixedPositive","unreached":"MixedPositiveUnreached","claim":"期末余额为正且两类利息非零时，分别在同一付息日记一笔有效交易","option":0},
+  {"invariant":"MixedNegative","unreached":"MixedNegativeUnreached","claim":"期末余额为负且两类利息非零时，分别在同一付息日记一笔有效交易","option":0},
+  {"invariant":"MixedZero","unreached":"MixedZeroUnreached","claim":"期末余额为零且两类利息非零时，分别在同一付息日记一笔有效交易","option":0},
+  {"invariant":"CarryWithoutTransaction","unreached":"CarryWithoutTransactionUnreached","claim":"期间没有交易但持有期初余额时，延续该余额并计息","option":0},
+  {"invariant":"MonthlyYearBoundary","unreached":"MonthlyYearBoundaryUnreached","claim":"月度付息跨年时，分别按两个月的实际日终余额和相应配置计息","option":0},
+  {"invariant":"AnnualAcrossMonths","unreached":"AnnualAcrossMonthsUnreached","claim":"年度付息首期跨月时，每日只计入所属期间且不因期首月份遗漏贡献","option":0},
+  {"invariant":"LegacyPosting","unreached":"LegacyPostingUnreached","claim":"缺少应收科目且月度首期期末非零时，首次作业沿用金额按单一带符号利息计算的旧分支","option":0},
+  {"invariant":"ZeroAmounts","unreached":"ZeroAmountsUnreached","claim":"正负本金均没有产生非零应付利息时，无有效付息交易","option":0},
+  {"invariant":"NoEarlyPosting","unreached":"NoEarlyPostingUnreached","claim":"不得提前为未到付息日的期间写入有效交易","option":0},
+  {"invariant":"AccountDelta","unreached":"AccountDeltaUnreached","claim":"无税费及转账场景中，净客户余额变动等于两类利息独立舍入后的差额","option":0},
+  {"invariant":"SameDataRerun","unreached":"SameDataRerunUnreached","claim":"相同数据重跑时既有付息行不被替换或重复生效","option":0},
+  {"invariant":"FixOrdinary","unreached":"FixOrdinaryUnreached","claim":"重算只改变普通利息时，只有普通利息交易和金额相应更正","option":0},
+  {"invariant":"FixOverdraft","unreached":"FixOverdraftUnreached","claim":"重算只改变透支利息时，只有透支利息交易和金额相应更正","option":0},
+  {"invariant":"FailedWriteAtomic","unreached":"FailedWriteAtomicUnreached","claim":"作业提交异常或账户版本冲突时，保留原有有效付息行","option":0}
+]

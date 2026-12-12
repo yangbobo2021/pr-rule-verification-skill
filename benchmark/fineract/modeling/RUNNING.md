@@ -89,3 +89,22 @@ python3 -B benchmark/fineract/modeling/measure.py v0 /tmp/serial-replay
 将 v0 改为 v1 即可复跑下一轮。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
 
 初版有三项诊断已写在模型中，建模者没有把它们列入统一执行清单。复核后单独补跑，保存在 [E3-01](../../../runs/fineract-modeling/v0/E3-01/diagnostics) 和 [E3-04](../../../runs/fineract-modeling/v0/E3-04/diagnostics)。按上文的原始检查命令使用各自 run.cfg 即可复现。这些诊断不提高历史得分。
+
+## 修复后模型对照
+
+盲测和评估完成后，给新的 SOL 会话提供[对照任务](CONTROL.txt)、修复前模型与评估、修复前源码和生产文件差异。另请它交付 `focus/Trigger.tla`，继承原模型并定义 `TriggerAbsent`，仅据输入和真实触发条件判断原场景是否尚未发生。它不能依赖期望值或原断言结果。每份 CONTROL.md 是建模者对这个局部改动的说明，文中的 model、out、src 和 control 指当时收到的任务包路径。存档把修复前模型留在原版本目录，将 out 里的修复后实现放在 controls 下各例的 model 目录。随后统一重跑原清单及场景检查。
+
+```sh
+python3 -B benchmark/fineract/modeling/review_packet.py control /path/to/fineract E3-04 /tmp/control-packet --skill v0
+python3 -B benchmark/fineract/modeling/controls.py v0
+python3 -B benchmark/fineract/modeling/controls.py v0 --case E3-04 --replay /tmp/check-controls
+```
+
+默认校验本轮所有命中样本。加 `--replay` 重新运行修复后模型的全部原始检查，并在修复前后模型上分别运行同一特定场景的检查。完整重跑修复前清单使用上文的 verify.py。脚本比较配置与检查清单的字节、原模型到修复模型的逐行差异、模块摘要、各自的运行配置和证据。通过 model.patch 检查修改是否只涉及源码变化，仍需对照原文。
+
+对照结果的数组按修复前、修复后排列。
+
+- `full_property` 记录原业务断言在所有输入上的结果。
+- `trigger` 检查原场景仍可达。两边都需违反 TriggerAbsent。
+- `property` 检查 `WhenTriggered == TriggerAbsent \/ OriginalInvariant`，将原断言限制到该场景。若有原只读观察，`observer` 还会使用同一份观察文件复跑。
+- `matched_change` 要求同一场景两次均能触发，场景断言和已有的只读观察都从有反例变为穷尽通过。该结论只适用于所选场景，完整业务断言在其他输入下仍可能失败。

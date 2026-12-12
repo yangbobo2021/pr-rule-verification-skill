@@ -1,0 +1,13 @@
+[
+  {"invariant":"OtherAccountsAttempted","unreached":"FirstMixedUnreached","claim":"首轮发生计算、保存或写分录异常时，仍依序尝试其他可成功账户","option":0},
+  {"invariant":"FirstRoundReportedFailed","unreached":"FirstMixedUnreached","claim":"首轮混合成功条件下整轮报告失败","option":0},
+  {"invariant":"FailedAccountClean","unreached":"FirstMixedUnreached","claim":"失败账户未新增有效应计、分录或计提进度","option":0},
+  {"invariant":"RetryExactlyOnce","unreached":"MixedRetryUnreached","claim":"清除故障后重跑成功，两账户每期待计利息各产生一次有效应计及借贷分录","option":0},
+  {"invariant":"ReplayExactlyOnce","unreached":"MixedReplayUnreached","claim":"同一业务日期再次运行后，重跑生成的有效应计及分录仍各一笔","option":0},
+  {"invariant":"NormalRunPosts","unreached":"ControlUnreached","claim":"无所模拟异常时两账户均完整生成应计及分录","option":0},
+  {"invariant":"RollbackWholeRound","unreached":"FirstMixedUnreached","claim":"失败轮次所有账户有效应计、分录、进度及共享总账余额均与轮前一致","option":1},
+  {"invariant":"RetryWholeRound","unreached":"MixedRetryUnreached","claim":"全轮回滚后重跑尝试并为两个账户重新生成应计","option":1},
+  {"invariant":"KeepSuccessfulAccrualAndGL","unreached":"FirstMixedUnreached","claim":"失败轮次仍保留成功账户应计和借贷分录，共享总账仅包含成功账户变动","option":2},
+  {"invariant":"KeepSuccessfulProgress","unreached":"FirstMixedUnreached","claim":"失败轮次仍保存成功账户到最新完成期末的计提进度","option":2},
+  {"invariant":"RetryMissingAccountOnly","unreached":"MixedRetryUnreached","claim":"重跑仅为原失败账户新增应计","option":2}
+]

@@ -1,0 +1,11 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -105,7 +105,7 @@
+ NewRows(rows, d, delta) ==
+     LET flags == [i \in 1..Len(rows) |->
+            LET r == rows[i]
+-           IN IF mode = Full /\ r.kind = "A" /\ r.day >= d
++           IN IF Loaded(r) /\ r.kind = "A" /\ r.day >= d
+               THEN [r EXCEPT !.rev = TRUE] ELSE r]
+     IN Recalc(Append(flags, CashRow(d, delta)))
+ NewlyReversed(old, rows, i) == i <= Len(old) /\ ~old[i].rev /\ rows[i].rev

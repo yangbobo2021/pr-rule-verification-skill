@@ -1,0 +1,41 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -140,9 +140,14 @@
+ 
+ Advance ==
+     /\ run.stage = "advance"
+-    /\ run' = IF run.account = 2 THEN [run EXCEPT !.stage = "finish"]
+-              ELSE [run EXCEPT !.stage = "enter", !.account = @ + 1]
+-    /\ UNCHANGED <<durable, history>>
++    /\ LET a == run.account
++           after == IF a \in (run.attempted \ run.errors)
++                    THEN [durable EXCEPT ![a] = run.pending[a]] ELSE durable
++       IN /\ durable' = after
++          /\ run' = [run EXCEPT !.pending[a] = after[a],
++                                !.stage = IF a = 2 THEN "finish" ELSE "enter",
++                                !.account = IF a = 2 THEN a ELSE a + 1]
++    /\ UNCHANGED history
+ 
+ NewAccrualAccounts(before, after) ==
+     {a \in Accounts : \E d \in Days : after[a].savings[d] > before[a].savings[d]}
+@@ -150,15 +155,15 @@
+ Finish ==
+     /\ run.stage = "finish"
+     /\ LET failed == run.errors # {}
+-           after == IF failed THEN durable ELSE run.pending
+-       IN /\ durable' = after
++           before == IF Len(history) = 0 THEN InitialBooks ELSE history[Len(history)].after
++       IN /\ UNCHANGED durable
+           /\ history' = Append(history,
+                 [report |-> IF failed THEN "failed" ELSE "completed",
+                  attempted |-> run.attempted, errors |-> run.errors,
+-                 added |-> NewAccrualAccounts(durable, after), after |-> after])
++                 added |-> NewAccrualAccounts(before, durable), after |-> durable])
+           /\ run' = IF Len(history) = 2
+-                     THEN [BlankRun(after) EXCEPT !.stage = "done"]
+-                     ELSE BlankRun(after)
++                     THEN [BlankRun(durable) EXCEPT !.stage = "done"]
++                     ELSE BlankRun(durable)
+ 
+ Next ==
+     /\ UNCHANGED <<fault, initialMarks, reversedHistory>>

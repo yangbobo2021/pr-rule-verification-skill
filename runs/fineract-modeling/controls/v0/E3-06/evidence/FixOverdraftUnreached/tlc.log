@@ -1,0 +1,306 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 47564] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 00:40:44)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Finished computing initial states: 3840 distinct states generated at 2026-12-13 00:40:45.
+Progress(5) at 2026-12-13 00:40:48: 97,269 states generated (97,269 s/min), 89,071 distinct states found (89,071 ds/min), 37,496 states left on queue.
+Error: Invariant FixOverdraftUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-800, 800, -800, 9999>>,
+  rows |-> <<>>,
+  second |-> FALSE,
+  staged |-> <<>>,
+  cutoff |-> 2,
+  phase |-> "first",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |-> <<>>,
+  reported |-> 800,
+  change |-> FALSE,
+  outcome |-> "none" ]
+
+State 2: <Start line 242, col 2 to line 245, col 78 of module Model>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-800, 800, -800, 9999>>,
+  rows |-> <<>>,
+  second |-> FALSE,
+  staged |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  cutoff |-> 2,
+  phase |-> "commit",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |-> <<>>,
+  reported |-> 800,
+  change |-> FALSE,
+  outcome |-> "none" ]
+
+State 3: <Persist line 247, col 2 to line 251, col 80 of module Model>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-800, 800, -800, 9999>>,
+  rows |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  second |-> FALSE,
+  staged |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  cutoff |-> 2,
+  phase |-> "observed",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |-> <<>>,
+  reported |-> 800,
+  change |-> FALSE,
+  outcome |-> "ok" ]
+
+State 4: <Change line 259, col 2 to line 268, col 60 of module Model>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-1600, 800, -800, 9999>>,
+  rows |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  second |-> TRUE,
+  staged |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  cutoff |-> 4,
+  phase |-> "first",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  reported |-> 800,
+  change |-> TRUE,
+  outcome |-> "ok" ]
+
+State 5: <Start line 242, col 2 to line 245, col 78 of module Model>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-1600, 800, -800, 9999>>,
+  rows |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  second |-> TRUE,
+  staged |->
+      << [ live |-> FALSE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 2,
+           kind |-> "overdraft",
+           id |-> 3 ] >>,
+  cutoff |-> 4,
+  phase |-> "commit",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  reported |-> 800,
+  change |-> TRUE,
+  outcome |-> "ok" ]
+
+State 6: <Persist line 247, col 2 to line 251, col 80 of module Model>
+s = [ c |->
+      [ floor |-> 0,
+        year |-> 360,
+        currentEnd |-> TRUE,
+        calendar |-> "monthly",
+        receivable |-> TRUE,
+        daily |-> FALSE ],
+  h |-> <<-1600, 800, -800, 9999>>,
+  rows |->
+      << [ live |-> FALSE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 2,
+           kind |-> "overdraft",
+           id |-> 3 ] >>,
+  second |-> TRUE,
+  staged |->
+      << [ live |-> FALSE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 2,
+           kind |-> "overdraft",
+           id |-> 3 ] >>,
+  cutoff |-> 4,
+  phase |-> "observed",
+  original |-> <<-800, 800, -800, 9999>>,
+  oldCutoff |-> 2,
+  before |->
+      << [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "overdraft",
+           id |-> 1 ],
+         [ live |-> TRUE,
+           date |-> 2,
+           amount |-> 1,
+           kind |-> "ordinary",
+           id |-> 2 ] >>,
+  reported |-> -801,
+  change |-> TRUE,
+  outcome |-> "ok" ]
+
+"CounterExample written: trace.json"
+113614 states generated, 101314 distinct states found, 35409 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 05s at (2026-12-13 00:40:50)

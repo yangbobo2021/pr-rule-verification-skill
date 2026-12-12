@@ -1,0 +1,350 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "s": {
+              "c": {
+                "calendar": "annual",
+                "daily": true,
+                "year": 365,
+                "currentEnd": false,
+                "floor": 0,
+                "receivable": true
+              },
+              "h": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [],
+              "cutoff": 35,
+              "phase": "first",
+              "original": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 0,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 238,
+            "beginColumn": 2,
+            "endLine": 241,
+            "endColumn": 78,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "calendar": "annual",
+                "daily": true,
+                "year": 365,
+                "currentEnd": false,
+                "floor": 0,
+                "receivable": true
+              },
+              "h": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "kind": "ordinary",
+                  "amount": 1,
+                  "id": 1
+                }
+              ],
+              "cutoff": 35,
+              "phase": "commit",
+              "original": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 0,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "calendar": "annual",
+                "daily": true,
+                "year": 365,
+                "currentEnd": false,
+                "floor": 0,
+                "receivable": true
+              },
+              "h": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "kind": "ordinary",
+                  "amount": 1,
+                  "id": 1
+                }
+              ],
+              "cutoff": 35,
+              "phase": "commit",
+              "original": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 0,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Persist",
+          "location": {
+            "beginLine": 243,
+            "beginColumn": 2,
+            "endLine": 247,
+            "endColumn": 80,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "s": {
+              "c": {
+                "calendar": "annual",
+                "daily": true,
+                "year": 365,
+                "currentEnd": false,
+                "floor": 0,
+                "receivable": true
+              },
+              "h": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "rows": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "kind": "ordinary",
+                  "amount": 1,
+                  "id": 1
+                }
+              ],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "kind": "ordinary",
+                  "amount": 1,
+                  "id": 1
+                }
+              ],
+              "cutoff": 35,
+              "phase": "observed",
+              "original": [
+                800,
+                0,
+                800,
+                0
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 1,
+              "change": false,
+              "outcome": "ok"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "s": {
+            "c": {
+              "calendar": "annual",
+              "daily": true,
+              "year": 365,
+              "currentEnd": false,
+              "floor": 0,
+              "receivable": true
+            },
+            "h": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [],
+            "cutoff": 35,
+            "phase": "first",
+            "original": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 0,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "s": {
+            "c": {
+              "calendar": "annual",
+              "daily": true,
+              "year": 365,
+              "currentEnd": false,
+              "floor": 0,
+              "receivable": true
+            },
+            "h": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 34,
+                "kind": "ordinary",
+                "amount": 1,
+                "id": 1
+              }
+            ],
+            "cutoff": 35,
+            "phase": "commit",
+            "original": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 0,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "s": {
+            "c": {
+              "calendar": "annual",
+              "daily": true,
+              "year": 365,
+              "currentEnd": false,
+              "floor": 0,
+              "receivable": true
+            },
+            "h": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "rows": [
+              {
+                "live": true,
+                "date": 34,
+                "kind": "ordinary",
+                "amount": 1,
+                "id": 1
+              }
+            ],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 34,
+                "kind": "ordinary",
+                "amount": 1,
+                "id": 1
+              }
+            ],
+            "cutoff": 35,
+            "phase": "observed",
+            "original": [
+              800,
+              0,
+              800,
+              0
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 1,
+            "change": false,
+            "outcome": "ok"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "s"
+  ]
+}

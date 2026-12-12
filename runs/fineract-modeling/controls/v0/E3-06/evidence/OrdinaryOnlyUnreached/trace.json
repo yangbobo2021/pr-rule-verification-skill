@@ -1,0 +1,350 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": true,
+                "calendar": "monthly",
+                "receivable": true,
+                "daily": false
+              },
+              "h": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [],
+              "cutoff": 2,
+              "phase": "first",
+              "original": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "oldCutoff": 2,
+              "before": [],
+              "reported": 400,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 242,
+            "beginColumn": 2,
+            "endLine": 245,
+            "endColumn": 78,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": true,
+                "calendar": "monthly",
+                "receivable": true,
+                "daily": false
+              },
+              "h": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 2,
+                  "amount": 1,
+                  "kind": "ordinary",
+                  "id": 1
+                }
+              ],
+              "cutoff": 2,
+              "phase": "commit",
+              "original": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "oldCutoff": 2,
+              "before": [],
+              "reported": 400,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": true,
+                "calendar": "monthly",
+                "receivable": true,
+                "daily": false
+              },
+              "h": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 2,
+                  "amount": 1,
+                  "kind": "ordinary",
+                  "id": 1
+                }
+              ],
+              "cutoff": 2,
+              "phase": "commit",
+              "original": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "oldCutoff": 2,
+              "before": [],
+              "reported": 400,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Persist",
+          "location": {
+            "beginLine": 247,
+            "beginColumn": 2,
+            "endLine": 251,
+            "endColumn": 80,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": true,
+                "calendar": "monthly",
+                "receivable": true,
+                "daily": false
+              },
+              "h": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "rows": [
+                {
+                  "live": true,
+                  "date": 2,
+                  "amount": 1,
+                  "kind": "ordinary",
+                  "id": 1
+                }
+              ],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 2,
+                  "amount": 1,
+                  "kind": "ordinary",
+                  "id": 1
+                }
+              ],
+              "cutoff": 2,
+              "phase": "observed",
+              "original": [
+                400,
+                9999,
+                9999,
+                9999
+              ],
+              "oldCutoff": 2,
+              "before": [],
+              "reported": 401,
+              "change": false,
+              "outcome": "ok"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": true,
+              "calendar": "monthly",
+              "receivable": true,
+              "daily": false
+            },
+            "h": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [],
+            "cutoff": 2,
+            "phase": "first",
+            "original": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "oldCutoff": 2,
+            "before": [],
+            "reported": 400,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": true,
+              "calendar": "monthly",
+              "receivable": true,
+              "daily": false
+            },
+            "h": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 2,
+                "amount": 1,
+                "kind": "ordinary",
+                "id": 1
+              }
+            ],
+            "cutoff": 2,
+            "phase": "commit",
+            "original": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "oldCutoff": 2,
+            "before": [],
+            "reported": 400,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": true,
+              "calendar": "monthly",
+              "receivable": true,
+              "daily": false
+            },
+            "h": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "rows": [
+              {
+                "live": true,
+                "date": 2,
+                "amount": 1,
+                "kind": "ordinary",
+                "id": 1
+              }
+            ],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 2,
+                "amount": 1,
+                "kind": "ordinary",
+                "id": 1
+              }
+            ],
+            "cutoff": 2,
+            "phase": "observed",
+            "original": [
+              400,
+              9999,
+              9999,
+              9999
+            ],
+            "oldCutoff": 2,
+            "before": [],
+            "reported": 401,
+            "change": false,
+            "outcome": "ok"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "s"
+  ]
+}

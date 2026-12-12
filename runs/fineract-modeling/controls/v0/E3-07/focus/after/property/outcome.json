@@ -1,0 +1,42 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Focus.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 35647,
+    "distinct": 16658,
+    "queue": 0,
+    "depth": 6,
+    "failed": [],
+    "seconds": 4.245,
+    "predicate": "WhenTriggered"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Focus.tla": "2f07b8f0a44f56cb50d257b2c516b5e90e37199acc28160712fad29e72934d8d",
+    "Model.tla": "943a41a0b168da1f9a916853746c92dd50da0276c4a52b294ddca700f483e792",
+    "Trigger.tla": "0f1e5d772f6ee5ba206c7cc97410d283b37422f71ff4db6385a0d6313ebb5f3b"
+  }
+}

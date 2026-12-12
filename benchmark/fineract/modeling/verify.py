@@ -162,6 +162,8 @@ def main():
     args=parser.parse_args()
     verify_manifest(HERE/'FROZEN_SHA256SUMS',ROOT)
     root=RUN/args.version
+    if args.version != 'v0':
+        verify_manifest(root/'FROZEN_SHA256SUMS',ROOT)
     rows={k:verify_case(root/k,k,args) for k in (args.case or META)}
     summary={'version':args.version,'cases':rows,
              'total_states':sum(x['states'] or 0 for x in rows.values() if x['complete']),

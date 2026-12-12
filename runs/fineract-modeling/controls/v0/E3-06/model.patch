@@ -1,0 +1,27 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -74,10 +74,14 @@
+          run |-> h[i] + Before(rows,d),
+          delta |-> Delta(h,i)]]
+ 
++HasBalanceWithin(r,p) ==
++ (Covered(r.date,p.lo,p.hi) /\ Covered(r.until,p.lo,p.hi)) \/
++ Covered(p.lo,r.date,r.until) \/ Covered(p.hi,r.date,r.until)
++
+ Candidates(tx,p,k,split) ==
+  IF ~split THEN tx
+  ELSE SelectSeq(tx, LAMBDA r:
+-     Month(r.date) = Month(p.lo) /\
++     HasBalanceWithin(r,p) /\
+      (IF k = Credit THEN r.run > 0 ELSE r.run < 0))
+ RECURSIVE Segments(_,_,_)
+ Segments(tx,p,opening) ==
+@@ -105,7 +109,7 @@
+ Groups(tx,periods,opening,c) ==
+  IF Len(periods) = 0 THEN <<>>
+  ELSE LET p == Head(periods)
+-          nonzero == SelectSeq(tx, LAMBDA r: Month(r.date) = Month(p.lo) /\ r.run # 0)
++          nonzero == SelectSeq(tx, LAMBDA r: HasBalanceWithin(r,p) /\ r.run # 0)
+           primary == IF Len(nonzero) > 0 /\ Head(nonzero).run < 0 THEN Debit ELSE Credit
+           first == IF c.receivable
+                    THEN AppendSegment(Candidates(tx,p,primary,TRUE),p,opening,primary)

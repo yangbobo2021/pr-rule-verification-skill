@@ -1,0 +1,399 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": false,
+                "calendar": "annual",
+                "receivable": true,
+                "daily": true
+              },
+              "h": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [],
+              "cutoff": 35,
+              "phase": "first",
+              "original": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 800,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 242,
+            "beginColumn": 2,
+            "endLine": 245,
+            "endColumn": 78,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": false,
+                "calendar": "annual",
+                "receivable": true,
+                "daily": true
+              },
+              "h": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 5,
+                  "kind": "overdraft",
+                  "id": 1
+                },
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 23,
+                  "kind": "ordinary",
+                  "id": 2
+                }
+              ],
+              "cutoff": 35,
+              "phase": "commit",
+              "original": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 800,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": false,
+                "calendar": "annual",
+                "receivable": true,
+                "daily": true
+              },
+              "h": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "rows": [],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 5,
+                  "kind": "overdraft",
+                  "id": 1
+                },
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 23,
+                  "kind": "ordinary",
+                  "id": 2
+                }
+              ],
+              "cutoff": 35,
+              "phase": "commit",
+              "original": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 800,
+              "change": false,
+              "outcome": "none"
+            }
+          }
+        ],
+        {
+          "name": "Persist",
+          "location": {
+            "beginLine": 247,
+            "beginColumn": 2,
+            "endLine": 251,
+            "endColumn": 80,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "s": {
+              "c": {
+                "floor": 0,
+                "year": 360,
+                "currentEnd": false,
+                "calendar": "annual",
+                "receivable": true,
+                "daily": true
+              },
+              "h": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "rows": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 5,
+                  "kind": "overdraft",
+                  "id": 1
+                },
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 23,
+                  "kind": "ordinary",
+                  "id": 2
+                }
+              ],
+              "second": false,
+              "staged": [
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 5,
+                  "kind": "overdraft",
+                  "id": 1
+                },
+                {
+                  "live": true,
+                  "date": 34,
+                  "amount": 23,
+                  "kind": "ordinary",
+                  "id": 2
+                }
+              ],
+              "cutoff": 35,
+              "phase": "observed",
+              "original": [
+                -800,
+                9999,
+                9999,
+                800
+              ],
+              "oldCutoff": 35,
+              "before": [],
+              "reported": 818,
+              "change": false,
+              "outcome": "ok"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": false,
+              "calendar": "annual",
+              "receivable": true,
+              "daily": true
+            },
+            "h": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [],
+            "cutoff": 35,
+            "phase": "first",
+            "original": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 800,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": false,
+              "calendar": "annual",
+              "receivable": true,
+              "daily": true
+            },
+            "h": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "rows": [],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 34,
+                "amount": 5,
+                "kind": "overdraft",
+                "id": 1
+              },
+              {
+                "live": true,
+                "date": 34,
+                "amount": 23,
+                "kind": "ordinary",
+                "id": 2
+              }
+            ],
+            "cutoff": 35,
+            "phase": "commit",
+            "original": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 800,
+            "change": false,
+            "outcome": "none"
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "s": {
+            "c": {
+              "floor": 0,
+              "year": 360,
+              "currentEnd": false,
+              "calendar": "annual",
+              "receivable": true,
+              "daily": true
+            },
+            "h": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "rows": [
+              {
+                "live": true,
+                "date": 34,
+                "amount": 5,
+                "kind": "overdraft",
+                "id": 1
+              },
+              {
+                "live": true,
+                "date": 34,
+                "amount": 23,
+                "kind": "ordinary",
+                "id": 2
+              }
+            ],
+            "second": false,
+            "staged": [
+              {
+                "live": true,
+                "date": 34,
+                "amount": 5,
+                "kind": "overdraft",
+                "id": 1
+              },
+              {
+                "live": true,
+                "date": 34,
+                "amount": 23,
+                "kind": "ordinary",
+                "id": 2
+              }
+            ],
+            "cutoff": 35,
+            "phase": "observed",
+            "original": [
+              -800,
+              9999,
+              9999,
+              800
+            ],
+            "oldCutoff": 35,
+            "before": [],
+            "reported": 818,
+            "change": false,
+            "outcome": "ok"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "s"
+  ]
+}

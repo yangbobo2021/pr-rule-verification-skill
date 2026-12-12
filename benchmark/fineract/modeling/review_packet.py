@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild a blind review or post-freeze historical assessment packet, never both."""
+"""Rebuild one stage-specific packet for a reviewer, assessor or repair control."""
 import argparse
 import difflib
 from pathlib import Path
@@ -34,7 +34,7 @@ def add_history(repo, case, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['review', 'assess'])
+    parser.add_argument('stage', choices=['review', 'assess', 'control'])
     parser.add_argument('repo', type=Path)
     parser.add_argument('case', choices=registry())
     parser.add_argument('output', type=Path)
@@ -53,10 +53,18 @@ def main():
             raise ValueError(f'Mismatched {name}')
     for name in ['model', 'evidence']:
         shutil.copytree(base / name, dest / name)
-    if args.stage == 'assess':
+    if args.stage in ('assess','control'):
         for name in ['REVIEW.md', 'review.json']:
             shutil.copyfile(base / name, dest / name)
         add_history(args.repo, args.case, dest)
+    if args.stage == 'control':
+        (dest / 'SKILL.md').unlink()
+        (dest / 'review.json').unlink()
+        for name in ['ASSESS.md','assessment.json']:
+            shutil.copyfile(base / name, dest / name)
+        if (base / 'observer').exists():
+            shutil.copytree(base / 'observer', dest / 'observer')
+        (dest / 'out').mkdir()
     shutil.copyfile(HERE / (args.stage.upper()+'.txt'), dest / 'TASK.txt')
     print(args.stage, args.case, 'ready')
 
