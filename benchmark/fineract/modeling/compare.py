@@ -26,8 +26,19 @@ def compare(version, previous):
     overlap = checked(base/'SCOPE.json', 'scope.py', version, '--inspect', str(base/'scope'))
     scoped = [row for rows in overlap.values() for row in rows]
     require(len(scoped) == result['checks'].get('violation', 0), 'Missing trigger checks')
-    if (paired/'DIAGNOSTICS.json').exists():
-        checked(paired/'DIAGNOSTICS.json', 'controls.py', version, '--extra')
+    diagnostics = checked(paired/'DIAGNOSTICS.json', 'controls.py', version, '--extra') if (
+        paired/'DIAGNOSTICS.json').exists() else {}
+    require(set(diagnostics) == {c for c in controls if (paired/c/'focus/diagnostics.json').is_file()},
+            'Missing focused diagnostics')
+    repeat = read(paired/'REPLAY.json')
+    require(repeat['version'] == version and set(repeat['cases']) == set(controls), 'Control replay set changed')
+    for case, row in controls.items():
+        expected = dict(model_calls=len(read(paired/case/'evidence/results.json')['runs']),
+                        scenario_calls=4 + 2 * ('observer' in row),
+                        diagnostic_calls=2 * len(diagnostics.get(case, {})))
+        require(repeat['cases'][case] == expected, f'Control replay count mismatch for {version} {case}')
+    require(repeat['total'] == {k:sum(x[k] for x in repeat['cases'].values())
+                              for k in next(iter(repeat['cases'].values()), {})}, 'Control totals mismatch')
     measurement = read(base/'MEASUREMENT.json')
     require(set(result['cases']) == set(measurement['cases']) == set(registry()), 'Incomplete round')
     require(measurement['version'] == version, 'Wrong measurement version')
@@ -59,6 +70,7 @@ def compare(version, previous):
         'lost_hits':None if previous is None else sorted(previous-hits),
         'matched_change':[c for c, r in controls.items() if r['matched_change']],
         'full_property_cleared':[c for c, r in controls.items() if r['full_property']==['violation','complete']],
+        'control_replay_calls':repeat['total'],
         'checks':result['checks'], 'unique_invariants':result['unique_invariants'],
         'trigger_and_violation':len(scoped),
         'same_first_trace':sum(row['same_first_trace'] for row in scoped),

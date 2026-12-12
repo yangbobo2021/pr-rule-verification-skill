@@ -119,6 +119,8 @@ python3 -B benchmark/fineract/modeling/measure.py v0 /tmp/serial-replay
 
 将 v0 改为 v1、v2 或 v3 即可复跑对应轮次。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
 
+归档中的第二次测量按模型逐份串行执行，再相加。部分模型复跑时另有独立建模调试或对照任务占用机器。总秒数可用于估计本次计算成本，不用于给不同做法排速度名次。
+
 初版有三项诊断已写在模型中，建模者没有把它们列入统一执行清单。复核后单独补跑，保存在 [E3-01](../../../runs/fineract-modeling/v0/E3-01/diagnostics) 和 [E3-04](../../../runs/fineract-modeling/v0/E3-04/diagnostics)。按上文的原始检查命令使用各自 run.cfg 即可复现。这些诊断不提高历史得分。
 
 ## 修复后模型对照
@@ -147,4 +149,12 @@ python3 -B benchmark/fineract/modeling/controls.py v0 --case E3-04 --replay /tmp
 ```sh
 python3 -B benchmark/fineract/modeling/controls.py v1 --extra
 python3 -B benchmark/fineract/modeling/controls.py v1 --extra --replay /tmp/replay-details
+```
+
+以下命令重新执行一轮的修复对照，随后将两次运行的逐项判定、状态数和所有反例 JSON 做完整比较。需要使用相同环境。归档中的 `controls/v1/REPLAY.json` 只保存复核通过的调用次数，另列完整模型、特定场景和细分诊断。第二次执行的日志在指定目录生成，未重复提交。
+
+```sh
+python3 -B benchmark/fineract/modeling/controls.py v1 --replay /tmp/control-rerun
+python3 -B benchmark/fineract/modeling/controls.py v1 --extra --replay /tmp/control-details
+python3 -B benchmark/fineract/modeling/measure.py v1 /tmp/control-rerun --controls --extra-dir /tmp/control-details
 ```

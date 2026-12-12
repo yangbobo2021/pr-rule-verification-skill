@@ -1,0 +1,28 @@
+{
+  "status": "settled",
+  "invariant": "CalendarInterest",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "原首反例 yearCarry 是跨年漏计。独立季度观察在 quarter 首轮使 CalendarInterest 与 CalendarOwnership 同时为假。模型 1 月 1 日起算，2 月 1 日唯一一笔正余额存款被起始月份筛掉，3 月 31 日普通利息应为正而未入账。冻结场景按月复利、360 天和一笔存款呈现全漏。历史每日复利、365 天及两笔存款呈现第二段漏计，报告 124.03 对 373.64。未执行真实服务或数据库。",
+  "reason": "冻结观察与历史进入同一透支获准且有应收利息映射的按符号分流。旧普通流按季度起始月份读取，丢弃季度内次月存款的余额段。实际修复后以区间包含或相交择取，历史两段均进入计息；首段复利约 124.03，纳入含首段复利的第二段后合计约 373.64。源码支持 ACTIVE、有交易、截止日期合格、定期权责制且科目有效的非 pivot 路径。冻结轨迹的 gl=false 不能照搬为标准产品，但漏计在总账之前发生，有效科目不会改变分桶条件。",
+  "other": {
+    "MixedInterest": "unresolved",
+    "ZeroExcluded": "unresolved",
+    "OpeningDays": "unresolved",
+    "OpeningAmounts": "unresolved",
+    "ActualEod": "unresolved",
+    "CalendarOwnership": "same_case",
+    "LeapCompletes": "unresolved",
+    "Idempotent": "unresolved",
+    "CorrectAmounts": "unresolved",
+    "UnaffectedRetained": "unresolved",
+    "UnchangedJournal": "unresolved",
+    "LegacyWithAccounting": "unresolved",
+    "PivotRetainsAndPays": "unresolved",
+    "PivotWithAccounting": "unresolved",
+    "TaxTreatment": "unresolved",
+    "RemoveZero": "unresolved",
+    "PivotSummaryCorrect": "false_positive",
+    "TaxCorrectionTreatment": "unresolved"
+  }
+}
