@@ -1,0 +1,9 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "原始 TLC 证据显示 14 项业务断言均穷尽通过。evidence/NoSharedTargetScenario/trace.json 只触发共享目标场景，两分区的成功额合计 4，目标余额由 10 增至 14。该探针含锁冲突失败，无少计余额的业务反例。",
+  "reason": "历史故障依赖先前快照与悲观锁读所得当前版本并存，目标交易集合漏读前一笔入账后仍通过版本检查并重算派生余额。冻结模型 Commit 直接累加当前余额，缺少这种状态和覆盖路径，SharedTarget 未被判错。对照源码增加快照版本核对，运行时隔离、读取和重放行为未实测。",
+  "other": {}
+}

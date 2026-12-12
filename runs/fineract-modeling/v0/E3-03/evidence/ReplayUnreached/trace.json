@@ -1,0 +1,910 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "s": {
+              "v": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "p": {
+                "start": 5,
+                "gap": 2
+              },
+              "h": {
+                "opening": {
+                  "kind": "pay",
+                  "amount": 4,
+                  "day": 1,
+                  "active": true
+                },
+                "reage": {
+                  "kind": "age",
+                  "amount": 0,
+                  "day": 3,
+                  "active": true
+                },
+                "credit1": {
+                  "kind": "credit",
+                  "amount": 0,
+                  "day": 12,
+                  "active": false
+                },
+                "credit2": {
+                  "kind": "credit",
+                  "amount": 2,
+                  "day": 13,
+                  "active": false
+                },
+                "post": {
+                  "kind": "pay",
+                  "amount": 0,
+                  "day": 0,
+                  "active": false
+                },
+                "later": {
+                  "kind": "pay",
+                  "amount": 2,
+                  "day": 10,
+                  "active": false
+                }
+              },
+              "before": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "versions": [
+                12
+              ],
+              "previousCount": 1,
+              "floor": 0,
+              "event": "init",
+              "accepted": true,
+              "hadAge": true,
+              "hadLater": false,
+              "usedReplay": false,
+              "turns": 0,
+              "replays": 0,
+              "reversals": 0,
+              "done": false
+            }
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 144,
+            "beginColumn": 3,
+            "endLine": 146,
+            "endColumn": 68,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "s": {
+              "v": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "p": {
+                "start": 5,
+                "gap": 2
+              },
+              "h": {
+                "opening": {
+                  "kind": "pay",
+                  "amount": 4,
+                  "day": 1,
+                  "active": true
+                },
+                "reage": {
+                  "kind": "age",
+                  "amount": 0,
+                  "day": 3,
+                  "active": true
+                },
+                "credit1": {
+                  "kind": "credit",
+                  "amount": 0,
+                  "day": 12,
+                  "active": false
+                },
+                "credit2": {
+                  "kind": "credit",
+                  "amount": 2,
+                  "day": 13,
+                  "active": false
+                },
+                "post": {
+                  "kind": "pay",
+                  "amount": 0,
+                  "day": 0,
+                  "active": false
+                },
+                "later": {
+                  "kind": "pay",
+                  "amount": 2,
+                  "day": 10,
+                  "active": false
+                }
+              },
+              "before": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "versions": [
+                12
+              ],
+              "previousCount": 1,
+              "floor": 0,
+              "event": "replay",
+              "accepted": true,
+              "hadAge": true,
+              "hadLater": false,
+              "usedReplay": true,
+              "turns": 1,
+              "replays": 1,
+              "reversals": 0,
+              "done": false
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "s": {
+              "v": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "p": {
+                "start": 5,
+                "gap": 2
+              },
+              "h": {
+                "opening": {
+                  "kind": "pay",
+                  "amount": 4,
+                  "day": 1,
+                  "active": true
+                },
+                "reage": {
+                  "kind": "age",
+                  "amount": 0,
+                  "day": 3,
+                  "active": true
+                },
+                "credit1": {
+                  "kind": "credit",
+                  "amount": 0,
+                  "day": 12,
+                  "active": false
+                },
+                "credit2": {
+                  "kind": "credit",
+                  "amount": 2,
+                  "day": 13,
+                  "active": false
+                },
+                "post": {
+                  "kind": "pay",
+                  "amount": 0,
+                  "day": 0,
+                  "active": false
+                },
+                "later": {
+                  "kind": "pay",
+                  "amount": 2,
+                  "day": 10,
+                  "active": false
+                }
+              },
+              "before": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "versions": [
+                12
+              ],
+              "previousCount": 1,
+              "floor": 0,
+              "event": "replay",
+              "accepted": true,
+              "hadAge": true,
+              "hadLater": false,
+              "usedReplay": true,
+              "turns": 1,
+              "replays": 1,
+              "reversals": 0,
+              "done": false
+            }
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 144,
+            "beginColumn": 3,
+            "endLine": 146,
+            "endColumn": 68,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "s": {
+              "v": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "p": {
+                "start": 5,
+                "gap": 2
+              },
+              "h": {
+                "opening": {
+                  "kind": "pay",
+                  "amount": 4,
+                  "day": 1,
+                  "active": true
+                },
+                "reage": {
+                  "kind": "age",
+                  "amount": 0,
+                  "day": 3,
+                  "active": true
+                },
+                "credit1": {
+                  "kind": "credit",
+                  "amount": 0,
+                  "day": 12,
+                  "active": false
+                },
+                "credit2": {
+                  "kind": "credit",
+                  "amount": 2,
+                  "day": 13,
+                  "active": false
+                },
+                "post": {
+                  "kind": "pay",
+                  "amount": 0,
+                  "day": 0,
+                  "active": false
+                },
+                "later": {
+                  "kind": "pay",
+                  "amount": 2,
+                  "day": 10,
+                  "active": false
+                }
+              },
+              "before": {
+                "paid": {
+                  "opening": 4,
+                  "post": 0,
+                  "later": 0
+                },
+                "rows": [
+                  {
+                    "kind": "stub",
+                    "from": 0,
+                    "due": 3,
+                    "amount": 4,
+                    "paid": 4
+                  },
+                  {
+                    "kind": "age",
+                    "from": 3,
+                    "due": 5,
+                    "amount": 6,
+                    "paid": 0
+                  },
+                  {
+                    "kind": "age",
+                    "from": 5,
+                    "due": 7,
+                    "amount": 6,
+                    "paid": 0
+                  }
+                ],
+                "age": 12
+              },
+              "versions": [
+                12
+              ],
+              "previousCount": 1,
+              "floor": 0,
+              "event": "replay",
+              "accepted": true,
+              "hadAge": true,
+              "hadLater": false,
+              "usedReplay": true,
+              "turns": 2,
+              "replays": 2,
+              "reversals": 0,
+              "done": false
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "s": {
+            "v": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "p": {
+              "start": 5,
+              "gap": 2
+            },
+            "h": {
+              "opening": {
+                "kind": "pay",
+                "amount": 4,
+                "day": 1,
+                "active": true
+              },
+              "reage": {
+                "kind": "age",
+                "amount": 0,
+                "day": 3,
+                "active": true
+              },
+              "credit1": {
+                "kind": "credit",
+                "amount": 0,
+                "day": 12,
+                "active": false
+              },
+              "credit2": {
+                "kind": "credit",
+                "amount": 2,
+                "day": 13,
+                "active": false
+              },
+              "post": {
+                "kind": "pay",
+                "amount": 0,
+                "day": 0,
+                "active": false
+              },
+              "later": {
+                "kind": "pay",
+                "amount": 2,
+                "day": 10,
+                "active": false
+              }
+            },
+            "before": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "versions": [
+              12
+            ],
+            "previousCount": 1,
+            "floor": 0,
+            "event": "init",
+            "accepted": true,
+            "hadAge": true,
+            "hadLater": false,
+            "usedReplay": false,
+            "turns": 0,
+            "replays": 0,
+            "reversals": 0,
+            "done": false
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "s": {
+            "v": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "p": {
+              "start": 5,
+              "gap": 2
+            },
+            "h": {
+              "opening": {
+                "kind": "pay",
+                "amount": 4,
+                "day": 1,
+                "active": true
+              },
+              "reage": {
+                "kind": "age",
+                "amount": 0,
+                "day": 3,
+                "active": true
+              },
+              "credit1": {
+                "kind": "credit",
+                "amount": 0,
+                "day": 12,
+                "active": false
+              },
+              "credit2": {
+                "kind": "credit",
+                "amount": 2,
+                "day": 13,
+                "active": false
+              },
+              "post": {
+                "kind": "pay",
+                "amount": 0,
+                "day": 0,
+                "active": false
+              },
+              "later": {
+                "kind": "pay",
+                "amount": 2,
+                "day": 10,
+                "active": false
+              }
+            },
+            "before": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "versions": [
+              12
+            ],
+            "previousCount": 1,
+            "floor": 0,
+            "event": "replay",
+            "accepted": true,
+            "hadAge": true,
+            "hadLater": false,
+            "usedReplay": true,
+            "turns": 1,
+            "replays": 1,
+            "reversals": 0,
+            "done": false
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "s": {
+            "v": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "p": {
+              "start": 5,
+              "gap": 2
+            },
+            "h": {
+              "opening": {
+                "kind": "pay",
+                "amount": 4,
+                "day": 1,
+                "active": true
+              },
+              "reage": {
+                "kind": "age",
+                "amount": 0,
+                "day": 3,
+                "active": true
+              },
+              "credit1": {
+                "kind": "credit",
+                "amount": 0,
+                "day": 12,
+                "active": false
+              },
+              "credit2": {
+                "kind": "credit",
+                "amount": 2,
+                "day": 13,
+                "active": false
+              },
+              "post": {
+                "kind": "pay",
+                "amount": 0,
+                "day": 0,
+                "active": false
+              },
+              "later": {
+                "kind": "pay",
+                "amount": 2,
+                "day": 10,
+                "active": false
+              }
+            },
+            "before": {
+              "paid": {
+                "opening": 4,
+                "post": 0,
+                "later": 0
+              },
+              "rows": [
+                {
+                  "kind": "stub",
+                  "from": 0,
+                  "due": 3,
+                  "amount": 4,
+                  "paid": 4
+                },
+                {
+                  "kind": "age",
+                  "from": 3,
+                  "due": 5,
+                  "amount": 6,
+                  "paid": 0
+                },
+                {
+                  "kind": "age",
+                  "from": 5,
+                  "due": 7,
+                  "amount": 6,
+                  "paid": 0
+                }
+              ],
+              "age": 12
+            },
+            "versions": [
+              12
+            ],
+            "previousCount": 1,
+            "floor": 0,
+            "event": "replay",
+            "accepted": true,
+            "hadAge": true,
+            "hadLater": false,
+            "usedReplay": true,
+            "turns": 2,
+            "replays": 2,
+            "reversals": 0,
+            "done": false
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "s"
+  ]
+}

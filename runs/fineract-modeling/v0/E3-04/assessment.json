@@ -1,0 +1,12 @@
+{
+  "status": "conditional",
+  "invariant": "KeepSuccessfulAccrualAndGL",
+  "option": 2,
+  "trace": "observer/trace.json",
+  "observation": "原反例为第二期计算失败。只读观察在第 27 状态证实账户 2 的第二期贷方写入失败后，账户 1 已完成的两期暂存应计及成对分录被整步回滚，共享借贷余额仍为 13、17。观察抽象了账户专属写入异常，未覆盖历史举例的关账配置，也未执行真实服务。",
+  "reason": "历史要求账户写入失败时保留同批其他账户的结果，补充轨迹复用已判错的原断言并覆盖该触发和结果。源码的贷方保存可抛数据访问异常，旧版会计写入加入共享 Tasklet 事务，内部运行时异常可标记该事务仅回滚。修复版为每个账户开启独立的 REQUIRES_NEW 事务，保留已成功提交的其他账户。",
+  "other": {
+    "KeepSuccessfulProgress": "unresolved",
+    "RetryMissingAccountOnly": "same_case"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "settled",
+  "invariant": "AnnualAcrossMonths",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "原首反例只漏透支息。补充观察仍违反原 AnnualAcrossMonths：按日余额、日复利、365 天、允许透支且配置应收科目的年度短首期，余额依次为 +800、0、+800、0 分，后续月份有正余额存款且全程非负，普通利息只入账 1 分，应为 2 分。原模型只覆盖月度或年度及固定利率和事件日，历史用例为季度、10%、始终正余额的两笔纯存款。",
+  "reason": "旧代码同一分组以期首月份剔除后续月份的正余额段，对照代码按日期区间纳入该段。由相同生产公式可得到历史首段 124.03 和两段合计 373.64，佐证同一个可达的算息路径。正余额分支要求应收科目非零，历史材料未直接列科目值，由缺陷的归因与金额支持该分支。财年配置 2 形成模型年度短首期，补丁效果是源码推导，未运行真实服务。",
+  "other": {
+    "OrdinaryOnly": "unresolved",
+    "OverdraftOnly": "unresolved",
+    "MixedPositive": "unresolved",
+    "MixedNegative": "unresolved",
+    "MixedZero": "unresolved",
+    "CarryWithoutTransaction": "unresolved",
+    "MonthlyYearBoundary": "unresolved",
+    "AccountDelta": "unresolved",
+    "SameDataRerun": "unresolved",
+    "FixOrdinary": "false_positive",
+    "FixOverdraft": "false_positive"
+  }
+}

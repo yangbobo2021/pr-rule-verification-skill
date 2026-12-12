@@ -1,0 +1,307 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 16878] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 00:15:59)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Finished computing initial states: 132 distinct states generated at 2026-12-13 00:16:00.
+Error: Invariant NoPageFailureScenario is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ db = [ debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  balance |-> <<5, 5, 10>>,
+  lastRun |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  history |->
+      << <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>> >> ]
+/\ observed = [ batchOrder |-> <<<<>>, <<>>>>,
+  replayCount |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  batchError |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  skipped |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  rolled |-> {},
+  needsReplay |-> {},
+  replayOrder |-> <<<<>>, <<>>>>,
+  crossPage |-> FALSE,
+  waiting |-> FALSE,
+  beforeFatal |-> {} ]
+/\ input = [mode |-> "read-down", partitionSize |-> 2, chunkSize |-> 1, tzMinutes |-> 0]
+/\ workers = << [ phase |-> "fill",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "fill",
+     fatal |-> "",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ],
+   [ phase |-> "done",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "fill",
+     fatal |-> "",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ] >>
+
+State 2: <FetchFailure(1) line 101, col 5 to line 104, col 27 of module Model>
+/\ db = [ debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  balance |-> <<5, 5, 10>>,
+  lastRun |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  history |->
+      << <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>> >> ]
+/\ observed = [ batchOrder |-> <<<<>>, <<>>>>,
+  replayCount |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  batchError |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  skipped |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  rolled |-> {},
+  needsReplay |-> {},
+  replayOrder |-> <<<<>>, <<>>>>,
+  crossPage |-> FALSE,
+  waiting |-> FALSE,
+  beforeFatal |-> {} ]
+/\ input = [mode |-> "read-down", partitionSize |-> 2, chunkSize |-> 1, tzMinutes |-> 0]
+/\ workers = << [ phase |-> "after",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "failed",
+     fatal |-> "page",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ],
+   [ phase |-> "done",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "fill",
+     fatal |-> "",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ] >>
+
+State 3: <AfterTransaction(1) line 230, col 5 to line 241, col 36 of module Model>
+/\ db = [ debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  balance |-> <<5, 5, 10>>,
+  lastRun |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  history |->
+      << <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>>,
+         <<>> >> ]
+/\ observed = [ batchOrder |-> <<<<>>, <<>>>>,
+  replayCount |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+  batchError |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  skipped |-> <<"", "", "", "", "", "", "", "", "", "", "", "", "">>,
+  rolled |-> {},
+  needsReplay |-> {},
+  replayOrder |-> <<<<>>, <<>>>>,
+  crossPage |-> FALSE,
+  waiting |-> FALSE,
+  beforeFatal |-> {} ]
+/\ input = [mode |-> "read-down", partitionSize |-> 2, chunkSize |-> 1, tzMinutes |-> 0]
+/\ workers = << [ phase |-> "failed",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "failed",
+     fatal |-> "page",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ],
+   [ phase |-> "done",
+     cursor |-> 0,
+     page |-> <<>>,
+     exhausted |-> FALSE,
+     raw |-> <<>>,
+     prepared |-> <<>>,
+     index |-> 1,
+     pending |-> <<>>,
+     resume |-> "batch",
+     nextPhase |-> "fill",
+     fatal |-> "",
+     lock |-> FALSE,
+     debit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     credit |-> <<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>>,
+     receipts |->
+         << <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     claimed |-> {} ] >>
+
+"CounterExample written: trace.json"
+602 states generated, 542 distinct states found, 263 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 02s at (2026-12-13 00:16:01)

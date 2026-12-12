@@ -1,0 +1,44 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "ModifyById": {
+      "support": "conditional",
+      "reason": "内部 ID 修改本金或外部 ID 保留原行。成功改客户可改变原读者的办公室范围，普通关联读取需重新通过访问检查。"
+    },
+    "ModifyByExternal": {
+      "support": "conditional",
+      "reason": "外部 ID 先解析到同一内部 ID，串行修改沿用原行。改客户后的办公室可见性未建模。"
+    },
+    "DeleteById": {
+      "support": "supported",
+      "reason": "标准单行外键无删除级联，贷款删除服务未清理自定义表，内部 ID 路径的外键失败反例有源码依据。"
+    },
+    "DeleteByExternal": {
+      "support": "supported",
+      "reason": "外部 ID 解析后进入同一删除服务，标准单行外键阻断删除的反例有源码依据。"
+    },
+    "DeleteRows": {
+      "support": "conditional",
+      "reason": "预先存在兼容无外键表且无其他删除阻断时，注册与行写入路径可达，删除贷款后物理行残留。"
+    },
+    "DeleteIsolation": {
+      "support": "conditional",
+      "reason": "在已建模可成功删除的注册表布置下，删除限定目标贷款，其他申请及表定义仍可由各自查询路径读取。"
+    },
+    "ModifyStatusGuard": {
+      "support": "supported",
+      "reason": "修改校验先拒绝非待批状态，再进入实体组装或持久化，模型用已审批代表该共用拒绝分支。"
+    },
+    "DeleteStatusGuard": {
+      "support": "supported",
+      "reason": "待批检查在任何备注、投影或贷款删除前执行，覆盖同一非待批拒绝分支。"
+    }
+  },
+  "limits": [
+    "两贷款、两表、至多两个串行请求。状态探针以初始已审批的外部 ID 请求为见证。",
+    "普通数据表读取假设权限和办公室范围持续满足。源码允许客户变更影响该范围。",
+    "成功删除的无外键分支依赖租户预建表且排除其他限制外键或事务阻断，未执行真实数据库或服务验证。",
+    "命令审批、幂等和重试、并发交错、自定义级联或触发器、HTTP 异常映射均未检查。",
+    "冻结证据未包含两项回滚诊断及探针的独立运行日志。"
+  ]
+}

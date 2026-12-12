@@ -1,0 +1,225 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 10562] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 00:09:52)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Finished computing initial states: 16 distinct states generated at 2026-12-13 00:09:52.
+Error: Invariant ReplayUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [ v |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  p |-> [start |-> 5, gap |-> 2],
+  h |->
+      [ opening |-> [kind |-> "pay", amount |-> 4, day |-> 1, active |-> TRUE],
+        reage |-> [kind |-> "age", amount |-> 0, day |-> 3, active |-> TRUE],
+        credit1 |->
+            [kind |-> "credit", amount |-> 0, day |-> 12, active |-> FALSE],
+        credit2 |->
+            [kind |-> "credit", amount |-> 2, day |-> 13, active |-> FALSE],
+        post |-> [kind |-> "pay", amount |-> 0, day |-> 0, active |-> FALSE],
+        later |->
+            [kind |-> "pay", amount |-> 2, day |-> 10, active |-> FALSE] ],
+  before |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  versions |-> <<12>>,
+  previousCount |-> 1,
+  floor |-> 0,
+  event |-> "init",
+  accepted |-> TRUE,
+  hadAge |-> TRUE,
+  hadLater |-> FALSE,
+  usedReplay |-> FALSE,
+  turns |-> 0,
+  replays |-> 0,
+  reversals |-> 0,
+  done |-> FALSE ]
+
+State 2: <Next line 144, col 3 to line 146, col 68 of module Model>
+s = [ v |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  p |-> [start |-> 5, gap |-> 2],
+  h |->
+      [ opening |-> [kind |-> "pay", amount |-> 4, day |-> 1, active |-> TRUE],
+        reage |-> [kind |-> "age", amount |-> 0, day |-> 3, active |-> TRUE],
+        credit1 |->
+            [kind |-> "credit", amount |-> 0, day |-> 12, active |-> FALSE],
+        credit2 |->
+            [kind |-> "credit", amount |-> 2, day |-> 13, active |-> FALSE],
+        post |-> [kind |-> "pay", amount |-> 0, day |-> 0, active |-> FALSE],
+        later |->
+            [kind |-> "pay", amount |-> 2, day |-> 10, active |-> FALSE] ],
+  before |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  versions |-> <<12>>,
+  previousCount |-> 1,
+  floor |-> 0,
+  event |-> "replay",
+  accepted |-> TRUE,
+  hadAge |-> TRUE,
+  hadLater |-> FALSE,
+  usedReplay |-> TRUE,
+  turns |-> 1,
+  replays |-> 1,
+  reversals |-> 0,
+  done |-> FALSE ]
+
+State 3: <Next line 144, col 3 to line 146, col 68 of module Model>
+s = [ v |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  p |-> [start |-> 5, gap |-> 2],
+  h |->
+      [ opening |-> [kind |-> "pay", amount |-> 4, day |-> 1, active |-> TRUE],
+        reage |-> [kind |-> "age", amount |-> 0, day |-> 3, active |-> TRUE],
+        credit1 |->
+            [kind |-> "credit", amount |-> 0, day |-> 12, active |-> FALSE],
+        credit2 |->
+            [kind |-> "credit", amount |-> 2, day |-> 13, active |-> FALSE],
+        post |-> [kind |-> "pay", amount |-> 0, day |-> 0, active |-> FALSE],
+        later |->
+            [kind |-> "pay", amount |-> 2, day |-> 10, active |-> FALSE] ],
+  before |->
+      [ paid |-> [opening |-> 4, post |-> 0, later |-> 0],
+        rows |->
+            << [ kind |-> "stub",
+                 from |-> 0,
+                 due |-> 3,
+                 amount |-> 4,
+                 paid |-> 4 ],
+               [ kind |-> "age",
+                 from |-> 3,
+                 due |-> 5,
+                 amount |-> 6,
+                 paid |-> 0 ],
+               [ kind |-> "age",
+                 from |-> 5,
+                 due |-> 7,
+                 amount |-> 6,
+                 paid |-> 0 ] >>,
+        age |-> 12 ],
+  versions |-> <<12>>,
+  previousCount |-> 1,
+  floor |-> 0,
+  event |-> "replay",
+  accepted |-> TRUE,
+  hadAge |-> TRUE,
+  hadLater |-> FALSE,
+  usedReplay |-> TRUE,
+  turns |-> 2,
+  replays |-> 2,
+  reversals |-> 0,
+  done |-> FALSE ]
+
+"CounterExample written: trace.json"
+148 states generated, 147 distinct states found, 124 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-13 00:09:52)

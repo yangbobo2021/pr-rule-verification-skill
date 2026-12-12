@@ -1,0 +1,37 @@
+{
+  "scope": "revise",
+  "checks": {
+    "FullImmediate": {"support": "supported", "reason": "全历史分支对本账户生效日及以后的应计逐条置位，事务内按旧分录镜像过账。"},
+    "LimitedImmediate": {"support": "supported", "reason": "无放宽的受限分支加载含截止日的后缀，但跳过冲销，截止当天取20的反例可行。"},
+    "RelaxedImmediate": {"support": "supported", "reason": "放宽改变截止与加载范围，受限分支仍跳过冲销。"},
+    "NoDateImmediate": {"support": "supported", "reason": "无最近付息日时虽加载全部交易，仍进入跳过冲销的受限分支。"},
+    "MultipleImmediate": {"support": "conditional", "reason": "源码逐条置位，但原探针依赖源码中不会生成的两笔应计，可用第2日取20后作业再补录构造。"},
+    "AuditAndIsolation": {"support": "supported", "reason": "账户内原行保留，时间条件保护更早有效行，会计桥过滤历史已冲销ID。"},
+    "NoExtraReversal": {"support": "supported", "reason": "扫描只标记日期满足条件的应计，空目标没有新增冲销分录。"},
+    "ExactMirror": {"support": "supported", "reason": "按交易ID查原系统分录，沿用科目和金额逐条互换借贷。探针覆盖两条原分录。"},
+    "BalanceAndCashGL": {"support": "supported", "reason": "无放宽时后缀从瞬态期初零重算，能复现80而非280的余额，常规现金借贷另有源码依据。"},
+    "AllowsCutoff": {"support": "conditional", "reason": "两层校验均使用严格早于，原探针只见无放宽且存20，需固定配置及其他许可。"},
+    "RejectsBeforeCutoff": {"support": "conditional", "reason": "截止前确有入口拒绝路径，但见证也早于开户，未独立覆盖开户后至截止前。"},
+    "ExpectedSuccess": {"support": "supported", "reason": "截止日取150只看到后缀里的100，领域资金校验拒绝，完整历史足够。"},
+    "RejectsInsufficient": {"support": "supported", "reason": "非透支取款先重算再验证运行余额，资金不足在保存前抛错。"},
+    "CashRollback": {"support": "conditional", "reason": "请求与过账有事务边界，模型直接恢复账本，未验证真实持久层和失败点。"},
+    "LateAtomicity": {"support": "conditional", "reason": "关账失败可在保存之后抛错，模型仅注入故障结果而未经历部分分录写入。"},
+    "JobCompletes": {"support": "conditional", "reason": "写入重算能补齐加载行的余额元数据，返回成功断言不含生成或金额正确。"},
+    "FailedJobAtomicity": {"support": "conditional", "reason": "逐账户运行使用独立事务，失败探针在任何新增行之前失败。"},
+    "JobAmounts": {"support": "conditional", "reason": "第2日旧有效应计阻止修正的反例成立，第3日新计提因截断存款差异应为1而非2。"},
+    "MakesReplacement": {"support": "contradicted", "reason": "第1日取20的源码轨迹漏加跨日存款，利息舍入为零，模型独有替代记录。"},
+    "AdoptsChangedAmount": {"support": "contradicted", "reason": "第2日存500见证漏建截断存款语义，源码替代金额仍为1而非2。"},
+    "RecognizesEarlierInterest": {"support": "supported", "reason": "跨日取尽时前日余额段完整落期并计息，源码按期间平均余额计算。"},
+    "ZeroNet": {"support": "supported", "reason": "放宽例中的有效旧应计被同日门槛保留，即使更正后应计为零。"},
+    "Unicity": {"support": "conditional", "reason": "同日门槛支持串行唯一，探针未达到多代替代，未验证并发唯一。"},
+    "RepeatedJobCompletes": {"support": "contradicted", "reason": "刊出的第1日取款轨迹在源码中无可重跑的新应计，同日第2日取20可另行触发空天数拆箱。"},
+    "CumulativeNet": {"support": "supported", "reason": "受限交替取款和存款、两次作业仍保留两笔旧金额，最终余额轨迹应计更高。"}
+  },
+  "limits": [
+    "冻结源码和TLC证据复核，未运行HTTP、数据库或实际作业。",
+    "应计余额段的截断存款语义失配会改变替代、金额和重跑轨迹。",
+    "仅覆盖固定短日期窗口、两次现金请求、三次串行单账户作业和有限产品配置。",
+    "全局任务、COB、并发和部分过账后的真实回滚未验证。",
+    "累计净额只按借贷侧汇总，未独立约束新应计映射及同侧科目分配。"
+  ]
+}

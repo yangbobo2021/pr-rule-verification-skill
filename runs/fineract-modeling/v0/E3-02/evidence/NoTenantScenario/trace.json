@@ -1,0 +1,5967 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "fill",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Fetch",
+          "location": {
+            "beginLine": 92,
+            "beginColumn": 8,
+            "endLine": 98,
+            "endColumn": 33,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          2,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "fill",
+                "cursor": 101,
+                "page": [
+                  1
+                ],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "fill",
+                "cursor": 101,
+                "page": [
+                  1
+                ],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Read",
+          "location": {
+            "beginLine": 108,
+            "beginColumn": 5,
+            "endLine": 110,
+            "endColumn": 40,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          3,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "fill",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "fill",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "BeginPreparation",
+          "location": {
+            "beginLine": 114,
+            "beginColumn": 5,
+            "endLine": 118,
+            "endColumn": 40,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          4,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "prepare",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "prepare",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Prepare",
+          "location": {
+            "beginLine": 122,
+            "beginColumn": 5,
+            "endLine": 132,
+            "endColumn": 41,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          5,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "prepare",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 2,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "prepare",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 2,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "BeginBatch",
+          "location": {
+            "beginLine": 136,
+            "beginColumn": 5,
+            "endLine": 138,
+            "endColumn": 40,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          6,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "batch",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          6,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "batch",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Commit",
+          "location": {
+            "beginLine": 217,
+            "beginColumn": 5,
+            "endLine": 226,
+            "endColumn": 36,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          7,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "after",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          7,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "after",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [
+                  [
+                    1,
+                    "loan-dues"
+                  ]
+                ],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ],
+        {
+          "name": "AfterTransaction",
+          "location": {
+            "beginLine": 230,
+            "beginColumn": 5,
+            "endLine": 241,
+            "endColumn": 36,
+            "module": "Model"
+          },
+          "context": {
+            "w": 1
+          },
+          "parameters": [
+            "w"
+          ]
+        },
+        [
+          8,
+          {
+            "db": {
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": [
+                5,
+                5,
+                10
+              ],
+              "lastRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "history": [
+                [
+                  {
+                    "id": 1,
+                    "status": "failed",
+                    "amount": 0,
+                    "reason": "loan-dues",
+                    "time": [
+                      9,
+                      240
+                    ]
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "observed": {
+              "batchOrder": [
+                [],
+                []
+              ],
+              "replayCount": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "batchError": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "skipped": [
+                "loan-dues",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rolled": [],
+              "needsReplay": [],
+              "replayOrder": [
+                [],
+                []
+              ],
+              "crossPage": false,
+              "waiting": false,
+              "beforeFatal": []
+            },
+            "input": {
+              "mode": "many-errors",
+              "partitionSize": 1,
+              "chunkSize": 1,
+              "tzMinutes": 480
+            },
+            "workers": [
+              {
+                "phase": "after",
+                "cursor": 101,
+                "page": [],
+                "exhausted": false,
+                "raw": [
+                  1
+                ],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              },
+              {
+                "phase": "done",
+                "cursor": 0,
+                "page": [],
+                "exhausted": false,
+                "raw": [],
+                "prepared": [],
+                "index": 1,
+                "pending": [],
+                "resume": "batch",
+                "nextPhase": "fill",
+                "fatal": "",
+                "lock": false,
+                "debit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "credit": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receipts": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "claimed": []
+              }
+            ]
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "fill",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        2,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "fill",
+              "cursor": 101,
+              "page": [
+                1
+              ],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        3,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "fill",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "prepare",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "loan-dues",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "prepare",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 2,
+              "pending": [
+                [
+                  1,
+                  "loan-dues"
+                ]
+              ],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "loan-dues",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "batch",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 1,
+              "pending": [
+                [
+                  1,
+                  "loan-dues"
+                ]
+              ],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        7,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "loan-dues",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "after",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 1,
+              "pending": [
+                [
+                  1,
+                  "loan-dues"
+                ]
+              ],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ],
+      [
+        8,
+        {
+          "db": {
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": [
+              5,
+              5,
+              10
+            ],
+            "lastRun": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [
+                {
+                  "id": 1,
+                  "status": "failed",
+                  "amount": 0,
+                  "reason": "loan-dues",
+                  "time": [
+                    9,
+                    240
+                  ]
+                }
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "observed": {
+            "batchOrder": [
+              [],
+              []
+            ],
+            "replayCount": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "batchError": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "skipped": [
+              "loan-dues",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "rolled": [],
+            "needsReplay": [],
+            "replayOrder": [
+              [],
+              []
+            ],
+            "crossPage": false,
+            "waiting": false,
+            "beforeFatal": []
+          },
+          "input": {
+            "mode": "many-errors",
+            "partitionSize": 1,
+            "chunkSize": 1,
+            "tzMinutes": 480
+          },
+          "workers": [
+            {
+              "phase": "after",
+              "cursor": 101,
+              "page": [],
+              "exhausted": false,
+              "raw": [
+                1
+              ],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            },
+            {
+              "phase": "done",
+              "cursor": 0,
+              "page": [],
+              "exhausted": false,
+              "raw": [],
+              "prepared": [],
+              "index": 1,
+              "pending": [],
+              "resume": "batch",
+              "nextPhase": "fill",
+              "fatal": "",
+              "lock": false,
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receipts": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "claimed": []
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "input",
+    "workers",
+    "db",
+    "observed"
+  ]
+}

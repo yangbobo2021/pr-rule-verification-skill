@@ -1,0 +1,326 @@
+{
+  "inputs": {
+    "Model.tla": "003f4b000656706ab53b54ac0bebc17b3b53c57a590cf832237400337489790d",
+    "checks.json": "5a7919c1620599710a40d8a4cbc7aea2867119d09ef7874771091f8c7c661ad1",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 249,
+  "total_seconds": 66.963,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 78406,
+    "distinct": 15064,
+    "queue": 0,
+    "depth": 10,
+    "failed": [],
+    "seconds": 3.527,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "ModifyById",
+      "unreached": "ModifyByIdUnreached",
+      "claim": "按贷款 ID 修改符合条件的待批申请，提交请求字段并保留原有自定义数据的可读性",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ModifyByExternal",
+      "unreached": "ModifyByExternalUnreached",
+      "claim": "按外部 ID 修改符合条件的待批申请，提交请求字段并保留原有自定义数据的可读性",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "DeleteById",
+      "unreached": "DeleteByIdUnreached",
+      "claim": "按贷款 ID 删除符合条件的待批申请，关联数据不阻断提交，申请不再可查",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "DeleteByExternal",
+      "unreached": "DeleteByExternalUnreached",
+      "claim": "按外部 ID 删除符合条件的待批申请，关联数据不阻断提交，申请不再可查",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "DeleteRows",
+      "unreached": "DeleteRowsUnreached",
+      "claim": "删除原有数据行的申请成功后，各表中该申请的关联行均被物理移除",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "DeleteIsolation",
+      "unreached": "DeleteIsolationUnreached",
+      "claim": "删除成功后其他申请及其关联数据与各数据表定义仍按原值可查",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ModifyStatusGuard",
+      "unreached": "ModifyStatusUnreached",
+      "claim": "拒绝修改非待批申请并保持原申请和关联行原状",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "DeleteStatusGuard",
+      "unreached": "DeleteStatusUnreached",
+      "claim": "拒绝删除非待批申请并保持原申请和关联行原状",
+      "option": 0,
+      "result": "pass"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 3.527,
+      "predicate": "TypeOK"
+    },
+    "ModifyByIdUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 57227,
+      "distinct": 5325,
+      "queue": 1601,
+      "depth": 5,
+      "failed": [
+        "ModifyByIdUnreached"
+      ],
+      "seconds": 2.998,
+      "predicate": "ModifyByIdUnreached",
+      "trace_states": 5
+    },
+    "ModifyById": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 4.482,
+      "predicate": "ModifyById"
+    },
+    "ModifyByExternalUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 57176,
+      "distinct": 5275,
+      "queue": 1602,
+      "depth": 5,
+      "failed": [
+        "ModifyByExternalUnreached"
+      ],
+      "seconds": 2.718,
+      "predicate": "ModifyByExternalUnreached",
+      "trace_states": 5
+    },
+    "ModifyByExternal": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 3.621,
+      "predicate": "ModifyByExternal"
+    },
+    "DeleteByIdUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 59892,
+      "distinct": 6536,
+      "queue": 1203,
+      "depth": 6,
+      "failed": [
+        "DeleteByIdUnreached"
+      ],
+      "seconds": 2.503,
+      "predicate": "DeleteByIdUnreached",
+      "trace_states": 6
+    },
+    "DeleteById": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 59892,
+      "distinct": 6536,
+      "queue": 1203,
+      "depth": 6,
+      "failed": [
+        "DeleteById"
+      ],
+      "seconds": 2.685,
+      "predicate": "DeleteById",
+      "trace_states": 6
+    },
+    "DeleteByExternalUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 59891,
+      "distinct": 6535,
+      "queue": 1203,
+      "depth": 6,
+      "failed": [
+        "DeleteByExternalUnreached"
+      ],
+      "seconds": 3.185,
+      "predicate": "DeleteByExternalUnreached",
+      "trace_states": 6
+    },
+    "DeleteByExternal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 59891,
+      "distinct": 6535,
+      "queue": 1203,
+      "depth": 6,
+      "failed": [
+        "DeleteByExternal"
+      ],
+      "seconds": 3.217,
+      "predicate": "DeleteByExternal",
+      "trace_states": 6
+    },
+    "DeleteRowsUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 62821,
+      "distinct": 7515,
+      "queue": 1893,
+      "depth": 6,
+      "failed": [
+        "DeleteRowsUnreached"
+      ],
+      "seconds": 2.508,
+      "predicate": "DeleteRowsUnreached",
+      "trace_states": 6
+    },
+    "DeleteRows": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 62821,
+      "distinct": 7515,
+      "queue": 1893,
+      "depth": 6,
+      "failed": [
+        "DeleteRows"
+      ],
+      "seconds": 2.576,
+      "predicate": "DeleteRows",
+      "trace_states": 6
+    },
+    "DeleteIsolationUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 62821,
+      "distinct": 7515,
+      "queue": 1893,
+      "depth": 6,
+      "failed": [
+        "DeleteIsolationUnreached"
+      ],
+      "seconds": 5.761,
+      "predicate": "DeleteIsolationUnreached",
+      "trace_states": 6
+    },
+    "DeleteIsolation": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 6.954,
+      "predicate": "DeleteIsolation"
+    },
+    "ModifyStatusUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 1853,
+      "distinct": 1853,
+      "queue": 1595,
+      "depth": 3,
+      "failed": [
+        "ModifyStatusUnreached"
+      ],
+      "seconds": 1.718,
+      "predicate": "ModifyStatusUnreached",
+      "trace_states": 3
+    },
+    "ModifyStatusGuard": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 7.452,
+      "predicate": "ModifyStatusGuard"
+    },
+    "DeleteStatusUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 1893,
+      "distinct": 1893,
+      "queue": 1595,
+      "depth": 3,
+      "failed": [
+        "DeleteStatusUnreached"
+      ],
+      "seconds": 3.152,
+      "predicate": "DeleteStatusUnreached",
+      "trace_states": 3
+    },
+    "DeleteStatusGuard": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 78406,
+      "distinct": 15064,
+      "queue": 0,
+      "depth": 10,
+      "failed": [],
+      "seconds": 7.906,
+      "predicate": "DeleteStatusGuard"
+    }
+  }
+}

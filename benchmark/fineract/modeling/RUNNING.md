@@ -76,3 +76,16 @@ python3 -B benchmark/fineract/modeling/observe.py "$CASE_DIR" "$ORIGINAL_INVARIA
 ```
 
 上述命令只接受已有业务违例，退出码与单模型检查相同。每次运行在新目录保留配置、日志、输出摘要以及存在时的轨迹。只为完成后续对照新加的观察不会增加原模型检查项数。
+
+## 时间和重复性
+
+首次运行时其他建模任务可能也在调用 Java。另用以下命令按样本顺序单独复跑每轮，记录第二次测量值。第二个命令还比较原始检查的每项状态计数和 JSON 轨迹内容。计时排除历史对照的额外观察和补跑的诊断。
+
+```sh
+python3 -B benchmark/fineract/modeling/verify.py v0 --replay /tmp/serial-replay
+python3 -B benchmark/fineract/modeling/measure.py v0 /tmp/serial-replay
+```
+
+将 v0 改为 v1 即可复跑下一轮。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
+
+初版有三项诊断已写在模型中，建模者没有把它们列入统一执行清单。复核后单独补跑，保存在 [E3-01](../../../runs/fineract-modeling/v0/E3-01/diagnostics) 和 [E3-04](../../../runs/fineract-modeling/v0/E3-04/diagnostics)。按上文的原始检查命令使用各自 run.cfg 即可复现。这些诊断不提高历史得分。

@@ -1,0 +1,23 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "OtherAccountsAttempted": {"support": "supported", "reason": "逐候选捕获后继续进入其他账户，断言只检查尝试。"},
+    "FirstRoundReportedFailed": {"support": "conditional", "reason": "Tasklet 抛错有源码依据，最终调度历史依赖 Batch 状态和异常渲染。"},
+    "FailedAccountClean": {"support": "conditional", "reason": "失败前允许事务内部分写入，最终清除依赖 Tasklet 外层回滚。"},
+    "RetryExactlyOnce": {"support": "conditional", "reason": "全轮回滚、清障及候选输入不变时支持补齐，分录判据仅检查金额合计。"},
+    "ReplayExactlyOnce": {"support": "conditional", "reason": "同日有效应计和会计桥支持串行重跑去重，模型未独立校验分录行数和交易关联。"},
+    "NormalRunPosts": {"support": "supported", "reason": "正利息、有效科目映射的成功路径按日期新增应计并成对生成借贷。"},
+    "RollbackWholeRound": {"support": "conditional", "reason": "共享 JPA 步支持整轮回滚，TLC 通过依赖对逃逸受检异常的 Batch 回滚假设。"},
+    "RetryWholeRound": {"support": "conditional", "reason": "全轮回滚后重读两账户的原候选及进度，清障后重新入账。"},
+    "KeepSuccessfulAccrualAndGL": {"support": "conditional", "reason": "共享步事务回滚时成功账户暂存应计及分录一起回滚，反例与源码一致。"},
+    "KeepSuccessfulProgress": {"support": "conditional", "reason": "回滚时保留原始进度，最新期末判据还依赖进度的业务定义，源码保存起始日。"},
+    "RetryMissingAccountOnly": {"support": "conditional", "reason": "若首轮全回滚，清障后为两账户重建的模型反例有源码支持。"}
+  },
+  "limits": [
+    "包内证据限两个账户、两个日周期、固定业务日、串行运行及故障清除后的重跑。",
+    "数据库、Spring Batch 默认回滚和调度状态无运行级验证，刷新故障后后续写入依赖 JPA 提供者。",
+    "模型省略计算期间已附加的托管应计，使用借贷金额合计和分录推导余额，未验证分录行数、关联或缓存余额。",
+    "四个探针各证明一条路径可达，未附 FaultObservedAtRoundEnd 或第二账户贷方故障的原始证据。",
+    "并发、提交阶段故障、持续故障、跨日恢复及通用成功进度推进未检查。"
+  ]
+}

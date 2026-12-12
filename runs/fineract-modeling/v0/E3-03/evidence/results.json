@@ -1,0 +1,320 @@
+{
+  "inputs": {
+    "Model.tla": "90bd85105309f5b9e9d6526f581571a9ceb825f8215ca5c23b96352114400126",
+    "checks.json": "4ba81b34c025a3c77c59074f257e9cf493f0610b4e806598f90fee6589a9afc4",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 255,
+  "total_seconds": 10.561,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 21112,
+    "distinct": 11504,
+    "queue": 0,
+    "depth": 11,
+    "failed": [],
+    "seconds": 0.755,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "PostRecomputes",
+      "unreached": "PostUnreached",
+      "claim": "允许的回溯还款按有效日重放已有重排，保留原参数，重算计划、分配、未付本金和重排交易金额，必要时替代旧条目。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReverseRecomputes",
+      "unreached": "ReverseUnreached",
+      "claim": "冲正还款后以剩余有效历史重算计划、分配、未付本金和重排交易金额。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReplayStable",
+      "unreached": "ReplayUnreached",
+      "claim": "对相同有效历史重复完整重放，分期、已付分配和未付本金保持一致。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReversalNotCounted",
+      "unreached": "ReverseAgainUnreached",
+      "claim": "重复冲正已冲正的还款不会使该款项再次改变有效余额或分期。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "AdditionalBalanced",
+      "unreached": "AdditionalUnreached",
+      "claim": "拒付形成的 N+1 附加期根据有效历史重建，应收仅出现一次，日期衔接且不早于原到期日。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "AdditionalPaidRebuilt",
+      "unreached": "AdditionalPaidUnreached",
+      "claim": "附加期部分结清后重放会恢复已付额、附加期未付本金和分期。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "UndoLatestRestores",
+      "unreached": "UndoLatestUnreached",
+      "claim": "重排为最新有效交易时撤销成功，并用剩余有效交易恢复原分期和未付本金。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "UndoLaterRejects",
+      "unreached": "UndoLaterUnreached",
+      "claim": "有更晚的有效交易时拒绝撤销重排，并保持分期和未付本金。",
+      "option": 0,
+      "result": "violation"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.755,
+      "predicate": "TypeOK"
+    },
+    "PostUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 18,
+      "distinct": 18,
+      "queue": 16,
+      "depth": 2,
+      "failed": [
+        "PostUnreached"
+      ],
+      "seconds": 0.429,
+      "predicate": "PostUnreached",
+      "trace_states": 2
+    },
+    "PostRecomputes": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.741,
+      "predicate": "PostRecomputes"
+    },
+    "ReverseUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 128,
+      "distinct": 127,
+      "queue": 108,
+      "depth": 3,
+      "failed": [
+        "ReverseUnreached"
+      ],
+      "seconds": 0.451,
+      "predicate": "ReverseUnreached",
+      "trace_states": 3
+    },
+    "ReverseRecomputes": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.8,
+      "predicate": "ReverseRecomputes"
+    },
+    "ReplayUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 148,
+      "distinct": 147,
+      "queue": 124,
+      "depth": 3,
+      "failed": [
+        "ReplayUnreached"
+      ],
+      "seconds": 0.44,
+      "predicate": "ReplayUnreached",
+      "trace_states": 3
+    },
+    "ReplayStable": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.754,
+      "predicate": "ReplayStable"
+    },
+    "ReverseAgainUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 540,
+      "distinct": 523,
+      "queue": 395,
+      "depth": 4,
+      "failed": [
+        "ReverseAgainUnreached"
+      ],
+      "seconds": 0.561,
+      "predicate": "ReverseAgainUnreached",
+      "trace_states": 4
+    },
+    "ReversalNotCounted": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.737,
+      "predicate": "ReversalNotCounted"
+    },
+    "AdditionalUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 42,
+      "distinct": 42,
+      "queue": 36,
+      "depth": 2,
+      "failed": [
+        "AdditionalUnreached"
+      ],
+      "seconds": 0.442,
+      "predicate": "AdditionalUnreached",
+      "trace_states": 2
+    },
+    "AdditionalBalanced": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.781,
+      "predicate": "AdditionalBalanced"
+    },
+    "AdditionalPaidUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 237,
+      "distinct": 232,
+      "queue": 186,
+      "depth": 3,
+      "failed": [
+        "AdditionalPaidUnreached"
+      ],
+      "seconds": 0.483,
+      "predicate": "AdditionalPaidUnreached",
+      "trace_states": 3
+    },
+    "AdditionalPaidRebuilt": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.807,
+      "predicate": "AdditionalPaidRebuilt"
+    },
+    "UndoLatestUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 21,
+      "distinct": 21,
+      "queue": 19,
+      "depth": 2,
+      "failed": [
+        "UndoLatestUnreached"
+      ],
+      "seconds": 0.499,
+      "predicate": "UndoLatestUnreached",
+      "trace_states": 2
+    },
+    "UndoLatestRestores": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 21112,
+      "distinct": 11504,
+      "queue": 0,
+      "depth": 11,
+      "failed": [],
+      "seconds": 0.835,
+      "predicate": "UndoLatestRestores"
+    },
+    "UndoLaterUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 46,
+      "distinct": 46,
+      "queue": 40,
+      "depth": 2,
+      "failed": [
+        "UndoLaterUnreached"
+      ],
+      "seconds": 0.452,
+      "predicate": "UndoLaterUnreached",
+      "trace_states": 2
+    },
+    "UndoLaterRejects": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 46,
+      "distinct": 46,
+      "queue": 40,
+      "depth": 2,
+      "failed": [
+        "UndoLaterRejects"
+      ],
+      "seconds": 0.594,
+      "predicate": "UndoLaterRejects",
+      "trace_states": 2
+    }
+  }
+}

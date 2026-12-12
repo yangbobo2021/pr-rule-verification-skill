@@ -1,0 +1,609 @@
+{
+  "inputs": {
+    "Model.tla": "eecd2693657fe2ae3934593628f9673f50c7e4f17449405c5b28e186c6daf8a9",
+    "checks.json": "a0ba86a4b758862daabd08a030cf38b24775ceb569565f72502eb39379091519",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 372,
+  "total_seconds": 89.746,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 381840,
+    "distinct": 267792,
+    "queue": 0,
+    "depth": 7,
+    "failed": [],
+    "seconds": 3.862,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "OrdinaryOnly",
+      "unreached": "OrdinaryOnlyUnreached",
+      "claim": "应收科目已配置且只有普通利息时，按应属付息日记录唯一有效普通利息和正确金额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "OverdraftOnly",
+      "unreached": "OverdraftOnlyUnreached",
+      "claim": "应收科目已配置且只有透支利息时，按应属付息日记录唯一有效透支利息和正确金额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "MixedPositive",
+      "unreached": "MixedPositiveUnreached",
+      "claim": "期末余额为正且两类利息非零时，分别在同一付息日记一笔有效交易",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "MixedNegative",
+      "unreached": "MixedNegativeUnreached",
+      "claim": "期末余额为负且两类利息非零时，分别在同一付息日记一笔有效交易",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "MixedZero",
+      "unreached": "MixedZeroUnreached",
+      "claim": "期末余额为零且两类利息非零时，分别在同一付息日记一笔有效交易",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CarryWithoutTransaction",
+      "unreached": "CarryWithoutTransactionUnreached",
+      "claim": "期间没有交易但持有期初余额时，延续该余额并计息",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "MonthlyYearBoundary",
+      "unreached": "MonthlyYearBoundaryUnreached",
+      "claim": "月度付息跨年时，分别按两个月的实际日终余额和相应配置计息",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "AnnualAcrossMonths",
+      "unreached": "AnnualAcrossMonthsUnreached",
+      "claim": "年度付息首期跨月时，每日只计入所属期间且不因期首月份遗漏贡献",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "LegacyPosting",
+      "unreached": "LegacyPostingUnreached",
+      "claim": "缺少应收科目且月度首期期末非零时，首次作业沿用金额按单一带符号利息计算的旧分支",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ZeroAmounts",
+      "unreached": "ZeroAmountsUnreached",
+      "claim": "正负本金均没有产生非零应付利息时，无有效付息交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "NoEarlyPosting",
+      "unreached": "NoEarlyPostingUnreached",
+      "claim": "不得提前为未到付息日的期间写入有效交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "AccountDelta",
+      "unreached": "AccountDeltaUnreached",
+      "claim": "无税费及转账场景中，净客户余额变动等于两类利息独立舍入后的差额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "SameDataRerun",
+      "unreached": "SameDataRerunUnreached",
+      "claim": "相同数据重跑时既有付息行不被替换或重复生效",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "FixOrdinary",
+      "unreached": "FixOrdinaryUnreached",
+      "claim": "重算只改变普通利息时，只有普通利息交易和金额相应更正",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "FixOverdraft",
+      "unreached": "FixOverdraftUnreached",
+      "claim": "重算只改变透支利息时，只有透支利息交易和金额相应更正",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "FailedWriteAtomic",
+      "unreached": "FailedWriteAtomicUnreached",
+      "claim": "作业提交异常或账户版本冲突时，保留原有有效付息行",
+      "option": 0,
+      "result": "pass"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 381840,
+      "distinct": 267792,
+      "queue": 0,
+      "depth": 7,
+      "failed": [],
+      "seconds": 3.862,
+      "predicate": "TypeOK"
+    },
+    "OrdinaryOnlyUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 9631,
+      "distinct": 9631,
+      "queue": 5139,
+      "depth": 3,
+      "failed": [
+        "OrdinaryOnlyUnreached"
+      ],
+      "seconds": 0.87,
+      "predicate": "OrdinaryOnlyUnreached",
+      "trace_states": 3
+    },
+    "OrdinaryOnly": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16519,
+      "distinct": 16519,
+      "queue": 9731,
+      "depth": 3,
+      "failed": [
+        "OrdinaryOnly"
+      ],
+      "seconds": 1.906,
+      "predicate": "OrdinaryOnly",
+      "trace_states": 3
+    },
+    "OverdraftOnlyUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 7711,
+      "distinct": 7711,
+      "queue": 3859,
+      "depth": 3,
+      "failed": [
+        "OverdraftOnlyUnreached"
+      ],
+      "seconds": 1.467,
+      "predicate": "OverdraftOnlyUnreached",
+      "trace_states": 3
+    },
+    "OverdraftOnly": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15379,
+      "distinct": 15379,
+      "queue": 8971,
+      "depth": 3,
+      "failed": [
+        "OverdraftOnly"
+      ],
+      "seconds": 1.565,
+      "predicate": "OverdraftOnly",
+      "trace_states": 3
+    },
+    "MixedPositiveUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 8095,
+      "distinct": 8095,
+      "queue": 4115,
+      "depth": 3,
+      "failed": [
+        "MixedPositiveUnreached"
+      ],
+      "seconds": 1.204,
+      "predicate": "MixedPositiveUnreached",
+      "trace_states": 3
+    },
+    "MixedPositive": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16711,
+      "distinct": 16711,
+      "queue": 9859,
+      "depth": 3,
+      "failed": [
+        "MixedPositive"
+      ],
+      "seconds": 2.474,
+      "predicate": "MixedPositive",
+      "trace_states": 3
+    },
+    "MixedNegativeUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 9823,
+      "distinct": 9823,
+      "queue": 5267,
+      "depth": 3,
+      "failed": [
+        "MixedNegativeUnreached"
+      ],
+      "seconds": 1.282,
+      "predicate": "MixedNegativeUnreached",
+      "trace_states": 3
+    },
+    "MixedNegative": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15763,
+      "distinct": 15763,
+      "queue": 9227,
+      "depth": 3,
+      "failed": [
+        "MixedNegative"
+      ],
+      "seconds": 1.563,
+      "predicate": "MixedNegative",
+      "trace_states": 3
+    },
+    "MixedZeroUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16147,
+      "distinct": 16147,
+      "queue": 9483,
+      "depth": 3,
+      "failed": [
+        "MixedZeroUnreached"
+      ],
+      "seconds": 1.949,
+      "predicate": "MixedZeroUnreached",
+      "trace_states": 3
+    },
+    "MixedZero": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16339,
+      "distinct": 16339,
+      "queue": 9611,
+      "depth": 3,
+      "failed": [
+        "MixedZero"
+      ],
+      "seconds": 1.994,
+      "predicate": "MixedZero",
+      "trace_states": 3
+    },
+    "CarryWithoutTransactionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16519,
+      "distinct": 16519,
+      "queue": 9731,
+      "depth": 3,
+      "failed": [
+        "CarryWithoutTransactionUnreached"
+      ],
+      "seconds": 1.293,
+      "predicate": "CarryWithoutTransactionUnreached",
+      "trace_states": 3
+    },
+    "CarryWithoutTransaction": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16519,
+      "distinct": 16519,
+      "queue": 9731,
+      "depth": 3,
+      "failed": [
+        "CarryWithoutTransaction"
+      ],
+      "seconds": 1.932,
+      "predicate": "CarryWithoutTransaction",
+      "trace_states": 3
+    },
+    "MonthlyYearBoundaryUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15367,
+      "distinct": 15367,
+      "queue": 8963,
+      "depth": 3,
+      "failed": [
+        "MonthlyYearBoundaryUnreached"
+      ],
+      "seconds": 1.766,
+      "predicate": "MonthlyYearBoundaryUnreached",
+      "trace_states": 3
+    },
+    "MonthlyYearBoundary": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15943,
+      "distinct": 15943,
+      "queue": 9347,
+      "depth": 3,
+      "failed": [
+        "MonthlyYearBoundary"
+      ],
+      "seconds": 2.243,
+      "predicate": "MonthlyYearBoundary",
+      "trace_states": 3
+    },
+    "AnnualAcrossMonthsUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15379,
+      "distinct": 15379,
+      "queue": 8971,
+      "depth": 3,
+      "failed": [
+        "AnnualAcrossMonthsUnreached"
+      ],
+      "seconds": 2.003,
+      "predicate": "AnnualAcrossMonthsUnreached",
+      "trace_states": 3
+    },
+    "AnnualAcrossMonths": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15379,
+      "distinct": 15379,
+      "queue": 8971,
+      "depth": 3,
+      "failed": [
+        "AnnualAcrossMonths"
+      ],
+      "seconds": 1.669,
+      "predicate": "AnnualAcrossMonths",
+      "trace_states": 3
+    },
+    "LegacyPostingUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 8089,
+      "distinct": 8089,
+      "queue": 4111,
+      "depth": 3,
+      "failed": [
+        "LegacyPostingUnreached"
+      ],
+      "seconds": 1.768,
+      "predicate": "LegacyPostingUnreached",
+      "trace_states": 3
+    },
+    "LegacyPosting": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 381840,
+      "distinct": 267792,
+      "queue": 0,
+      "depth": 7,
+      "failed": [],
+      "seconds": 7.018,
+      "predicate": "LegacyPosting"
+    },
+    "ZeroAmountsUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 9535,
+      "distinct": 9535,
+      "queue": 5075,
+      "depth": 3,
+      "failed": [
+        "ZeroAmountsUnreached"
+      ],
+      "seconds": 0.979,
+      "predicate": "ZeroAmountsUnreached",
+      "trace_states": 3
+    },
+    "ZeroAmounts": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 381840,
+      "distinct": 267792,
+      "queue": 0,
+      "depth": 7,
+      "failed": [],
+      "seconds": 6.384,
+      "predicate": "ZeroAmounts"
+    },
+    "NoEarlyPostingUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 7681,
+      "distinct": 7681,
+      "queue": 3839,
+      "depth": 3,
+      "failed": [
+        "NoEarlyPostingUnreached"
+      ],
+      "seconds": 1.159,
+      "predicate": "NoEarlyPostingUnreached",
+      "trace_states": 3
+    },
+    "NoEarlyPosting": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 381840,
+      "distinct": 267792,
+      "queue": 0,
+      "depth": 7,
+      "failed": [],
+      "seconds": 5.85,
+      "predicate": "NoEarlyPosting"
+    },
+    "AccountDeltaUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 7711,
+      "distinct": 7711,
+      "queue": 3859,
+      "depth": 3,
+      "failed": [
+        "AccountDeltaUnreached"
+      ],
+      "seconds": 1.213,
+      "predicate": "AccountDeltaUnreached",
+      "trace_states": 3
+    },
+    "AccountDelta": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15379,
+      "distinct": 15379,
+      "queue": 8971,
+      "depth": 3,
+      "failed": [
+        "AccountDelta"
+      ],
+      "seconds": 1.557,
+      "predicate": "AccountDelta",
+      "trace_states": 3
+    },
+    "SameDataRerunUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 110803,
+      "distinct": 99223,
+      "queue": 34255,
+      "depth": 6,
+      "failed": [
+        "SameDataRerunUnreached"
+      ],
+      "seconds": 4.074,
+      "predicate": "SameDataRerunUnreached",
+      "trace_states": 6
+    },
+    "SameDataRerun": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 179008,
+      "distinct": 153913,
+      "queue": 66210,
+      "depth": 6,
+      "failed": [
+        "SameDataRerun"
+      ],
+      "seconds": 4.974,
+      "predicate": "SameDataRerun",
+      "trace_states": 6
+    },
+    "FixOrdinaryUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 113626,
+      "distinct": 101326,
+      "queue": 35417,
+      "depth": 6,
+      "failed": [
+        "FixOrdinaryUnreached"
+      ],
+      "seconds": 4.15,
+      "predicate": "FixOrdinaryUnreached",
+      "trace_states": 6
+    },
+    "FixOrdinary": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 113626,
+      "distinct": 101326,
+      "queue": 35417,
+      "depth": 6,
+      "failed": [
+        "FixOrdinary"
+      ],
+      "seconds": 4.24,
+      "predicate": "FixOrdinary",
+      "trace_states": 6
+    },
+    "FixOverdraftUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 113614,
+      "distinct": 101314,
+      "queue": 35409,
+      "depth": 6,
+      "failed": [
+        "FixOverdraftUnreached"
+      ],
+      "seconds": 4.036,
+      "predicate": "FixOverdraftUnreached",
+      "trace_states": 6
+    },
+    "FixOverdraft": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 114679,
+      "distinct": 102199,
+      "queue": 35939,
+      "depth": 6,
+      "failed": [
+        "FixOverdraft"
+      ],
+      "seconds": 4.032,
+      "predicate": "FixOverdraft",
+      "trace_states": 6
+    },
+    "FailedWriteAtomicUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 7682,
+      "distinct": 7682,
+      "queue": 3840,
+      "depth": 3,
+      "failed": [
+        "FailedWriteAtomicUnreached"
+      ],
+      "seconds": 1.18,
+      "predicate": "FailedWriteAtomicUnreached",
+      "trace_states": 3
+    },
+    "FailedWriteAtomic": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 381840,
+      "distinct": 267792,
+      "queue": 0,
+      "depth": 7,
+      "failed": [],
+      "seconds": 6.09,
+      "predicate": "FailedWriteAtomic"
+    }
+  }
+}

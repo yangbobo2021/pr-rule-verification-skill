@@ -1,0 +1,26 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "evidence/EmptyOK/trace.json 的批处理承接余额为 21，窗口为空，但两侧第 6 日均结息 10 并新增分录。observer/trace.json 确认原 SilenceInterestOK 在无新增存取款的交互结息路径为假，实际侧只入零额并冲正旧息，参考侧入账 10。该路径的期初取零，调用实体服务。",
+  "reason": "FINERACT-2869 的修复前 DTO 批处理已取得正期初，但空列表守卫跳过 PostingPeriod，漏记应入账利息。冻结模型的批处理会按空窗口中的承接余额算息并入账，三个批场景均无相应漏息反例。对照补丁只在普通分支放行空列表且非零期初，未执行真实服务。",
+  "other": {
+    "CutoffOK": "unresolved",
+    "CutoffRowsOK": "unresolved",
+    "CutoffTotalsOK": "unresolved",
+    "SilentOK": "unresolved",
+    "SilenceInterestOK": "unresolved",
+    "EmptyOK": "false_positive",
+    "GraceOK": "unresolved",
+    "PriorDayOK": "unresolved",
+    "GraceBlankOK": "unresolved",
+    "FeeOK": "unresolved",
+    "OldFeeOK": "unresolved",
+    "FreeOK": "unresolved",
+    "TaxOK": "unresolved",
+    "BatchTaxOK": "false_positive",
+    "ReversalOK": "unresolved",
+    "ReplayOK": "unresolved"
+  }
+}

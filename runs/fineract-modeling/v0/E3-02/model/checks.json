@@ -1,0 +1,21 @@
+[
+  {"invariant":"SourceOrder","unreached":"NoOrderScenario","claim":"同一来源按优先级升序且同级按指令 ID 升序尝试，包括回放。","option":0},
+  {"invariant":"BalancePriority","unreached":"NoBalanceScenario","claim":"按顺序争用余额，竞争场景的成功、部分成功及余额用尽结果准确。","option":0},
+  {"invariant":"CrossPageCoverage","unreached":"NoCrossPageScenario","claim":"已提交指令退出候选集后，后续页仍覆盖应处理指令。","option":0},
+  {"invariant":"TransferPersistence","unreached":"NoCommittedScenario","claim":"成功与部分成功持久化两端、执行标记和一条金额及归属正确的历史。","option":0},
+  {"invariant":"BatchRollback","unreached":"NoStagedRollbackScenario","claim":"批次在暂存资金后遇可跳过错误时，清除本批临时扣款、入账、认领和历史。","option":0},
+  {"invariant":"BatchReplay","unreached":"NoRecoveredBatchScenario","claim":"批次失败后逐笔重放原批候选一次，恢复项保留重新执行的结果。","option":0},
+  {"invariant":"FailurePersistence","unreached":"NoFailedPrepScenario","claim":"准备阶段的可跳过失败保留执行资格，无资金变动，历史可写时保存唯一归属及原因正确的零额记录。","option":0},
+  {"invariant":"FailurePersistence","unreached":"NoFailedReplayScenario","claim":"重放失败保留执行资格，无资金变动，历史可写时保存唯一归属及原因正确的零额记录。","option":0},
+  {"invariant":"HistoryOutageContinues","unreached":"NoHistoryOutageScenario","claim":"失败历史保存不可用时，单笔失败仍不导致任务失败。","option":0},
+  {"invariant":"TenantTime","unreached":"NoTenantScenario","claim":"历史时间使用租户当地时间，包含跨本地日期的偏移。","option":0},
+  {"invariant":"ManySkipsContinue","unreached":"NoManySkipsScenario","claim":"十二个单笔失败后仍处理余下指令并成功完成任务。","option":0},
+  {"invariant":"SharedTarget","unreached":"NoSharedTargetScenario","claim":"多个并行来源共享目标时，目标增量等于成功和部分成功金额之和。","option":0},
+  {"invariant":"ConflictReplay","unreached":"NoConflictRecoveryScenario","claim":"原批发生并发写冲突的指令获一次重放，恢复后保留结果。","option":0},
+  {"invariant":"ConflictReplay","unreached":"NoRepeatedConflictScenario","claim":"重放仍冲突按可跳过的单笔失败处理。","option":0},
+  {"invariant":"FatalJob","unreached":"NoPageFailureScenario","claim":"页读取失败时任务报告失败，已提交项保留，未完成项可再执行。","option":0},
+  {"invariant":"FatalJob","unreached":"NoPreparationDownScenario","claim":"准备阶段基础设施不可用时任务报告失败且未执行项保留资格。","option":0},
+  {"invariant":"FatalJob","unreached":"NoWriteDownScenario","claim":"写入阶段基础设施不可用时任务失败，清除未提交资金影响。","option":0},
+  {"invariant":"FatalJob","unreached":"NoFatalAfterCommitScenario","claim":"任务在已有提交后失败，先前转账两端和历史仍留存。","option":0},
+  {"invariant":"EmptyJob","unreached":"NoEmptyScenario","claim":"无候选时空分区正常结束且无资金和历史变化。","option":0}
+]

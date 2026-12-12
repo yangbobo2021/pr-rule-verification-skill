@@ -1,0 +1,12 @@
+{
+  "status": "settled",
+  "invariant": "DeleteById",
+  "option": 0,
+  "trace": "evidence/DeleteById/trace.json",
+  "observation": "原始六状态轨迹从标准单行表已有目标行的待审批申请出发，按内部 ID 删除并通过状态检查。外键阻断父行删除，终态为 fk，已提交的申请、关联行和备注保持原状。fk 抽象数据库拒绝，模型未测 HTTP 403。源码有持久化或非瞬态数据访问异常到 403 的映射，未运行真实服务确认异常和响应。",
+  "reason": "E3-01 的触发和业务结果均匹配。修复前两种 ID 入口进入同一删除事务，常规建表创建无删除级联的 wc_loan_id 外键，服务未清理关联行就删贷款。已启用外键、命令获准执行且其他校验通过时可达。修复后源码遍历登记的营运资金贷款数据表，先按目标内部 ID 删除关联行，再删除贷款，消除该阻断。DeleteRows 依赖租户预建的兼容无外键表及无其他阻断，历史包未见成功删除后物理行残留。",
+  "other": {
+    "DeleteByExternal": "same_case",
+    "DeleteRows": "unresolved"
+  }
+}

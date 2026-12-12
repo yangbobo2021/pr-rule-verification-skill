@@ -1,0 +1,1084 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 26695] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Observer.tla
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Model
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Observer
+Linting of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Observer
+Starting... (2026-12-13 00:23:47)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 72 distinct states generated at 2026-12-13 00:23:48.
+Error: Invariant KeepSuccessfulAccrualAndGLAfterCreditFailure is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {},
+  errors |-> {},
+  stage |-> "start",
+  day |-> 1,
+  fresh |-> <<0, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 2: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {},
+  errors |-> {},
+  stage |-> "enter",
+  day |-> 1,
+  fresh |-> <<0, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 3: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "calculate",
+  day |-> 1,
+  fresh |-> <<0, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 4: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "calculate",
+  day |-> 2,
+  fresh |-> <<2, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 5: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "save",
+  day |-> 3,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 6: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "selectJournal",
+  day |-> 1,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 7: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "debit",
+  day |-> 1,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 8: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "credit",
+  day |-> 1,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 9: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "selectJournal",
+  day |-> 2,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 0>>,
+           credit |-> <<2, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 10: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "debit",
+  day |-> 2,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 0>>,
+           credit |-> <<2, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 11: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "credit",
+  day |-> 2,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 12: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "selectJournal",
+  day |-> 3,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 13: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "flush",
+  day |-> 3,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 14: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 1,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "advance",
+  day |-> 3,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 15: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1},
+  errors |-> {},
+  stage |-> "enter",
+  day |-> 3,
+  fresh |-> <<2, 3>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 16: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "calculate",
+  day |-> 1,
+  fresh |-> <<0, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 17: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "calculate",
+  day |-> 2,
+  fresh |-> <<5, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 18: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "save",
+  day |-> 3,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 19: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "selectJournal",
+  day |-> 1,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 20: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "debit",
+  day |-> 1,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 21: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "credit",
+  day |-> 1,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 22: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "selectJournal",
+  day |-> 2,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 0>>,
+           credit |-> <<5, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 23: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "debit",
+  day |-> 2,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 0>>,
+           credit |-> <<5, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 24: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {},
+  stage |-> "credit",
+  day |-> 2,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 7>>,
+           credit |-> <<5, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 25: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {2},
+  stage |-> "advance",
+  day |-> 2,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 7>>,
+           credit |-> <<5, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 26: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = <<>>
+/\ run = [ account |-> 2,
+  attempted |-> {1, 2},
+  errors |-> {2},
+  stage |-> "finish",
+  day |-> 2,
+  fresh |-> <<5, 7>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<2, 3>>,
+           credit |-> <<2, 3>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<2, 3>>,
+           mark |-> 1 ],
+         [ debit |-> <<5, 7>>,
+           credit |-> <<5, 0>>,
+           savings |-> <<1, 1>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<5, 7>>,
+           mark |-> 1 ] >> ]
+/\ reversedHistory = FALSE
+
+State 27: <Next line 164, col 5 to line 168, col 48 of module Model>
+/\ initialMarks = <<-1, -1>>
+/\ durable = << [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ],
+   [ debit |-> <<0, 0>>,
+     credit |-> <<0, 0>>,
+     savings |-> <<0, 0>>,
+     reversed |-> <<0, 0>>,
+     accrualAmount |-> <<0, 0>>,
+     mark |-> -1 ] >>
+/\ fault = [account |-> 2, point |-> "credit"]
+/\ history = << [ attempted |-> {1, 2},
+     errors |-> {2},
+     report |-> "failed",
+     added |-> {},
+     after |->
+         << [ debit |-> <<0, 0>>,
+              credit |-> <<0, 0>>,
+              savings |-> <<0, 0>>,
+              reversed |-> <<0, 0>>,
+              accrualAmount |-> <<0, 0>>,
+              mark |-> -1 ],
+            [ debit |-> <<0, 0>>,
+              credit |-> <<0, 0>>,
+              savings |-> <<0, 0>>,
+              reversed |-> <<0, 0>>,
+              accrualAmount |-> <<0, 0>>,
+              mark |-> -1 ] >> ] >>
+/\ run = [ account |-> 1,
+  attempted |-> {},
+  errors |-> {},
+  stage |-> "start",
+  day |-> 1,
+  fresh |-> <<0, 0>>,
+  fromDate |-> 1,
+  pending |->
+      << [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ],
+         [ debit |-> <<0, 0>>,
+           credit |-> <<0, 0>>,
+           savings |-> <<0, 0>>,
+           reversed |-> <<0, 0>>,
+           accrualAmount |-> <<0, 0>>,
+           mark |-> -1 ] >> ]
+/\ reversedHistory = FALSE
+
+"CounterExample written: trace.json"
+1913 states generated, 1913 distinct states found, 71 states left on queue.
+The depth of the complete state graph search is 27.
+Finished in 00s at (2026-12-13 00:23:48)

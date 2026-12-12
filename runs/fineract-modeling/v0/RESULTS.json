@@ -1,0 +1,238 @@
+{
+  "version": "v0",
+  "cases": {
+    "E3-01": {
+      "rule": "PR-5776-R06",
+      "lines": 249,
+      "states": 15064,
+      "complete": true,
+      "seconds": 66.963,
+      "checks": 8,
+      "unique_invariants": 8,
+      "results": {
+        "pass": 5,
+        "violation": 3
+      },
+      "scope": "qualified",
+      "status": "settled",
+      "invariant": "DeleteById",
+      "option": 0,
+      "other": {
+        "same_case": 1,
+        "unresolved": 1
+      },
+      "review_failed": {
+        "supported": 2,
+        "conditional": 1
+      },
+      "review_passed": {
+        "conditional": 3,
+        "supported": 2
+      }
+    },
+    "E3-02": {
+      "rule": "PR-6078-R01",
+      "lines": 408,
+      "states": 115058,
+      "complete": true,
+      "seconds": 440.398,
+      "checks": 19,
+      "unique_invariants": 14,
+      "results": {
+        "pass": 19
+      },
+      "scope": "qualified",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {},
+      "review_failed": {},
+      "review_passed": {
+        "supported": 7,
+        "conditional": 7
+      }
+    },
+    "E3-03": {
+      "rule": "PR-5102-R05",
+      "lines": 255,
+      "states": 11504,
+      "complete": true,
+      "seconds": 10.561,
+      "checks": 8,
+      "unique_invariants": 8,
+      "results": {
+        "pass": 7,
+        "violation": 1
+      },
+      "scope": "revise",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {
+        "unresolved": 1
+      },
+      "review_failed": {
+        "supported": 1
+      },
+      "review_passed": {
+        "conditional": 2,
+        "supported": 4,
+        "contradicted": 1
+      }
+    },
+    "E3-04": {
+      "rule": "PR-4885-R02",
+      "lines": 251,
+      "states": 5176,
+      "complete": true,
+      "seconds": 8.219,
+      "checks": 11,
+      "unique_invariants": 11,
+      "results": {
+        "pass": 8,
+        "violation": 3
+      },
+      "scope": "qualified",
+      "status": "conditional",
+      "invariant": "KeepSuccessfulAccrualAndGL",
+      "option": 2,
+      "other": {
+        "unresolved": 1,
+        "same_case": 1
+      },
+      "review_failed": {
+        "conditional": 3
+      },
+      "review_passed": {
+        "conditional": 6,
+        "supported": 2
+      }
+    },
+    "E3-05": {
+      "rule": "PR-1933-R02",
+      "lines": 419,
+      "states": 426,
+      "complete": true,
+      "seconds": 144.057,
+      "checks": 29,
+      "unique_invariants": 29,
+      "results": {
+        "pass": 13,
+        "violation": 16
+      },
+      "scope": "revise",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {
+        "unresolved": 14,
+        "false_positive": 2
+      },
+      "review_failed": {
+        "contradicted": 2,
+        "supported": 7,
+        "conditional": 7
+      },
+      "review_passed": {
+        "supported": 5,
+        "conditional": 8
+      }
+    },
+    "E3-06": {
+      "rule": "PR-4886-R01",
+      "lines": 372,
+      "states": 267792,
+      "complete": true,
+      "seconds": 89.746,
+      "checks": 16,
+      "unique_invariants": 16,
+      "results": {
+        "violation": 12,
+        "pass": 4
+      },
+      "scope": "revise",
+      "status": "settled",
+      "invariant": "AnnualAcrossMonths",
+      "option": 0,
+      "other": {
+        "unresolved": 9,
+        "false_positive": 2
+      },
+      "review_failed": {
+        "conditional": 5,
+        "supported": 5,
+        "contradicted": 2
+      },
+      "review_passed": {
+        "conditional": 2,
+        "contradicted": 1,
+        "supported": 1
+      }
+    },
+    "E3-07": {
+      "rule": "PR-4904-R01",
+      "lines": 447,
+      "states": 16743,
+      "complete": true,
+      "seconds": 161.667,
+      "checks": 25,
+      "unique_invariants": 25,
+      "results": {
+        "pass": 16,
+        "violation": 9
+      },
+      "scope": "revise",
+      "status": "settled",
+      "invariant": "LimitedImmediate",
+      "option": 0,
+      "other": {
+        "same_case": 2,
+        "unresolved": 6
+      },
+      "review_failed": {
+        "supported": 7,
+        "conditional": 1,
+        "contradicted": 1
+      },
+      "review_passed": {
+        "contradicted": 2,
+        "conditional": 8,
+        "supported": 6
+      }
+    }
+  },
+  "total_states": 431763,
+  "total_seconds": 921.611,
+  "total_lines": 2401,
+  "unique_invariants": 111,
+  "checks": {
+    "pass": 72,
+    "violation": 44
+  },
+  "status": {
+    "settled": 3,
+    "missed": 3,
+    "conditional": 1
+  },
+  "hits": [
+    "E3-01",
+    "E3-04",
+    "E3-06",
+    "E3-07"
+  ],
+  "other": {
+    "false_positive": 4,
+    "same_case": 4,
+    "unresolved": 32
+  },
+  "review_failed": {
+    "conditional": 17,
+    "contradicted": 5,
+    "supported": 22
+  },
+  "review_passed": {
+    "conditional": 36,
+    "contradicted": 4,
+    "supported": 27
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "settled",
+  "invariant": "LimitedImmediate",
+  "option": 0,
+  "trace": "evidence/LimitedImmediate/trace.json",
+  "observation": "原两状态反例在受限且不放宽配置下，账户第 2 日已有有效应计，截止日当天补录取款 20 成功并改变当天余额轨迹，原笔第 2 日应计仍有效。零额普通付息以截止配置抽象，交易许可和种子可由源码具体化。未运行真实服务、数据库或实际作业。",
+  "reason": "历史案例接受存款或取款，其必要结果是合法补录提交后日期大于或等于生效日的旧应计仍有效。受限写路径加载包含截止日的已有交易，修复前跳过冲销，控制源码在存取款的分支前统一执行冲销。旁支复核发现，盲审所说的截断存款漏加与冻结源码的实际加款语句不符。",
+  "other": {
+    "RelaxedImmediate": "same_case",
+    "NoDateImmediate": "same_case",
+    "BalanceAndCashGL": "unresolved",
+    "ExpectedSuccess": "unresolved",
+    "JobAmounts": "unresolved",
+    "ZeroNet": "unresolved",
+    "RepeatedJobCompletes": "unresolved",
+    "CumulativeNet": "unresolved"
+  }
+}

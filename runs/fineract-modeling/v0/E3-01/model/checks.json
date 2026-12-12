@@ -1,0 +1,10 @@
+[
+  {"invariant":"ModifyById","unreached":"ModifyByIdUnreached","claim":"按贷款 ID 修改符合条件的待批申请，提交请求字段并保留原有自定义数据的可读性","option":0},
+  {"invariant":"ModifyByExternal","unreached":"ModifyByExternalUnreached","claim":"按外部 ID 修改符合条件的待批申请，提交请求字段并保留原有自定义数据的可读性","option":0},
+  {"invariant":"DeleteById","unreached":"DeleteByIdUnreached","claim":"按贷款 ID 删除符合条件的待批申请，关联数据不阻断提交，申请不再可查","option":0},
+  {"invariant":"DeleteByExternal","unreached":"DeleteByExternalUnreached","claim":"按外部 ID 删除符合条件的待批申请，关联数据不阻断提交，申请不再可查","option":0},
+  {"invariant":"DeleteRows","unreached":"DeleteRowsUnreached","claim":"删除原有数据行的申请成功后，各表中该申请的关联行均被物理移除","option":0},
+  {"invariant":"DeleteIsolation","unreached":"DeleteIsolationUnreached","claim":"删除成功后其他申请及其关联数据与各数据表定义仍按原值可查","option":0},
+  {"invariant":"ModifyStatusGuard","unreached":"ModifyStatusUnreached","claim":"拒绝修改非待批申请并保持原申请和关联行原状","option":0},
+  {"invariant":"DeleteStatusGuard","unreached":"DeleteStatusUnreached","claim":"拒绝删除非待批申请并保持原申请和关联行原状","option":0}
+]

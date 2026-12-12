@@ -1,0 +1,128 @@
+{
+  "scope": "revise",
+  "checks": {
+    "NewAccountOK": {
+      "support": "supported",
+      "reason": "无结息日查全量，零余额起算。首个探针仅触达存款。"
+    },
+    "NoPivotOK": {
+      "support": "supported",
+      "reason": "无结息日走全量实体交易，为已有有效行建立初态。"
+    },
+    "CutoffOK": {
+      "support": "supported",
+      "reason": "日期下界含当天，严格模式期初为零，窗口汇总漏旧本金。"
+    },
+    "CutoffRowsOK": {
+      "support": "supported",
+      "reason": "同日有效行仍读到，但运行余额从零起算，历史本金缺失。"
+    },
+    "CutoffTotalsOK": {
+      "support": "supported",
+      "reason": "窗口替换累计存款，固定样本丢掉截点前的12。"
+    },
+    "SilentOK": {
+      "support": "conditional",
+      "reason": "旧本金缺失有依据，探针在新存款前采窗，实际算息已加入新流水。"
+    },
+    "SilenceInterestOK": {
+      "support": "conditional",
+      "reason": "利息带入缺失可行，最短轨迹含新资金且具体金额受实际结息区段和复利影响。"
+    },
+    "EmptyOK": {
+      "support": "contradicted",
+      "reason": "DTO 空窗口跳过期间构造，无法生成轨迹中的新正额结息或分录。"
+    },
+    "BatchEmptyNewOK": {
+      "support": "supported",
+      "reason": "内连接排除零交易新户，账户和分录保持原状。"
+    },
+    "GraceOK": {
+      "support": "conditional",
+      "reason": "宽限边界获准并可重入账，反例混合期初、摘要和期间裁剪。"
+    },
+    "PriorDayOK": {
+      "support": "conditional",
+      "reason": "前一日运行余额可带入，但把计息起点推进到宽限边界仍可能少算。"
+    },
+    "GraceBlankOK": {
+      "support": "supported",
+      "reason": "只查宽限下界前一日，缺行时不会向前查找最近有效交易。"
+    },
+    "BeforeOK": {
+      "support": "supported",
+      "reason": "早于下界时抛异常，标准外层事务包住此前可能保存的付款详情。"
+    },
+    "FeeOK": {
+      "support": "supported",
+      "reason": "普通费用进窗口和费用累计，摘要重算公式漏扣费。"
+    },
+    "OldFeeOK": {
+      "support": "conditional",
+      "reason": "费用字段保留，反例余额差来自旧净本金丢失，未隔离旧费重复或漏扣。"
+    },
+    "FreeOK": {
+      "support": "supported",
+      "reason": "额度耗尽后费用进入全量级联集合，窗口摘要和会计桥看不到。"
+    },
+    "WaiverOK": {
+      "support": "conditional",
+      "reason": "孤立普通费用减免可行，模型缺费用应付日、既有截点及其他费种。"
+    },
+    "TaxOK": {
+      "support": "conditional",
+      "reason": "校正旧息会冲正同日旧税，需给公开入口非空合规日期并满足税组条件。"
+    },
+    "BatchTaxOK": {
+      "support": "contradicted",
+      "reason": "内存两次累加有依据。有总账映射却无交易科目将使批事务失败，无映射则跳过分录。"
+    },
+    "OverdraftOK": {
+      "support": "conditional",
+      "reason": "单笔负息可行，须满足透支计息门槛，未覆盖跨截点和余额符号变换。"
+    },
+    "ReversalOK": {
+      "support": "supported",
+      "reason": "单笔同日存款冲正和旧本金缺失有源码依据，未覆盖关联手续费冲正。"
+    },
+    "ReversedHistoryOK": {
+      "support": "supported",
+      "reason": "冲正原行与反向凭证从运行余额和计息排除，桥跳过反向凭证。"
+    },
+    "ConstraintsOK": {
+      "support": "conditional",
+      "reason": "无截点普通约束吻合，截点期初缺失及隐藏实际费用会改变批准决定。"
+    },
+    "FreezeOK": {
+      "support": "conditional",
+      "reason": "支持固定冻结，无截点探针未区分动态冻结或组合约束。"
+    },
+    "FloorOK": {
+      "support": "conditional",
+      "reason": "支持启用最低余额的无截点样本，未覆盖截点或带费提款。"
+    },
+    "LimitOK": {
+      "support": "conditional",
+      "reason": "支持无截点透支终态检查，未覆盖已有结息和带费情形。"
+    },
+    "ConcurrentOK": {
+      "support": "conditional",
+      "reason": "标准账户锁支持串行前提，所有并发计划无既有截点。"
+    },
+    "ConcurrentCommitsOK": {
+      "support": "conditional",
+      "reason": "双存款在正常取得锁后可提交，缺已结息账户及跨路径事务竞争。"
+    },
+    "ReplayOK": {
+      "support": "conditional",
+      "reason": "带合规日期时可因过滤早期结息反复生成零金额行，模型漏掉截点回退。"
+    }
+  },
+  "limits": [
+    "固定源码和有限模型抽象复核，未执行应用或数据库。",
+    "存量初态直接注入，假定有效账户、历史及允许回溯的全局配置，生产日历与金额组合未逐一构造。",
+    "参考侧共享日期、费用、流水生成和分录规则，不能由双方相同证明全部业务正确。",
+    "未独立覆盖完整费用类型、税明细、最低余额与动态冻结组合、真实并发数据库异常及多账户批处理。",
+    "触达证据证明模型谓词可达，部分探针未区分成功、拒绝或具体业务分支。"
+  ]
+}

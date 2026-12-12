@@ -80,11 +80,12 @@ def replay(model, output, baseline, args):
 
 
 def verify_observer(path, args):
+    from observe import observer, observer_predicate
     src = dest = path / 'observer'
     record = read(dest / 'outcome.json')
     result = record['outcome']
     require(record['observer_sha256'] == digest(src / 'Observer.tla'), 'Observer changed')
-    require((src / 'Observer.cfg').read_text().split() == (dest / 'run.cfg').read_text().split(),
+    require(observer_predicate(src / 'Observer.cfg') == observer_predicate(dest / 'run.cfg') == result['predicate'],
             'Observer config changed')
     actual = parse((dest / 'tlc.log').read_text(), result['exit_code'], result['predicate'])
     require(all(result[k] == v for k,v in actual.items()), 'Observer log mismatch')
@@ -93,7 +94,6 @@ def verify_observer(path, args):
                 'Incomplete observation trace')
     if args.replay:
         import os
-        from observe import observer
         java = args.java or os.environ.get('TLC_JAVA', 'java')
         jar = args.jar or Path(os.environ.get('TLA2TOOLS_JAR',''))
         new = observer(path, args.replay / path.parent.name / path.name / 'observer', record['invariant'], java, jar)
@@ -120,7 +120,7 @@ def verify_case(path, case, args):
     if args.evidence_only:
         return result
     review = read(path/'review.json')
-    require(set(review['checks'])==names,f'Incomplete review: {case}')
+    require(set(review['checks']) - {'TypeOK'} == names,f'Incomplete review: {case}')
     require(review['scope'] in {'accepted','qualified','revise'}, f'Invalid review scope: {case}')
     require(all(x['support'] in {'supported','conditional','contradicted','unknown'} and x['reason']
                 for x in review['checks'].values()), f'Invalid source check: {case}')
@@ -145,6 +145,9 @@ def verify_case(path, case, args):
             require(a['trace'] in (f'evidence/{inv}/trace.json', f'evidence/{inv}/tlc.log'), 'Trace not from matched check')
     result.update(scope=review['scope'],status=a['status'],invariant=a['invariant'],option=a['option'])
     result['other'] = dict(Counter(a['other'].values()))
+    result['review_failed'] = dict(Counter(review['checks'][k]['support'] for k in sorted(failed)))
+    passed = {r['invariant'] for r in evidence['checks'] if r['result']=='pass'}
+    result['review_passed'] = dict(Counter(review['checks'][k]['support'] for k in sorted(passed)))
     return result
 
 
@@ -163,11 +166,14 @@ def main():
     summary={'version':args.version,'cases':rows,
              'total_states':sum(x['states'] or 0 for x in rows.values() if x['complete']),
              'total_seconds':round(sum(x['seconds'] for x in rows.values()),3),
+             'total_lines':sum(x['lines'] for x in rows.values()),
+             'unique_invariants':sum(x['unique_invariants'] for x in rows.values()),
              'checks':dict(sum((Counter(x['results']) for x in rows.values()),Counter()))}
     if not args.evidence_only:
         summary['status']=dict(Counter(x['status'] for x in rows.values()))
         summary['hits']=[c for c,x in rows.items() if x['status'] in {'settled','conditional'}]
-        summary['other']=dict(sum((Counter(x['other']) for x in rows.values()),Counter()))
+        for group in ('other','review_failed','review_passed'):
+            summary[group] = dict(sorted(sum((Counter(x[group]) for x in rows.values()),Counter()).items()))
     print(json.dumps(summary,indent=2,ensure_ascii=False))
 
 

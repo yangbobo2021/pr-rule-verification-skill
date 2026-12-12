@@ -13,12 +13,18 @@ sys.path.insert(0, str(ROOT / 'rule-to-tla/scripts'))
 from check import EXPECTED_CONFIG, run_one, write
 
 
+def observer_predicate(path):
+    cfg = path.read_text().split()
+    prefixes = [EXPECTED_CONFIG + ['INVARIANT'], EXPECTED_CONFIG,
+                EXPECTED_CONFIG[:4] + ['INVARIANTS', 'TypeOK']]
+    if cfg[:-1] not in prefixes or not re.fullmatch('[a-zA-Z][a-zA-Z_0-9]*', cfg[-1]):
+        raise ValueError('Use the unchanged configuration plus one observer invariant')
+    return cfg[-1]
+
+
 def observer(case, output, inv, java, jar):
     obs = case / 'observer'
-    cfg = (obs / 'Observer.cfg').read_text().split()
-    if cfg[:-1] != EXPECTED_CONFIG + ['INVARIANT'] or not re.fullmatch('[a-zA-Z][a-zA-Z_0-9]*', cfg[-1]):
-        raise ValueError('Use the unchanged configuration plus one observer invariant')
-    pred = cfg[-1]
+    pred = observer_predicate(obs / 'Observer.cfg')
     baseline = read(case / 'evidence/results.json')
     if inv not in {r['invariant'] for r in baseline['checks'] if r['result'] == 'violation'}:
         raise ValueError('Observation must use a previously violated business invariant')

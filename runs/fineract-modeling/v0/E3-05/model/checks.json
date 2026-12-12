@@ -1,0 +1,176 @@
+[
+  {
+    "invariant": "NewAccountOK",
+    "unreached": "NewUnreached",
+    "claim": "从零开始的账户正常算息、入账或存款，同日余额、运行余额和账务与全量重放相同",
+    "option": 0
+  },
+  {
+    "invariant": "NoPivotOK",
+    "unreached": "NoPivotUnreached",
+    "claim": "无结息日的存量账户从全部有效历史初始化，完成获准操作并保留累计结果",
+    "option": 0
+  },
+  {
+    "invariant": "CutoffOK",
+    "unreached": "CutoffUnreached",
+    "claim": "读截点当日交易并完成获准操作，余额、运行余额、汇总、利息和分录与全量重放一致",
+    "option": 0
+  },
+  {
+    "invariant": "CutoffRowsOK",
+    "unreached": "CutoffUnreached",
+    "claim": "截点当日及后续的有效记录按业务顺序各计一次，运行余额承接期初",
+    "option": 0
+  },
+  {
+    "invariant": "CutoffTotalsOK",
+    "unreached": "CutoffUnreached",
+    "claim": "截点前后合计的存取款、已入账利息、费用和税与全量汇总相同",
+    "option": 0
+  },
+  {
+    "invariant": "SilentOK",
+    "unreached": "SilentUnreached",
+    "claim": "窗口没有资金交易时，账户承接更早本金和累计状态，完成计算或结息",
+    "option": 0
+  },
+  {
+    "invariant": "SilenceInterestOK",
+    "unreached": "SilentUnreached",
+    "claim": "窗口没有资金交易时仍按早期本金计算静默期利息",
+    "option": 0
+  },
+  {
+    "invariant": "EmptyOK",
+    "unreached": "EmptyUnreached",
+    "claim": "已有结息日且批处理组装后窗口为空，保留历史本金与累计并完成静默期入账",
+    "option": 0
+  },
+  {
+    "invariant": "BatchEmptyNewOK",
+    "unreached": "BatchEmptyNewUnreached",
+    "claim": "批处理遇到完全无交易的新账户，账户余额及分录保持零",
+    "option": 0
+  },
+  {
+    "invariant": "GraceOK",
+    "unreached": "GraceUnreached",
+    "claim": "宽限期下界获准的回溯存取款重新计算已结息期间与后续余额",
+    "option": 0
+  },
+  {
+    "invariant": "PriorDayOK",
+    "unreached": "PriorDayUnreached",
+    "claim": "宽限下界前一日有交易时正确承接运行余额并重算受影响的已结息期间",
+    "option": 0
+  },
+  {
+    "invariant": "GraceBlankOK",
+    "unreached": "GraceBlankUnreached",
+    "claim": "宽限下界前一日无交易时承接更早历史本金并准确重算",
+    "option": 0
+  },
+  {
+    "invariant": "BeforeOK",
+    "unreached": "BeforeUnreached",
+    "claim": "截点减宽限日之前的存取款拒绝且不更改账户或账务",
+    "option": 0
+  },
+  {
+    "invariant": "FeeOK",
+    "unreached": "FeeUnreached",
+    "claim": "普通取款手续费计入本金余额、累计及适用分录一次",
+    "option": 0
+  },
+  {
+    "invariant": "OldFeeOK",
+    "unreached": "OldFeeUnreached",
+    "claim": "重算时保留截点前的手续费效果且没有重复扣费",
+    "option": 0
+  },
+  {
+    "invariant": "FreeOK",
+    "unreached": "FreeUnreached",
+    "claim": "免费提款额度耗尽后，应收费提款的余额、费用和分录准确包含一次手续费",
+    "option": 0
+  },
+  {
+    "invariant": "WaiverOK",
+    "unreached": "WaiverUnreached",
+    "claim": "普通费用减免增加减免摘要一次，不扣储蓄本金，分录符合现金会计行为",
+    "option": 0
+  },
+  {
+    "invariant": "TaxOK",
+    "unreached": "TaxUnreached",
+    "claim": "已结息并扣税的账户再次结息时，旧税及新税正确累计，适用分录各记一次",
+    "option": 0
+  },
+  {
+    "invariant": "BatchTaxOK",
+    "unreached": "BatchTaxUnreached",
+    "claim": "批处理不重复累加截点当日的预扣税，余额与账务和全量重放一致",
+    "option": 0
+  },
+  {
+    "invariant": "OverdraftOK",
+    "unreached": "OverdraftUnreached",
+    "claim": "发生透支利息时以借方本金效果准确更新摘要及分录一次",
+    "option": 0
+  },
+  {
+    "invariant": "ReversalOK",
+    "unreached": "ReversalUnreached",
+    "claim": "新冲正后删除原交易本金、利息或费用贡献，并按需生成一笔会计反向效果",
+    "option": 0
+  },
+  {
+    "invariant": "ReversedHistoryOK",
+    "unreached": "ReversedHistoryUnreached",
+    "claim": "既有冲正原记录和反向凭证不参与有效本金、利息或费用",
+    "option": 0
+  },
+  {
+    "invariant": "ConstraintsOK",
+    "unreached": "ConstraintsUnreached",
+    "claim": "提款按全量约束给出相同的批准或驳回，驳回无持久副作用",
+    "option": 0
+  },
+  {
+    "invariant": "FreezeOK",
+    "unreached": "FreezeUnreached",
+    "claim": "提款后的冻结资金下界仍获执行",
+    "option": 0
+  },
+  {
+    "invariant": "FloorOK",
+    "unreached": "FloorUnreached",
+    "claim": "提款后的产品最低余额约束仍获执行",
+    "option": 0
+  },
+  {
+    "invariant": "LimitOK",
+    "unreached": "LimitUnreached",
+    "claim": "允许的透支下界在提款时继续执行",
+    "option": 0
+  },
+  {
+    "invariant": "ConcurrentOK",
+    "unreached": "ConcurrentUnreached",
+    "claim": "同户并发存取款的最终共同余额、运行余额、累计及分录等于锁定顺序的全量重放",
+    "option": 0
+  },
+  {
+    "invariant": "ConcurrentCommitsOK",
+    "unreached": "ConcurrentCommitsUnreached",
+    "claim": "同户两条操作各自获准时均成功提交，余额及分录保留两项效果",
+    "option": 0
+  },
+  {
+    "invariant": "ReplayOK",
+    "unreached": "ReplayUnreached",
+    "claim": "同一业务日重复执行结息，不新增重复交易或分录",
+    "option": 0
+  }
+]

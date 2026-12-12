@@ -1,0 +1,26 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "SourceOrder": {"support": "supported", "reason": "来源范围分区、优先级与 ID 键序及批内顺序写入有源码依据，逐笔重放仍依赖 Batch。"},
+    "BalancePriority": {"support": "supported", "reason": "写时余额及部分金额计算支持有限的无费储蓄竞争样例。"},
+    "CrossPageCoverage": {"support": "supported", "reason": "严格键集游标与排除同日已运行记录相容，探针见到提交后的非空后续页。"},
+    "TransferPersistence": {"support": "supported", "reason": "同一事务认领、扣款、入账及保存归属金额正确的成功或部分成功历史。"},
+    "BatchRollback": {"support": "conditional", "reason": "暂存后出错有调用路径，数据库回滚和框架事务边界由模型预设。"},
+    "BatchReplay": {"support": "conditional", "reason": "容错步骤配置支持框架回放，实际逐笔次数及只在首轮发生的可恢复校验故障需要额外前提。"},
+    "FailurePersistence": {"support": "conditional", "reason": "原指令归属、原因、零额和独立写历史有源码依据，零资金与唯一性依赖回滚和单次回调。"},
+    "HistoryOutageContinues": {"support": "supported", "reason": "监听器捕获失败历史保存的运行时异常，适用于其余操作正常时的单独故障。"},
+    "TenantTime": {"support": "supported", "reason": "两类历史共用租户时区时钟，偏移见证跨本地日期，结论适用于持久行。"},
+    "ManySkipsContinue": {"support": "conditional", "reason": "策略无数量上限，见证覆盖十二个准备失败及后一笔成功，依赖框架采用该策略。"},
+    "SharedTarget": {"support": "conditional", "reason": "储蓄转储蓄有目标悲观锁，模型原子加总且首条探针只有全额成功，实际实体读取和锁语义仍需验证。"},
+    "ConflictReplay": {"support": "conditional", "reason": "首次恢复和再次冲突在模型可达，源码适用范围取决于异常翻译、抛出阶段和逐笔事务。"},
+    "FatalJob": {"support": "conditional", "reason": "读取包装及顶层数据库异常可使步骤失败，任务汇总、状态库可写性和其他故障位置未验证。"},
+    "EmptyJob": {"support": "supported", "reason": "空范围分区正常结束，探针账本与历史保持初态。"}
+  },
+  "limits": [
+    "有限状态域为两个来源、一个独立目标、一到两个来源每分区、块及页大小一二四、整数无费储蓄款项。",
+    "贷款账务、复杂资金约束、交叉目标及同日并发运行未覆盖。准备阶段贷款查询失败为故障输入。",
+    "成功及失败历史以数据库持久行为观察边界，查询 API 会将执行时刻降为日期并将零金额转空。",
+    "原始日志为 TLC 模型运行，未运行 Spring Batch 或数据库。回放、锁、异常翻译、提交与任务状态持久化需运行时佐证。",
+    "只检查同日候选标记，未执行恢复后的下一次计划任务。"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "invariant": "SilenceInterestOK",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "observer_sha256": "75edcd5080fdc452ec11d7b139673f4d82d02b592397589c9d911f3470529777",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 279,
+    "distinct": 270,
+    "queue": 90,
+    "depth": 4,
+    "failed": [
+      "SilentManualPostingObserved"
+    ],
+    "seconds": 0.493,
+    "predicate": "SilentManualPostingObserved",
+    "trace_states": 4
+  }
+}

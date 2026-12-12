@@ -1,0 +1,27 @@
+{
+  "scope": "revise",
+  "checks": {
+    "OrdinaryOnly": {"support": "supported", "reason": "1 月没有流水，两组均在期初余额回填前退出，漏记应付普通利息。"},
+    "OverdraftOnly": {"support": "conditional", "reason": "期首月筛选漏掉 1 月透支贡献，轨迹需将生产财年参数由模型文档所述 2 改为 1。"},
+    "MixedPositive": {"support": "supported", "reason": "1 月转正之前的两个负余额日源自 12 月流水，1 月透支候选将其排除。"},
+    "MixedNegative": {"support": "conditional", "reason": "1 月 31 个负余额日被年度期首月筛选排除，所示日期要求生产财年参数 1。"},
+    "MixedZero": {"support": "conditional", "reason": "期末零之前的 1 月两天正余额被忽略，所示日期要求生产财年参数 1。"},
+    "CarryWithoutTransaction": {"support": "supported", "reason": "已知期初正余额不足以建立候选，整月无流水提前退出。"},
+    "MonthlyYearBoundary": {"support": "supported", "reason": "1 月跨界提款按上一组 +800 的起点扣 800，漏掉实际维持的负余额。"},
+    "AnnualAcrossMonths": {"support": "conditional", "reason": "生产配置 1 可形成该年度短首期，配置 2 会延至 2 月末；修正后仍存在期首月筛选漏息。"},
+    "LegacyPosting": {"support": "contradicted", "reason": "全流水净额候选有源码依据；现金制保留基础映射时，缺应收的负净额可因总账科目 0 回滚，且已有透支行可能无法命中。"},
+    "ZeroAmounts": {"support": "supported", "reason": "恰达透支门槛不计息，零额候选不插入。此检查限定首次作业。"},
+    "NoEarlyPosting": {"support": "conditional", "reason": "源码明确检查候选付息日；模型提前滤除未来区间，探针没有生成未来候选。"},
+    "AccountDelta": {"support": "conditional", "reason": "财年日期映射修正后年度漏息会反映为净额差；模型从自身分录构造余额，未独立验证摘要写入。"},
+    "SameDataRerun": {"support": "supported", "reason": "已付的 1 分透支使之后的零余额入负候选，在同一截止日二次计算可替换 2 分为 3 分。"},
+    "FixOrdinary": {"support": "contradicted", "reason": "改单个目标余额却保留下笔余额隐含修改另一笔提款；零额独立冲销受实际批次持久化门槛约束。"},
+    "FixOverdraft": {"support": "contradicted", "reason": "隐含修改后续存款，且实际调整旧日会在作业前先触发实体付息。"},
+    "FailedWriteAtomic": {"support": "conditional", "reason": "源码有事务回滚和版本过滤；探针两份账本均空，未验证发生写入后的回滚或并发重试。"}
+  },
+  "limits": [
+    "按固定生产源码推导，未运行 Java 服务或数据库。",
+    "固定单账户、关 pivot、日余额、两种复利、固定利率和共用门槛，数值精度近似；未覆盖同日多笔、跨多年或其他日历。",
+    "参考模型与行为模型共用日期、门槛、利率及舍入函数；部分探针仅命中宽泛谓词。",
+    "真实会计、批次其他账户、重试、税费、转出利息及透支衍生复制未完整建模。"
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "inputs": {
+    "Model.tla": "87a754b5edc07893bfa26fcbdd61cb466b1b380ac929b2c0f3d038c6fd20b020",
+    "checks.json": "cb27ec7ae3e1dbb02099abcc11d094557c71516c0e96339e34632ef2c203e743",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 251,
+  "total_seconds": 8.219,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 5248,
+    "distinct": 5176,
+    "queue": 0,
+    "depth": 77,
+    "failed": [],
+    "seconds": 0.504,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "OtherAccountsAttempted",
+      "unreached": "FirstMixedUnreached",
+      "claim": "首轮发生计算、保存或写分录异常时，仍依序尝试其他可成功账户",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FirstRoundReportedFailed",
+      "unreached": "FirstMixedUnreached",
+      "claim": "首轮混合成功条件下整轮报告失败",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FailedAccountClean",
+      "unreached": "FirstMixedUnreached",
+      "claim": "失败账户未新增有效应计、分录或计提进度",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RetryExactlyOnce",
+      "unreached": "MixedRetryUnreached",
+      "claim": "清除故障后重跑成功，两账户每期待计利息各产生一次有效应计及借贷分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReplayExactlyOnce",
+      "unreached": "MixedReplayUnreached",
+      "claim": "同一业务日期再次运行后，重跑生成的有效应计及分录仍各一笔",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "NormalRunPosts",
+      "unreached": "ControlUnreached",
+      "claim": "无所模拟异常时两账户均完整生成应计及分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RollbackWholeRound",
+      "unreached": "FirstMixedUnreached",
+      "claim": "失败轮次所有账户有效应计、分录、进度及共享总账余额均与轮前一致",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "RetryWholeRound",
+      "unreached": "MixedRetryUnreached",
+      "claim": "全轮回滚后重跑尝试并为两个账户重新生成应计",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "KeepSuccessfulAccrualAndGL",
+      "unreached": "FirstMixedUnreached",
+      "claim": "失败轮次仍保留成功账户应计和借贷分录，共享总账仅包含成功账户变动",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "KeepSuccessfulProgress",
+      "unreached": "FirstMixedUnreached",
+      "claim": "失败轮次仍保存成功账户到最新完成期末的计提进度",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "RetryMissingAccountOnly",
+      "unreached": "MixedRetryUnreached",
+      "claim": "重跑仅为原失败账户新增应计",
+      "option": 2,
+      "result": "violation"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.504,
+      "predicate": "TypeOK"
+    },
+    "FirstMixedUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 1385,
+      "distinct": 1385,
+      "queue": 71,
+      "depth": 20,
+      "failed": [
+        "FirstMixedUnreached"
+      ],
+      "seconds": 0.47,
+      "predicate": "FirstMixedUnreached",
+      "trace_states": 20
+    },
+    "OtherAccountsAttempted": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.519,
+      "predicate": "OtherAccountsAttempted"
+    },
+    "FirstRoundReportedFailed": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.524,
+      "predicate": "FirstRoundReportedFailed"
+    },
+    "FailedAccountClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.52,
+      "predicate": "FailedAccountClean"
+    },
+    "MixedRetryUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3401,
+      "distinct": 3401,
+      "queue": 71,
+      "depth": 48,
+      "failed": [
+        "MixedRetryUnreached"
+      ],
+      "seconds": 0.496,
+      "predicate": "MixedRetryUnreached",
+      "trace_states": 48
+    },
+    "RetryExactlyOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.547,
+      "predicate": "RetryExactlyOnce"
+    },
+    "MixedReplayUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4841,
+      "distinct": 4841,
+      "queue": 71,
+      "depth": 68,
+      "failed": [
+        "MixedReplayUnreached"
+      ],
+      "seconds": 0.585,
+      "predicate": "MixedReplayUnreached",
+      "trace_states": 68
+    },
+    "ReplayExactlyOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.505,
+      "predicate": "ReplayExactlyOnce"
+    },
+    "ControlUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2017,
+      "distinct": 2017,
+      "queue": 71,
+      "depth": 29,
+      "failed": [
+        "ControlUnreached"
+      ],
+      "seconds": 0.474,
+      "predicate": "ControlUnreached",
+      "trace_states": 29
+    },
+    "NormalRunPosts": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.519,
+      "predicate": "NormalRunPosts"
+    },
+    "RollbackWholeRound": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.584,
+      "predicate": "RollbackWholeRound"
+    },
+    "RetryWholeRound": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 5248,
+      "distinct": 5176,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 0.53,
+      "predicate": "RetryWholeRound"
+    },
+    "KeepSuccessfulAccrualAndGL": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 1385,
+      "distinct": 1385,
+      "queue": 71,
+      "depth": 20,
+      "failed": [
+        "KeepSuccessfulAccrualAndGL"
+      ],
+      "seconds": 0.482,
+      "predicate": "KeepSuccessfulAccrualAndGL",
+      "trace_states": 20
+    },
+    "KeepSuccessfulProgress": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 1385,
+      "distinct": 1385,
+      "queue": 71,
+      "depth": 20,
+      "failed": [
+        "KeepSuccessfulProgress"
+      ],
+      "seconds": 0.441,
+      "predicate": "KeepSuccessfulProgress",
+      "trace_states": 20
+    },
+    "RetryMissingAccountOnly": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3401,
+      "distinct": 3401,
+      "queue": 71,
+      "depth": 48,
+      "failed": [
+        "RetryMissingAccountOnly"
+      ],
+      "seconds": 0.519,
+      "predicate": "RetryMissingAccountOnly",
+      "trace_states": 48
+    }
+  }
+}

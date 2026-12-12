@@ -1,0 +1,19 @@
+{
+  "scope": "revise",
+  "checks": {
+    "TypeOK": {"support": "supported", "reason": "有限整数、互异有效日和有界操作的类型搜索完成。"},
+    "PostRecomputes": {"support": "supported", "reason": "补款早于最近有效交易时重建并重放，复制重排参数并重算本金；替代条目只在模型中以金额序列表示。"},
+    "ReverseRecomputes": {"support": "supported", "reason": "允许调整的首次零金额冲正触发重放，冲正记录和零额替代不进入有效输入。"},
+    "ReplayStable": {"support": "conditional", "reason": "每次重放都依赖重新生成基础计划；模型复用纯函数，重放计数和有效历史未关联。"},
+    "ReversalNotCounted": {"support": "contradicted", "reason": "第二次零金额调整被服务拒绝，模型所模拟的接受并重放不可达；拒绝路径本身不再次计入原款。"},
+    "AdditionalBalanced": {"support": "conditional", "reason": "支持重排到期后、固定拒付来源的尾部附加期；日期下界未触发先有附加期再重排的期号碰撞。"},
+    "AdditionalPaidRebuilt": {"support": "supported", "reason": "重放先重建拒付附加应收，再按期分配；固定 13 付款在基本本金 12 之外可分配 1。"},
+    "UndoLatestRestores": {"support": "supported", "reason": "恢复基础计划，保存重排冲正，重放剩余有效历史并更新汇总。"},
+    "UndoLaterRejects": {"support": "supported", "reason": "探针失败有源码依据；撤销只比较有效重排，不会因后续有效拒付或普通还款拒绝。"}
+  },
+  "limits": [
+    "范围限于可重建的零利息、零费用、无首付的渐进式贷款及指定本金分配配置。",
+    "未验证同日顺序、多次重排、余额归零自动冲正和附加期碰撞。",
+    "未独立观察数据库汇总与分配映射、提交失败、并发、记账或事件。仅核对冻结源码与原始 TLC 证据。"
+  ]
+}

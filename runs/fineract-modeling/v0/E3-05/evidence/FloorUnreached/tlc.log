@@ -1,0 +1,210 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 19215] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 00:17:36)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 76 distinct states generated at 2026-12-13 00:17:37.
+Error: Invariant FloorUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ scenario = "min"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 5, kind |-> "W", amt |-> 7]>>
+/\ phases = <<"new">>
+/\ owner = 0
+
+State 2: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "min"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 5, kind |-> "W", amt |-> 7]>>
+/\ phases = <<"waiting">>
+/\ owner = 0
+
+State 3: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "min"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ] >>,
+  bal |-> 12,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 5, kind |-> "W", amt |-> 7]>>
+/\ phases = <<"locked">>
+/\ owner = 1
+
+State 4: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "min"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 5,
+           kind |-> "W",
+           amt |-> 7,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 5 ] >>,
+  bal |-> 5,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 7, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 22,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"W", 5, 7, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 5,
+           kind |-> "W",
+           amt |-> 7,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 5 ] >>,
+  bal |-> 5,
+  sums |-> [F |-> 0, T |-> 0, D |-> 12, W |-> 7, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 22,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"W", 5, 7, 1>>>>,
+  pivot |-> 0,
+  free |-> 0 ]
+/\ results = << [ funds |-> TRUE,
+     pivot |-> 0,
+     ok |-> TRUE,
+     window |-> 1,
+     op |-> [day |-> 5, kind |-> "W", amt |-> 7],
+     should |-> TRUE,
+     txchange |-> 1,
+     jechange |-> 1,
+     unchanged |-> FALSE,
+     overlap |-> FALSE ] >>
+/\ plan = <<[day |-> 5, kind |-> "W", amt |-> 7]>>
+/\ phases = <<"done">>
+/\ owner = 0
+
+"CounterExample written: trace.json"
+339 states generated, 324 distinct states found, 93 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 03s at (2026-12-13 00:17:38)

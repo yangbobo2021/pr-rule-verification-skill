@@ -1,0 +1,10 @@
+[
+  {"invariant":"PostRecomputes","unreached":"PostUnreached","claim":"允许的回溯还款按有效日重放已有重排，保留原参数，重算计划、分配、未付本金和重排交易金额，必要时替代旧条目。","option":0},
+  {"invariant":"ReverseRecomputes","unreached":"ReverseUnreached","claim":"冲正还款后以剩余有效历史重算计划、分配、未付本金和重排交易金额。","option":0},
+  {"invariant":"ReplayStable","unreached":"ReplayUnreached","claim":"对相同有效历史重复完整重放，分期、已付分配和未付本金保持一致。","option":0},
+  {"invariant":"ReversalNotCounted","unreached":"ReverseAgainUnreached","claim":"重复冲正已冲正的还款不会使该款项再次改变有效余额或分期。","option":0},
+  {"invariant":"AdditionalBalanced","unreached":"AdditionalUnreached","claim":"拒付形成的 N+1 附加期根据有效历史重建，应收仅出现一次，日期衔接且不早于原到期日。","option":0},
+  {"invariant":"AdditionalPaidRebuilt","unreached":"AdditionalPaidUnreached","claim":"附加期部分结清后重放会恢复已付额、附加期未付本金和分期。","option":0},
+  {"invariant":"UndoLatestRestores","unreached":"UndoLatestUnreached","claim":"重排为最新有效交易时撤销成功，并用剩余有效交易恢复原分期和未付本金。","option":0},
+  {"invariant":"UndoLaterRejects","unreached":"UndoLaterUnreached","claim":"有更晚的有效交易时拒绝撤销重排，并保持分期和未付本金。","option":0}
+]

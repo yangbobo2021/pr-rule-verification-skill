@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "Model.tla": "87a754b5edc07893bfa26fcbdd61cb466b1b380ac929b2c0f3d038c6fd20b020",
+    "checks.json": "cb27ec7ae3e1dbb02099abcc11d094557c71516c0e96339e34632ef2c203e743",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 5248,
+    "distinct": 5176,
+    "queue": 0,
+    "depth": 77,
+    "failed": [],
+    "seconds": 0.816,
+    "predicate": "FaultObservedAtRoundEnd"
+  }
+}
