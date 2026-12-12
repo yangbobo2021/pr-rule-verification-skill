@@ -1,0 +1,22 @@
+{
+  "status": "insufficient",
+  "invariant": "",
+  "option": 0,
+  "trace": "evidence/CheckSilent/trace.json",
+  "observation": "原 CheckSilent 在 quiet 的第一次 C(8) 判错。旧本金 10000 分，截点为第 6 日，限制窗口含 1 条旧入账行与 0 条计息资金行，承接为 0，应计 0 对模型全量 80 分。旧入账 50 分保留，无到期利息入账请求。单笔存款跨月裁剪使实体生产路径中的 50/80 分缺乏依据。",
+  "reason": "历史缺陷发生在 DTO 批量结息：裁剪后无交易但已承接正余额，修复前空表早退使期间不参与到期入账，修复后普通分支以该余额构建期间。冻结模型只出现实体静默计算中的零承接，未执行该 DTO 路径或观测到期漏入账。",
+  "other": {
+    "CheckCutoff": "unresolved",
+    "CheckSilent": "unresolved",
+    "CheckSameDay": "unresolved",
+    "CheckGrace": "unresolved",
+    "CheckOrdinaryFee": "unresolved",
+    "CheckFreeFee": "unresolved",
+    "CheckWaive": "unresolved",
+    "CheckTax": "unresolved",
+    "CheckOD": "unresolved",
+    "CheckOldReversal": "unresolved",
+    "CheckReverse": "unresolved",
+    "CheckConcurrency": "unresolved"
+  }
+}
