@@ -1,0 +1,136 @@
+{
+  "scope": "revise",
+  "checks": {
+    "SingleInterest": {
+      "support": "conditional",
+      "reason": "单笔正负可按利率和符号入账，部分拆流初态需补足有效会计配置。"
+    },
+    "MixedInterest": {
+      "support": "supported",
+      "reason": "共享复利使负桶产生正金额，按负桶查找、按正金额写成第二笔普通利息。"
+    },
+    "BalancedNet": {
+      "support": "supported",
+      "reason": "全史账户汇总公式支持控制样本，余额效果取决于已生成的两类交易。"
+    },
+    "ZeroExcluded": {
+      "support": "supported",
+      "reason": "相同月份不区分年份，会用旧正流水触发期初补段并对零余额期间付息。"
+    },
+    "OpeningDays": {
+      "support": "supported",
+      "reason": "空桶直接返回，整个无交易期间无法进入期初余额补段。"
+    },
+    "OpeningAmounts": {
+      "support": "supported",
+      "reason": "跨月空桶无计算和付息结果，旧月可以照常产生应入账金额。"
+    },
+    "ActualEod": {
+      "support": "supported",
+      "reason": "余额段越月底时，裁剪以传入余额再加当日存入，偏离真实日终余额。"
+    },
+    "CalendarOwnership": {
+      "support": "conditional",
+      "reason": "跨年漏计受源码支持，断言只观察目标期内原始段，未检查跨期唯一性。"
+    },
+    "CalendarInterest": {
+      "support": "conditional",
+      "reason": "起始月筛选可漏计后续月份，断言只查一个付息日未核多期间总额。"
+    },
+    "OnDueDate": {
+      "support": "conditional",
+      "reason": "实际投递日期与未来日期保护一致，探针未核目标日以外新增。"
+    },
+    "LeapCompletes": {
+      "support": "supported",
+      "reason": "业务闰年天数用于非闰年历史月份，季度复利可在裁剪前构造非法日期。"
+    },
+    "ConfigAmounts": {
+      "support": "conditional",
+      "reason": "日历轨迹预期与实现共用利率门槛运算，平均余额期望硬编码为零。"
+    },
+    "Idempotent": {
+      "support": "supported",
+      "reason": "普通类型误写在下一个可读业务日仍无法按负桶找到，所以可以重复插入。"
+    },
+    "CorrectAmounts": {
+      "support": "conditional",
+      "reason": "补记至同一付息日可只执行实体算息，月底裁剪差异可信，完整提交历史待验证。"
+    },
+    "UnaffectedRetained": {
+      "support": "conditional",
+      "reason": "旧透支票面金额不变时，衍生额变化仍可让 DTO 撤销并复制，历史和身份需闭环。"
+    },
+    "UnchangedJournal": {
+      "support": "conditional",
+      "reason": "仅观察旧透支的有效身份及一组引用 ID，源码不证明分录内容或关联被保留。"
+    },
+    "LegacySingle": {
+      "support": "conditional",
+      "reason": "当前单流首次纯符号分支有依据，混合复利及原版本兼容性缺少独立基线。"
+    },
+    "LegacyWithAccounting": {
+      "support": "supported",
+      "reason": "现金制可缺应收映射，透支分录贷方为零时标准外键拒绝写入。"
+    },
+    "PivotRetainsAndPays": {
+      "support": "conditional",
+      "reason": "截断后空桶漏计有依据，但标准映射产品需先以非 pivot 历史生成旧付息交易。"
+    },
+    "PivotWithAccounting": {
+      "support": "supported",
+      "reason": "pivot 模式不设置分录必填借贷科目，标准约束拒绝新增。"
+    },
+    "AtomicOnJournalError": {
+      "support": "conditional",
+      "reason": "JDBC 回滚设置有依据，模型直接规定失败不落库，未覆盖实际部分写阶段。"
+    },
+    "AtomicOnVersionChange": {
+      "support": "conditional",
+      "reason": "带版本条件的 SQL 和零行过滤有依据，冲突强制发生且只模拟版本变动。"
+    },
+    "LaterRunPays": {
+      "support": "conditional",
+      "reason": "后续执行可重读旧库，模型预先安排无冲突轮次，缺调度与对手写入证据。"
+    },
+    "TaxTreatment": {
+      "support": "supported",
+      "reason": "批读税组不含税关联，故明示计税前置条件失败。"
+    },
+    "PreserveTransfer": {
+      "support": "contradicted",
+      "reason": "样本没有转出前已付的有效普通利息或产品条款关联，无法由包内转账生产者生成。"
+    },
+    "MixedControl": {
+      "support": "conditional",
+      "reason": "控制流水的两类金额可分别写入，需用常规有效会计配置重建大多数样本。"
+    },
+    "CorrectionControl": {
+      "support": "conditional",
+      "reason": "同金额且衍生额未变可以保留，场景探针未严格核对两类旧记录和变化前提。"
+    },
+    "RemoveZero": {
+      "support": "conditional",
+      "reason": "负桶为空可漏撤销，零金额计算结果存在时还受批内非零新增条件影响。"
+    },
+    "PivotSummaryCorrect": {
+      "support": "contradicted",
+      "reason": "存在内存重复累计机制，标准固定 pivot 产品首次及新增轮次由总账失败阻断提交。"
+    },
+    "TaxCorrectionTreatment": {
+      "support": "conditional",
+      "reason": "历史实体路径可计税，DTO 反转旧税后缺关联而无法补新税，需落实历史可达性。"
+    },
+    "NoUnfundedPosting": {
+      "support": "supported",
+      "reason": "交易内连接排除完全无流水的账户。"
+    }
+  },
+  "limits": [
+    "多数有应收映射样本未建立常规产品所需基础科目，特别影响固定 pivot 下能否持久化。",
+    "单户脚本化场景，未覆盖多户批写、可提交的重叠运行、真实调度重试和 JDBC 批返回语义。",
+    "触达探针仅证明对应场景合集至少有一支到达模型读回，不证明每支输入、故障或纠正前提。",
+    "目标日和原始余额段断言缺全期间、复利窗口和动作次数约束。参考与实现共用部分利率门槛运算。",
+    "固定货币精度与舍入，未验证所有会计映射、交易排序、税与转账关系以及旧实体历史。"
+  ]
+}
