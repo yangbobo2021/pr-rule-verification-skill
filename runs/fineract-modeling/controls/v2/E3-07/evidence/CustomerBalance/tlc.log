@@ -1,0 +1,1192 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 6419] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 02:54:38)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Finished computing initial states: 30 distinct states generated at 2026-12-13 02:54:38.
+Error: Invariant CustomerBalance is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [rows |-> <<>>, balance |-> 0, till |-> 0],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 1
+/\ observation = [ before |->
+      << [rows |-> <<>>, balance |-> 0, till |-> 0],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "none",
+  event |-> [kind |-> "none", account |-> 1, day |-> 0, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 1
+
+State 2: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ] >>,
+     balance |-> 100000,
+     till |-> 0 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 2
+/\ observation = [ before |->
+      << [rows |-> <<>>, balance |-> 0, till |-> 0],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "cash", account |-> 1, day |-> 1, amount |-> 100000] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 1
+
+State 3: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 11, debit |-> 100],
+                     [gl |-> 12, debit |-> -100] >> ] >>,
+     balance |-> 100000,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 3
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ] >>,
+           balance |-> 100000,
+           till |-> 0 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "job", account |-> 1, day |-> 0, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 1
+
+State 4: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 11, debit |-> 100],
+                     [gl |-> 12, debit |-> -100] >> ] >>,
+     balance |-> 100000,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 4
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ] >>,
+           balance |-> 100000,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "config",
+  event |-> [kind |-> "clock", account |-> 1, day |-> 2, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 2
+
+State 5: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ] >>,
+     balance |-> 110000,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 5
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ] >>,
+           balance |-> 100000,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "cash", account |-> 1, day |-> 2, amount |-> 10000] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 2
+
+State 6: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 11, debit |-> 110],
+                     [gl |-> 12, debit |-> -110] >> ] >>,
+     balance |-> 110000,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 6
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ] >>,
+           balance |-> 110000,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "job", account |-> 1, day |-> 0, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 2
+
+State 7: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 11, debit |-> 110],
+                     [gl |-> 12, debit |-> -110] >> ] >>,
+     balance |-> 110000,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 7
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ] >>,
+           balance |-> 110000,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "config",
+  event |-> [kind |-> "clock", account |-> 1, day |-> 3, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+State 8: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 2,
+              run |-> 110000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 110], [gl |-> 12, debit |-> -110]>> ],
+            [ kind |-> "posting",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110210,
+              journal |->
+                  << [gl |-> 3, debit |-> 210],
+                     [gl |-> 2, debit |-> -210] >> ] >>,
+     balance |-> 110210,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 8
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ] >>,
+           balance |-> 110000,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "post", account |-> 1, day |-> 3, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+State 9: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 110], [gl |-> 12, debit |-> -110]>> ],
+            [ kind |-> "posting",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110210,
+              journal |->
+                  <<[gl |-> 3, debit |-> 210], [gl |-> 2, debit |-> -210]>> ],
+            [ kind |-> "cash",
+              day |-> 3,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 1,
+              run |-> 210210,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ] >>,
+     balance |-> 210210,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 9
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 3,
+                    days |-> 2,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ],
+                  [ kind |-> "posting",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110210,
+                    journal |->
+                        << [gl |-> 3, debit |-> 210],
+                           [gl |-> 2, debit |-> -210] >> ] >>,
+           balance |-> 110210,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "cash", account |-> 1, day |-> 3, amount |-> 100000] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+State 10: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 110], [gl |-> 12, debit |-> -110]>> ],
+            [ kind |-> "posting",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110210,
+              journal |->
+                  <<[gl |-> 3, debit |-> 210], [gl |-> 2, debit |-> -210]>> ],
+            [ kind |-> "cash",
+              day |-> 3,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 1,
+              run |-> 210210,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 210000,
+              journal |->
+                  << [gl |-> 11, debit |-> 210],
+                     [gl |-> 12, debit |-> -210] >> ] >>,
+     balance |-> 210210,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 10
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ],
+                  [ kind |-> "posting",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110210,
+                    journal |->
+                        << [gl |-> 3, debit |-> 210],
+                           [gl |-> 2, debit |-> -210] >> ],
+                  [ kind |-> "cash",
+                    day |-> 3,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 3,
+                    days |-> 1,
+                    run |-> 210210,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ] >>,
+           balance |-> 210210,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "job", account |-> 1, day |-> 0, amount |-> 0] ]
+/\ settings = [ restricted |-> FALSE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+State 11: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 110], [gl |-> 12, debit |-> -110]>> ],
+            [ kind |-> "posting",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 110210,
+              journal |->
+                  <<[gl |-> 3, debit |-> 210], [gl |-> 2, debit |-> -210]>> ],
+            [ kind |-> "cash",
+              day |-> 3,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 1,
+              run |-> 210210,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 210000,
+              journal |->
+                  << [gl |-> 11, debit |-> 210],
+                     [gl |-> 12, debit |-> -210] >> ] >>,
+     balance |-> 210210,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 11
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ],
+                  [ kind |-> "posting",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110210,
+                    journal |->
+                        << [gl |-> 3, debit |-> 210],
+                           [gl |-> 2, debit |-> -210] >> ],
+                  [ kind |-> "cash",
+                    day |-> 3,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 3,
+                    days |-> 1,
+                    run |-> 210210,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 210000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 210],
+                           [gl |-> 12, debit |-> -210] >> ] >>,
+           balance |-> 210210,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "config",
+  event |-> [kind |-> "mode", account |-> 1, day |-> 1, amount |-> 0] ]
+/\ settings = [ restricted |-> TRUE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+State 12: <Next line 288, col 5 to line 306, col 81 of module Model>
+/\ scenario = "hardEqualDeposit"
+/\ ledger = << [ rows |->
+         << [ kind |-> "cash",
+              day |-> 1,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 0,
+              run |-> 100000,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 1,
+              amount |-> 100,
+              reversed |-> FALSE,
+              finish |-> 1,
+              days |-> 1,
+              run |-> 100000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 100], [gl |-> 12, debit |-> -100]>> ],
+            [ kind |-> "cash",
+              day |-> 2,
+              amount |-> 10000,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 0,
+              run |-> 110000,
+              journal |->
+                  << [gl |-> 1, debit |-> 10000],
+                     [gl |-> 2, debit |-> -10000] >> ],
+            [ kind |-> "accrual",
+              day |-> 2,
+              amount |-> 110,
+              reversed |-> FALSE,
+              finish |-> 2,
+              days |-> 1,
+              run |-> 110000,
+              journal |->
+                  <<[gl |-> 11, debit |-> 110], [gl |-> 12, debit |-> -110]>> ],
+            [ kind |-> "posting",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> FALSE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 210,
+              journal |->
+                  <<[gl |-> 3, debit |-> 210], [gl |-> 2, debit |-> -210]>> ],
+            [ kind |-> "cash",
+              day |-> 3,
+              amount |-> 100000,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 0,
+              run |-> 100210,
+              journal |->
+                  << [gl |-> 1, debit |-> 100000],
+                     [gl |-> 2, debit |-> -100000] >> ],
+            [ kind |-> "accrual",
+              day |-> 3,
+              amount |-> 210,
+              reversed |-> TRUE,
+              finish |-> 0,
+              days |-> 0,
+              run |-> 0,
+              journal |->
+                  << [gl |-> 11, debit |-> 210],
+                     [gl |-> 12, debit |-> -210],
+                     [gl |-> 11, debit |-> -210],
+                     [gl |-> 12, debit |-> 210] >> ],
+            [ kind |-> "cash",
+              day |-> 3,
+              amount |-> 50000,
+              reversed |-> FALSE,
+              finish |-> 3,
+              days |-> 1,
+              run |-> 150210,
+              journal |->
+                  << [gl |-> 1, debit |-> 50000],
+                     [gl |-> 2, debit |-> -50000] >> ] >>,
+     balance |-> 150210,
+     till |-> 1 ],
+   [rows |-> <<>>, balance |-> 0, till |-> 0] >>
+/\ pc = 12
+/\ observation = [ before |->
+      << [ rows |->
+               << [ kind |-> "cash",
+                    day |-> 1,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 0,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 1,
+                    amount |-> 100,
+                    reversed |-> FALSE,
+                    finish |-> 1,
+                    days |-> 1,
+                    run |-> 100000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 100],
+                           [gl |-> 12, debit |-> -100] >> ],
+                  [ kind |-> "cash",
+                    day |-> 2,
+                    amount |-> 10000,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 0,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 1, debit |-> 10000],
+                           [gl |-> 2, debit |-> -10000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 2,
+                    amount |-> 110,
+                    reversed |-> FALSE,
+                    finish |-> 2,
+                    days |-> 1,
+                    run |-> 110000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 110],
+                           [gl |-> 12, debit |-> -110] >> ],
+                  [ kind |-> "posting",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 110210,
+                    journal |->
+                        << [gl |-> 3, debit |-> 210],
+                           [gl |-> 2, debit |-> -210] >> ],
+                  [ kind |-> "cash",
+                    day |-> 3,
+                    amount |-> 100000,
+                    reversed |-> FALSE,
+                    finish |-> 3,
+                    days |-> 1,
+                    run |-> 210210,
+                    journal |->
+                        << [gl |-> 1, debit |-> 100000],
+                           [gl |-> 2, debit |-> -100000] >> ],
+                  [ kind |-> "accrual",
+                    day |-> 3,
+                    amount |-> 210,
+                    reversed |-> FALSE,
+                    finish |-> 0,
+                    days |-> 0,
+                    run |-> 210000,
+                    journal |->
+                        << [gl |-> 11, debit |-> 210],
+                           [gl |-> 12, debit |-> -210] >> ] >>,
+           balance |-> 210210,
+           till |-> 1 ],
+         [rows |-> <<>>, balance |-> 0, till |-> 0] >>,
+  outcome |-> "ok",
+  event |-> [kind |-> "cash", account |-> 1, day |-> 3, amount |-> 50000] ]
+/\ settings = [ restricted |-> TRUE,
+  relax |-> FALSE,
+  n |-> 1,
+  closure |-> 0,
+  remap |-> FALSE,
+  globalLimit |-> FALSE,
+  receivable |-> TRUE ]
+/\ clock = 3
+
+"CounterExample written: trace.json"
+261 states generated, 240 distinct states found, 8 states left on queue.
+The depth of the complete state graph search is 12.
+Finished in 00s at (2026-12-13 02:54:38)

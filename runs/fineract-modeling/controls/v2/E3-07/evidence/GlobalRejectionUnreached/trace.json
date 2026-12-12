@@ -1,0 +1,1737 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 1,
+            "observation": {
+              "before": [
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "none",
+              "event": {
+                "kind": "none",
+                "account": 1,
+                "day": 0,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 1
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 288,
+            "beginColumn": 5,
+            "endLine": 306,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 2,
+            "observation": {
+              "before": [
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "ok",
+              "event": {
+                "kind": "cash",
+                "account": 1,
+                "day": 1,
+                "amount": 100000
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 1
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 2,
+            "observation": {
+              "before": [
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "ok",
+              "event": {
+                "kind": "cash",
+                "account": 1,
+                "day": 1,
+                "amount": 100000
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 1
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 288,
+            "beginColumn": 5,
+            "endLine": 306,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 3,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 0
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "ok",
+              "event": {
+                "kind": "job",
+                "account": 1,
+                "day": 0,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 1
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 3,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 0
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "ok",
+              "event": {
+                "kind": "job",
+                "account": 1,
+                "day": 0,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 1
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 288,
+            "beginColumn": 5,
+            "endLine": 306,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 4,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "accrual",
+                      "day": 1,
+                      "amount": 100,
+                      "reversed": false,
+                      "finish": 0,
+                      "days": 0,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 11,
+                          "debit": 100
+                        },
+                        {
+                          "gl": 12,
+                          "debit": -100
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 1
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "config",
+              "event": {
+                "kind": "clock",
+                "account": 1,
+                "day": 2,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 2
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 4,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "accrual",
+                      "day": 1,
+                      "amount": 100,
+                      "reversed": false,
+                      "finish": 0,
+                      "days": 0,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 11,
+                          "debit": 100
+                        },
+                        {
+                          "gl": 12,
+                          "debit": -100
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 1
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "config",
+              "event": {
+                "kind": "clock",
+                "account": 1,
+                "day": 2,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": false,
+              "receivable": true
+            },
+            "clock": 2
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 288,
+            "beginColumn": 5,
+            "endLine": 306,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 5,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "accrual",
+                      "day": 1,
+                      "amount": 100,
+                      "reversed": false,
+                      "finish": 0,
+                      "days": 0,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 11,
+                          "debit": 100
+                        },
+                        {
+                          "gl": 12,
+                          "debit": -100
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 1
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "config",
+              "event": {
+                "kind": "global",
+                "account": 1,
+                "day": 0,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": true,
+              "receivable": true
+            },
+            "clock": 2
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 5,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "accrual",
+                      "day": 1,
+                      "amount": 100,
+                      "reversed": false,
+                      "finish": 0,
+                      "days": 0,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 11,
+                          "debit": 100
+                        },
+                        {
+                          "gl": 12,
+                          "debit": -100
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 1
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "config",
+              "event": {
+                "kind": "global",
+                "account": 1,
+                "day": 0,
+                "amount": 0
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": true,
+              "receivable": true
+            },
+            "clock": 2
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 288,
+            "beginColumn": 5,
+            "endLine": 306,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "scenario": "globallyLimited",
+            "ledger": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "pc": 6,
+            "observation": {
+              "before": [
+                {
+                  "rows": [
+                    {
+                      "kind": "cash",
+                      "day": 1,
+                      "amount": 100000,
+                      "reversed": false,
+                      "finish": 1,
+                      "days": 1,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 1,
+                          "debit": 100000
+                        },
+                        {
+                          "gl": 2,
+                          "debit": -100000
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "accrual",
+                      "day": 1,
+                      "amount": 100,
+                      "reversed": false,
+                      "finish": 0,
+                      "days": 0,
+                      "run": 100000,
+                      "journal": [
+                        {
+                          "gl": 11,
+                          "debit": 100
+                        },
+                        {
+                          "gl": 12,
+                          "debit": -100
+                        }
+                      ]
+                    }
+                  ],
+                  "balance": 100000,
+                  "till": 1
+                },
+                {
+                  "rows": [],
+                  "balance": 0,
+                  "till": 0
+                }
+              ],
+              "outcome": "global",
+              "event": {
+                "kind": "cash",
+                "account": 1,
+                "day": 1,
+                "amount": 50000
+              }
+            },
+            "settings": {
+              "restricted": false,
+              "relax": false,
+              "n": 1,
+              "closure": 0,
+              "remap": false,
+              "globalLimit": true,
+              "receivable": true
+            },
+            "clock": 2
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 1,
+          "observation": {
+            "before": [
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "none",
+            "event": {
+              "kind": "none",
+              "account": 1,
+              "day": 0,
+              "amount": 0
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": false,
+            "receivable": true
+          },
+          "clock": 1
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [
+                {
+                  "kind": "cash",
+                  "day": 1,
+                  "amount": 100000,
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 1,
+                      "debit": 100000
+                    },
+                    {
+                      "gl": 2,
+                      "debit": -100000
+                    }
+                  ]
+                }
+              ],
+              "balance": 100000,
+              "till": 0
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 2,
+          "observation": {
+            "before": [
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "ok",
+            "event": {
+              "kind": "cash",
+              "account": 1,
+              "day": 1,
+              "amount": 100000
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": false,
+            "receivable": true
+          },
+          "clock": 1
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [
+                {
+                  "kind": "cash",
+                  "day": 1,
+                  "amount": 100000,
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 1,
+                      "debit": 100000
+                    },
+                    {
+                      "gl": 2,
+                      "debit": -100000
+                    }
+                  ]
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 100,
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 11,
+                      "debit": 100
+                    },
+                    {
+                      "gl": 12,
+                      "debit": -100
+                    }
+                  ]
+                }
+              ],
+              "balance": 100000,
+              "till": 1
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 3,
+          "observation": {
+            "before": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 0
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "ok",
+            "event": {
+              "kind": "job",
+              "account": 1,
+              "day": 0,
+              "amount": 0
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": false,
+            "receivable": true
+          },
+          "clock": 1
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [
+                {
+                  "kind": "cash",
+                  "day": 1,
+                  "amount": 100000,
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 1,
+                      "debit": 100000
+                    },
+                    {
+                      "gl": 2,
+                      "debit": -100000
+                    }
+                  ]
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 100,
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 11,
+                      "debit": 100
+                    },
+                    {
+                      "gl": 12,
+                      "debit": -100
+                    }
+                  ]
+                }
+              ],
+              "balance": 100000,
+              "till": 1
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 4,
+          "observation": {
+            "before": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "config",
+            "event": {
+              "kind": "clock",
+              "account": 1,
+              "day": 2,
+              "amount": 0
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": false,
+            "receivable": true
+          },
+          "clock": 2
+        }
+      ],
+      [
+        5,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [
+                {
+                  "kind": "cash",
+                  "day": 1,
+                  "amount": 100000,
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 1,
+                      "debit": 100000
+                    },
+                    {
+                      "gl": 2,
+                      "debit": -100000
+                    }
+                  ]
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 100,
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 11,
+                      "debit": 100
+                    },
+                    {
+                      "gl": 12,
+                      "debit": -100
+                    }
+                  ]
+                }
+              ],
+              "balance": 100000,
+              "till": 1
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 5,
+          "observation": {
+            "before": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "config",
+            "event": {
+              "kind": "global",
+              "account": 1,
+              "day": 0,
+              "amount": 0
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": true,
+            "receivable": true
+          },
+          "clock": 2
+        }
+      ],
+      [
+        6,
+        {
+          "scenario": "globallyLimited",
+          "ledger": [
+            {
+              "rows": [
+                {
+                  "kind": "cash",
+                  "day": 1,
+                  "amount": 100000,
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 1,
+                      "debit": 100000
+                    },
+                    {
+                      "gl": 2,
+                      "debit": -100000
+                    }
+                  ]
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 100,
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 100000,
+                  "journal": [
+                    {
+                      "gl": 11,
+                      "debit": 100
+                    },
+                    {
+                      "gl": 12,
+                      "debit": -100
+                    }
+                  ]
+                }
+              ],
+              "balance": 100000,
+              "till": 1
+            },
+            {
+              "rows": [],
+              "balance": 0,
+              "till": 0
+            }
+          ],
+          "pc": 6,
+          "observation": {
+            "before": [
+              {
+                "rows": [
+                  {
+                    "kind": "cash",
+                    "day": 1,
+                    "amount": 100000,
+                    "reversed": false,
+                    "finish": 1,
+                    "days": 1,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 1,
+                        "debit": 100000
+                      },
+                      {
+                        "gl": 2,
+                        "debit": -100000
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "accrual",
+                    "day": 1,
+                    "amount": 100,
+                    "reversed": false,
+                    "finish": 0,
+                    "days": 0,
+                    "run": 100000,
+                    "journal": [
+                      {
+                        "gl": 11,
+                        "debit": 100
+                      },
+                      {
+                        "gl": 12,
+                        "debit": -100
+                      }
+                    ]
+                  }
+                ],
+                "balance": 100000,
+                "till": 1
+              },
+              {
+                "rows": [],
+                "balance": 0,
+                "till": 0
+              }
+            ],
+            "outcome": "global",
+            "event": {
+              "kind": "cash",
+              "account": 1,
+              "day": 1,
+              "amount": 50000
+            }
+          },
+          "settings": {
+            "restricted": false,
+            "relax": false,
+            "n": 1,
+            "closure": 0,
+            "remap": false,
+            "globalLimit": true,
+            "receivable": true
+          },
+          "clock": 2
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "pc",
+    "clock",
+    "settings",
+    "ledger",
+    "observation"
+  ]
+}

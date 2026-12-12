@@ -1,0 +1,200 @@
+[
+  {
+    "invariant": "OrdinaryAccrual",
+    "unreached": "OrdinaryAccrualUnreached",
+    "claim": "正常作业将当日一笔存款的利息入账，客户余额不变",
+    "option": 0
+  },
+  {
+    "invariant": "AllowCash",
+    "unreached": "AllowCashUnreached",
+    "claim": "已有有效应计时，满足原有日期与业务条件的存取款成功",
+    "option": 0
+  },
+  {
+    "invariant": "AllowBoundary",
+    "unreached": "AllowBoundaryUnreached",
+    "claim": "受限模式中放宽开启及关闭时各自截止日当天的存取款允许",
+    "option": 0
+  },
+  {
+    "invariant": "RejectDate",
+    "unreached": "RejectDateUnreached",
+    "claim": "受限模式早于各自截止日的存取款被拒绝，持久交易及分录不变",
+    "option": 0
+  },
+  {
+    "invariant": "FullReversal",
+    "unreached": "FullReversalUnreached",
+    "claim": "全历史模式成功存取款后，日期不早于 D 的有效应计同 ID 可见且已冲销",
+    "option": 0
+  },
+  {
+    "invariant": "RestrictedReversal",
+    "unreached": "RestrictedReversalUnreached",
+    "claim": "受限模式成功存取款后，日期不早于 D 的有效应计同 ID 可见且已冲销",
+    "option": 0
+  },
+  {
+    "invariant": "Unaffected",
+    "unreached": "UnaffectedUnreached",
+    "claim": "应计日期早于 D 的记录及其他账户的交易与会计记录保持原状",
+    "option": 0
+  },
+  {
+    "invariant": "NoExtra",
+    "unreached": "NoExtraUnreached",
+    "claim": "没有受影响的有效应计时，不产生额外冲销",
+    "option": 0
+  },
+  {
+    "invariant": "NoDuplicateMirror",
+    "unreached": "NoDuplicateMirrorUnreached",
+    "claim": "已有冲销记录在后续存取款时保留且不会再次记账",
+    "option": 0
+  },
+  {
+    "invariant": "ExactMirror",
+    "unreached": "ExactMirrorUnreached",
+    "claim": "任一模式中应冲销应计的原系统分录按原科目和金额逆向抵销",
+    "option": 0
+  },
+  {
+    "invariant": "FullMirror",
+    "unreached": "FullMirrorUnreached",
+    "claim": "全历史模式中应冲销应计按原科目、原金额准确冲回",
+    "option": 0
+  },
+  {
+    "invariant": "RemappedMirror",
+    "unreached": "RemappedMirrorUnreached",
+    "claim": "当前科目映射改变时仍按旧应计原分录的科目和金额冲回",
+    "option": 0
+  },
+  {
+    "invariant": "CustomerBalance",
+    "unreached": "CustomerBalanceUnreached",
+    "claim": "交易结束后客户余额只承受实际存取款和正常付息净额",
+    "option": 0
+  },
+  {
+    "invariant": "RollbackBalance",
+    "unreached": "RollbackBalanceUnreached",
+    "claim": "取款余额不足时内存预备的存取款、应计冲销和分录均不提交",
+    "option": 0
+  },
+  {
+    "invariant": "RollbackClosed",
+    "unreached": "RollbackClosedUnreached",
+    "claim": "存取款遇会计关账时持久交易、应计和分录整体回滚",
+    "option": 0
+  },
+  {
+    "invariant": "ClosedAfterMirror",
+    "unreached": "ClosedAfterMirrorUnreached",
+    "claim": "应冲销旧应计的日期未关账但新存取款日期已关账时，旧应计及其分录也整体回滚",
+    "option": 0
+  },
+  {
+    "invariant": "RollbackClosedJob",
+    "unreached": "RollbackClosedJobUnreached",
+    "claim": "应计作业遇关账时保留该账户原应计、游标和分录",
+    "option": 0
+  },
+  {
+    "invariant": "GlobalRejection",
+    "unreached": "GlobalRejectionUnreached",
+    "claim": "全局禁止补录校验拒绝补录时无部分持久变化",
+    "option": 0
+  },
+  {
+    "invariant": "FutureRejection",
+    "unreached": "FutureRejectionUnreached",
+    "claim": "领域拒绝未来生效日时无部分持久变化",
+    "option": 0
+  },
+  {
+    "invariant": "JobSuccess",
+    "unreached": "JobSuccessUnreached",
+    "claim": "符合应计处理条件及未关账的场景中作业可成功完成",
+    "option": 0
+  },
+  {
+    "invariant": "RebuildAmount",
+    "unreached": "RebuildAmountUnreached",
+    "claim": "全历史补录后作业按最终余额轨迹重算，以非零金额建立同日有效应计",
+    "option": 0
+  },
+  {
+    "invariant": "RestrictedRecomputed",
+    "unreached": "RestrictedRecomputedUnreached",
+    "claim": "无付息截止日的受限账户补录后，下一次作业按修正余额重算应计",
+    "option": 0
+  },
+  {
+    "invariant": "RestrictedRecomputedPivot",
+    "unreached": "RestrictedRecomputedPivotUnreached",
+    "claim": "有付息截止日的受限账户成功补录后，下一次应计作业确认修正后余额应计",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroClosingBalance",
+    "unreached": "ZeroClosingBalanceUnreached",
+    "claim": "期末余额零而区间内利息非零时，应计作业仍生成正确金额",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroInterest",
+    "unreached": "ZeroInterestUnreached",
+    "claim": "重算利息为零时，有效应计及应计会计净额为零",
+    "option": 0
+  },
+  {
+    "invariant": "OnePerDay",
+    "unreached": "OnePerDayUnreached",
+    "claim": "串行应计操作与多次补录后，同账户每有效日最多一笔有效应计",
+    "option": 0
+  },
+  {
+    "invariant": "RerunStable",
+    "unreached": "RerunStableUnreached",
+    "claim": "历史与业务日未改变时重复应计作业不会重复记账",
+    "option": 0
+  },
+  {
+    "invariant": "TotalInterest",
+    "unreached": "TotalInterestUnreached",
+    "claim": "多次补录、重算与重跑后，累计有效应计等于最终余额轨迹的独立重算",
+    "option": 0
+  },
+  {
+    "invariant": "TotalGL",
+    "unreached": "TotalGLUnreached",
+    "claim": "多次补录、应计替换与重跑后，按科目净额为最终轨迹应确认金额",
+    "option": 0
+  },
+  {
+    "invariant": "CropInterest",
+    "unreached": "CropInterestUnreached",
+    "claim": "日余额法的存款跨过作业裁剪边界时，应计覆盖完整余额轨迹",
+    "option": 0
+  },
+  {
+    "invariant": "SpanInterest",
+    "unreached": "SpanInterestUnreached",
+    "claim": "补录后推进业务日而无新存取款时，下一次平均日余额重算涵盖持续本金",
+    "option": 0
+  },
+  {
+    "invariant": "EnumInterest",
+    "unreached": "EnumInterestUnreached",
+    "claim": "作业参数诊断：周年月配置的正余额即使在第一笔有效应计生成前也应按配置确认利息",
+    "option": 0
+  },
+  {
+    "invariant": "MissingMapping",
+    "unreached": "MissingMappingUnreached",
+    "claim": "透支储蓄缺少应收利息科目映射时被作业筛掉，无部分写入",
+    "option": 0
+  }
+]

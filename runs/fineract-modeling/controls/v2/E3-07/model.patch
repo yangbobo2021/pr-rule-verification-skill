@@ -1,0 +1,11 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -253,7 +253,7 @@
+     ELSE IF d < 1 \/ d > today THEN Result(a,"date")
+     ELSE IF cfg.restricted /\ p # 0 /\ d < p-cfg.n THEN Result(a,"domainPivot")
+     ELSE
+-     LET reversals == IF cfg.restricted THEN {} ELSE {i \in AccrualIds(a.rows): a.rows[i].day>=d}
++     LET reversals == {i \in allowedIds \cap AccrualIds(a.rows): a.rows[i].day>=d}
+          raw == Append(ReverseRows(a.rows,reversals),Row("cash",d,e.amount,cfg.remap,0))
+          selected == allowedIds \cup {Len(raw)}
+          adjusted == Recalculate(raw,Ordered(raw,selected),opening,today)

@@ -1,0 +1,20 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -139,6 +139,8 @@
+           ELSE [db EXCEPT !.notes = @ \ {internalId},
+                           !.amortization = @ \ {internalId},
+                           !.ownedDetails = @ \ {internalId},
++                          !.rows = {r \in @ :
++                              r.owner # internalId \/ db.tables[r.table].parent # "m_wc_loan"},
+                           !.loans = otherLoans]
+     /\ phase' = "staged"
+     /\ candidateId' = internalId
+@@ -151,7 +153,7 @@
+ Commit ==
+     /\ phase = "staged"
+     /\ IF req.operation = "delete"
+-       THEN IF HasRestrict(db, internalId)
++       THEN IF HasRestrict(draft, internalId)
+             THEN /\ db' = db /\ result' = "constraintFailed" /\ returnedId' = 0
+             ELSE /\ db' = [draft EXCEPT !.rows = {r \in @ :
+                                 r.owner # internalId \/ db.tables[r.table].constraint # "cascade"}]

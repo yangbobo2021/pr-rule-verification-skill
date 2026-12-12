@@ -1,0 +1,778 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 5834] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Trigger.tla
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Model
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Trigger
+Linting of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Trigger
+Starting... (2026-12-13 02:54:00)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Finished computing initial states: 352 distinct states generated at 2026-12-13 02:54:01.
+Error: Invariant TriggerAbsent is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "ready"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 0
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ req = [operation |-> "none", key |-> "id", payload |-> "none"]
+/\ result = "waiting"
+/\ internalId = 0
+
+State 2: <BeginRequest line 89, col 5 to line 96, col 75 of module Model>
+/\ phase = "requested"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 0
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "waiting"
+/\ internalId = 0
+
+State 3: <ResolveId line 99, col 5 to line 108, col 68 of module Model>
+/\ phase = "routed"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 0
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "waiting"
+/\ internalId = 17
+
+State 4: <Validate line 111, col 5 to line 121, col 80 of module Model>
+/\ phase = "validated"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 0
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "waiting"
+/\ internalId = 17
+
+State 5: <Stage line 133, col 5 to line 145, col 68 of module Model>
+/\ phase = "staged"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 17
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {18},
+  amortization |-> {},
+  ownedDetails |-> {18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "waiting"
+/\ internalId = 17
+
+State 6: <Commit line 152, col 5 to line 161, col 64 of module Model>
+/\ phase = "returned"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 17
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {18},
+  amortization |-> {},
+  ownedDetails |-> {18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "constraintFailed"
+/\ internalId = 17
+
+State 7: <Observe line 164, col 5 to line 166, col 88 of module Model>
+/\ phase = "observed"
+/\ before = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ candidateId = 17
+/\ returnedId = 0
+/\ db = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 17,
+          account |-> "A0",
+          external |-> "a",
+          client |-> 31 ],
+        [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {17, 18},
+  amortization |-> {},
+  ownedDetails |-> {17, 18} ]
+/\ draft = [ originators |-> {},
+  tables |->
+      [ S |->
+            [ origin |-> "created",
+              constraint |-> "restrict",
+              name |-> "S",
+              parent |-> "m_wc_loan",
+              primaryKey |-> "wc_loan_id",
+              columns |-> {"wc_loan_id", "Memo", "createdAt", "updatedAt"} ],
+        M |->
+            [ origin |-> "absent",
+              constraint |-> "absent",
+              name |-> "M",
+              parent |-> "absent",
+              primaryKey |-> "id",
+              columns |-> {} ] ],
+  rows |->
+      { [table |-> "S", owner |-> 17, id |-> 17, memo |-> "s"],
+        [table |-> "S", owner |-> 18, id |-> 18, memo |-> "sb"] },
+  loans |->
+      { [ status |-> 100,
+          id |-> 18,
+          account |-> "B0",
+          external |-> "b",
+          client |-> 34 ] },
+  notes |-> {18},
+  amortization |-> {},
+  ownedDetails |-> {18} ]
+/\ req = [operation |-> "delete", key |-> "id", payload |-> "none"]
+/\ result = "constraintFailed"
+/\ internalId = 17
+
+"CounterExample written: trace.json"
+100585 states generated, 89841 distinct states found, 11783 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 03s at (2026-12-13 02:54:03)

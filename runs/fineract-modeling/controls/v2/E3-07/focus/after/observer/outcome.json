@@ -1,0 +1,41 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 285,
+    "distinct": 255,
+    "queue": 0,
+    "depth": 14,
+    "failed": [],
+    "seconds": 1.251,
+    "predicate": "HistoricalCutoffDeposit"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "5f55efdf90cd457b5c74e3705f58b7fd5e82f9004c2cba99217ab2aafab0de74",
+    "Observer.tla": "cbab1c8b33ad86f6863498ba9e659dd14973f01478b3fa7ee8788d5b3dc66507"
+  }
+}
