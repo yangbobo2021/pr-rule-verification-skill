@@ -1,0 +1,33 @@
+{
+  "status": "settled",
+  "invariant": "SilentJob",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "首轨 jobNoRows 是查询层漏选。只读取冻结状态的补充观察命中 jobQuiet，SilentJob 与 JobBalance 同时为假。限制侧以旧入息行承接期初 1030，其后无交易，期间表为空且无新增，入息累计仍为 30。全量侧新增正入息 20。日历、金额及初始历史为抽象输入，未运行真实服务。",
+  "reason": "截点日有效入息通过 SQL 下界。装配器移除该行并保留其余额与最后交易引用，计息获得正期初却被旧空列表守卫跳过。修补让普通未拆分分支用非零期初构建空流水期间。实际入账还需到期、正的可计利息、适用映射条件与批提交成功。",
+  "other": {
+    "Allowed": "unresolved",
+    "Rejected": "unresolved",
+    "EndBalance": "unresolved",
+    "AvailableBalance": "unresolved",
+    "RunningBalance": "unresolved",
+    "Totals": "unresolved",
+    "HistoryCarry": "unresolved",
+    "QuietEntity": "unresolved",
+    "Accrued": "unresolved",
+    "RetroPost": "unresolved",
+    "Entry": "unresolved",
+    "WithdrawalFee": "unresolved",
+    "ExplicitReverse": "unresolved",
+    "ZeroReversal": "unresolved",
+    "JointCommits": "unresolved",
+    "JobBalance": "same_case",
+    "JobTaxOnce": "unresolved",
+    "JobGL": "unresolved",
+    "FeeTier": "unresolved",
+    "FeeFunding": "unresolved",
+    "JobFirst": "unresolved",
+    "CarryOrder": "unresolved",
+    "JobTaxDetails": "false_positive"
+  }
+}
