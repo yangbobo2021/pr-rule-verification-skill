@@ -1,0 +1,339 @@
+{
+  "pr": 1933,
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "applies": "适用储蓄截止日策略的账户和操作，依据租户本地日期。",
+      "trigger": "请求存款、取款、撤销已有交易、冻结或解冻金额，或指定日期入息。",
+      "status": "settled",
+      "rationale": "功能说明明确提供回填例外。存款集成测试在关闭开关后断言拒绝；各调用点明确区分实际受检日期，校验使用严格早于，因此边界日通过。",
+      "expected": "关闭 allow-backdated-transaction-before-interest-posting 且摘要有已入息日期时，默认以该日期为下界；启用放宽天数时，下界向前移动配置的日历天数，值缺失视为零。严格早于下界时拒绝，交易、余额及分录均不得变更；存款 API 返回 403 及 error.msg.savings.transaction.is.not.allowed。当天及以后通过此项日期校验，仍须满足原操作的独立限制。撤销比较原交易日期，解冻比较解冻交易日期，指定日期入息仍须满足激活日及最新交易日期检查。打开允许回填的全局开关时走原有全历史语义，不加此日期限制。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 24,
+          "end": 46,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2819,
+          "end": 2843,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2865,
+          "end": 2877,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2951,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3029,
+          "end": 3038,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3436,
+          "end": 3466,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3657,
+          "end": 3662,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-R02",
+      "applies": "储蓄账户计息或入息，含启用截止日后的已存账户。",
+      "trigger": "执行计息、普通或指定日期入息、计划入息，或因允许的交易回填重算受影响期间。",
+      "status": "settled",
+      "rationale": "功能目标是沿用摘要缩小扫描，原全历史分支提供业务对照。测试断言只计息时摘要保持一致、入息后可读到入息日期，并在无应入金额的场景保留原摘要金额。窗口边界和摘要增量的改动要求验证早期余额和已入账金额均恰好计入一次。",
+      "expected": "对同一有效账务历史及同一产品参数，截断读取必须与全量账本得到相同的日终余额、应计利息、实际入息、代扣税及最终余额。用纳入窗口首笔之前的余额承接旧流水，窗口边界当天和后续生效流水各计一次；有早期非零余额但窗口内无新动账、只含边界入息、没有任何交易的账户也应得到正确结果。仅计息不得生成已入息交易或改变已入息累计、代扣税累计或账面余额；成功入息后，摘要 interestPostedTillDate 反映实际最新有效入息日期，后续操作读取同一个日期。同样参数重复计息或入息不重复增加利息、税、余额或分录；允许的回填需要改写已入息结果时，仅保留正确的有效金额并记账差额。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 820,
+          "end": 837,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 842,
+          "end": 903,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1003,
+          "end": 1042,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1751,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2216,
+          "end": 2255,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2335,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2721,
+          "end": 2742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2971,
+          "end": 3016,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3598,
+          "end": 3613,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3793,
+          "end": 3799,
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-R03",
+      "applies": "使用截止日的活期储蓄账户，已有历史余额、费用或冻结记录时同样适用。",
+      "trigger": "互相独立地提交一笔日期及其他条件合规的存款、取款、费用豁免、冻结或解冻，或发起同一账户的并发写入。",
+      "status": "settled",
+      "rationale": "截止日改动将余额校验、费用及持久化分录置于部分历史路径，原冻结链接独立于计算窗口，已有账户锁表明摘要增量必须避免并发覆盖。",
+      "expected": "成功存取款须持久化有效交易，按实收付更新余额和分类累计，已产生的取款费（含免费次数耗尽后的费用）也只入账一次；余额、最低余额与可用资金验证须考虑期初余额、适用透支限额及活动冻结。成功豁免须更新所关联费用及其分类豁免累计，保留交易与该费用的关联，不按付费重复扣款。冻结须继续遵守不得早于最后一笔交易的规则；早于窗口的未释放冻结仍影响可用余额，且能按原冻结 ID 在合法日期释放一次，释放后冻结额和可用余额恢复相应金额，原冻结记录保留对应释放 ID。若余额或其他校验失败，账户、关联记录与财务分录保持原状。并发合法写入的最终余额、费用、摘要及关联记录应等价于某个成功顺序执行结果，已提交操作各生效一次。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 515,
+          "end": 531,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1170,
+          "end": 1237,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1275,
+          "end": 1318,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1322,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1548,
+          "end": 1572,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1805,
+          "end": 1857,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1884,
+          "end": 1929,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2017,
+          "end": 2019,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2149,
+          "end": 2198,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3208,
+          "end": 3264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3426,
+          "end": 3472,
+          "kind": "inference"
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-R04",
+      "applies": "关闭允许回填的全局开关、已持久化入息截止日的储蓄账户。",
+      "trigger": "作一笔在其他规则下有效的回填更正、带储蓄账户的一笔转账、或单独支付储蓄费用；原交易日期或拟记账日早于有效下界。",
+      "status": "needs_confirmation",
+      "rationale": "功能说明概称限制回填；同样影响储蓄余额的入口明确走完整历史，而撤销先校验日期再走完整历史，单凭是否读全历史无法断定例外是否有意。集成测试仅证明独立存款的拒绝。",
+      "question": "截止日是约束该储蓄账户的所有新记账和更正，还是只约束明确采用截止日校验的入口？更正须明确原日期和替代日期任一越界时的处理。",
+      "options": [
+        "统一账户规则。原交易日期或替代日期越界的更正，以及任一储蓄侧记账日越界的转账或越界费用付款均被拒绝；账户和分录无变化。",
+        "按已有入口保留例外。更正、转账和单独支付费用继续读取完整历史，并依原有校验决定成功；若成功，旧日期流水及受影响的后续余额、入息和分录按完整账本更新。独立的储蓄存取款和明确受限的其他入口仍执行截止日校验。"
+      ],
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 172,
+          "end": 226,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3038,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3108,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3277,
+          "end": 3325,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-R05",
+      "applies": "新字段尚未建立、旧历史中已有有效入息的存量储蓄账户，租户启用截止日限制。",
+      "trigger": "升级后首次接受回填请求，或首次执行无需正式入息的计息操作。",
+      "status": "needs_confirmation",
+      "rationale": "新增列默认空且无迁移回填，组装器有无日期的全历史回退；功能目标以最近已入息为界，未说明升级时点既有历史的适用顺序，测试只在新账户入息后启用限制。",
+      "question": "截止日限制应立即沿用历史流水可确定的上一入息日期，还是从该账户建立摘要日期时才开始执行？",
+      "options": [
+        "在接受交易前从全历史恢复最近有效入息日；早于恢复所得下界的回填立即被拒绝，首次计息继续承接旧余额和累计金额。",
+        "摘要日期为空时允许原来合法的回填并按全历史处理；账户首次写入实际入息日期后开始按下界拒绝。过渡期间的旧余额、累计金额及账务历史完整保留。"
+      ],
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 490,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1751,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3657,
+          "end": 3662,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3723,
+          "end": 3728,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3748,
+          "end": 3767,
+          "kind": "test"
+        }
+      ]
+    }
+  ]
+}

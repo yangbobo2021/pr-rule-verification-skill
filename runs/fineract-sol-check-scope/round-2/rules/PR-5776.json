@@ -1,0 +1,85 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "经授权管理 WC 贷款、WC 贷款产品或对应定期贷款实体的 Datatable 定义。",
+      "trigger": "创建、注销、重新注册、删除定义，或按实体查询定义列表。",
+      "status": "settled",
+      "expected": "WC 贷款和 WC 贷款产品分别支持注册到 m_wc_loan 和 m_wc_loan_product，使用 wc_loan_id 和 wc_product_loan_id 关联各自的宿主。单行表的宿主键为唯一主键，多行表的宿主键有索引且可重复。注册后定义只出现在正确实体类型的列表中，WC 与对应的定期贷款或产品列表双向隔离。注销后定义从列表消失，重新注册到原实体后恢复显示。删除定义后全量和按实体筛选的列表均不再返回该定义。",
+      "rationale": "创建契约明确增加两种实体。同期断言比较两类宿主键、一对一和一对多的约束，以及注册状态与实体筛选结果。",
+      "basis": [
+        {"file":"PR-5776.diff","start":803,"end":842,"kind":"test"},
+        {"file":"PR-5776.diff","start":925,"end":941,"kind":"test"},
+        {"file":"PR-5776.diff","start":983,"end":993,"kind":"test"},
+        {"file":"PR-5776.diff","start":1046,"end":1056,"kind":"test"},
+        {"file":"PR-5776.diff","start":1108,"end":1127,"kind":"requirement"},
+        {"file":"PR-5776.diff","start":1150,"end":1168,"kind":"requirement"}
+      ]
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "已正确注册到 WC 贷款或 WC 贷款产品的 Datatable。",
+      "trigger": "通过通用 Datatable API 读写宿主的数据行。",
+      "status": "settled",
+      "expected": "拥有相应权限的调用者可为可访问的宿主创建、读取、更新或删除行，成功写入的值可重新读出。默认或显式单行表每个宿主最多一行，第二次创建失败并保留已有值。多行表对同宿主允许多行，按宿主列出该宿主的全部行，按宿主与行 ID 读取、更新或删除时只作用于匹配的那一行，其他行和宿主的数据保持原值。按宿主执行全部行删除时，只清除该宿主的行。WC 贷款遵循其客户所属机构的可访问层级，越界或不存在的宿主不可读写；WC 产品按产品实体识别，调用仍须具有相应表权限。",
+      "rationale": "同期契约和 CRUD 断言覆盖两种实体和两种基数。宿主键和行 ID 共同限定操作范围，机构范围依附于 WC 贷款客户，产品则沿用同类产品的数据范围规则。",
+      "basis": [
+        {"file":"PR-5776.diff","start":845,"end":923,"kind":"test"},
+        {"file":"PR-5776.diff","start":1058,"end":1074,"kind":"test"},
+        {"file":"PR-5776.diff","start":1094,"end":1099,"kind":"requirement"},
+        {"file":"PR-5776.diff","start":1216,"end":1218,"kind":"requirement"},
+        {"file":"PR-5776.diff","start":1248,"end":1264,"kind":"requirement"},
+        {"file":"PR-5776.diff","start":1307,"end":1328,"kind":"requirement"},
+        {"file":"PR-5776.diff","start":1333,"end":1347,"kind":"inference"}
+      ]
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "创建或更新 WC 贷款或 WC 贷款产品的 Datatable 结构。",
+      "trigger": "提交自定义列定义，或为已注册的表增加、重命名或删除列。",
+      "status": "settled",
+      "expected": "合法的自定义列可增加、改名和删除，读取结构分别反映新增列、改名后的名称和删除结果。系统保留 id 及该表的宿主键，创建时自定义这些列返回 HTTP 400。更新时添加、改名使用或删除任何保留列均被拒绝，保留列、现有业务列和行关联保持原状；即使更新请求省略 apptableName，宿主键也受保护。",
+      "rationale": "两类实体的普通列和保留列都纳入测试。测试注释明确记录省略 apptableName 时宿主键冲突可能走数据库拒绝路径，业务承诺是拒绝破坏表结构。",
+      "basis": [
+        {"file":"PR-5776.diff","start":13,"end":35,"kind":"inference"},
+        {"file":"PR-5776.diff","start":39,"end":87,"kind":"inference"},
+        {"file":"PR-5776.diff","start":943,"end":981,"kind":"test"},
+        {"file":"PR-5776.diff","start":995,"end":1044,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "调用 WC 贷款申请 API，申请已经关联一张或多张 Datatable 的单行或多行数据。",
+      "trigger": "按内部 ID 或外部 ID 修改申请或删除申请。",
+      "status": "settled",
+      "expected": "按原申请规则允许的修改应成功，已有扩展行保留在同一申请下，并保留原来的值。只有已提交且等待批准的申请才有资格修改或删除。满足既有删除条件的申请仍可删除，删除结果定位到该申请，其单行和多行扩展数据一并清除。表定义及其他申请的行继续可用。申请因状态或其他已有业务条件被拒绝时，申请和关联行均保留。",
+      "rationale": "既有 WC API 明确承诺两个标识入口及申请状态条件，原 CRUD 测试确认合法删除返回目标 ID。定期贷款在同一事务内清理归属于申请的多类关联数据后才删除申请，支持 WC 的新宿主关联沿用该生命周期。单纯编辑申请字段不改变 Datatable 行的宿主关系。",
+      "basis": [
+        {"file":"WC-application-API.txt","start":7,"end":30,"kind":"requirement"},
+        {"file":"WC-application-API.txt","start":33,"end":56,"kind":"requirement"},
+        {"file":"WC-application-CRUD-tests.txt","start":4,"end":19,"kind":"test"},
+        {"file":"Term-loan-application-service.txt","start":1,"end":31,"kind":"inference"},
+        {"file":"PR-5776.diff","start":803,"end":829,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "有权删除满足原有删除条件的 WC 贷款产品，该产品存在 Datatable 数据行。",
+      "trigger": "直接删除该产品，调用方未预先移除对应的 Datatable 行。",
+      "status": "needs_confirmation",
+      "question": "产品记录可删除时，已关联的扩展行应随产品删除，还是应阻止删除直到用户逐行清理？",
+      "options": [
+        "删除产品成功，清除该产品跨所有相关 Datatable 的单行和多行数据，保留表定义及其他产品行。",
+        "删除产品返回业务冲突，产品及其扩展行原样保留；用户删除该产品的全部扩展行后可按原规则重试。"
+      ],
+      "rationale": "同期测试确认产品对单行和多行数据的所有关系以及产品删除入口，但测试先移除扩展行或未建立扩展行。同期定期贷款清理依赖项的先例针对申请，缺少同类产品删除契约。",
+      "basis": [
+        {"file":"PR-5776.diff","start":817,"end":829,"kind":"test"},
+        {"file":"PR-5776.diff","start":844,"end":867,"kind":"test"},
+        {"file":"WC-application-CRUD-tests.txt","start":16,"end":19,"kind":"test"},
+        {"file":"Term-loan-application-service.txt","start":8,"end":31,"kind":"inference"}
+      ]
+    }
+  ]
+}

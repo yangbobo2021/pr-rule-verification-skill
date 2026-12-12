@@ -1,0 +1,151 @@
+{
+  "pr": 5102,
+  "rules": [
+    {
+      "id": "PR-5102-R01",
+      "applies": "符合渐进式还款计划和高级付款分配资格的贷款，申请重新账龄（re-aging）。",
+      "trigger": "以指定生效日提交重新账龄请求。",
+      "status": "settled",
+      "expected": "其余条件满足时，贷款周期中可在到期前、到期日及到期后重新账龄，已核销贷款状态本身不阻止重新账龄。生效日早于最近一次还款日时，拒绝提交并保留原有计划和交易；生效日与还款日相同时，该日期条件允许提交。",
+      "rationale": "功能需求明确列出账龄日期与已核销贷款条件。测试在到期前提交，并覆盖到期日和过期后重排的日期转换。渐进式是业务资格，不能把仅对其他计划的到期限制套用在渐进式上。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":5,"end":12,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":472,"end":490,"kind":"test"},
+        {"file":"PR-5102.diff","start":6198,"end":6235,"kind":"test"},
+        {"file":"PR-5102.diff","start":6272,"end":6311,"kind":"test"},
+        {"file":"PR-5102.diff","start":6417,"end":6427,"kind":"inference"}
+      ]
+    },
+    {
+      "id": "PR-5102-R02",
+      "applies": "满足提交条件的计息贷款使用等额摊销，或满足条件的无息贷款进入本 PR 变更的重排流程。",
+      "trigger": "生效的重新账龄请求生成新计划。",
+      "status": "settled",
+      "expected": "新到期日从请求的首期日开始，按请求频率生成指定数量 N 的新应付期。每期按等额分摊并按币种舍入，末期吸收各组成项余差，N 为 1 时首期即承担全部应重排余额。交易总额等于各组成项之和，新各期的本金、利息、费用和罚金分别汇总为交易的对应金额。计息贷款的应付利息模式只纳入截至生效日尚未支付的利息，全额模式纳入原还款计划截至原到期日的全部未付利息，包含原计划未来利息；新的账龄期限不再重复产生这两种模式已经处理的利息。无息贷款的利息保持为零。计划保留已付总额及支付组成，重排日前的部分付款不再次计入应收；若原未来期已有提前付款，已付部分在账龄日或原先已经到期的已付部分中可核对，且仍可追溯到原付款，只把尚欠部分纳入新应付期。若有首付款，原首付款及其支付状态独立保留。没有可重排余额时不产生新的有效应付款。还清实际剩余金额后贷款结清、未偿余额归零且各期履约完成。",
+      "rationale": "两种模式在相同本金、原到期日和付款记录下有不同利息基数，测试分别核对计划总额、重排交易和结清结果。分期日期及末期余差来自已有计算方式。原计划历史和部分支付、提前付款以及首付款分别有可观测的测试断言。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":26,"end":28,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":156,"end":178,"kind":"test"},
+        {"file":"PR-5102.diff","start":474,"end":490,"kind":"test"},
+        {"file":"PR-5102.diff","start":540,"end":548,"kind":"test"},
+        {"file":"PR-5102.diff","start":615,"end":643,"kind":"test"},
+        {"file":"PR-5102.diff","start":1597,"end":1622,"kind":"test"},
+        {"file":"PR-5102.diff","start":1670,"end":1693,"kind":"test"},
+        {"file":"PR-5102.diff","start":2452,"end":2476,"kind":"test"},
+        {"file":"PR-5102.diff","start":2527,"end":2552,"kind":"test"},
+        {"file":"PR-5102.diff","start":4758,"end":4787,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5290,"end":5314,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5348,"end":5396,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5427,"end":5449,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5775,"end":5799,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5102-R03",
+      "applies": "贷款重新账龄生效，存在到期日早于重新账龄生效日的未付费用或罚金。",
+      "trigger": "系统生成新还款计划并随后对这些分期进行还款、计提或结清。",
+      "status": "settled",
+      "expected": "将到期日在生效日前的各笔费用和罚金的未付部分分摊到 N 个新应付期，按相应货币精度均分且末期吸收余差。原有已付部分和已入账金额可追溯；每笔费用的分摊合计等于其待分摊金额，所有费用和罚金合计分别与计划和重排交易对应组成项相等。无息贷款同样适用。后续依计划分配收款及计提，不能把同一费用在原期、新期或多笔费用之间重复计收。",
+      "rationale": "需求同时规定费用和罚金在生效日前的分摊及无息贷款适用性。在带息情形，同期测试核对付费、部分拒付后的金额、交易组成和各新期应付额。费用映射及计提搬移允许用多项业务费用检查逐笔和汇总结果。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":20,"end":24,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":709,"end":742,"kind":"test"},
+        {"file":"PR-5102.diff","start":1214,"end":1236,"kind":"test"},
+        {"file":"PR-5102.diff","start":1293,"end":1314,"kind":"test"},
+        {"file":"PR-5102.diff","start":4570,"end":4575,"kind":"inference"},
+        {"file":"PR-5102.diff","start":4847,"end":4861,"kind":"inference"},
+        {"file":"PR-5102.diff","start":4912,"end":4920,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5062,"end":5068,"kind":"inference"}
+      ]
+    },
+    {
+      "id": "PR-5102-R04",
+      "applies": "通过等额摊销重新账龄的贷款有尚未支付的费用或罚金，其原到期日等于或晚于重新账龄生效日。",
+      "trigger": "应用重新账龄并观察重排交易、还款计划及费用余额。",
+      "status": "needs_confirmation",
+      "question": "在生效日及之后到期的费用应如何处理，分界日是否计入减免一侧？",
+      "options": [
+        "晚于生效日的未付费用和罚金全额减免，不计入重排交易或后续应收；生效日当天到期的余额分摊到新期。",
+        "生效日当天及之后到期的未付费用和罚金均减免，重排交易和新期均不包含这些余额。",
+        "生效日当天和之后到期的未付费用与更早到期的费用一样保留，计入重排交易和新期分摊，并在新期继续收取。"
+      ],
+      "rationale": "同期需求明确写晚于生效日的费用减免，却未规定同日。两种计息模式的同期测试都把生效日在 3 月 15 日、到期日在 4 月 1 日的费用和罚金计入重排交易及各新期，晚到期的争议会改变借款人需付的实际金额。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":20,"end":24,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":1345,"end":1369,"kind":"test"},
+        {"file":"PR-5102.diff","start":1373,"end":1386,"kind":"test"},
+        {"file":"PR-5102.diff","start":3348,"end":3371,"kind":"test"},
+        {"file":"PR-5102.diff","start":3377,"end":3401,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5102-R05",
+      "applies": "计息贷款采用等额摊销，产品配置了非空的分期金额倍数。",
+      "trigger": "新分期按币种精度等分后，其常规应付总额与产品配置的倍数不一致。",
+      "status": "needs_confirmation",
+      "question": "产品的分期金额倍数约束应适用于所有计息等额摊销，还是只对沿用常规策略的计算分支生效？",
+      "options": [
+        "不论是否启用利息重算，普通新期的应付总额遵从产品倍数，最后一期承担余差，保持各组成项总额。",
+        "关闭利息重算的常规分支遵从产品倍数；启用利息重算时新期按货币精度均分，最后一期承担余差，允许普通期金额不是产品倍数。"
+      ],
+      "rationale": "原路径使用产品倍数，新常规分支继续读取产品值，渐进式利息重算分支的等额计算传空值。同期测试使用空倍数，需求未说明等额摊销是否改变约束，分歧会改变每期应付金额。",
+      "basis": [
+        {"file":"PR-5102.diff","start":4710,"end":4721,"kind":"inference"},
+        {"file":"PR-5102.diff","start":4937,"end":4939,"kind":"inference"},
+        {"file":"PR-5102.diff","start":4966,"end":4970,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5290,"end":5303,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5427,"end":5449,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5749,"end":5761,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5102-R06",
+      "applies": "等额摊销重新账龄的贷款，其交易历史正在因允许的回溯还款、还款冲销或直接撤销账龄而被重算。",
+      "trigger": "录入允许的回溯还款或冲销，或请求撤销重新账龄交易。",
+      "status": "settled",
+      "expected": "允许录入符合既有条件的回溯还款和还款冲销，按交易有效顺序重放账龄处理。最终有效交易、每期余额与贷款余额等同于从原计划按该顺序应用有效交易一次，保留原账龄模式、频率和期数，历史被冲销的交易不得再参与余额。若有 N+1 附加期，同时核对重放后的到期日、应收及付款余额，金额只出现一次，附加期到期日不得因合并而提前。手工撤销账龄只在账龄是最近一笔贷款交易时成功，撤销后恢复未应用该笔账龄的有效交易及计划；不是最近一笔时拒绝且不改变余额及计划。",
+      "rationale": "需求分别规定回溯操作、附加期调整与手工撤销资格。重排服务走计划再生成路径，且分期合并规则保护附加期的原到期日，支持以同一有效历史的重建结果核对持久数据。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":14,"end":18,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":4634,"end":4655,"kind":"inference"},
+        {"file":"PR-5102.diff","start":4873,"end":4879,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5356,"end":5359,"kind":"inference"},
+        {"file":"PR-5102.diff","start":6392,"end":6400,"kind":"inference"}
+      ]
+    },
+    {
+      "id": "PR-5102-R07",
+      "applies": "使用等额摊销的贷款存在全额或部分拒付（chargeback）。",
+      "trigger": "对账龄生效前已发生的拒付重新账龄，或对已重新账龄的贷款提交拒付。",
+      "status": "settled",
+      "expected": "拒付各组成项由贷款产品的拒付分配规则决定。若拒付先于账龄生效，拒付恢复的未偿本金及符合所选模式的未付利息进入新计划，其余受影响的费用按各自账龄规则处理。若拒付发生在账龄生效之后，应保留原账龄交易金额和已付历史，把拒付恢复的各组成项按既有账务规则入账和安排到应付期。最终有效交易、分期应收和贷款未还总额应反映拒付恰好一次，后续付清该余额可结清。",
+      "rationale": "同期要求明确拒付恢复的本金和利息参与账龄分配。期望表同时展示了不同配置对拒付组成项的影响，以及后续拒付增加分期应付但不重写原账龄交易的结果。",
+      "basis": [
+        {"file":"FINERACT-2354-feature-description.txt","start":8,"end":10,"kind":"requirement"},
+        {"file":"PR-5102.diff","start":1048,"end":1087,"kind":"test"},
+        {"file":"PR-5102.diff","start":1130,"end":1163,"kind":"test"},
+        {"file":"PR-5102.diff","start":1771,"end":1805,"kind":"test"},
+        {"file":"PR-5102.diff","start":1880,"end":1901,"kind":"test"},
+        {"file":"PR-5102.diff","start":4007,"end":4029,"kind":"test"}
+      ]
+    },
+    {
+      "id": "PR-5102-R08",
+      "applies": "贷款已用等额摊销重新账龄，产品支持适用的退款、利息退还、应计活动或 Buy Down Fee。",
+      "trigger": "按产品规则记录相关交易、重算利息退款，或执行适用营业日的关账。",
+      "status": "settled",
+      "expected": "退回发放款或商户退款按该产品和交易类型的分配规则应用到已重排的应付期，交易和未付总额可核对，已生效的历史账龄交易当期不会被重复应用。需要退还利息时，退款量由原有效交易历史下与退款情形下的应计利息差额决定，并扣除已经退回的相应利息；两种历史都保留有效账龄模式及其参数。关账按重排后应计的利息、费用或罚金确认相关金额，跨多期或多笔计提的累计结果包含各笔应保留数额且不重复确认。Buy Down Fee 和其摊销随适用日期和产品配置独立入账，不变造原账龄交易或额外增加借款人本金应收。后续付清有效剩余义务可结清贷款。",
+      "rationale": "同期端到端断言展示两种账龄模式搭配退款、应计活动及 Buy Down Fee 的实际交易金额和余额。退款比较需重放原交易并传递账龄参数，计提搬移又跨多个还款期，因此需要验证单笔交易和累计数都保留。",
+      "basis": [
+        {"file":"PR-5102.diff","start":2175,"end":2188,"kind":"test"},
+        {"file":"PR-5102.diff","start":2279,"end":2302,"kind":"test"},
+        {"file":"PR-5102.diff","start":4128,"end":4137,"kind":"test"},
+        {"file":"PR-5102.diff","start":4238,"end":4251,"kind":"test"},
+        {"file":"PR-5102.diff","start":4340,"end":4359,"kind":"test"},
+        {"file":"PR-5102.diff","start":4540,"end":4558,"kind":"inference"},
+        {"file":"PR-5102.diff","start":5122,"end":5159,"kind":"inference"},
+        {"file":"PR-5102.diff","start":6347,"end":6384,"kind":"inference"}
+      ]
+    }
+  ]
+}

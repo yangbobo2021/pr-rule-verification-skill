@@ -1,0 +1,229 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "配置 WC 贷款或 WC 贷款产品的数据表。",
+      "trigger": "创建数据表，或对该数据表执行适用的增列、改名或删列操作。",
+      "status": "settled",
+      "rationale": "新增实体各自使用专用键。测试同时观察键元数据、普通列变更和保留名保护。测试注释明确指出未携带 apptableName 的 PUT 对关联列可经数据库层拒绝，业务保证是拒绝并保护结构。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 802,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 88,
+          "kind": "inference"
+        }
+      ],
+      "expected": "WC 贷款的数据表使用 wc_loan_id 关联，WC 贷款产品的数据表使用 wc_product_loan_id 关联。未指定 multiRow 以及显式指定单行时，关联列为唯一、有索引的主键。多行时，关联列有索引、允许重复且由独立行 ID 标识条目。合法自定义列可被添加、改名及移除。创建时使用 id 或该实体的关联列作为自定义列须返回 HTTP 400。更新时，增加保留列、改名涉及保留列或删除保留列均被拒绝，现有列、键和数据保持原状。"
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "WC 贷款及 WC 贷款产品的数据表注册和列表。",
+      "trigger": "按应用表筛选注册列表，或创建、注销、重新注册、删除关联数据表。",
+      "status": "settled",
+      "rationale": "应用表是数据表的注册关系，测试覆盖 WC 与期限贷款双向筛选及注册状态往返。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1113,
+          "end": 1127,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 831,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "expected": "已注册数据表只出现在其应用表的筛选结果中。m_wc_loan 与 m_loan 双向隔离，m_wc_loan_product 与 m_product_loan 双向隔离，按贷款与贷款产品筛选也各自独立。注销后列表隐藏该表，重新注册到原应用表后恢复该表，删除后列表移除该表。其余注册项不受影响。"
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "已注册的 WC 贷款或 WC 贷款产品数据表，访问者对所访问的实体和动作有权限。",
+      "trigger": "以应用实体 ID 执行条目创建、读取、更新或删除，多行表也可附带条目 ID。",
+      "status": "settled",
+      "rationale": "测试验证写入后的读取、单行重复拒绝及多行按 ID 操作。关联键和按实体及条目共同寻址使测试可扩展到同一所有者的多个条目以及不同所有者。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 802,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 540,
+          "end": 570,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1247,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1288,
+          "end": 1328,
+          "kind": "requirement"
+        }
+      ],
+      "expected": "单行表对每个实体最多持久化一条记录。创建、更新后读取返回写入值，删除后该实体的查询为空。如果已有记录，第二次创建失败，第一条仍保有原值；并发创建也至多存下一条。多行表为同一实体保留多个可单独寻址的条目，实体级读取列出本实体条目，按实体及条目 ID 读取、更新或删除只命中该条，其他条目继续可读并保有原值。按实体删除全部条目仅清空该实体。"
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "WC 贷款及 WC 贷款产品的数据表条目访问。",
+      "trigger": "针对某个应用实体执行条目读取或写入，包括携带单条记录 ID 的请求。",
+      "status": "settled",
+      "rationale": "数据表 API 明确同时检查权限和办公机构层级。新增贷款使用客户机构路径，产品沿用其他产品的实体范围查询。多行过滤使用实体 ID 与行 ID。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1251,
+          "end": 1264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "expected": "只有具备相应数据表权限的访问者可以操作实体。WC 贷款通过贷款所属客户的办公机构匹配访问者的机构层级范围，范围内的现有贷款可操作，范围外或不存在的贷款不返回、不创建、不修改也不删除记录。WC 贷款产品按实际存在的产品 ID 定位，产品条目同样受数据表权限控制。即使不同类型实体的数值 ID 相同，操作也只命中该数据表登记的实体类型和所指定的实体。"
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "可通过内部 ID 或外部 ID 寻址的 WC 贷款申请及其关联数据表条目。",
+      "trigger": "通过 WC 贷款申请 API 修改或删除申请。",
+      "status": "settled",
+      "rationale": "WC API 为两种寻址声明相同的状态约束，现有测试确认删除已提交申请返回该申请 ID。新关联是申请拥有的条目，期限贷款在同一事务内清理附属数据的先例使申请删除同时清理所属条目的预期更强。成功修改申请与数据表条目更新各有独立 API。",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 31,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 57,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 19,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 29,
+          "end": 37,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 870,
+          "end": 900,
+          "kind": "test"
+        }
+      ],
+      "expected": "仍处于已提交、待审批且满足原有业务校验的申请可由任一 ID 路径修改或删除。成功修改申请后，原有单行及多行条目继续绑定原申请并保有原值。成功删除应返回该申请 ID，申请与其在所有关联数据表中的行一并清除，其他申请的行和共享数据表定义仍可使用。申请状态禁止修改或删除时，以及删除未能成功提交时，申请与其数据表条目都保留原状态。"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "applies": "采用储蓄计提的账户已生成计提。存款或取款须通过既有交易有效性检查。",
+      "trigger": "提交价值日为 D 的余额变动存款或取款，包括当日已有计提和补录历史交易。",
+      "status": "settled",
+      "rationale": "开篇明确要撤回余额改变后的既有计提，测试在取款成功后、未再运行作业时读取交易并断言以补录日为闭区间起点。存款与取款调用同一规则。原有账户会计桥接把新撤销发给总账，允许回溯配置和截点配置的既有受理边界有独立依据，受理后都需要更正失效计提。",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 75,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 123,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 24,
+          "end": 46,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 500,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1820,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1896,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1971,
+          "end": 1982,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2815,
+          "end": 2884,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3754,
+          "end": 3784,
+          "kind": "test"
+        }
+      ],
+      "expected": "交易成功返回时，该账户原来有效且日期为 D 或之后的失效计提已标记撤销，对应已入账凭证恰好冲回一次，其他账户、早于 D 的计提和与该更正无关的交易保留原状态。两种全局模式下已获准的交易均遵守该规则，包括受放宽天数覆盖的截点前交易与正好在允许边界上的交易。若截止日检查拒绝请求，余额、原有计提与总账均不改变。"
+    },
+    {
+      "id": "PR-4904-R02",
+      "applies": "储蓄账户因余额变动已经撤销一个或多个旧计提日期。",
+      "trigger": "下一次计提作业覆盖这些日期，并可能在相同截止日再次运行。",
+      "status": "settled",
+      "rationale": "开篇的目标是用余额变动调整旧计提。改动显式查找同日已撤销记录，允许替代期在零期末余额时生成结果，并在日余额重算中排除了计提交易的普通复制逻辑。被撤销的历史记录已经失效，按日期防重应以有效计提为准。",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 5,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 39,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 80,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 141,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1971,
+          "end": 1982,
+          "kind": "inference"
+        }
+      ],
+      "expected": "作业按变更后的余额轨迹和原先的产品计息规则重算受影响日期，旧记录持续可查且保持撤销，每个该补计日期恰有一笔按新金额记账的有效计提。存在同日已撤销计提时，期末余额为零也须纳入重算，例如补录恰好清空余额时仍保留该日适用的新计提结果。已有有效计提的日期不再新增，同一窗口重跑不再冲销、补计或增加凭证。账户有效累计计提与总账净额均反映更正后利息，已冲回的原金额不叠加。"
+    },
+    {
+      "id": "PR-4904-R03",
+      "applies": "采用储蓄计提且已有计提的账户，获准撤销原存取款，或更正该交易的金额或价值日。",
+      "trigger": "账户在某个已有有效计提的日期上因更正改变历史余额。对移日更正，原价值日可能早于新价值日。",
+      "status": "needs_confirmation",
+      "rationale": "开篇将余额变更描述为触发条件，测试只覆盖新增补录取款。同期旧逻辑对撤销与更正都重新计算利息，且判断移日更正时会看原日和新日。新改动挂在存取款追加操作上，撤销未经过同一入口，更正的追加部分只拿到新交易信息。",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 75,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 131,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3051,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3086,
+          "end": 3108,
+          "kind": "inference"
+        }
+      ],
+      "question": "既有交易通过撤销或更正改变历史余额时，是否享有与补录存取款相同的计提更正？",
+      "options": [
+        "在撤销或更正成功时从最早受影响价值日立即撤销既有计提和相应凭证，下次覆盖该期间的作业按新余额重算。移日时以原日和新日中较早者作为边界。",
+        "此规则只覆盖新增存取款或更正中实际追加的新存取款。单独撤销不自动撤销计提，移日更正仅从新价值日处理，较早日期继续保留原有效计提和凭证。"
+      ]
+    }
+  ]
+}

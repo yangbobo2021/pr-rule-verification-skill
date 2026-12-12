@@ -1,0 +1,177 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "applies": "储蓄账户及其产品会计配置。",
+      "trigger": "“Add Accrual Transactions For Savings”作业运行至租户业务日期 B。",
+      "status": "settled",
+      "rationale": "功能要求由作业按产品配置计提。集成测试在月度付息、按日余额计息的配置下分别断言储蓄利息和透支利息的计提金额，并核对多日累计额。计算以激活日或已计提进度为起点，计提流水和会计分录由同一处理路径保存。",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 229,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 363,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 623,
+          "end": 628,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 968,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1048,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1203,
+          "end": 1206,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1222,
+          "end": 1261,
+          "kind": "test"
+        }
+      ],
+      "expected": "定期权责发生制、有效状态下的储蓄账户按适用利率、计息余额、年计息天数、最低计息门槛及复利配置，记录从激活日起到 B 的应计利息。月度付息的按日余额配置会逐日产生应计流水，跨月、跳过数次作业运行或期间没有新流水时，已有有效余额继续参与其实际覆盖日期的计息。未激活、已关闭或采用其他会计方式的账户不产生该作业的计提。计提在账户下以应计类型、价值日和利息绝对额记录，本金余额保持原值。对于恒定余额和无应适用的复利影响的区间，计提金额按本金绝对值乘适用年利率、除以配置的年计息天数并按币种金额精度确定，账户累计额等于各日期有效计提的合计。成功重跑同一业务日保留原流水与分录，业务日推进后只补应计未入账的日期。"
+    },
+    {
+      "id": "PR-4885-R02",
+      "applies": "由储蓄计提作业确认的储蓄利息或透支利息。",
+      "trigger": "保存应计流水并生成关联总账分录。",
+      "status": "settled",
+      "rationale": "功能描述明确指定正向计提使用默认科目，透支计提使用新科目且缺少新科目时回退。两个测试分别验证借贷方向和映射。代码用金额绝对值保存流水并另保留应计利息方向，因此不能用流水金额的正负区分两套科目。",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 355,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 977,
+          "end": 1001,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1058,
+          "end": 1082,
+          "kind": "test"
+        }
+      ],
+      "expected": "每笔非零计提都生成与自身关联、金额相同且借贷相等的总账分录。正向储蓄利息借记储蓄利息费用、贷记应付利息；负向透支利息在有应收利息映射的产品上借记应收利息、贷记透支利息收入。产品缺少新的应收利息科目时，仍沿用默认借记储蓄利息费用、贷记应付利息的科目组合处理计提，账户是否允许透支本身不导致其本应生成的正向计提被跳过。"
+    },
+    {
+      "id": "PR-4885-R03",
+      "applies": "同一储蓄计提作业运行包含多个应处理的账户。",
+      "trigger": "至少一个账户的计提或记账失败，同时存在原本能成功处理的其他账户。",
+      "status": "needs_confirmation",
+      "rationale": "新增作业汇集账户错误并抛出作业失败。同期储蓄付息作业会在任一项失败时放弃批量更新，贷款历史计提作业则可以逐贷款独立提交后汇报整体失败。功能描述只要求生成作业，无法从两种先例确定储蓄计提的成功账户是否应当保留本次写入。",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 138,
+          "end": 147,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 204,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 378,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 455,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 2,
+          "end": 31,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 41,
+          "end": 79,
+          "kind": "inference"
+        }
+      ],
+      "question": "整体作业失败后，其他账户在本次运行中完成的应计流水、关联分录和进度应当一同回滚，还是应按账户保留？",
+      "options": [
+        "作业最终报告失败。任何账户均不留下本次新增的流水、分录或前移的计提进度，重试时重新处理整批。",
+        "作业最终报告失败。成功账户保存本次流水、配对分录和对应进度，失败账户不留下部分写入，重试时补齐失败账户且不会为成功账户重复计提。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+ 119:     /**
+ 120:      * method adds accrual for batch job "Add Periodic Accrual Transactions" and add accruals api for Loan
+ 121:      */
+ 122:     @Override
+ 123:     @Transactional
+ 124:     public void addPeriodicAccruals(@NotNull LocalDate tillDate) throws JobExecutionException {
+ 125:         List<Loan> loans = loanRepositoryWrapper.findLoansForPeriodicAccrual(AccountingRuleType.ACCRUAL_PERIODIC, tillDate,
+ 126:                 !isChargeOnDueDate());
+ 127:         List<Throwable> errors = new ArrayList<>();
+ 128:         for (Loan loan : loans) {
+ 129:             try {
+ 130:                 addPeriodicAccruals(tillDate, loan);
+ 131:             } catch (Exception e) {
+ 132:                 log.error("Failed to add accrual for loan {}", loan.getId(), e);
+ 133:                 errors.add(e);
+ 134:             }
+ 135:         }
+ 136:         if (!errors.isEmpty()) {
+ 137:             throw new JobExecutionException(errors);
+ 138:         }
+ 139:     }
+ 140:
+ 141:     /**
+ 142:      * method adds accrual for Loan COB business step
+ 143:      */
+ 144:     @Override
+ 145:     @Transactional
+ 146:     public void addPeriodicAccruals(@NotNull final LocalDate tillDate, @NotNull final Loan loan) {
+ 147:         if (loan.isClosed() || loan.getStatus().isOverpaid()) {
+ 148:             return;
+ 149:         }
+ 150:         final boolean chargeOnDueDate = isChargeOnDueDate();
+ 151:         addAccruals(loan, tillDate, true, false, true, chargeOnDueDate);
+ 152:     }
+ 153:
+ 154:     /**
+ 155:      * method adds accrual for batch job "Add Accrual Transactions"
+ 156:      */
+ 157:     @Override
+ 158:     @Transactional
+ 159:     public void addAccruals(@NotNull LocalDate tillDate) throws JobExecutionException {
+ 160:         final boolean chargeOnDueDate = isChargeOnDueDate();
+ 161:         List<Loan> loans = loanRepositoryWrapper.findLoansForAddAccrual(AccountingRuleType.ACCRUAL_PERIODIC, tillDate, !chargeOnDueDate);
+ 162:
+ 163:         List<Future<?>> loanTasks = new ArrayList<>();
+ 164:
+ 165:         FineractContext context = ThreadLocalContextUtil.getContext();
+ 166:
+ 167:         loans.forEach(outerLoan -> {
+ 168:             loanTasks.add(taskExecutor.submit(() -> {
+ 169:                 try {
+ 170:                     ThreadLocalContextUtil.init(context);
+ 171:                     transactionTemplate.executeWithoutResult(status -> {
+ 172:                         Loan loan = loanRepositoryWrapper.findOneWithNotFoundDetection(outerLoan.getId());
+ 173:                         try {
+ 174:                             log.debug("Adding accruals for loan '{}'", loan.getId());
+ 175:                             addAccruals(loan, tillDate, false, false, true, chargeOnDueDate);
+ 176:                             log.debug("Successfully processed loan: '{}' for accrual entries", loan.getId());
+ 177:                         } catch (Exception e) {
+ 178:                             log.error("Failed to add accrual for loan {}", loan.getId(), e);
+ 179:                             throw new RuntimeException("Failed to add accrual for loan " + loan.getId(), e);
+ 180:                         }
+ 181:                     });
+ 182:                 } finally {
+ 183:                     ThreadLocalContextUtil.reset();
+ 184:                 }
+ 185:             }));
+ 186:         });
+ 187:
+ 188:         List<Throwable> errors = new ArrayList<>();
+ 189:         for (Future<?> task : loanTasks) {
+ 190:             try {
+ 191:                 task.get();
+ 192:             } catch (Exception e) {
+ 193:                 errors.add(e);
+ 194:             }
+ 195:         }
+ 196:         if (!errors.isEmpty()) {
+ 197:             throw new JobExecutionException(errors);
+ 198:         }
+ 199:     }

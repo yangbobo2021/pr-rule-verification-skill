@@ -1,0 +1,108 @@
+{
+  "pr": 1933,
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "applies": "适用于储蓄账户直接存款、取款、撤销交易、冻结或解冻资金，以及指定日期的手工计息入账。各操作仍须满足自己原有的业务校验。",
+      "trigger": "提交带有效交易日期的操作，或撤销一笔有交易日期的记录。",
+      "status": "settled",
+      "expected": "全局允许回溯开关启用时（迁移默认），根据原有业务校验处理历史交易，放宽天数开关此时不起作用。关闭全局允许回溯开关后，有已知结息入账日 D 的账户以租户本地日期比较。放宽关闭时最早允许日为 D，放宽开启且值为 N 时为 D−N，空值视为零。早于最早允许日的操作因截止日被拒绝，相等及以后通过此项校验。撤销比较原交易日，其他命令比较本次实际交易日。直接存款因该规则被拒绝时返回 403 和 error.msg.savings.transaction.is.not.allowed。拒绝后不得留下储蓄交易、余额、冻结金额或会计分录的变动。确无历史结息入账的账户不受此项日期限制。",
+      "rationale": "需求把限制与租户选用的计算方式绑定。校验的严格早于比较明确了等于边界时的结果，迁移和测试明确了默认配置和直接存款的拒绝结果。资金冻结及指定日期入账另有各自的最后交易日约束。",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 24, "end": 46, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 485, "end": 501, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 515, "end": 531, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2830, "end": 2846, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2860, "end": 2884, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2921, "end": 2957, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3020, "end": 3038, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3426, "end": 3466, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3763, "end": 3784, "kind": "test"},
+        {"file": "PR-1933.diff", "start": 3831, "end": 3846, "kind": "test"}
+      ]
+    },
+    {
+      "id": "PR-1933-R02",
+      "applies": "采用截止日计算的储蓄账户。对照账户具有相同交易历史、账户及计息配置，并用允许全历史回溯的方式处理相同的有效操作。",
+      "trigger": "计算利息、手工或定时结息、执行截止日政策允许的资金或费用操作，或者再次读取其持久化结果。",
+      "status": "settled",
+      "expected": "在本次操作通过日期政策及其既有校验后，两种方式应得出相同的日末余额、可用余额、累计收支、费用及相应减免、未入账利息、已入账利息、透支利息和代扣税，并产生同等的有效交易与会计分录。截止日前的有效历史对期初余额与累计额的贡献计入一次，起算日当天和其后的有效交易各计入一次。即使放宽后的窗口内没有客户交易，既有本金和先前入账仍参与相应期间的计算。放宽允许一笔本应影响已结期间的交易时，重算并更正受影响的入账与相关代扣税。若日期范围内没有新应入账额，重复计算或结息不重复增加累计额、余额、交易或会计分录。有实际的新结息入账时，摘要的 interestPostedTillDate 等于最近有效的结息入账日，仅计算应计利息不推进该日期，无显式日期的普通结息和定时结息也须正常运行。适用取款费、透支限额、最低余额或冻结金额时，原有收费与余额判断继续成立。若同一账户的操作重叠，最终可见状态等同于按某个顺序提交这些操作，已成功的交易不会因使用同一旧摘要而丢失。",
+      "rationale": "同期需求要求减少交易遍历并利用已有摘要，因此全历史结果提供同配置、同有效交易下的业务对照。变更沿同一余额和交易状态贯穿余额检查、账务、汇总与结息。测试分别观察计算前后摘要和实际结息后的日期，新加账户与交易锁表明并发时也须保留各次成功更新。",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 819, "end": 903, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1000, "end": 1039, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1275, "end": 1317, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1328, "end": 1345, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1716, "end": 1749, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1820, "end": 1854, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1896, "end": 1927, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2013, "end": 2019, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2137, "end": 2255, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2329, "end": 2335, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2986, "end": 3016, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3598, "end": 3616, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3707, "end": 3719, "kind": "test"}
+      ]
+    },
+    {
+      "id": "PR-1933-R03",
+      "applies": "迁移前已有有效结息入账的储蓄账户。启用截止日计算时，新结息日字段仍为空。",
+      "trigger": "账户尚未再次结息，提交一笔早于历史结息入账日且原有校验均通过的直接存款，放宽天数关闭。",
+      "status": "needs_confirmation",
+      "question": "切换时应从既有账本立即建立截止日，还是允许在摘要尚未记录结息入账日的期间继续接受早于历史结息入账日的存款？两种做法下，已入账利息与余额都要保留。",
+      "options": [
+        "查询历史得出最近有效结息入账日，首次回溯存款即因早于截止日返回 403。",
+        "摘要尚无日期时继续按全历史计算并允许该笔存款，直到结息日被首次记录后才开始执行截止日限制。"
+      ],
+      "rationale": "同期需求以实际最近结息为计算边界，迁移只新增可空日期且未回填。组装与校验对空值采用全历史及放行路径，集成测试先在全历史模式下结息再切换，未确立迁移后直接切换时的承诺。",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 485, "end": 500, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1716, "end": 1742, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3658, "end": 3662, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3759, "end": 3779, "kind": "test"}
+      ]
+    },
+    {
+      "id": "PR-1933-R04",
+      "applies": "采用截止日计算的储蓄账户，已有结息日。",
+      "trigger": "客户通过正常业务入口更正一笔交易，或提交有储蓄借记或贷记的账户转账或手工费用支付。相关的原交易、替代交易或资金分录日期早于该账户有效截止日，其余业务校验均通过。",
+      "status": "needs_confirmation",
+      "question": "截止日期应覆盖所有客户发起的储蓄资金变动，还是只覆盖明确接入日期校验的命令？对更正应明确比较原日、替代日或两者。对转账应明确是否每个储蓄分录都须通过所属账户的日期校验。",
+      "options": [
+        "对更正的原日及替代日、转账每个储蓄分录以及手工费用支付都执行截止日校验。任一相关日期太早则整项拒绝，账户、转账和账务均无此次变动。",
+        "对明确校验的直接存取款和撤销等命令执行截止日。既有更正、转账和手工费用支付继续按原有校验及全历史重算，故可以保存相应的历史变动。"
+      ],
+      "rationale": "需求概括地限制回溯交易，直接存取款和单独撤销均接入截止日，能支持相同资金效果适用相同限制。同期变更多处在更正、转账和支付费用入口明确走全历史，能支持按入口保留例外，现有拒绝断言只涉及直接存款。",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 172, "end": 226, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3020, "end": 3038, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3068, "end": 3108, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3277, "end": 3285, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3763, "end": 3784, "kind": "test"}
+      ]
+    },
+    {
+      "id": "PR-1933-R05",
+      "applies": "采用截止日计算并允许透支的储蓄账户，最近一笔有效透支利息入账晚于最近普通利息入账，或账户只有透支利息入账。",
+      "trigger": "读取账户摘要，或提交一笔早于最近透支利息入账日期、同时满足普通结息日期约束及其他校验的直接交易。放宽天数为零。",
+      "status": "needs_confirmation",
+      "question": "透支利息入账是否像普通利息入账一样推进 interestPostedTillDate 并限制回溯？已入账的透支利息金额在两种做法下都继续计入账务。",
+      "options": [
+        "最近有效透支利息入账日成为摘要的结息截止日，样例中的回溯交易因该日期返回 403。",
+        "摘要的结息截止日仅由普通利息入账推进，样例中的交易通过截止日校验并按既有透支规则计息。"
+      ],
+      "rationale": "原有全历史逻辑同时把普通利息入账和透支利息入账识别为已结期间，新增的摘要日期更新却只识别普通利息入账。需求和普通储蓄测试没有指定哪一类应决定对外的日期限制。",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 1244, "end": 1269, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2233, "end": 2255, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3685, "end": 3691, "kind": "test"},
+        {"file": "PR-1933.diff", "start": 3710, "end": 3719, "kind": "test"}
+      ]
+    }
+  ]
+}
