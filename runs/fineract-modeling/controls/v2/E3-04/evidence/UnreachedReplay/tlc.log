@@ -1,0 +1,448 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 1529] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 02:49:55)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 62 distinct states generated at 2026-12-13 02:49:55.
+Error: Invariant UnreachedReplay is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "start",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 1
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 2: <Start line 194, col 5 to line 197, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "pick",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 1
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 3: <Pick line 200, col 5 to line 208, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "finish",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 1
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 4: <Finish line 306, col 5 to line 310, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "report",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "success",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 1
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 5: <Report line 313, col 5 to line 316, col 81 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "observe",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "success",
+  outcome |-> "success" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 1
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 6: <Restart line 319, col 5 to line 323, col 78 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "start",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 2
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 7: <Start line 194, col 5 to line 197, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "pick",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 2
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 8: <Pick line 200, col 5 to line 208, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "finish",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "pending",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 2
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 9: <Finish line 306, col 5 to line 310, col 87 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "report",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "success",
+  outcome |-> "pending" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 2
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+State 10: <Report line 313, col 5 to line 316, col 81 of module Model>
+/\ work = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ state = [ account |-> "A",
+  before |-> [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]],
+  phase |-> "observe",
+  candidates |-> <<>>,
+  remaining |-> <<>>,
+  since |-> 0,
+  version |-> 0,
+  attempted |-> <<>>,
+  skipped |-> {},
+  completed |-> {},
+  errors |-> [A |-> "none", B |-> "none"],
+  problem |-> "none",
+  rollbackOnly |-> FALSE,
+  blocked |-> FALSE,
+  oldIds |-> {},
+  oldReversed |-> {},
+  proposed |-> {},
+  oversize |-> FALSE,
+  bridge |-> {},
+  journalRow |->
+      [ day |-> 2,
+        account |-> "B",
+        reversed |-> FALSE,
+        amount |-> 200,
+        signed |-> 200,
+        balance |-> 200000,
+        id |-> <<0, "B", 2, 1>> ],
+  savedJournal |-> {},
+  batch |-> "success",
+  outcome |-> "success" ]
+/\ db = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ date = 2
+/\ scenario = "emptyRate"
+/\ first = [rows |-> {}, journal |-> {}, progress |-> [A |-> 0, B |-> 0]]
+/\ run = 2
+/\ versions = [A |-> 0, B |-> 0]
+/\ connectionContinues = TRUE
+/\ order = <<"A", "B">>
+
+"CounterExample written: trace.json"
+587 states generated, 587 distinct states found, 61 states left on queue.
+The depth of the complete state graph search is 10.
+Finished in 00s at (2026-12-13 02:49:55)

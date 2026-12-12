@@ -1,0 +1,38 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -289,24 +289,25 @@
+ 
+ JournalFlush ==
+     /\ state.phase = "journalFlush"
+-    /\ work' = [work EXCEPT !.journal = @ \cup state.savedJournal]
++    /\ LET committed == [work EXCEPT !.journal = @ \cup state.savedJournal]
++       IN /\ db' = committed
++          /\ work' = committed
+     /\ state' = [state EXCEPT !.phase = "pick", !.completed = @ \cup {state.account}]
+-    /\ UNCHANGED <<scenario,order,connectionContinues,db,run,date,versions,first>>
++    /\ UNCHANGED <<scenario,order,connectionContinues,run,date,versions,first>>
+ 
+ Catch ==
+     /\ state.phase = "catch"
+-    /\ state' = [state EXCEPT !.phase = "pick", !.errors[state.account] = state.problem]
+-    /\ UNCHANGED <<scenario,order,connectionContinues,db,work,run,date,versions,first>>
++    /\ work' = db
++    /\ state' = [state EXCEPT !.phase = "pick", !.errors[state.account] = state.problem,
++                          !.rollbackOnly = FALSE, !.blocked = FALSE]
++    /\ UNCHANGED <<scenario,order,connectionContinues,db,run,date,versions,first>>
+ 
+ Finish ==
+     /\ state.phase = "finish"
+     /\ LET anyError == \E a \in Accounts : state.errors[a] # "none"
+-           rollback == anyError \/ state.rollbackOnly
+-       IN /\ db' = IF rollback THEN db ELSE work
+-          /\ work' = db'
+-          /\ state' = [state EXCEPT !.phase = "report",
+-                                   !.batch = IF rollback THEN "failed" ELSE "success"]
+-    /\ UNCHANGED <<scenario,order,connectionContinues,run,date,versions,first>>
++       IN state' = [state EXCEPT !.phase = "report",
++                                !.batch = IF anyError THEN "failed" ELSE "success"]
++    /\ UNCHANGED <<scenario,order,connectionContinues,db,work,run,date,versions,first>>
+ 
+ Report ==
+     /\ state.phase = "report"

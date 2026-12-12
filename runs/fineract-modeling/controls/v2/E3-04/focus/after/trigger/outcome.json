@@ -1,0 +1,44 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Trigger.tla"
+  ],
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 1205,
+    "distinct": 1195,
+    "queue": 51,
+    "depth": 22,
+    "failed": [
+      "TriggerAbsent"
+    ],
+    "seconds": 1.153,
+    "predicate": "TriggerAbsent",
+    "trace_states": 22
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "afd49e521c88c5587f20e9d9c4a66858ed225aa2a4d402e744554772996dd57a",
+    "Trigger.tla": "92821381d0467525fba0c4012864db356d3f80f7bb1684ed9587d4608751326e"
+  }
+}

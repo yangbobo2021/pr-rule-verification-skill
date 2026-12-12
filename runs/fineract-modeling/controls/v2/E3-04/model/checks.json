@@ -1,0 +1,14 @@
+[
+  {"invariant":"MixedFailureReported","unreached":"UnreachedMixed","claim":"出现单户异常的混合轮由作业报告失败","option":0},
+  {"invariant":"OtherCandidateAttempted","unreached":"UnreachedLaterCandidate","claim":"失败账户排在前面时仍尝试后续合格账户","option":0},
+  {"invariant":"FailedAccountClean","unreached":"UnreachedMixed","claim":"失败账户无新增应计、分录或计提进度","option":0},
+  {"invariant":"RetrySucceeded","unreached":"UnreachedRetry","claim":"修复失败条件后的同一业务日重跑成功","option":0},
+  {"invariant":"RetrySingleEffect","unreached":"UnreachedRetry","claim":"同日重跑后每笔预期应计仅生效一次，关联借贷、进度及共享总账净额正确","option":0},
+  {"invariant":"SameDayReplayStable","unreached":"UnreachedReplay","claim":"已提交结果在同日再次运行时不新增应计、进度变化或共享总账金额","option":0},
+  {"invariant":"NormalSucceeded","unreached":"UnreachedBaseline","claim":"条件正常的两个账户同轮成功","option":0},
+  {"invariant":"NormalEffects","unreached":"UnreachedBaseline","claim":"正常轮两户各有应计及关联借贷，共享总账只含这两户金额","option":0},
+  {"invariant":"AllAccountsRolledBack","unreached":"UnreachedMixed","claim":"失败轮回滚整轮，应计、借贷、进度、共享总账均无增量","option":1},
+  {"invariant":"AllAccountsReprocessed","unreached":"UnreachedRetry","claim":"修复重跑时整个失败轮的账户均重新处理并写入预期结果","option":1},
+  {"invariant":"SuccessfulAccountRetained","unreached":"UnreachedMixed","claim":"失败轮仅成功账户的本轮应计、借贷、进度和共享总账净额生效","option":2},
+  {"invariant":"PreviouslySuccessfulAccountNotRebooked","unreached":"UnreachedRetry","claim":"重跑保留上轮已成功账户的原应计 ID 和分录，仅补上轮失败账户","option":2}
+]

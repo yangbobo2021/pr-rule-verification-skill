@@ -1,0 +1,2620 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "start",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 194,
+            "beginColumn": 5,
+            "endLine": 197,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "pick",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "pick",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Pick",
+          "location": {
+            "beginLine": 200,
+            "beginColumn": 5,
+            "endLine": 208,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "finish",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "finish",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Finish",
+          "location": {
+            "beginLine": 306,
+            "beginColumn": 5,
+            "endLine": 310,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "report",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "report",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Report",
+          "location": {
+            "beginLine": 313,
+            "beginColumn": 5,
+            "endLine": 316,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "observe",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "success"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "observe",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "success"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 1,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Restart",
+          "location": {
+            "beginLine": 319,
+            "beginColumn": 5,
+            "endLine": 323,
+            "endColumn": 78,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "start",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          6,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "start",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 194,
+            "beginColumn": 5,
+            "endLine": 197,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          7,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "pick",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          7,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "pick",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Pick",
+          "location": {
+            "beginLine": 200,
+            "beginColumn": 5,
+            "endLine": 208,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          8,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "finish",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          8,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "finish",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "pending",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Finish",
+          "location": {
+            "beginLine": 306,
+            "beginColumn": 5,
+            "endLine": 310,
+            "endColumn": 87,
+            "module": "Model"
+          }
+        },
+        [
+          9,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "report",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          9,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "report",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "pending"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        {
+          "name": "Report",
+          "location": {
+            "beginLine": 313,
+            "beginColumn": 5,
+            "endLine": 316,
+            "endColumn": 81,
+            "module": "Model"
+          }
+        },
+        [
+          10,
+          {
+            "work": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "state": {
+              "account": "A",
+              "before": {
+                "rows": [],
+                "journal": [],
+                "progress": {
+                  "A": 0,
+                  "B": 0
+                }
+              },
+              "phase": "observe",
+              "candidates": [],
+              "remaining": [],
+              "since": 0,
+              "version": 0,
+              "attempted": [],
+              "skipped": [],
+              "completed": [],
+              "errors": {
+                "A": "none",
+                "B": "none"
+              },
+              "problem": "none",
+              "rollbackOnly": false,
+              "blocked": false,
+              "oldIds": [],
+              "oldReversed": [],
+              "proposed": [],
+              "oversize": false,
+              "bridge": [],
+              "journalRow": {
+                "day": 2,
+                "account": "B",
+                "reversed": false,
+                "amount": 200,
+                "signed": 200,
+                "balance": 200000,
+                "id": [
+                  0,
+                  "B",
+                  2,
+                  1
+                ]
+              },
+              "savedJournal": [],
+              "batch": "success",
+              "outcome": "success"
+            },
+            "db": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "date": 2,
+            "scenario": "emptyRate",
+            "first": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "run": 2,
+            "versions": {
+              "A": 0,
+              "B": 0
+            },
+            "connectionContinues": true,
+            "order": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "start",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 1,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        2,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "pick",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 1,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        3,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "finish",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 1,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "report",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "success",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 1,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "observe",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "success",
+            "outcome": "success"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 1,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "start",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 2,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        7,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "pick",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 2,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        8,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "finish",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "pending",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 2,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "report",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "success",
+            "outcome": "pending"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 2,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      [
+        10,
+        {
+          "work": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "state": {
+            "account": "A",
+            "before": {
+              "rows": [],
+              "journal": [],
+              "progress": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "phase": "observe",
+            "candidates": [],
+            "remaining": [],
+            "since": 0,
+            "version": 0,
+            "attempted": [],
+            "skipped": [],
+            "completed": [],
+            "errors": {
+              "A": "none",
+              "B": "none"
+            },
+            "problem": "none",
+            "rollbackOnly": false,
+            "blocked": false,
+            "oldIds": [],
+            "oldReversed": [],
+            "proposed": [],
+            "oversize": false,
+            "bridge": [],
+            "journalRow": {
+              "day": 2,
+              "account": "B",
+              "reversed": false,
+              "amount": 200,
+              "signed": 200,
+              "balance": 200000,
+              "id": [
+                0,
+                "B",
+                2,
+                1
+              ]
+            },
+            "savedJournal": [],
+            "batch": "success",
+            "outcome": "success"
+          },
+          "db": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "date": 2,
+          "scenario": "emptyRate",
+          "first": {
+            "rows": [],
+            "journal": [],
+            "progress": {
+              "A": 0,
+              "B": 0
+            }
+          },
+          "run": 2,
+          "versions": {
+            "A": 0,
+            "B": 0
+          },
+          "connectionContinues": true,
+          "order": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "order",
+    "connectionContinues",
+    "db",
+    "work",
+    "run",
+    "date",
+    "versions",
+    "state",
+    "first"
+  ]
+}
