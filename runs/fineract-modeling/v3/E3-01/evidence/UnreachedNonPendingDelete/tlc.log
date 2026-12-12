@@ -1,0 +1,678 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 21998] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 03:08:24)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 40 distinct states generated at 2026-12-13 03:08:24.
+Error: Invariant UnreachedNonPendingDelete is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "define"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ resolved = 0
+/\ profile = "created"
+/\ result = "pending"
+
+State 2: <Define line 83, col 5 to line 86, col 90 of module Model>
+/\ phase = "populate"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ resolved = 0
+/\ profile = "created"
+/\ result = "pending"
+
+State 3: <Populate line 101, col 5 to line 108, col 90 of module Model>
+/\ phase = "ready"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ resolved = 0
+/\ profile = "created"
+/\ result = "pending"
+
+State 4: <PrepareStatus line 117, col 5 to line 126, col 97 of module Model>
+/\ phase = "ready"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ db = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "pending",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |-> <<>>,
+  registered |-> {},
+  rows |-> {},
+  notes |-> <<1, 1>>,
+  projections |-> {} ]
+/\ resolved = 0
+/\ profile = "created"
+/\ result = "pending"
+
+State 5: <Begin line 129, col 5 to line 142, col 59 of module Model>
+/\ phase = "resolve"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ db = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ resolved = 0
+/\ profile = "created"
+/\ result = "pending"
+
+State 6: <Resolution line 150, col 5 to line 154, col 92 of module Model>
+/\ phase = "load"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ db = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ resolved = 1
+/\ profile = "created"
+/\ result = "pending"
+
+State 7: <Load line 157, col 5 to line 160, col 71 of module Model>
+/\ phase = "guard"
+/\ origin = "standalone"
+/\ completed = 0
+/\ before = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ db = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ resolved = 1
+/\ profile = "created"
+/\ result = "pending"
+
+State 8: <Guard line 166, col 5 to line 171, col 71 of module Model>
+/\ phase = "observed"
+/\ origin = "standalone"
+/\ completed = 1
+/\ before = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ db = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ req = [ operation |-> "delete",
+  route |-> "ID",
+  key |-> "numeric",
+  edit |-> "none",
+  note |-> FALSE ]
+/\ layout = "single"
+/\ tx = [ loans |->
+      << [ status |-> "approved",
+           alias |-> "original",
+           account |-> "basic",
+           client |-> "originalOffice" ],
+         [ status |-> "pending",
+           alias |-> "peer",
+           account |-> "peer",
+           client |-> "originalOffice" ] >>,
+  definitions |->
+      [ single |->
+            [ key |-> "wc_loan_id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ],
+        multi |->
+            [ key |-> "id",
+              entity |-> "m_wc_loan",
+              column |-> "wc_loan_id",
+              fk |-> "restrict" ] ],
+  registered |-> {"single", "multi"},
+  rows |->
+      { [table |-> "single", owner |-> 1, id |-> 1, value |-> 42],
+        [table |-> "single", owner |-> 2, id |-> 2, value |-> 99],
+        [table |-> "multi", owner |-> 2, id |-> 13, value |-> 11] },
+  notes |-> <<1, 1>>,
+  projections |-> {1} ]
+/\ resolved = 1
+/\ profile = "created"
+/\ result = "wrongStatus"
+
+"CounterExample written: trace.json"
+4552 states generated, 4552 distinct states found, 1740 states left on queue.
+The depth of the complete state graph search is 8.
+Finished in 00s at (2026-12-13 03:08:25)
