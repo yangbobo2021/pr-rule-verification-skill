@@ -1,0 +1,1054 @@
+{
+  "inputs": {
+    "Model.tla": "d320937e24b8e570b6cf8e935a5e63af5b7d394bd515e33f5de7f02e107e0eae",
+    "checks.json": "431fec18658aa6220eaf3cc6d58b97dd056414abcfe61e8d9a316ae93cf824c0",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "-Xss16m",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 679,
+  "total_seconds": 237.797,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 292,
+    "distinct": 245,
+    "queue": 0,
+    "depth": 12,
+    "failed": [],
+    "seconds": 1.759,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "SingleInterest",
+      "unreached": "SingleUnreached",
+      "claim": "只有一种本金产息时，指定付息日只有该类一笔，金额应用产品配置",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "MixedInterest",
+      "unreached": "MixedUnreached",
+      "claim": "正负日都产生利息时，期末正、负或零仍分别入账，金额分别计算和舍入",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "BalancedNet",
+      "unreached": "BalancedUnreached",
+      "claim": "无其他扣款时账户余额净增普通利息并净减透支利息",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ZeroExcluded",
+      "unreached": "ZeroUnreached",
+      "claim": "零余额、零利率或未达透支门槛时不产生新利息交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "OpeningDays",
+      "unreached": "OpenUnreached",
+      "claim": "没有当天交易时沿用有效的前一日余额，含整期无交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "OpeningAmounts",
+      "unreached": "OpenUnreached",
+      "claim": "跨月和跨年延续的期初余额及期中无交易日贡献应入账",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ActualEod",
+      "unreached": "MonthUnreached",
+      "claim": "余额变化日及同日多笔用日终最终余额，期末和次日作业只切日期不改变该期日余额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CalendarOwnership",
+      "unreached": "CalendarUnreached",
+      "claim": "月、年和非月度期间只纳入属于该期的日期，每日按真实余额归属",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CalendarInterest",
+      "unreached": "CalendarUnreached",
+      "claim": "跨年、日付息、季半年年和周年模式合计与余额轨迹相符",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "OnDueDate",
+      "unreached": "DueUnreached",
+      "claim": "次日付息配置在期间末日无新交易，下一日只产生到期利息",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "LeapCompletes",
+      "unreached": "LeapUnreached",
+      "claim": "跨闰年回算已到期的季度余额利息可成功提交",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "ConfigAmounts",
+      "unreached": "ConfigUnreached",
+      "claim": "按配置应用 360/365 年天数、利率、正负门槛及每日或历月复利、平均余额方式",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "Idempotent",
+      "unreached": "ReplayUnreached",
+      "claim": "同一数据重跑后到期利息的既有交易 ID、类型、日期与金额保持且无新增",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CorrectAmounts",
+      "unreached": "CorrectionUnreached",
+      "claim": "许可补记导致一期中的一类利息变化时，更正到各类独立计算的金额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "UnaffectedRetained",
+      "unreached": "CorrectionUnreached",
+      "claim": "只更正金额变化的类型，另一类仍沿用原有效交易 ID",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "UnchangedJournal",
+      "unreached": "UnchangedJournalUnreached",
+      "claim": "更正普通利息时，与未变透支利息关联的原交易身份和总账引用继续有效",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "LegacySingle",
+      "unreached": "LegacyUnreached",
+      "claim": "缺应收利息映射时，非总账样本沿用首次单流付息的交易类型和净余额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "LegacyWithAccounting",
+      "unreached": "LegacyGlUnreached",
+      "claim": "缺应收利息映射时，设有其他储蓄科目的透支账户仍保留单流支付和余额效果",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "PivotRetainsAndPays",
+      "unreached": "PivotUnreached",
+      "claim": "启用 pivot 后新到期期间仍按轨迹付息，旧记录仍有效且余额汇总一致",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "PivotWithAccounting",
+      "unreached": "PivotGlUnreached",
+      "claim": "启用 pivot 且有适用会计科目时，正常到期利息可以提交",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "AtomicOnJournalError",
+      "unreached": "JournalRollbackUnreached",
+      "claim": "总账写入失败时没有部分提交付息交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "AtomicOnVersionChange",
+      "unreached": "VersionUnreached",
+      "claim": "并发改变账户版本时旧快照不会写入付息交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "LaterRunPays",
+      "unreached": "RetryVersionUnreached",
+      "claim": "账户版本冲突后，下一次无冲突作业可正常付息",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "TaxTreatment",
+      "unreached": "TaxUnreached",
+      "claim": "配置应预提税时普通利息到账，现有税规则产生税额并正确扣减余额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "PreserveTransfer",
+      "unreached": "TransferUnreached",
+      "claim": "付息作业保留已有利息转账的交易身份和金额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "MixedControl",
+      "unreached": "MixedControlUnreached",
+      "claim": "常规双类样本无论首笔符号或月末余额都保留独立类型与金额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CorrectionControl",
+      "unreached": "CorrectionControlUnreached",
+      "claim": "衍生透支额稳定的补记场景仅更正受影响的普通利息",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RemoveZero",
+      "unreached": "RemoveZeroUnreached",
+      "claim": "许可补记或撤销使一类金额归零时，原非零交易停止生效",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "PivotSummaryCorrect",
+      "unreached": "PivotSummaryUnreached",
+      "claim": "两类旧交易均已持久化的 pivot 账户重新付息不重复增加旧利息累计额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "TaxCorrectionTreatment",
+      "unreached": "TaxCorrectionUnreached",
+      "claim": "更正旧普通利息时已有预提税按更正金额重新计税和扣减",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "NoUnfundedPosting",
+      "unreached": "NoRowsUnreached",
+      "claim": "完全无交易流水的账户不会生成付息交易",
+      "option": 0,
+      "result": "pass"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.759,
+      "predicate": "TypeOK"
+    },
+    "SingleUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 144,
+      "distinct": 144,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "SingleUnreached"
+      ],
+      "seconds": 1.722,
+      "predicate": "SingleUnreached",
+      "trace_states": 4
+    },
+    "SingleInterest": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.963,
+      "predicate": "SingleInterest"
+    },
+    "MixedUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 148,
+      "distinct": 148,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "MixedUnreached"
+      ],
+      "seconds": 1.63,
+      "predicate": "MixedUnreached",
+      "trace_states": 4
+    },
+    "MixedInterest": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 171,
+      "distinct": 171,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "MixedInterest"
+      ],
+      "seconds": 1.703,
+      "predicate": "MixedInterest",
+      "trace_states": 4
+    },
+    "BalancedUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 148,
+      "distinct": 148,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "BalancedUnreached"
+      ],
+      "seconds": 1.838,
+      "predicate": "BalancedUnreached",
+      "trace_states": 4
+    },
+    "BalancedNet": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.843,
+      "predicate": "BalancedNet"
+    },
+    "ZeroUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 147,
+      "distinct": 147,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "ZeroUnreached"
+      ],
+      "seconds": 1.829,
+      "predicate": "ZeroUnreached",
+      "trace_states": 4
+    },
+    "ZeroExcluded": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.88,
+      "predicate": "ZeroExcluded"
+    },
+    "OpenUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 154,
+      "distinct": 154,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "OpenUnreached"
+      ],
+      "seconds": 2.126,
+      "predicate": "OpenUnreached",
+      "trace_states": 4
+    },
+    "OpeningDays": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.311,
+      "predicate": "OpeningDays"
+    },
+    "OpeningAmounts": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 3.527,
+      "predicate": "OpeningAmounts"
+    },
+    "MonthUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 148,
+      "distinct": 148,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "MonthUnreached"
+      ],
+      "seconds": 1.957,
+      "predicate": "MonthUnreached",
+      "trace_states": 4
+    },
+    "ActualEod": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 152,
+      "distinct": 152,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "ActualEod"
+      ],
+      "seconds": 1.788,
+      "predicate": "ActualEod",
+      "trace_states": 4
+    },
+    "CalendarUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 157,
+      "distinct": 157,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "CalendarUnreached"
+      ],
+      "seconds": 1.832,
+      "predicate": "CalendarUnreached",
+      "trace_states": 4
+    },
+    "CalendarOwnership": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.216,
+      "predicate": "CalendarOwnership"
+    },
+    "CalendarInterest": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 107.455,
+      "predicate": "CalendarInterest"
+    },
+    "DueUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 153,
+      "distinct": 153,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "DueUnreached"
+      ],
+      "seconds": 2.237,
+      "predicate": "DueUnreached",
+      "trace_states": 4
+    },
+    "OnDueDate": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.065,
+      "predicate": "OnDueDate"
+    },
+    "LeapUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 183,
+      "distinct": 183,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "LeapUnreached"
+      ],
+      "seconds": 2.265,
+      "predicate": "LeapUnreached",
+      "trace_states": 4
+    },
+    "LeapCompletes": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 183,
+      "distinct": 183,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "LeapCompletes"
+      ],
+      "seconds": 2.709,
+      "predicate": "LeapCompletes",
+      "trace_states": 4
+    },
+    "ConfigUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 142,
+      "distinct": 142,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "ConfigUnreached"
+      ],
+      "seconds": 2.142,
+      "predicate": "ConfigUnreached",
+      "trace_states": 4
+    },
+    "ConfigAmounts": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.17,
+      "predicate": "ConfigAmounts"
+    },
+    "ReplayUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 262,
+      "distinct": 228,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "ReplayUnreached"
+      ],
+      "seconds": 2.303,
+      "predicate": "ReplayUnreached",
+      "trace_states": 8
+    },
+    "Idempotent": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 264,
+      "distinct": 230,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "Idempotent"
+      ],
+      "seconds": 2.067,
+      "predicate": "Idempotent",
+      "trace_states": 8
+    },
+    "CorrectionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 265,
+      "distinct": 231,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "CorrectionUnreached"
+      ],
+      "seconds": 2.914,
+      "predicate": "CorrectionUnreached",
+      "trace_states": 8
+    },
+    "CorrectAmounts": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 266,
+      "distinct": 232,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "CorrectAmounts"
+      ],
+      "seconds": 3.448,
+      "predicate": "CorrectAmounts",
+      "trace_states": 8
+    },
+    "UnaffectedRetained": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 266,
+      "distinct": 232,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "UnaffectedRetained"
+      ],
+      "seconds": 2.235,
+      "predicate": "UnaffectedRetained",
+      "trace_states": 8
+    },
+    "UnchangedJournalUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 265,
+      "distinct": 231,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "UnchangedJournalUnreached"
+      ],
+      "seconds": 2.972,
+      "predicate": "UnchangedJournalUnreached",
+      "trace_states": 8
+    },
+    "UnchangedJournal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 266,
+      "distinct": 232,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "UnchangedJournal"
+      ],
+      "seconds": 2.77,
+      "predicate": "UnchangedJournal",
+      "trace_states": 8
+    },
+    "LegacyUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 176,
+      "distinct": 176,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "LegacyUnreached"
+      ],
+      "seconds": 1.674,
+      "predicate": "LegacyUnreached",
+      "trace_states": 4
+    },
+    "LegacySingle": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.484,
+      "predicate": "LegacySingle"
+    },
+    "LegacyGlUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 178,
+      "distinct": 178,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "LegacyGlUnreached"
+      ],
+      "seconds": 2.06,
+      "predicate": "LegacyGlUnreached",
+      "trace_states": 4
+    },
+    "LegacyWithAccounting": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 178,
+      "distinct": 178,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "LegacyWithAccounting"
+      ],
+      "seconds": 2.297,
+      "predicate": "LegacyWithAccounting",
+      "trace_states": 4
+    },
+    "PivotUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 271,
+      "distinct": 237,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "PivotUnreached"
+      ],
+      "seconds": 2.328,
+      "predicate": "PivotUnreached",
+      "trace_states": 8
+    },
+    "PivotRetainsAndPays": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 271,
+      "distinct": 237,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "PivotRetainsAndPays"
+      ],
+      "seconds": 2.497,
+      "predicate": "PivotRetainsAndPays",
+      "trace_states": 8
+    },
+    "PivotGlUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 182,
+      "distinct": 182,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "PivotGlUnreached"
+      ],
+      "seconds": 2.005,
+      "predicate": "PivotGlUnreached",
+      "trace_states": 4
+    },
+    "PivotWithAccounting": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 182,
+      "distinct": 182,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "PivotWithAccounting"
+      ],
+      "seconds": 2.073,
+      "predicate": "PivotWithAccounting",
+      "trace_states": 4
+    },
+    "JournalRollbackUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 178,
+      "distinct": 178,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "JournalRollbackUnreached"
+      ],
+      "seconds": 1.822,
+      "predicate": "JournalRollbackUnreached",
+      "trace_states": 4
+    },
+    "AtomicOnJournalError": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.974,
+      "predicate": "AtomicOnJournalError"
+    },
+    "VersionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 233,
+      "distinct": 201,
+      "queue": 14,
+      "depth": 5,
+      "failed": [
+        "VersionUnreached"
+      ],
+      "seconds": 2.012,
+      "predicate": "VersionUnreached",
+      "trace_states": 5
+    },
+    "AtomicOnVersionChange": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.078,
+      "predicate": "AtomicOnVersionChange"
+    },
+    "RetryVersionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 287,
+      "distinct": 242,
+      "queue": 1,
+      "depth": 9,
+      "failed": [
+        "RetryVersionUnreached"
+      ],
+      "seconds": 2.088,
+      "predicate": "RetryVersionUnreached",
+      "trace_states": 9
+    },
+    "LaterRunPays": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.2,
+      "predicate": "LaterRunPays"
+    },
+    "TaxUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 184,
+      "distinct": 184,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "TaxUnreached"
+      ],
+      "seconds": 1.913,
+      "predicate": "TaxUnreached",
+      "trace_states": 4
+    },
+    "TaxTreatment": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 184,
+      "distinct": 184,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "TaxTreatment"
+      ],
+      "seconds": 1.921,
+      "predicate": "TaxTreatment",
+      "trace_states": 4
+    },
+    "TransferUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 143,
+      "distinct": 143,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "TransferUnreached"
+      ],
+      "seconds": 2.502,
+      "predicate": "TransferUnreached",
+      "trace_states": 4
+    },
+    "PreserveTransfer": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.577,
+      "predicate": "PreserveTransfer"
+    },
+    "MixedControlUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 148,
+      "distinct": 148,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "MixedControlUnreached"
+      ],
+      "seconds": 2.395,
+      "predicate": "MixedControlUnreached",
+      "trace_states": 4
+    },
+    "MixedControl": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.759,
+      "predicate": "MixedControl"
+    },
+    "CorrectionControlUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 265,
+      "distinct": 231,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "CorrectionControlUnreached"
+      ],
+      "seconds": 2.474,
+      "predicate": "CorrectionControlUnreached",
+      "trace_states": 8
+    },
+    "CorrectionControl": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 2.59,
+      "predicate": "CorrectionControl"
+    },
+    "RemoveZeroUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 267,
+      "distinct": 233,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "RemoveZeroUnreached"
+      ],
+      "seconds": 2.241,
+      "predicate": "RemoveZeroUnreached",
+      "trace_states": 8
+    },
+    "RemoveZero": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 268,
+      "distinct": 234,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "RemoveZero"
+      ],
+      "seconds": 3.032,
+      "predicate": "RemoveZero",
+      "trace_states": 8
+    },
+    "PivotSummaryUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 272,
+      "distinct": 238,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "PivotSummaryUnreached"
+      ],
+      "seconds": 2.449,
+      "predicate": "PivotSummaryUnreached",
+      "trace_states": 8
+    },
+    "PivotSummaryCorrect": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 272,
+      "distinct": 238,
+      "queue": 12,
+      "depth": 8,
+      "failed": [
+        "PivotSummaryCorrect"
+      ],
+      "seconds": 2.284,
+      "predicate": "PivotSummaryCorrect",
+      "trace_states": 8
+    },
+    "TaxCorrectionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 185,
+      "distinct": 185,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "TaxCorrectionUnreached"
+      ],
+      "seconds": 1.71,
+      "predicate": "TaxCorrectionUnreached",
+      "trace_states": 4
+    },
+    "TaxCorrectionTreatment": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 185,
+      "distinct": 185,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "TaxCorrectionTreatment"
+      ],
+      "seconds": 1.877,
+      "predicate": "TaxCorrectionTreatment",
+      "trace_states": 4
+    },
+    "NoRowsUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 146,
+      "distinct": 146,
+      "queue": 46,
+      "depth": 4,
+      "failed": [
+        "NoRowsUnreached"
+      ],
+      "seconds": 1.952,
+      "predicate": "NoRowsUnreached",
+      "trace_states": 4
+    },
+    "NoUnfundedPosting": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 292,
+      "distinct": 245,
+      "queue": 0,
+      "depth": 12,
+      "failed": [],
+      "seconds": 1.853,
+      "predicate": "NoUnfundedPosting"
+    }
+  }
+}

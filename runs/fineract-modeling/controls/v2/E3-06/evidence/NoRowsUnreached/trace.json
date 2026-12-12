@@ -1,0 +1,433 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "ready",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 0,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Load",
+          "location": {
+            "beginLine": 457,
+            "beginColumn": 5,
+            "endLine": 460,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 762,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 762,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 462,
+            "beginColumn": 5,
+            "endLine": 465,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [],
+              "next": 1,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 762,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [],
+              "next": 1,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 762,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Write",
+          "location": {
+            "beginLine": 472,
+            "beginColumn": 5,
+            "endLine": 477,
+            "endColumn": 48,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "noRows",
+            "db": {
+              "balance": 0,
+              "rows": [],
+              "next": 1,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "skipped",
+            "pass": 1,
+            "pc": "readback",
+            "result": {
+              "rows": [],
+              "next": 1,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 762,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "noRows",
+          "db": {
+            "balance": 0,
+            "rows": [],
+            "next": 1,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "ready",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 0,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "noRows",
+          "db": {
+            "balance": 0,
+            "rows": [],
+            "next": 1,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "loaded",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 762,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "noRows",
+          "db": {
+            "balance": 0,
+            "rows": [],
+            "next": 1,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "calculated",
+          "result": {
+            "rows": [],
+            "next": 1,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 762,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "noRows",
+          "db": {
+            "balance": 0,
+            "rows": [],
+            "next": 1,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "skipped",
+          "pass": 1,
+          "pc": "readback",
+          "result": {
+            "rows": [],
+            "next": 1,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 762,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "pc",
+    "pass",
+    "db",
+    "loaded",
+    "result",
+    "outcome"
+  ]
+}

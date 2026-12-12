@@ -1,0 +1,188 @@
+[
+  {
+    "invariant": "SingleInterest",
+    "unreached": "SingleUnreached",
+    "claim": "只有一种本金产息时，指定付息日只有该类一笔，金额应用产品配置",
+    "option": 0
+  },
+  {
+    "invariant": "MixedInterest",
+    "unreached": "MixedUnreached",
+    "claim": "正负日都产生利息时，期末正、负或零仍分别入账，金额分别计算和舍入",
+    "option": 0
+  },
+  {
+    "invariant": "BalancedNet",
+    "unreached": "BalancedUnreached",
+    "claim": "无其他扣款时账户余额净增普通利息并净减透支利息",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroExcluded",
+    "unreached": "ZeroUnreached",
+    "claim": "零余额、零利率或未达透支门槛时不产生新利息交易",
+    "option": 0
+  },
+  {
+    "invariant": "OpeningDays",
+    "unreached": "OpenUnreached",
+    "claim": "没有当天交易时沿用有效的前一日余额，含整期无交易",
+    "option": 0
+  },
+  {
+    "invariant": "OpeningAmounts",
+    "unreached": "OpenUnreached",
+    "claim": "跨月和跨年延续的期初余额及期中无交易日贡献应入账",
+    "option": 0
+  },
+  {
+    "invariant": "ActualEod",
+    "unreached": "MonthUnreached",
+    "claim": "余额变化日及同日多笔用日终最终余额，期末和次日作业只切日期不改变该期日余额",
+    "option": 0
+  },
+  {
+    "invariant": "CalendarOwnership",
+    "unreached": "CalendarUnreached",
+    "claim": "月、年和非月度期间只纳入属于该期的日期，每日按真实余额归属",
+    "option": 0
+  },
+  {
+    "invariant": "CalendarInterest",
+    "unreached": "CalendarUnreached",
+    "claim": "跨年、日付息、季半年年和周年模式合计与余额轨迹相符",
+    "option": 0
+  },
+  {
+    "invariant": "OnDueDate",
+    "unreached": "DueUnreached",
+    "claim": "次日付息配置在期间末日无新交易，下一日只产生到期利息",
+    "option": 0
+  },
+  {
+    "invariant": "LeapCompletes",
+    "unreached": "LeapUnreached",
+    "claim": "跨闰年回算已到期的季度余额利息可成功提交",
+    "option": 0
+  },
+  {
+    "invariant": "ConfigAmounts",
+    "unreached": "ConfigUnreached",
+    "claim": "按配置应用 360/365 年天数、利率、正负门槛及每日或历月复利、平均余额方式",
+    "option": 0
+  },
+  {
+    "invariant": "Idempotent",
+    "unreached": "ReplayUnreached",
+    "claim": "同一数据重跑后到期利息的既有交易 ID、类型、日期与金额保持且无新增",
+    "option": 0
+  },
+  {
+    "invariant": "CorrectAmounts",
+    "unreached": "CorrectionUnreached",
+    "claim": "许可补记导致一期中的一类利息变化时，更正到各类独立计算的金额",
+    "option": 0
+  },
+  {
+    "invariant": "UnaffectedRetained",
+    "unreached": "CorrectionUnreached",
+    "claim": "只更正金额变化的类型，另一类仍沿用原有效交易 ID",
+    "option": 0
+  },
+  {
+    "invariant": "UnchangedJournal",
+    "unreached": "UnchangedJournalUnreached",
+    "claim": "更正普通利息时，与未变透支利息关联的原交易身份和总账引用继续有效",
+    "option": 0
+  },
+  {
+    "invariant": "LegacySingle",
+    "unreached": "LegacyUnreached",
+    "claim": "缺应收利息映射时，非总账样本沿用首次单流付息的交易类型和净余额",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyWithAccounting",
+    "unreached": "LegacyGlUnreached",
+    "claim": "缺应收利息映射时，设有其他储蓄科目的透支账户仍保留单流支付和余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "PivotRetainsAndPays",
+    "unreached": "PivotUnreached",
+    "claim": "启用 pivot 后新到期期间仍按轨迹付息，旧记录仍有效且余额汇总一致",
+    "option": 0
+  },
+  {
+    "invariant": "PivotWithAccounting",
+    "unreached": "PivotGlUnreached",
+    "claim": "启用 pivot 且有适用会计科目时，正常到期利息可以提交",
+    "option": 0
+  },
+  {
+    "invariant": "AtomicOnJournalError",
+    "unreached": "JournalRollbackUnreached",
+    "claim": "总账写入失败时没有部分提交付息交易",
+    "option": 0
+  },
+  {
+    "invariant": "AtomicOnVersionChange",
+    "unreached": "VersionUnreached",
+    "claim": "并发改变账户版本时旧快照不会写入付息交易",
+    "option": 0
+  },
+  {
+    "invariant": "LaterRunPays",
+    "unreached": "RetryVersionUnreached",
+    "claim": "账户版本冲突后，下一次无冲突作业可正常付息",
+    "option": 0
+  },
+  {
+    "invariant": "TaxTreatment",
+    "unreached": "TaxUnreached",
+    "claim": "配置应预提税时普通利息到账，现有税规则产生税额并正确扣减余额",
+    "option": 0
+  },
+  {
+    "invariant": "PreserveTransfer",
+    "unreached": "TransferUnreached",
+    "claim": "付息作业保留已有利息转账的交易身份和金额",
+    "option": 0
+  },
+  {
+    "invariant": "MixedControl",
+    "unreached": "MixedControlUnreached",
+    "claim": "常规双类样本无论首笔符号或月末余额都保留独立类型与金额",
+    "option": 0
+  },
+  {
+    "invariant": "CorrectionControl",
+    "unreached": "CorrectionControlUnreached",
+    "claim": "衍生透支额稳定的补记场景仅更正受影响的普通利息",
+    "option": 0
+  },
+  {
+    "invariant": "RemoveZero",
+    "unreached": "RemoveZeroUnreached",
+    "claim": "许可补记或撤销使一类金额归零时，原非零交易停止生效",
+    "option": 0
+  },
+  {
+    "invariant": "PivotSummaryCorrect",
+    "unreached": "PivotSummaryUnreached",
+    "claim": "两类旧交易均已持久化的 pivot 账户重新付息不重复增加旧利息累计额",
+    "option": 0
+  },
+  {
+    "invariant": "TaxCorrectionTreatment",
+    "unreached": "TaxCorrectionUnreached",
+    "claim": "更正旧普通利息时已有预提税按更正金额重新计税和扣减",
+    "option": 0
+  },
+  {
+    "invariant": "NoUnfundedPosting",
+    "unreached": "NoRowsUnreached",
+    "claim": "完全无交易流水的账户不会生成付息交易",
+    "option": 0
+  }
+]

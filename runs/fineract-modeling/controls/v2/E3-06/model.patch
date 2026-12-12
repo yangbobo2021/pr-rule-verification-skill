@@ -1,0 +1,32 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -189,13 +189,16 @@
+              rawEnd == IF Len(tail)=0 THEN up ELSE Head(tail).day-1
+          IN <<[t |-> t, ending |-> Max(rawEnd,t.day), count |-> rawEnd-t.day+1]>>
+                  \o BalanceSpans(tail,up)
++BalanceFallsWithin(q,p) == Occurs(q.t.day,p) /\ Occurs(q.ending,p)
++BalanceSpansBoundary(q,p) == Occurs(p.lo,Interval(q.t.day,q.ending))
++                             \/ Occurs(p.hi,Interval(q.t.day,q.ending))
+ RECURSIVE TakeSegments(_,_,_,_)
+ TakeSegments(rows,p,opening,c) ==
+     IF Len(rows)=0 THEN [entries |-> <<>>, close |-> opening]
+     ELSE LET q == Head(rows)
+              t == q.t
+-             within == Occurs(t.day,p) /\ Occurs(q.ending,p)
+-             spans == (t.day<=p.lo /\ p.lo<=q.ending) \/ (t.day<=p.hi /\ p.hi<=q.ending)
++             within == BalanceFallsWithin(q,p)
++             spans == BalanceSpansBoundary(q,p)
+              a == Max(t.day,p.lo)
+              b == Min(q.ending,p.hi)
+              ends == IF within THEN
+@@ -227,8 +230,8 @@
+ Buckets(ps,spans,opening,up,c) ==
+     IF Len(ps)=0 THEN <<>>
+     ELSE LET p == Head(ps)
+-             sameMonth(q) == Month(M(q.t.day))=Month(M(p.lo))
+-             matching == SelectSeq(spans,LAMBDA q: sameMonth(q) /\ q.t.balance#0)
++             matching == SelectSeq(spans,LAMBDA q: q.t.balance#0 /\
++                          (BalanceFallsWithin(q,p) \/ BalanceSpansBoundary(q,p)))
+              primaryNegative == IF Len(matching)=0 THEN FALSE ELSE Head(matching).t.balance<0
+              positive == SelectSeq(matching,LAMBDA q: q.t.balance>0)
+              negative == SelectSeq(matching,LAMBDA q: q.t.balance<0)

@@ -1,0 +1,1134 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 2,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "ready",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 0,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Load",
+          "location": {
+            "beginLine": 457,
+            "beginColumn": 5,
+            "endLine": 460,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 2,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 1096,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 2,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 1096,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 462,
+            "beginColumn": 5,
+            "endLine": 465,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 2,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "id": 2,
+                  "day": 1096,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "id": 3,
+                  "day": 1127,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 363201,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 4,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "entries": [
+                    {
+                      "day": 1096,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1096,
+                    "hi": 1096
+                  },
+                  "transferred": false,
+                  "date": 1096
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "entries": [
+                    {
+                      "day": 1097,
+                      "count": 31,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1097,
+                    "hi": 1127
+                  },
+                  "transferred": false,
+                  "date": 1127
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 1096,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 2,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "id": 2,
+                  "day": 1096,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "id": 3,
+                  "day": 1127,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 363201,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 4,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "entries": [
+                    {
+                      "day": 1096,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1096,
+                    "hi": 1096
+                  },
+                  "transferred": false,
+                  "date": 1096
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "entries": [
+                    {
+                      "day": 1097,
+                      "count": 31,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1097,
+                    "hi": 1127
+                  },
+                  "transferred": false,
+                  "date": 1127
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 1096,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Write",
+          "location": {
+            "beginLine": 472,
+            "beginColumn": 5,
+            "endLine": 477,
+            "endColumn": 48,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "yearCarry",
+            "db": {
+              "balance": 363201,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "id": 2,
+                  "day": 1096,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "id": 3,
+                  "day": 1127,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 363201,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 1,
+              "totalP": 3201,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 1127
+            },
+            "outcome": "committed",
+            "pass": 1,
+            "pc": "readback",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "id": 2,
+                  "day": 1096,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "id": 3,
+                  "day": 1127,
+                  "submitted": 1127,
+                  "revoked": false,
+                  "balance": 363201,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 4,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 100,
+                  "entries": [
+                    {
+                      "day": 1096,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1096,
+                    "hi": 1096
+                  },
+                  "transferred": false,
+                  "date": 1096
+                },
+                {
+                  "kind": "positive",
+                  "amount": 3101,
+                  "entries": [
+                    {
+                      "day": 1097,
+                      "count": 31,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 1097,
+                    "hi": 1127
+                  },
+                  "transferred": false,
+                  "date": 1127
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 1096,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 1096,
+                  "submitted": 1096,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "yearCarry",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "next": 2,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "ready",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 0,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "yearCarry",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "next": 2,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "loaded",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 1096,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "yearCarry",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "next": 2,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "calculated",
+          "result": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 100,
+                "id": 2,
+                "day": 1096,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": true
+              },
+              {
+                "kind": "positive",
+                "amount": 3101,
+                "id": 3,
+                "day": 1127,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 363201,
+                "od": 0,
+                "fresh": true
+              }
+            ],
+            "next": 4,
+            "valid": true,
+            "interest": [
+              {
+                "kind": "positive",
+                "amount": 100,
+                "entries": [
+                  {
+                    "day": 1096,
+                    "count": 1,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 1096,
+                  "hi": 1096
+                },
+                "transferred": false,
+                "date": 1096
+              },
+              {
+                "kind": "positive",
+                "amount": 3101,
+                "entries": [
+                  {
+                    "day": 1097,
+                    "count": 31,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 1097,
+                  "hi": 1127
+                },
+                "transferred": false,
+                "date": 1127
+              }
+            ],
+            "computed": true
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 1096,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "yearCarry",
+          "db": {
+            "balance": 363201,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 100,
+                "id": 2,
+                "day": 1096,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 3101,
+                "id": 3,
+                "day": 1127,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 363201,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "next": 4,
+            "gl": [],
+            "version": 1,
+            "totalP": 3201,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 1127
+          },
+          "outcome": "committed",
+          "pass": 1,
+          "pc": "readback",
+          "result": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 100,
+                "id": 2,
+                "day": 1096,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": true
+              },
+              {
+                "kind": "positive",
+                "amount": 3101,
+                "id": 3,
+                "day": 1127,
+                "submitted": 1127,
+                "revoked": false,
+                "balance": 363201,
+                "od": 0,
+                "fresh": true
+              }
+            ],
+            "next": 4,
+            "valid": true,
+            "interest": [
+              {
+                "kind": "positive",
+                "amount": 100,
+                "entries": [
+                  {
+                    "day": 1096,
+                    "count": 1,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 1096,
+                  "hi": 1096
+                },
+                "transferred": false,
+                "date": 1096
+              },
+              {
+                "kind": "positive",
+                "amount": 3101,
+                "entries": [
+                  {
+                    "day": 1097,
+                    "count": 31,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 1097,
+                  "hi": 1127
+                },
+                "transferred": false,
+                "date": 1127
+              }
+            ],
+            "computed": true
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 1096,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 1096,
+                "submitted": 1096,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "pc",
+    "pass",
+    "db",
+    "loaded",
+    "result",
+    "outcome"
+  ]
+}

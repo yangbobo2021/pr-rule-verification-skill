@@ -1,0 +1,42 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "-Xss16m",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 292,
+    "distinct": 245,
+    "queue": 0,
+    "depth": 12,
+    "failed": [],
+    "seconds": 4.15,
+    "predicate": "QuarterlyPositiveOmission"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "d320937e24b8e570b6cf8e935a5e63af5b7d394bd515e33f5de7f02e107e0eae",
+    "Observer.tla": "b43d1ef63fc078efcb3e836ecdb567c3dc7cb798a8f5ee11f0153db16674abe9"
+  }
+}
