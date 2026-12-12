@@ -1,0 +1,153 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "status": "settled",
+      "applies": "Datatable administrators configuring Working Capital loan and loan product datatables.",
+      "trigger": "Create, register, deregister, alter, list, or delete a datatable using either Working Capital application table.",
+      "expected": "A datatable can be registered to m_wc_loan or m_wc_loan_product. Filtered listings follow the exact registration, including isolation from each corresponding term-loan application table. Deregistration hides it, re-registration under its owner restores it, and table deletion removes it from listings. The owner column is wc_loan_id or wc_product_loan_id respectively. It is an indexed unique primary key for a single-row table (the default), and an indexed non-unique relationship column for a multi-row table. Valid custom-column adds, renames and drops take effect. Creation rejects custom columns with the reserved id or owner-column name with HTTP 400. Schema updates also reject attempts to add, rename to, change or drop these protected columns and leave the table definition intact.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 803,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 87,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The documented registration and default strategy agree with the schema and listing assertions. The mutation tests establish protection of both reserved columns, including a distinct error path for the owner column when the update omits the application table name."
+    },
+    {
+      "id": "PR-5776-R02",
+      "status": "settled",
+      "applies": "Stored datatable data for an existing Working Capital loan or loan product, subject to the corresponding data and datatable access rules.",
+      "trigger": "A user creates, reads, updates or deletes entries by owner ID, addresses a specific multi-row entry by entry ID, or modifies an eligible loan application that already has entries.",
+      "expected": "The owner ID selects the registered Working Capital entity and all entry operations are scoped to that owner. Loan access follows the owning client's office hierarchy, and product resolution uses the product ID. A single-row table accepts one entry per owner and preserves the existing row when a second creation is rejected. A multi-row table accepts multiple entries per owner. Read, update or delete by entry ID affects only that entry within the addressed owner, and owner-level deletion empties that owner's rows. Unrelated owners and sibling rows retain their data. An otherwise valid loan application modification by either loan ID or external ID retains the entries on the same loan.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1247,
+          "end": 1256,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1328,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1347,
+          "kind": "inference"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 20,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 46,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "The tests prove persisted values and both row-addressing routes. The API scopes entries by owner and optionally by entry ID, and the new owner lookups distinguish client office scope from product lookup. Application modification addresses the existing owner, so its datatable entries continue to belong to the same ID."
+    },
+    {
+      "id": "PR-5776-R03",
+      "status": "needs_confirmation",
+      "applies": "A submitted and awaiting approval Working Capital loan application that can otherwise be deleted.",
+      "trigger": "The user deletes it by loan ID or external ID while one or more single-row or multi-row datatables hold entries for that application.",
+      "question": "Does deleting the application also delete its datatable entries atomically, or must the user remove those entries first?",
+      "options": [
+        "Allow the application deletion. Remove the application and all its datatable entries together, leaving datatable definitions and other owners' entries intact.",
+        "Reject application deletion with an explicit linked-data error. Preserve the application and its entries so the user can remove the entries and retry."
+      ],
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 22,
+          "end": 31,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 48,
+          "end": 57,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 20,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 31,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 869,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1328,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "The application API and deletion test establish the eligible deletion flow without entries. The comparable term-loan service cleans up some owned records, and the datatable API also permits explicit entry deletion. The packet contains no assertion that chooses how to handle saved datatable entries during an application delete."
+    }
+  ]
+}

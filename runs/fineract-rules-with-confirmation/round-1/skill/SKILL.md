@@ -1,0 +1,27 @@
+---
+name: pr-rule-verification
+description: Identify the business rules worth formally verifying for a feature pull request. Use to derive observable commitments from a PR, review the resulting rules, or check a fixed implementation against them.
+---
+
+# PR rule verification
+
+## Deliver one final list
+
+Start with the fixed feature requirements, PR diff, and actual test assertions. Trace the changed data or decision across the affected workflow. When it depends on existing behavior, read the related API contract, code, and tests from the same development snapshot.
+
+Check what the change must preserve. Follow newly linked data through the existing operations on its owner. In multi-item or concurrent work, check the state of successful items and shared results as well as the failed item. Apply valid configurations and time ranges supported by the business behavior, including those outside a test fixture. Use these checks only where the PR can alter the outcome.
+
+Use the feature goal, contemporary evidence, and comparable workflows to decide the expected behavior. Give each check only the conditions it genuinely needs. Distinguish operational results such as overall status from what is saved or changed. Use code to trace effects and explain existing behavior, and use requirements, test assertions, and comparable business precedent to justify the expected outcome.
+
+- **Settled** when the evidence makes one interpretation clearly stronger. State the exact observable expectation. A strong inference can qualify when its reasoning is explicit.
+- **Needs confirmation** when materially different outcomes remain plausible or the evidence conflicts. State the exact decision, the triggering situation, the plausible choices and their observable effects, and why the available evidence leaves the choice open. Preserve any shared or independently established requirement.
+
+Group observations that share a business workflow and model. Keep a separate item when it protects against a distinct material failure. Each item has a stable ID, owning PR, applicability, trigger, status, and precise evidence. Include consequential confirmation points in the same list. In a blind evaluation use only the supplied development materials.
+
+## Review the frozen rules
+
+Check relevance, distinct verification value, and whether each decision is specific enough to verify. In a historical evaluation, freeze the final list before revealing later defect evidence. Use [independent review](references/review-final.md) to report concision and defect coverage.
+
+## Check an implementation when requested
+
+Use a settled expectation to choose the state and operations in scope. A choice that needs confirmation can be explored under its stated alternatives until there is a settled expectation. Derive transitions from the requested source revision. Keep expected results independent of the implementation. Review whether the model preserves relevant paths, failures, and observations. Explore the agreed bounds, save useful counterexamples, and check findings against production source or a permitted service replay. Report the evidence reached for each finding.

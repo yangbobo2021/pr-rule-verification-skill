@@ -1,0 +1,34 @@
+  64:
+  65:     @Transactional(isolation = Isolation.READ_UNCOMMITTED, rollbackFor = Exception.class)
+  66:     public void postInterest() throws JobExecutionException {
+  67:         if (!savingAccounts.isEmpty()) {
+  68:             List<Throwable> errors = new ArrayList<>();
+  69:             for (SavingsAccountData savingsAccountData : savingAccounts) {
+  70:                 boolean postInterestAsOn = false;
+  71:                 LocalDate transactionDate = null;
+  72:                 try {
+  73:                     SavingsAccountData savingsAccountDataRet = savingsAccountWritePlatformService.postInterest(savingsAccountData,
+  74:                             postInterestAsOn, transactionDate, backdatedTxnsAllowedTill);
+  75:                     savingsAccountDataList.add(savingsAccountDataRet);
+  76:                 } catch (Exception e) {
+  77:                     errors.add(e);
+  78:                 }
+  79:             }
+  80:             if (errors.isEmpty()) {
+  81:                 try {
+  82:                     batchUpdate(savingsAccountDataList);
+  83:                 } catch (DataAccessException exception) {
+  84:                     log.error("Batch update failed due to DataAccessException", exception);
+  85:                     errors.add(exception);
+  86:                 } catch (Exception exception) {
+  87:                     log.error("Batch update failed", exception);
+  88:                     errors.add(exception);
+  89:                 }
+  90:             }
+  91:
+  92:             if (!errors.isEmpty()) {
+  93:                 throw new JobExecutionException(errors);
+  94:             }
+  95:         }
+  96:     }
+  97:

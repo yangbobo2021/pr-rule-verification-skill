@@ -1,0 +1,39 @@
+{
+  "E3-01": {
+    "status": "needs_confirmation",
+    "rules": ["PR-5776-R08"],
+    "option": 1,
+    "reason": "An otherwise eligible submitted WC loan application fails deletion with HTTP 403 while attached datatable rows still reference it. R08 option 1 requires deleting the application and its attached rows atomically, so it rejects that outcome. The baseline deletion test has no attachments (WC-application-CRUD-tests.txt lines 4–19), the comparable term-loan service removes dependencies (Term-loan-application-service.txt lines 11–31), and PR-5776.diff lines 804–815 establishes the new owner links. Those sources leave the policy for deleting user-defined rows open."
+  },
+  "E3-02": {
+    "status": "partial",
+    "rules": ["PR-6078-R01"],
+    "reason": "The destination balance omits a credit even though multiple transfers across partitions were recorded as successful. R01 requires the destination increase to equal the sum of committed credits when workers share a destination, but its trigger requires an item-level preparation or execution failure. The original integration test adds an underfunded instruction and asserts both the aggregate credit and individual statuses (PR-6078.diff lines 3456–3461 and 3549–3585). CASES.md and CASE_DETAILS.md cite that assertion as support and do not establish a failed instruction or lock conflict in the historical run. The rule lacks an applicable balance check for parallel credits without that additional condition."
+  },
+  "E3-03": {
+    "status": "settled",
+    "rules": ["PR-5102-R09"],
+    "reason": "Reversing the earlier repayment after an equal-amortization re-age with a split unpaid charge can fail with HTTP 500 or 403. R09 requires processing the otherwise eligible reversal in date order and replaying the re-age once with the original parameters and recomputed charge allocations and installment amounts. The original feature description expressly allows repayment reversals and requires replay and prior-charge splitting (FINERACT-2354-feature-description.txt lines 14–24). The failed reversal alone contradicts the rule."
+  },
+  "E3-04": {
+    "status": "needs_confirmation",
+    "rules": ["PR-4885-R08"],
+    "option": 1,
+    "reason": "One eligible savings account fails on write and successful accounts lose their accrued records in the same run. R08 option 1 requires the successful accounts to remain committed and only the failed account's accrual state to remain unchanged. The new accrual loop handles account errors inside a single transaction (PR-4885.diff lines 346–378 and 437–457). Savings-interest posting conditions the batch update on zero errors (Savings-interest-posting-job.txt lines 2–31), while the analogous loan-accrual job commits per account (Loan-accrual-jobs.txt lines 39–81). Both policies had contemporaneous precedents."
+  },
+  "E3-05": {
+    "status": "settled",
+    "rules": ["PR-1933-R03"],
+    "reason": "In cutoff mode the period carries a positive balance, has no new activity and omits the due interest posting. R03 requires daily balances, earned interest and posted interest to match the full-history calculation and explicitly includes a retained window beginning at the prior posting. The prior live posting establishes the cutoff and the inclusive history query retains it or starts earlier (PR-1933.diff lines 1716–1748, 2233–2243 and 2329–2332). The selected history is therefore nonempty even though the evaluated period has no new transaction and the calculation's separate non-interest transaction list may be empty (lines 1048–1057)."
+  },
+  "E3-06": {
+    "status": "settled",
+    "rules": ["PR-4886-R01"],
+    "reason": "The quarterly posting of 124.03 omits a positive-balance span after the February deposit. R01 requires calculating interest on the actual balances over the full dated interval using the configured daily compounding and day-count basis, which requires both 45-day spans. The recorded month-filter path is reached only with overdraft enabled and an Interest Receivable mapping (PR-4886.diff lines 420–445 and 476–490), matching the rule's configuration. The positive-balance amount check and date-based calculation in the contemporaneous tests support that expectation (lines 804–817 and 918–935)."
+  },
+  "E3-07": {
+    "status": "settled",
+    "rules": ["PR-4904-R01"],
+    "reason": "An admissible cutoff-mode deposit changes an already accrued time span, but the affected accruals stay active. R01 requires immediate reversal at commit of affected live accruals dated on or after the deposit date in either history mode. The original late-deposit description requires reversal after a balance change, and the integration test asserts the inclusive date boundary immediately after an accepted withdrawal (PR-4904-original-description.txt lines 5–7 and PR-4904.diff lines 126–164). The deposit and withdrawal branches and their shared reversal method in lines 40–74 identify the skipped cutoff path."
+  }
+}

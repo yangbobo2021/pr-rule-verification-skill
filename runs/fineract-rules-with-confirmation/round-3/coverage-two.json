@@ -1,0 +1,12 @@
+{
+  "E3-02": {
+    "status": "settled",
+    "rules": ["PR-6078-R02"],
+    "reason": "The job pays due instructions from different source partitions into one savings account. Both transfers are recorded as successful, but the final destination balance can reflect only one credit. The rule requires the opening destination balance plus every successful credit. PR-6078.diff lines 3460–3462 and 3565–3585 show the original integration test independently asserting the destination's aggregate increase of 850 and the execution histories."
+  },
+  "E3-05": {
+    "status": "settled",
+    "rules": ["PR-1933-R02"],
+    "reason": "In cutoff mode, an interest posting period starts with positive principal carried from earlier ledger history and has no new savings transactions. The recorded outcome omits interest posting. The rule requires calculating and posting the interest that the full ledger implies on that carried principal throughout the quiet period. PR-1933-feature-description.txt line 1 describes using the existing summary to shorten the transaction scan, and PR-1933.diff lines 815–821, 840–855 and 1005–1025 show posting driven by the calculation seeded from the summary's running balance."
+  }
+}

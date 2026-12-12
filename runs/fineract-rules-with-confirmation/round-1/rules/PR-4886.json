@@ -1,0 +1,222 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "status": "settled",
+      "applies": "An overdraft-enabled savings account whose product has an Interest Receivable mapping.",
+      "trigger": "The interest posting workflow reaches an eligible posting date for an interval with interest-bearing balances in credit, overdrawn, or both.",
+      "expected": "On the configured posting date, credit one savings-interest transaction if savings interest is due and charge one overdraft-interest transaction if overdraft interest is due. When both accrue, record both gross amounts separately on that date regardless of the closing balance. Calculate each amount from the actual applicable balance over the full dated interval using its configured rate, calculation method, thresholds, compounding and day-count basis. Carry the opening balance into the interval, including days with no new transaction, and respect full date bounds across months and years. The account balance changes by the savings interest credit minus the overdraft interest charge.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 258,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 401,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 410,
+          "end": 506,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 804,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 858,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 918,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 986,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1034,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The assertions cover balances of one sign and both directions of a sign change. The tests calculate full dated portions and different rates. The split changes transaction selection, so a carried balance or repeated calendar month must still be attributed to its actual posting interval."
+    },
+    {
+      "id": "PR-4886-R02",
+      "status": "settled",
+      "applies": "A savings product without an Interest Receivable mapping, including an overdraft-enabled product using existing interest posting.",
+      "trigger": "The scheduled interest posting job processes the product.",
+      "expected": "Keep the pre-change interest calculation and posting behavior, including transaction count, type, effective date, amount, customer balance effects and any legacy journal accounts. Missing Interest Receivable or Interest Payable mappings do not create new prerequisites or cause a posting failure. Use only mappings belonging to the savings product.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 455,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 545,
+          "end": 562,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 596,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 620,
+          "end": 651,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description explicitly protects products without Interest Receivable. The old calculation and journal path and the new product mapping query identify effects to compare when that mapping is absent."
+    },
+    {
+      "id": "PR-4886-R03",
+      "status": "settled",
+      "applies": "An account settling savings interest or overdraft interest under the configured accrual mappings.",
+      "trigger": "The scheduled job saves interest postings whose account balances stay strictly positive or strictly negative through the applicable charge.",
+      "expected": "A savings-interest credit debits Interest Payable and credits Savings Control. An overdraft-interest charge credits Interest Receivable and debits Savings Control when the account remains in credit, or Overdraft Portfolio when it remains overdrawn. Each posting receives balanced journal entries for the transaction amount, currency, date and the correct saved savings transaction.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The feature explicitly uses Interest Receivable on overdraft settlement. The specified counterparts implement the clearing of earned-interest liabilities and overdraft-interest receivables against the appropriate balance accounts. The write path attaches the pair to the saved posting."
+    },
+    {
+      "id": "PR-4886-R04",
+      "status": "needs_confirmation",
+      "applies": "An account with configured Interest Receivable whose balance in credit is smaller than the overdraft-interest charge due.",
+      "trigger": "The interest charge itself takes the account from a positive balance to a negative balance on the posting date.",
+      "question": "How should the debit be allocated between Savings Control and Overdraft Portfolio when the charge crosses zero? Interest Receivable is credited for the full charge, and the customer sees one overdraft-interest transaction for that full amount.",
+      "options": [
+        "Split the debit. Debit Savings Control for the available positive balance and Overdraft Portfolio for the remainder.",
+        "Use the sign after the charge. Debit Overdraft Portfolio for the full amount.",
+        "Use the sign before the charge. Debit Savings Control for the full amount."
+      ],
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 596,
+          "end": 606,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 930,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 995,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The selector uses a running-balance sign, but the requirements and assertions do not define which balance governs the debit or whether the customer funds and new overdraft should be accounted for separately when the charge crosses zero."
+    },
+    {
+      "id": "PR-4886-R05",
+      "status": "settled",
+      "applies": "A savings account with an existing interest posting, including one with both interest types on the same date.",
+      "trigger": "The job repeats the posting date or recalculates a date after accepted balance changes.",
+      "expected": "Identify the existing effective posting by savings account, date and interest type. A repeat with unchanged amounts leaves one effective posting and matching journal entries for each applicable type. If one component changes or becomes zero, correct only that component and its journal effects, leaving a single effective posting for every type still due and consistent customer balances and ledger totals.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 371,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 512,
+          "end": 525,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The new type-specific lookup makes the two entries independently addressable and excludes reversals. The required final count and separate amounts must hold on subsequent runs as well as on the initial posting."
+    }
+  ]
+}

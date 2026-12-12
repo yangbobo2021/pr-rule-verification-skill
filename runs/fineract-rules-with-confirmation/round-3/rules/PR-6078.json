@@ -1,0 +1,221 @@
+{
+  "pr": 6078,
+  "rules": [
+    {
+      "id": "PR-6078-R01",
+      "status": "settled",
+      "applies": "Active standing instructions for the Execute Standing Instruction job, including fixed-amount and dues-based loan payments.",
+      "trigger": "The scheduled job evaluates eligibility and the amount payable on a due date, including a remote worker running with a different close-of-business date or several instructions paying the same loan.",
+      "expected": "Use the tenant's business date for the validity window and transaction date. Include valid-from, exclude valid-till when set and skip inactive instructions. Honor the configured periodic interval and roll an unavailable monthly or yearly day back to the last day of its scheduled month. Evaluate loan dues recurrence only when an installment has a due date and that date has arrived under the applicable clock rule. Use the mandate amount for a fixed transfer and the loan's outstanding dues for a dues-amount transfer. For sequential payments to the same loan, an earlier payment must reduce the dues available to the later instruction even when they share a chunk. An ineligible instruction or an instruction with no positive amount produces no transfer or execution history.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 99,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 488,
+          "end": 514,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 532,
+          "end": 543,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1696,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2100,
+          "end": 2107,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2320,
+          "end": 2375,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2927,
+          "end": 2944,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Eligibility, amount, and month-end rules carry over from the previous tasklet. It read dues inside the instruction-by-instruction loop, after any earlier transfers. A chunk boundary cannot change what a debt-based mandate owes. The worker date test establishes the business date, while the separate clock decision governs comparison to an installment's due date."
+    },
+    {
+      "id": "PR-6078-R02",
+      "status": "settled",
+      "applies": "Due standing instructions across supported partition and chunk sizes, including competing debits from one source, shared destinations, and repeated scheduler invocations.",
+      "trigger": "The job pays instructions, encounters an instruction failure or infrastructure failure, or is started again or concurrently for the same business date.",
+      "expected": "In one run, instructions drawing from the same source execute in urgent-to-low priority order, then by ascending instruction ID on ties, and each sees the funds left by prior committed or sequential debits. A funded instruction moves its full amount. A savings instruction that permits partial payment moves a positive smaller amount when available after the withdrawal-fee reserve, using the account's withdrawable balance and currency precision, and records partial with the amount moved. Preserve the existing fee rule that reserves the fee calculated on the withdrawable balance when the full amount plus its fee does not fit. When partial payment is unavailable and the full withdrawal fails, no funds move. A successful or partial instruction commits the debit, credit, business-date execution marker, and one history row together, with the executed amount and tenant-local execution time. A completed or overlapping invocation on the same business date cannot pay it or add another success or partial history row. For an isolated preparation or transfer failure, payable siblings in the same chunk, later pages and other partitions still commit exactly once. A shared destination reflects the total actually credited by the successful or partial instructions. A locally failed transfer, including a lock conflict persisting on isolated replay, leaves no debit, credit or committed execution marker and produces one durable failed history row for the skipped attempt, with amount zero and its reason when the history store is available. The mandate remains eligible for a later invocation when otherwise due. Instruction failures alone leave the job completed, regardless of their count. An unreadable page or unavailable transaction database fails the job without undoing previously committed work or reporting rolled-back work as successful.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 15,
+          "end": 44,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 46,
+          "end": 66,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 75,
+          "end": 99,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1724,
+          "end": 1745,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2674,
+          "end": 2730,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3078,
+          "end": 3121,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3290,
+          "end": 3344,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3417,
+          "end": 3447,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The commit specifies replay, durable recorded outcomes, same-date protection, priority, fatal infrastructure failures and the deliberate absence of a skip limit. The real scheduler assertions establish individual debits, a combined destination credit, and committed history across failing chunks and partitions. The writer and execution-service assertions establish fee and partial-payment details."
+    },
+    {
+      "id": "PR-6078-R03",
+      "status": "needs_confirmation",
+      "applies": "Standing instructions whose recurrence follows loan installments.",
+      "trigger": "The tenant calendar date and business date differ, and the installment due date falls after the earlier date and on or before the later date.",
+      "question": "Which date should determine whether the installment is payable now, with the transfer still dated on the job's business date if it runs?",
+      "options": [
+        "Use the business date. When the tenant date is ahead, wait until the business date reaches the installment due date. When the business date is ahead and has reached it, allow payment.",
+        "Use the tenant-local calendar date. When that date is ahead and has reached the installment due date, allow payment on the current business date. When the calendar date is behind, wait for it to reach the installment due date."
+      ],
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 806,
+          "end": 815,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 642,
+          "end": 645,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1065,
+          "end": 1067,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2362,
+          "end": 2397,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The change description says the worker checks dues on the business date used by the manager. The existing tasklet and the new dues tests explicitly use the tenant-local date. The dates can disagree even though the transaction posting date itself is settled."
+    },
+    {
+      "id": "PR-6078-R04",
+      "status": "needs_confirmation",
+      "applies": "Due instructions with different source accounts whose execution order changes which transfers can be funded.",
+      "trigger": "One partition can credit a savings account used as the source by another partition, and that second instruction can be paid only after the credit. The two instructions have different priorities.",
+      "question": "May partition timing determine whether the dependent debit is paid, or do priorities establish an order across those accounts?",
+      "options": [
+        "Order the dependent instructions across partitions by priority. With an urgent debit and lower-priority funding credit, the debit records a failure and the credit still completes. With urgent funding and a lower-priority debit, both settle if the credit supplies the shortfall.",
+        "Guarantee priority order within each source account. For different source accounts, permit the dependent debit to succeed if the funding credit is visible when the debit executes or replays, and to record a failure if it is still underfunded."
+      ],
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 15,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 38,
+          "end": 44,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 88,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1684,
+          "end": 1688,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1724,
+          "end": 1745,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3577,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The priority change is described as urgent first, while the partition design only serializes debits by source account and explicitly allows cross-partition credits. The shared-destination integration test covers additive credits, leaving the priority scope for a credit that funds another partition's debit unresolved."
+    }
+  ]
+}

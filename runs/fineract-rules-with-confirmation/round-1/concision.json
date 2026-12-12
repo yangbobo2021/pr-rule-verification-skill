@@ -1,0 +1,231 @@
+{
+  "PR-1933-R01": {
+    "status": "keep",
+    "reason": "The inclusive cutoff, grace window and untouched rejected ledger define the feature's main eligibility check."
+  },
+  "PR-1933-R02": {
+    "status": "keep",
+    "reason": "An empty account, calculation without posting and the lifecycle of a committed checkpoint have observable outcomes distinct from date validation."
+  },
+  "PR-1933-R03": {
+    "status": "keep",
+    "reason": "A matching full-history run tests opening balance, replay order, financial equivalence and repeatability on the changed calculation path."
+  },
+  "PR-1933-R04": {
+    "status": "keep",
+    "reason": "Ordinary savings writes in filtered mode need independent checks for full-ledger totals, limits, hold state and committed accounting."
+  },
+  "PR-1933-R05": {
+    "status": "keep",
+    "reason": "The manual command without a date and scheduled posting can fail after a checkpoint exists even if an explicitly dated command works."
+  },
+  "PR-1933-R06": {
+    "status": "keep",
+    "reason": "Overlapping operations can lose or double-count writes even when all individual ledger checks pass in isolation."
+  },
+  "PR-1933-R07": {
+    "status": "keep",
+    "reason": "An existing account with a null migrated checkpoint can accept or reject the same booking depending on the chosen rollout policy."
+  },
+  "PR-1933-R08": {
+    "status": "keep",
+    "reason": "Alternative booking routes raise a distinct question about enforcement per savings leg and atomicity across affected legs."
+  },
+  "PR-1933-R09": {
+    "status": "keep",
+    "reason": "A replacement has two dates to validate and can remove an existing entry, so an adjustment needs its own scenario."
+  },
+  "PR-1933-R10": {
+    "status": "keep",
+    "reason": "An overdraft-only or later overdraft posting can move the cutoff and change which otherwise valid bookings are accepted."
+  },
+  "PR-4885-R01": {
+    "status": "keep",
+    "reason": "Eligibility controls whether the job recognizes anything, including the distinct case of a positive overdraft rate with zero ordinary interest."
+  },
+  "PR-4885-R02": {
+    "status": "keep",
+    "reason": "The configured calculation must produce the right amounts over changes in balance, sign and posting period."
+  },
+  "PR-4885-R03": {
+    "status": "merge",
+    "reason": "Use the same savings account across an unchanged and an advancing business date. Preserve both the include-D and exclude-D choices and verify eligibility on the next run.",
+    "with": "PR-4885-R06"
+  },
+  "PR-4885-R04": {
+    "status": "merge",
+    "reason": "A multi-day calculation check can preserve the distinct monetary outcomes of rounding each accrued date and carrying residuals across dates.",
+    "with": "PR-4885-R02"
+  },
+  "PR-4885-R05": {
+    "status": "keep",
+    "reason": "Both journal accounts, fallback mappings and transaction references need checking even when the calculated accrual amount is correct."
+  },
+  "PR-4885-R06": {
+    "status": "keep",
+    "reason": "Repeat and advance the job against committed accruals to detect duplicate journals, missed days or incoherent progress."
+  },
+  "PR-4885-R07": {
+    "status": "keep",
+    "reason": "Ordinary posting after accrual tests a separate downstream risk to customer balance and credited interest."
+  },
+  "PR-4885-R08": {
+    "status": "keep",
+    "reason": "A multi-account failure can produce the same failed job status with different durable outcomes, and the supplied job precedents support both models."
+  },
+  "PR-4886-R01": {
+    "status": "keep",
+    "reason": "Separate gross savings and overdraft interest on the same date is the feature's central customer-visible outcome."
+  },
+  "PR-4886-R02": {
+    "status": "keep",
+    "reason": "Legacy transaction and journal behavior without the receivable mapping is an explicit compatibility commitment."
+  },
+  "PR-4886-R03": {
+    "status": "keep",
+    "reason": "Mapped debit and credit accounts and saved transaction references can be wrong even when customer postings are correct."
+  },
+  "PR-4886-R04": {
+    "status": "merge",
+    "reason": "Extend the same mapped journal check to a charge crossing zero, preserving the three debit allocation choices, the full receivable credit and the single customer charge.",
+    "with": "PR-4886-R03"
+  },
+  "PR-4886-R05": {
+    "status": "keep",
+    "reason": "A second posting run or changed calculation can duplicate or replace the wrong interest component even if the first run was correct."
+  },
+  "PR-4904-R01": {
+    "status": "keep",
+    "reason": "The immediate inclusive invalidation of live accruals and the corresponding accounting offsets are observable before another job run."
+  },
+  "PR-4904-R02": {
+    "status": "keep",
+    "reason": "The same late date can be rejected or committed depending on the existing cutoff and grace setting, with different durable effects."
+  },
+  "PR-4904-R03": {
+    "status": "keep",
+    "reason": "The next accrual run must recognize corrected interest on previously reversed dates and converge without additional rows or journals."
+  },
+  "PR-4904-R04": {
+    "status": "merge",
+    "reason": "Use the same historical-balance-change check for undo and adjustment. Retain the minimum of the original and replacement dates, the immediate reversal boundary and convergence after the next accrual run.",
+    "with": "PR-4904-R01"
+  },
+  "PR-4904-R05": {
+    "status": "merge",
+    "reason": "The replacement run can include a recalculated-zero case. Preserve the choice between a processed date with no new row and one effective zero row with zero net recognition.",
+    "with": "PR-4904-R03"
+  },
+  "PR-5102-R01": {
+    "status": "keep",
+    "reason": "Date eligibility and charged-off status govern whether re-aging may occur before any schedule amounts are calculated."
+  },
+  "PR-5102-R02": {
+    "status": "keep",
+    "reason": "Payable and full interest carry different pools, both of which must reconcile to what the replacement schedule charges."
+  },
+  "PR-5102-R03": {
+    "status": "keep",
+    "reason": "Count, dates, installment rounding and payoff check the replacement schedule independently of which balances enter the pool."
+  },
+  "PR-5102-R04": {
+    "status": "keep",
+    "reason": "Down-payment and paid-ahead history can be lost or charged again while the unpaid installment arithmetic still appears correct."
+  },
+  "PR-5102-R05": {
+    "status": "keep",
+    "reason": "Charge-level shares, paid or waived amounts and component totals independently determine what can be collected."
+  },
+  "PR-5102-R06": {
+    "status": "merge",
+    "reason": "A re-age with charges on both sides of the transaction date preserves prior-due allocation and the separately open waiver-versus-redistribution decision for future-due charges.",
+    "with": "PR-5102-R05"
+  },
+  "PR-5102-R07": {
+    "status": "keep",
+    "reason": "Chargebacks before and after re-age test different allocation paths and protect against losing or restoring debt twice."
+  },
+  "PR-5102-R08": {
+    "status": "keep",
+    "reason": "Repayments, accrual and refunds must read the re-aged schedule and preserve prior allocations after the original transaction commits."
+  },
+  "PR-5102-R09": {
+    "status": "keep",
+    "reason": "Backdated replay and explicit undo both construct a new effective history, with distinct checks for the restored installment and undo eligibility."
+  },
+  "PR-5102-R10": {
+    "status": "keep",
+    "reason": "Preview needs an independent comparison with posting and a persisted-state check for side effects."
+  },
+  "PR-5776-R01": {
+    "status": "merge",
+    "reason": "A row CRUD scenario already creates single and multi-row tables. Preserve the exact owner columns, exposed key metadata, default single-row behavior and second-insert versus sibling-row outcomes.",
+    "with": "PR-5776-R03"
+  },
+  "PR-5776-R02": {
+    "status": "keep",
+    "reason": "Registration lifecycle and separation from term-loan listings can fail even when a datatable's rows are accessible."
+  },
+  "PR-5776-R03": {
+    "status": "keep",
+    "reason": "Parent-wide and specific-row endpoints have materially different targets and must preserve other parents and siblings."
+  },
+  "PR-5776-R04": {
+    "status": "keep",
+    "reason": "Protected schema and ownership links must survive invalid changes, and valid custom changes still need to succeed."
+  },
+  "PR-5776-R05": {
+    "status": "merge",
+    "reason": "Use the same rejected schema update to check the externally visible error status as well as protected names and intact links.",
+    "with": "PR-5776-R04"
+  },
+  "PR-5776-R06": {
+    "status": "keep",
+    "reason": "Owner existence and client-office authorization require their own negative cases, independent of row isolation within an authorized table."
+  },
+  "PR-5776-R07": {
+    "status": "keep",
+    "reason": "Application edits through either identifier can affect attached entries without exercising the datatable endpoints."
+  },
+  "PR-5776-R08": {
+    "status": "keep",
+    "reason": "Deleting a loan with attached rows creates a supported choice with distinct outcomes for data retention and deletion eligibility."
+  },
+  "PR-6078-R01": {
+    "status": "keep",
+    "reason": "A mixed-success run with replay verifies both durable failures and successful shared-account totals across chunks and partitions."
+  },
+  "PR-6078-R02": {
+    "status": "keep",
+    "reason": "Priority, tie-breaking and pagination determine which mandates get scarce funds and whether every candidate gets a turn."
+  },
+  "PR-6078-R03": {
+    "status": "keep",
+    "reason": "Overlapping or repeated runs for one business date can duplicate transfers even when chunk replay works within a single run."
+  },
+  "PR-6078-R04": {
+    "status": "keep",
+    "reason": "Effective-date validity and calendar recurrence jointly govern whether the ordinary scheduled payment occurs."
+  },
+  "PR-6078-R05": {
+    "status": "keep",
+    "reason": "A fresh amount from loan dues determines the requested payment independently of source affordability."
+  },
+  "PR-6078-R06": {
+    "status": "keep",
+    "reason": "Source affordability, fees and partial-transfer history need separate amount and status assertions."
+  },
+  "PR-6078-R07": {
+    "status": "keep",
+    "reason": "A page or database failure has a different run outcome from a skippable instruction failure or a local failure-history insert error."
+  },
+  "PR-6078-R08": {
+    "status": "keep",
+    "reason": "An installment date between the calendar and business dates yields observably different eligibility under the two supported interpretations."
+  },
+  "PR-6078-R09": {
+    "status": "merge",
+    "reason": "Extend the periodic schedule check with an earlier recorded failure, preserving same-date retry and the distinct intervening-date catch-up versus next-occurrence choice.",
+    "with": "PR-6078-R04"
+  }
+}

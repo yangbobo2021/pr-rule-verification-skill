@@ -1,0 +1,105 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "status": "settled",
+      "applies": "Scheduled savings interest posting, including overdraft-enabled savings products with Interest Receivable configured and existing products without that mapping.",
+      "trigger": "Post Interest For Savings processes or reprocesses a due interest posting period.",
+      "expected": "For an overdraft-enabled product with Interest Receivable, calculate regular interest on eligible positive balances and overdraft interest on eligible negative balances over the exact configured posting interval. Honor configured rates, balance thresholds, day-count convention, compounding and posting dates. Count carried balances on days without transactions and use the full calendar date across month and year boundaries. At the due date there is one live posting of each type with a nonzero amount, including both when the period contained both types of balance, whether the final balance is positive, negative or zero. Repeat posting must reconcile each existing date and type independently, preserving a valid counterpart and avoiding duplicate transactions or journals. The savings posting increases the account balance and the overdraft charge reduces it by their respective amounts. For mapped accrual accounting, ordinary interest debits Interest Payable and credits Savings Control. Overdraft interest credits Interest Receivable and debits Savings Control if the resulting running balance is positive or Overdraft Portfolio Control otherwise. Link the balanced journal legs to the corresponding transaction and resolve mappings from the savings product that owns the account. Products without Interest Receivable keep their prior posting calculation, transaction behavior and journal treatment, and the new posting routes preserve existing treatment of other transaction types.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 806,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 860,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 920,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 988,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1044,
+          "end": 1059,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 177,
+          "end": 217,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 258,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 369,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 409,
+          "end": 455,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 505,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 523,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 545,
+          "end": 551,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 621,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The four posting cases assert counts, dates and amounts for each sign history and both directions of crossing zero. They establish two independent amounts over one configured interval. Existing-posting lookup by type and date requires preserving both streams on replay. The accounting path identifies each journal leg, and the description expressly preserves products without the new mapping."
+    }
+  ]
+}

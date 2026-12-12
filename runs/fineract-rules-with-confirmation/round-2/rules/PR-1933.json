@@ -1,0 +1,87 @@
+{
+  "pr": 1933,
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "status": "settled",
+      "applies": "Ordinary savings commands with an explicit transaction date that the feature validates, including deposit, withdrawal, hold, explicitly dated interest posting, and undo by the original transaction date.",
+      "trigger": "An otherwise eligible savings command is attempted before, on, or after the applicable cutoff with either global setting and with or without a recorded interest posting.",
+      "expected": "With allow-backdated-transaction-before-interest-posting disabled, reject dates strictly before the latest posted-interest date in the tenant's calendar. If the optional relaxation is enabled, subtract its configured days from that date for both acceptance and the transaction window. Accept the boundary day under this check and continue applying existing command rules, including the hold date check against the account's last transaction. A cutoff rejection leaves the savings ledger and balances intact. The integration-tested deposit rejection returns HTTP 403 with error.msg.savings.transaction.is.not.allowed. With backdating allowed, the default, use full history and apply existing date validations. An account without a recorded posting has no new date restriction and uses its available full history even in restricted mode.",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 24, "end": 46, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 485, "end": 531, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1716, "end": 1748, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2820, "end": 2846, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2865, "end": 2884, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2921, "end": 2951, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3020, "end": 3034, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3426, "end": 3466, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3765, "end": 3784, "kind": "test"},
+        {"file": "PR-1933.diff", "start": 3831, "end": 3845, "kind": "test"}
+      ],
+      "rationale": "The issue requires both restricted processing and a global option for backdating. The configuration assertions and a real deposit rejection establish the toggle direction, and the validator and date filter agree on an inclusive lower bound."
+    },
+    {
+      "id": "PR-1933-R02",
+      "status": "settled",
+      "applies": "Savings ledger activity, interest calculation and interest posting when reconstructing the account from the stored summary and a shortened transaction history.",
+      "trigger": "A permitted transaction, calculation or manual or scheduled posting uses an account with a mix of earlier and later activity, including activity on the cutoff day, a permitted date within the relaxation window, or an account yet to establish a cutoff.",
+      "expected": "For the same valid ledger events, using the summary and the shorter window produces the same running and available balances, deposit and withdrawal totals, fees, posted interest, withholding tax, interest calculations and journal effects as the full-history workflow. Carry forward the net effect of transactions before the window once and apply each in-window transaction once, including transactions effective on the boundary day. Preserve existing overdraft, minimum-balance and hold checks. A release on an eligible date can still release a hold placed before the window and updates the hold and available funds once. A calculation alone creates no posting or new cutoff. A successful posting exposes the latest effective interest posting date as interestPostedTillDate. Ordinary posting requires no user-entered date, and recalculating or repeating it without intervening changes creates no duplicate credit, withholding or journal entry. When a permitted backdated transaction changes previously posted interest, apply the same correction as the full-history calculation.",
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 1003, "end": 1042, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1246, "end": 1294, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1328, "end": 1345, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1823, "end": 1854, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 1902, "end": 1927, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2216, "end": 2255, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2325, "end": 2335, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2986, "end": 3016, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3452, "end": 3472, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3598, "end": 3613, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3710, "end": 3719, "kind": "test"},
+        {"file": "PR-1933.diff", "start": 3793, "end": 3799, "kind": "test"}
+      ],
+      "rationale": "The feature reduces the amount of history processed while retaining the savings summary as the source of earlier balances. The branch changes reach balance validation, transaction history and journal posting. Existing full-history behavior and the calculation-versus-posting assertions give an independent comparison for the resulting account and ledger."
+    },
+    {
+      "id": "PR-1933-R03",
+      "status": "needs_confirmation",
+      "applies": "Otherwise valid, user-dated account transfers with a savings leg and manual payments of savings charges.",
+      "trigger": "Restricted mode is active and the supplied effective date is earlier than the cutoff for an affected savings account.",
+      "question": "Do these user-dated operations have to pass the same savings cutoff check as a direct deposit or withdrawal? For a two-leg transfer the decision determines whether one savings account's cutoff prevents both legs.",
+      "options": [
+        "Enforce the cutoff on every affected savings account. Reject a transfer atomically if either savings leg is too old, and reject a charge payment that is too old for its savings account.",
+        "Preserve these operations as full-history exceptions. Apply their existing checks and, when otherwise valid, save both transfer legs or the charge payment and recalculate the affected balances and interest."
+      ],
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 174, "end": 226, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 2832, "end": 2846, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3277, "end": 3287, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3765, "end": 3784, "kind": "test"}
+      ],
+      "rationale": "The issue describes a restriction on backdated savings activity broadly. Direct deposits have a tested guard, while the transfer and savings charge payment call sites explicitly keep full-history processing. The packet does not establish whether those user-dated flows are policy exceptions or simply use a different calculation path."
+    },
+    {
+      "id": "PR-1933-R04",
+      "status": "needs_confirmation",
+      "applies": "Adjustment of an existing savings deposit or withdrawal in restricted mode.",
+      "trigger": "A caller adjusts an otherwise eligible transaction and either the date of the original transaction or the replacement date is before the effective cutoff.",
+      "question": "Which dates should an adjustment validate against the cutoff? The operation reverses an original entry and writes a replacement, so either step can change a period before the cutoff.",
+      "options": [
+        "Check both dates. Reject the entire adjustment when either date is before the cutoff, leaving the original entry in force.",
+        "Check the replacement date only. An otherwise valid adjustment may reverse an older original when the replacement date is eligible.",
+        "Keep adjustment as a full-history correction. An otherwise valid adjustment may reverse the original and write its replacement even when either date precedes the cutoff."
+      ],
+      "basis": [
+        {"file": "PR-1933-feature-description.txt", "start": 1, "end": 1, "kind": "requirement"},
+        {"file": "PR-1933.diff", "start": 3020, "end": 3038, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3068, "end": 3110, "kind": "inference"},
+        {"file": "PR-1933.diff", "start": 3765, "end": 3784, "kind": "test"}
+      ],
+      "rationale": "Direct entry checks the new date and undo checks the old date, while the adjustment path uses the full-history workflow. The deposit test establishes neither an exception for adjustments nor which of their two dates governs."
+    }
+  ]
+}

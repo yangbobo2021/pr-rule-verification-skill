@@ -1,0 +1,53 @@
+{
+  "E3-01": {
+    "status": "needs_confirmation",
+    "rules": [
+      "PR-5776-R03"
+    ],
+    "option": 1,
+    "reason": "The otherwise deletable submitted Working Capital application owns entries and returns 403. Option 1 requires the application and its owned entries to be deleted together, so that outcome fails. The application API and CRUD test establish eligible deletion, and the separate entry CRUD and comparable term-loan cleanup support the two choices without settling the combined case (WC-application-API.txt lines 22–31 and 48–57, WC-application-CRUD-tests.txt lines 4–20, PR-5776.diff lines 869–900, Term-loan-application-service.txt lines 12–31)."
+  },
+  "E3-02": {
+    "status": "settled",
+    "rules": [
+      "PR-6078-R02"
+    ],
+    "reason": "The job pays due instructions from different source partitions into one savings account. Both transfers are recorded as successful, but the final destination balance can reflect only one credit. The rule requires the opening destination balance plus every successful credit. PR-6078.diff lines 3460–3462 and 3565–3585 show the original integration test independently asserting the destination's aggregate increase of 850 and the execution histories."
+  },
+  "E3-03": {
+    "status": "settled",
+    "rules": [
+      "PR-5102-R05"
+    ],
+    "reason": "Reversing the earlier repayment after the equal-amortization re-age changes the history that the re-age schedule was built from. The rule requires an otherwise valid reversal to succeed and the re-age and charge balances to reconcile after replay. The documented HTTP 500 or 403 fails the success requirement by itself (CASE_DETAILS.md line 9, CASES.md line 19, FINERACT-2354-feature-description.txt lines 14–18)."
+  },
+  "E3-04": {
+    "status": "needs_confirmation",
+    "rules": [
+      "PR-4885-R03"
+    ],
+    "option": 1,
+    "reason": "A mixed-outcome savings accrual run loses successful accounts' writes when another eligible account fails. Option 1 requires each success to commit with its journals and progress despite the reported run failure. The original job collects account errors, while the contemporaneous savings posting job withholds a failed batch and the loan accrual job saves at account-level transaction boundaries (PR-4885.diff lines 346–378 and 455–457, Savings-interest-posting-job.txt lines 2–31, Loan-accrual-jobs.txt lines 45–80)."
+  },
+  "E3-05": {
+    "status": "settled",
+    "rules": [
+      "PR-1933-R02"
+    ],
+    "reason": "In cutoff mode, an interest posting period starts with positive principal carried from earlier ledger history and has no new savings transactions. The recorded outcome omits interest posting. The rule requires calculating and posting the interest that the full ledger implies on that carried principal throughout the quiet period. PR-1933-feature-description.txt line 1 describes using the existing summary to shorten the transaction scan, and PR-1933.diff lines 815–821, 840–855 and 1005–1025 show posting driven by the calculation seeded from the summary's running balance."
+  },
+  "E3-06": {
+    "status": "settled",
+    "rules": [
+      "PR-4886-R01"
+    ],
+    "reason": "The positive quarterly balance must accrue interest over the full configured interval, so counting only one of the two 45-day balance spans and posting 124.03 instead of 373.64 fails the rule. The historical registry identifies the original month filter as the cause. That positive-interest filter is called only inside the overdraft plus Interest Receivable mapping branch in the contemporary diff, establishing applicability from the recorded code path (CASE_DETAILS.md line 12, CASES.md line 22, PR-4886.diff lines 420–425 and 476–490)."
+  },
+  "E3-07": {
+    "status": "settled",
+    "rules": [
+      "PR-4904-R01"
+    ],
+    "reason": "The deposit is accepted in cutoff mode, but the original accruals dated on or after it stay active. The rule explicitly requires immediate inclusive reversal on commit in either history mode. The feature description and the original accrual reversal assertion support that ledger check (PR-4904-original-description.txt lines 5–7, PR-4904.diff lines 40–74 and 141–164)."
+  }
+}

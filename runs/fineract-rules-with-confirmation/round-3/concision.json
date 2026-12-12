@@ -1,0 +1,100 @@
+{
+  "PR-1933-R01": {
+    "status": "keep",
+    "reason": "The common date validator defines an observable inclusive cutoff, and the deposit test establishes the rejection contract."
+  },
+  "PR-1933-R02": {
+    "status": "keep",
+    "reason": "Full-ledger equivalence checks whether the retained history preserves balances, interest, obligations, and accounting after accepted operations."
+  },
+  "PR-1933-R03": {
+    "status": "keep",
+    "reason": "The general cutoff language and the full-history paths leave an observable choice about rejecting or applying older changes through each named route."
+  },
+  "PR-1933-R04": {
+    "status": "keep",
+    "reason": "A legacy account with an uninitialized summary can accept or reject the same first write depending on when its existing posting begins to restrict dates."
+  },
+  "PR-1933-R05": {
+    "status": "keep",
+    "reason": "The treatment of overdraft debits changes both the exposed cutoff and the dates that account holders can use."
+  },
+  "PR-4885-R01": {
+    "status": "keep",
+    "reason": "Daily recognition, product eligibility, catch-up, and balanced journals are the observable results of the new accrual job."
+  },
+  "PR-4885-R02": {
+    "status": "keep",
+    "reason": "The test allows either boundary and the decision changes when that day's accrual and journals become visible."
+  },
+  "PR-4885-R03": {
+    "status": "keep",
+    "reason": "The comparable jobs support different commit boundaries and the choice determines whether successful accounts retain balances and journals after a failed run."
+  },
+  "PR-4886-R01": {
+    "status": "keep",
+    "reason": "One posting-period scenario can verify both balance-sign streams, per-type reconciliation, journal routing, and legacy product behavior."
+  },
+  "PR-4904-R01": {
+    "status": "keep",
+    "reason": "Immediate inclusive reversal and the next-run restoration of eligible accruals form one correction workflow with independent ledger and journal checks."
+  },
+  "PR-4904-R02": {
+    "status": "merge",
+    "with": "PR-4904-R01",
+    "reason": "The same correction rerun can preserve the independent zero-amount audit-record choice, including live zero record or reversed history only, and zero new monetary impact under either choice."
+  },
+  "PR-4904-R03": {
+    "status": "keep",
+    "reason": "Undo is a distinct entry point with no replacement transaction, so its accrual and journal correction timing needs an observable check of its own."
+  },
+  "PR-5102-R01": {
+    "status": "keep",
+    "reason": "Transaction-date and loan-state eligibility can reject a request before the new schedule or transactions exist."
+  },
+  "PR-5102-R02": {
+    "status": "keep",
+    "reason": "The new schedule needs a single reconciliation of principal, option-specific interest, paid history, installment amounts, and the preview."
+  },
+  "PR-5102-R03": {
+    "status": "merge",
+    "with": "PR-5102-R02",
+    "reason": "The same re-age response and schedule can verify pre-date charges separately by identity, paid and waived amounts, one equal split of the unpaid remainder with residual rounding, fee and penalty totals, and applicability to non-interest-bearing loans."
+  },
+  "PR-5102-R04": {
+    "status": "keep",
+    "reason": "The written rule and executable examples support different borrower obligations, and an equal-date case distinguishes the waiver boundary."
+  },
+  "PR-5102-R05": {
+    "status": "keep",
+    "reason": "Later repayment, direct undo, and chronological replay verify obligations and history after the initial schedule has been created."
+  },
+  "PR-5776-R01": {
+    "status": "keep",
+    "reason": "The table-definition workflow verifies registration and protection of the columns that enforce ownership and row cardinality."
+  },
+  "PR-5776-R02": {
+    "status": "keep",
+    "reason": "Entry operations and application modification exercise owner and row isolation and the preservation of already attached data."
+  },
+  "PR-5776-R03": {
+    "status": "keep",
+    "reason": "Account deletion with stored rows has two evidence-backed outcomes with different application and datatable state after the command."
+  },
+  "PR-6078-R01": {
+    "status": "keep",
+    "reason": "Recurrence, eligibility, and the amount still due determine whether the scheduler attempts a transfer and how much it requests."
+  },
+  "PR-6078-R02": {
+    "status": "keep",
+    "reason": "The batch job needs distinct checks for which ordered debits, credits, and history survive a skip, a replay, a concurrent run, or an infrastructure failure."
+  },
+  "PR-6078-R03": {
+    "status": "keep",
+    "reason": "The worker description and installment tests support competing clocks that decide whether a payment runs when the dates disagree."
+  },
+  "PR-6078-R04": {
+    "status": "drop",
+    "reason": "The materials describe priority ordering inside each worker's partition and allow concurrent movement between accounts, so the suggested global priority option lacks support."
+  }
+}

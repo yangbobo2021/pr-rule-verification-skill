@@ -1,0 +1,227 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "status": "settled",
+      "applies": "A savings account with previously recognized accruals, in either full-history or interest-posting-cutoff mode.",
+      "trigger": "An accepted deposit or withdrawal changes the historical balance from value date D.",
+      "expected": "At commit of the deposit or withdrawal, mark every affected live accrual dated on or after D as reversed, including those dated D. For each newly reversed accrual, post one complete offset to its original journal entries using the original amount and ledger accounts. Keep earlier accruals and their journals effective. Prior reversals stay in history without generating further offsets, and a transaction after the most recent accrual leaves existing accruals effective.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 54,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1319,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1805,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1884,
+          "end": 1927,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The integration test observes withdrawal-triggered reversal immediately and asserts both sides of the date boundary. The description and matching deposit path establish the same result for deposits. The established savings journal bridge sends newly reversed transactions through accounting in either mode, so marking the transaction reversed must offset its original ledger effect."
+    },
+    {
+      "id": "PR-4904-R02",
+      "status": "settled",
+      "applies": "A savings account with an interest-posting cutoff, including a tenant with a configured grace period.",
+      "trigger": "A deposit or withdrawal is submitted at or around the effective cutoff with all other account and transaction checks satisfied.",
+      "expected": "Preserve the existing cutoff rule. In cutoff mode, reject a date before the last interest posting date, or before that date minus the configured grace days when enabled, without changing the account balance, accrual history or journal entries. At or after the effective cutoff, run the normal immediate reversal workflow for any affected accruals. In full-history mode the interest-posting cutoff does not prohibit an otherwise valid late transaction.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 24,
+          "end": 46,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1743,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2835,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2865,
+          "end": 2884,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 54,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The earlier change governs which late dates may enter each workflow. Its validator and rejection test settle admission independently of accrual correctness. A permitted date in cutoff mode still changes the balance on which accruals depend."
+    },
+    {
+      "id": "PR-4904-R03",
+      "status": "settled",
+      "applies": "A savings account whose previously accrued dates became stale after permitted changes to its historical transactions.",
+      "trigger": "The savings accrual job runs again after one or more such changes.",
+      "expected": "Recompute from the earliest affected date using the final accepted balance history and configured interest rules. Preserve reversal history. On each date with a recalculated nonzero amount, save exactly one effective accrual and its balanced journal pair for the corrected amount and savings or overdraft direction, even if an older reversed accrual exists for that date or the recalculated period closes at zero. Include newly due dates under the regular job rules. A further unchanged run creates no additional effective transactions or journal entries.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 5,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 39,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The later job explicitly distinguishes reversed dates and attempts recognition for a previously accrued date even when closing balance is zero. The feature corrects the accrued interest after a balance change, so historical rows cannot block a replacement and corrected dates cannot retain duplicate live recognition."
+    },
+    {
+      "id": "PR-4904-R04",
+      "status": "settled",
+      "applies": "A savings account with accrued interest and a deposit or withdrawal that can be corrected under existing transaction rules.",
+      "trigger": "An accepted undo or adjustment changes the balance history on an already accrued date, including an adjustment that moves the transaction's value date later.",
+      "expected": "Reverse newly stale accruals beginning on the earliest date the balance history changes, including the original date when a transaction moves later. Preserve accruals before that date, and on the following job run recognize interest based on the corrected history. Undoing or correcting a late transaction yields the same effective accrual balances and journal totals as running against that final transaction history from the start.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 54,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3050,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3108,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The requirement is triggered by a historical balance change. The existing correction paths can remove a balance change on the original date and add a new one on a different date. They already use both dates to determine ordinary interest recalculation, supporting the same affected window for accruals."
+    },
+    {
+      "id": "PR-4904-R05",
+      "status": "needs_confirmation",
+      "applies": "A previously accrued savings date whose recalculated interest is exactly zero after a valid late balance change.",
+      "trigger": "The next accrual run encounters the reversed original posting and calculates zero interest for that date.",
+      "question": "Should the completed recalculation leave an explicit zero-amount accrual transaction in the account history? Under either policy the original nonzero accrual stays reversed, the net recognized amount for the date is zero, and later runs do not add duplicate records.",
+      "options": [
+        "Keep only the reversed historical accrual. Mark the date as processed with no new effective accrual transaction.",
+        "Save one effective zero-amount accrual transaction for that date as an audit record of the recalculation."
+      ],
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 7,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 141,
+          "end": 164,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The new branch appears intended to consider replacement with a zero closing balance and uses calculated interest as the replacement amount. The requirement and test establish the original reversal without deciding whether a genuinely zero amount should appear as a new effective transaction."
+    }
+  ]
+}

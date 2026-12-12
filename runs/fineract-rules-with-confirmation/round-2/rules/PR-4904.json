@@ -1,0 +1,157 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "status": "settled",
+      "applies": "Savings accounts with previously posted accruals and an accepted late deposit or withdrawal, including the replacement leg of a deposit or withdrawal adjustment.",
+      "trigger": "An accepted transaction changes the balance history starting on date D within already accrued dates. An adjustment that changes both the original and replacement date uses the earliest affected date.",
+      "expected": "By the time the balance-changing transaction is committed, each affected live accrual dated D or later is reversed once and its original journal impact is offset once. Keep earlier accruals and their journal entries intact. Preserve existing date validation in both transaction-history modes, including acceptance at the effective pivot and rejection before it where that restriction applies. Accepted changes get the same accrual correction in either mode. A rejected or failed transaction leaves accruals, journals and balances intact. Ordinary balance recalculation must preserve accrual records outside this correction. On the next successful accrual run, recompute affected dates from corrected balances and create a single live replacement and matching journals for every eligible date with a nonzero revised amount, keeping reversed originals available in history. Further reruns without balance changes must preserve those results without duplicate accruals or journals.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 7,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 128,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 499,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1838,
+          "end": 1857,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1917,
+          "end": 1928,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2815,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2864,
+          "end": 2884,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3086,
+          "end": 3108,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The test asserts immediate inclusive reversal and preservation of earlier accruals. The earlier feature treats the pivot as transaction admission and history selection, so an allowed change still requires correction. Its normal accounting bridge handles newly reversed transactions, and its adjustment path evaluates both effective dates for interest. The accrual job's replacement construction supports restoring live recognition after the reversal."
+    },
+    {
+      "id": "PR-4904-R02",
+      "status": "needs_confirmation",
+      "applies": "A date whose original savings accrual was reversed after a valid balance correction.",
+      "trigger": "On the next accrual run, the corrected balance and applicable rates produce exactly zero accrued interest for that date.",
+      "question": "Should the corrected date have a live zero-amount replacement accrual record, or only the reversed original in its history? Both options leave the accrual journal fully offset with no new monetary entry.",
+      "options": [
+        "Persist one live zero-amount replacement dated that day as a record of recalculation.",
+        "Leave the reversed original in history and persist no live replacement for that date."
+      ],
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 7,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 131,
+          "end": 164,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The new zero-balance exception refers to matching reversed dates, while the outer duplicate check also includes reversed dates and blocks that branch. The test checks immediate reversal only, so it cannot settle whether a zero-value audit record is required."
+    },
+    {
+      "id": "PR-4904-R03",
+      "status": "needs_confirmation",
+      "applies": "Savings accounts with posted accruals affected by an accepted undo of a deposit or withdrawal.",
+      "trigger": "The undo changes historical balances on accrual dates without recording a replacement deposit or withdrawal.",
+      "question": "Does undo of a historical principal transaction trigger the same immediate accrual reversal and next-run correction as a late or replacement transaction? The existing admission, ordinary interest and accounting behavior for the undo itself still applies.",
+      "options": [
+        "On commit, reverse affected accruals and their GL entries from the undone transaction date and recreate any eligible nonzero accruals from corrected balances on the next run.",
+        "Leave existing accrual records and their journals unchanged under the undo workflow, with accrual correction triggered by a qualifying deposit, withdrawal or replacement transaction."
+      ],
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 54,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3064,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description refers broadly to balance changes and the code hooks late deposits and withdrawals. Undo changes the same balances through its own path and uses the generic recalculation whose accrual behavior this PR changes. The packet does not clearly establish that undo initiates the new correction workflow."
+    }
+  ]
+}

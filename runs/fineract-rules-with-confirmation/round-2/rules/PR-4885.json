@@ -1,0 +1,163 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "status": "settled",
+      "applies": "Savings accounts on periodic-accrual products, including overdraft-enabled products and products using default GL mappings.",
+      "trigger": "Add Accrual Transactions For Savings runs for a tenant business date.",
+      "expected": "Recognize each eligible unaccrued day from activation on the first run and catch up outstanding dates on later runs without duplicating accruals or journals on rerun. Only active periodic-accrual accounts qualify, and the job never accrues beyond its business date. Use the account's effective balance history and configured savings and overdraft rates, calculation basis, day-count convention, compounding and thresholds. The regular interest posting schedule can differ from the daily accrual frequency. A qualifying overdraft balance can incur overdraft interest even when the savings rate is zero. Keep the account's principal and ordinary interest postings unchanged by recognition. Each nonzero accrual is recorded at its magnitude with equal linked journal debit and credit. Savings interest debits Interest on Savings and credits Interest Payable. Overdraft interest debits Interest Receivable and credits Income from Interest when configured. Without the optional mapping, still accrue using the default Interest on Savings and Interest Payable pair.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 231,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 358,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 620,
+          "end": 628,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 664,
+          "end": 669,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 973,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1054,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1203,
+          "end": 1206,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1234,
+          "end": 1261,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The tests establish daily recognition despite monthly interest posting and check the two journal pairs. The job reconstructs dated accruals and checks existing dates, supporting catch-up and idempotency. The separate overdraft rate and product-configuration requirement support eligibility based on actual interest due. The explicit default-account requirement resolves the conflict with the job's missing-mapping filter."
+    },
+    {
+      "id": "PR-4885-R02",
+      "status": "needs_confirmation",
+      "applies": "An otherwise eligible savings accrual on the run's own business date.",
+      "trigger": "The job runs on business date D with an eligible interest-bearing balance dated D.",
+      "question": "Should the job recognize D during that run, or wait until D is a completed business day?",
+      "options": [
+        "Recognize D during the run on D, so that day's accrual transaction and journal entries are visible immediately.",
+        "Recognize through D minus one day during the run on D. Recognize D on the first later eligible run."
+      ],
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 415,
+          "end": 425,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1243,
+          "end": 1256,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The job passes the current business date and excludes future periods, while the test explicitly accepts both counts. The requirement gives a daily job without specifying whether the current day is complete at recognition."
+    },
+    {
+      "id": "PR-4885-R03",
+      "status": "needs_confirmation",
+      "applies": "A savings accrual run with independently eligible accounts.",
+      "trigger": "At least one account can finish accrual and journal posting while another eligible account fails during processing or journal posting.",
+      "question": "When the run reports a failure, should successful accounts' accrual transactions, journals and progress commit or roll back with the run? In either case the failed account must have no partial accounting changes and retry must avoid duplicates.",
+      "options": [
+        "Commit each successful account together with its journal entries and progress. Report the run as failed and allow retry to complete the failed accounts without posting again for successes.",
+        "Roll back account transactions, journal entries and progress for the whole failed run. Report the run as failed and retry all eligible accounts."
+      ],
+      "basis": [
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 378,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 455,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 2,
+          "end": 31,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 45,
+          "end": 80,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The new job collects per-account errors and signals overall failure. Its description and tests do not establish the commit boundary. The existing savings posting job withholds a failed batch from persistence and the comparable loan accrual job commits individual successes."
+    }
+  ]
+}

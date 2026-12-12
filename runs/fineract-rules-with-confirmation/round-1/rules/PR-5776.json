@@ -1,0 +1,261 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "status": "settled",
+      "applies": "Datatables created for WC loans and WC loan products",
+      "trigger": "Create a datatable with multiRow omitted, false, or true, then add rows to an existing owner.",
+      "expected": "The owner key is wc_loan_id for m_wc_loan and wc_product_loan_id for m_wc_loan_product. It is indexed in both modes. With multiRow omitted or false, it is the unique primary key and a second insert for the same owner fails with the original row intact. With multiRow true, the owner key is neither unique nor the primary key and multiple entries can coexist for the same owner.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1155,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 902,
+          "end": 923,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The API specifies the default and distinguishes the two modes. The tests assert both owner-key layouts and reject duplicate single-row inserts."
+    },
+    {
+      "id": "PR-5776-R02",
+      "status": "settled",
+      "applies": "WC loan and product datatable registrations and their corresponding term-loan registrations",
+      "trigger": "Create, deregister, re-register to the original owner type, or delete a WC datatable, then list by application table.",
+      "expected": "A registered datatable appears under its own application table. WC and corresponding term-loan listings exclude each other's registrations. Deregistration removes the WC datatable from listings, re-registration restores it under the original type, and deletion removes it from listings.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 831,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The listing assertions cover both directions of the entity separation and the observable registration lifecycle."
+    },
+    {
+      "id": "PR-5776-R03",
+      "status": "settled",
+      "applies": "Rows in registered WC loan and WC loan product datatables",
+      "trigger": "Create, read, update, or delete a row for a parent with the relevant access, including when other parents or sibling rows exist.",
+      "expected": "Single-row CRUD uses the selected parent ID. Multi-row list and bulk deletion apply to that parent, and reading, updating, or deleting a specific row requires the matching parent and entry IDs. A per-row write leaves siblings intact, and no operation changes rows attached to other parents. Reads after successful writes return the saved values or the absence of the deleted rows.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1291,
+          "end": 1327,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "Both owner types have CRUD assertions, and the API contracts distinguish the parent-wide and individual-row endpoints. Those scopes determine what must be preserved when more than one row exists."
+    },
+    {
+      "id": "PR-5776-R04",
+      "status": "settled",
+      "applies": "Schema changes on WC loan and WC loan product datatables",
+      "trigger": "Create a definition with custom columns, or add, rename, or drop columns in an existing definition.",
+      "expected": "Valid custom-column changes take effect. The API rejects attempts to create, add, rename from or to, or drop the system columns id and the entity's owner key. The protected schema and existing owner links survive a rejected request.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 87,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Both test suites distinguish valid schema changes from protected-name edits. The create validator and update checks protect the columns that identify rows and link them to their owners."
+    },
+    {
+      "id": "PR-5776-R05",
+      "status": "needs_confirmation",
+      "applies": "Adding or dropping a WC datatable's entity foreign-key column or renaming a custom column to that name",
+      "trigger": "An otherwise valid schema PUT omits apptableName and targets wc_loan_id or wc_product_loan_id.",
+      "question": "Which HTTP response should identify this rejected reserved-column mutation?",
+      "options": [
+        "Return HTTP 400 with a reserved-column validation error, as for id and for create requests.",
+        "Return HTTP 403 with the existing data-integrity error for the foreign key, while id and create requests continue to return HTTP 400."
+      ],
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 637,
+          "end": 663,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The operation fails under either interpretation. The tests assert HTTP 403 for the foreign key on PUT and explicitly describe a uniform HTTP 400 path as intended. The packet contains no separate API decision resolving that conflict."
+    },
+    {
+      "id": "PR-5776-R06",
+      "status": "settled",
+      "applies": "Datatable entry operations on WC loans and WC loan products",
+      "trigger": "An otherwise authorized operator supplies a WC owner ID when reading or writing entries.",
+      "expected": "The owner must exist in the registered WC entity. WC loan entry operations require the loan client's office to be within the operator's office hierarchy. WC loan product entry operations use the product's existence and ordinary datatable permissions without a client-office requirement.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 104,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The loan branch applies the client-office scope and resolves the loan ID. The product branch groups WC products with existing loan, savings, and share products and resolves the product entity directly."
+    },
+    {
+      "id": "PR-5776-R07",
+      "status": "settled",
+      "applies": "A WC loan application with existing datatable rows",
+      "trigger": "Modify the application successfully while it is submitted and awaiting approval, using either its numeric ID or external ID.",
+      "expected": "Existing single-row and multi-row entries remain attached to that loan and retain their values and row identity after an ordinary application edit. An attempted edit outside the allowed state fails without changing the entries.",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 20,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 46,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 104,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 869,
+          "end": 900,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Both modify routes explicitly address the same loan entity. The entries are keyed to the loan's ID and separately editable through the datatable API, so ordinary application edits preserve the linked records."
+    },
+    {
+      "id": "PR-5776-R08",
+      "status": "needs_confirmation",
+      "applies": "A submitted and awaiting approval WC loan application with entries in one or more registered loan datatables",
+      "trigger": "Delete an otherwise eligible application by numeric ID or external ID while linked entries still exist.",
+      "question": "Should deleting an otherwise eligible application remove its attached datatable entries as part of the same operation, or require the caller to delete those entries first?",
+      "options": [
+        "Delete the application and all its attached rows atomically. Keep the datatable definitions and rows for other loans available.",
+        "Reject deletion while any attached entries exist, leave the application and entries intact, and permit deletion after the entries are removed."
+      ],
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 22,
+          "end": 31,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 48,
+          "end": 57,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 31,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 815,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The API and baseline test establish deletion eligibility with no attachment case. Term-loan deletion cleans existing dependent records, which supports cascading cleanup. Neither source defines whether the newly linked user-defined data may be removed implicitly or should block deletion until explicitly removed."
+    }
+  ]
+}

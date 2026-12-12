@@ -1,16 +1,16 @@
-# Independent review of final rules
+# Independent review of final items
 
-Keep the submitted rules fixed. Review every rule against the same development materials the generator received.
+Review the frozen list against the same development materials the generator received.
 
-- **Keep** when the PR changes or can affect the behavior, the failure has a meaningful consequence, and the rule gives a distinct, observable check with enough support.
-- **Merge** when rules express the same commitment and can share a verification scenario. Identify the other rule and name the expected results the merged rule must preserve.
-- **Drop** when a rule duplicates a check, describes implementation mechanics, applies to unrelated behavior, or lacks a useful and supported expected result. State the reason.
-- Report material omissions with evidence from the development snapshot. Count actual rules and separately report the rules that would require merging or dropping.
+- **Keep** when the PR can affect the behavior, the consequences matter, and the item states an observable expectation or a specific business decision with evidence.
+- **Merge** when items share a verification scenario and a combined item can preserve their independent checks or decisions. Name the target and the checks to keep.
+- **Drop** when an item duplicates another check, concerns unrelated behavior or implementation mechanics, or raises a question too vague or speculative to guide a check. Give the reason.
+- Flag a claimed certainty when the materials leave competing outcomes plausible. Flag a confirmation point when the materials clearly settle it. Keep classification feedback separate from concision decisions.
 
-In a historical review, compare the frozen rules with each recorded failure only after the generation is finished. Grade each case once.
+After generation and freezing, compare each historical defect with the exact applicable items. Count each defect once.
 
-- **Direct** when a frozen rule applies to the documented trigger and its observable expectation would reject the recorded result. Cite the rule and the scenario.
-- **Partial** when the rule concerns the behavior but leaves a decisive condition, expectation, or evidence gap. Name the gap.
-- **None** when no rule checks the behavior.
+- **Settled** coverage requires an applicable settled expectation that rejects the recorded result.
+- **Needs confirmation** coverage requires an applicable, evidence-backed decision with distinct observable choices. At least one listed choice must reject the recorded result. State which choice would reject it.
+- **Partial** means the relevant behavior was identified with a missing condition, decision, or observable distinction. **None** means no item addresses it.
 
-Only the frozen final rules count toward coverage. This review measures rule coverage. An executable result requires a separate implementation check.
+Report settled and needs-confirmation coverage separately and count both in the total. A pending choice identifies a scenario worth verifying. An implementation verdict uses a settled expectation.
