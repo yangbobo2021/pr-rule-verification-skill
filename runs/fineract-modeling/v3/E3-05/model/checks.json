@@ -1,0 +1,18 @@
+[
+  {"invariant":"CheckNew","unreached":"UnreachedNew","claim":"尚未结息的空账户、已有资金账户和新入金账户用完整流水计算。","option":0},
+  {"invariant":"CheckCutoff","unreached":"UnreachedCutoff","claim":"有截点且已到或晚于截点时，期末余额、可用余额、运行余额和历史累计承接全量流水。","option":0},
+  {"invariant":"CheckSilent","unreached":"UnreachedSilent","claim":"读取仅含结息行的静默期间，连续计算应承接既有本金和利息。","option":0},
+  {"invariant":"CheckEmptyCut","unreached":"UnreachedEmptyCut","claim":"已有截点且读取原始窗口为空时，承接已形成的摘要和计息本金。","option":0},
+  {"invariant":"CheckSameDay","unreached":"UnreachedSameDay","claim":"截点当日的先存后取按流水顺序各计一次，账面和分录都包含其影响。","option":0},
+  {"invariant":"CheckGrace","unreached":"UnreachedGrace","claim":"在宽限期起点回溯存款时，截点前恰好一天有无流水均正确承接本金、调整已结息期间及分录。","option":0},
+  {"invariant":"CheckDate","unreached":"UnreachedDate","claim":"拒绝宽限期前的回溯交易和未来日存款，余额与分录保持原状。","option":0},
+  {"invariant":"CheckOrdinaryFee","unreached":"UnreachedOrdinaryFee","claim":"普通提款手续费一次计入费用累计、余额、计息本金及适用分录。","option":0},
+  {"invariant":"CheckFreeFee","unreached":"UnreachedFreeFee","claim":"免费提款额度内免收，额度用完后提款费一次计入余额、累计及分录。","option":0},
+  {"invariant":"CheckWaive","unreached":"UnreachedWaive","claim":"减免费用正确更新费用状态及摘要，并保持全量路径的余额、利息与分录语义。","option":0},
+  {"invariant":"CheckTax","unreached":"UnreachedTax","claim":"首次入账与回溯更正时税款和入账利息各按适用金额计算一次，留存对应分录。","option":0},
+  {"invariant":"CheckOD","unreached":"UnreachedOD","claim":"透支利息的计算、入账、累计、余额与分录等同全量流水。","option":0},
+  {"invariant":"CheckOldReversal","unreached":"UnreachedOldReversal","claim":"已冲正交易不贡献余额、应计或有效本金，既有分录保持一致。","option":0},
+  {"invariant":"CheckReverse","unreached":"UnreachedReverse","claim":"新冲正一次更新原流水状态、余额和反向分录。","option":0},
+  {"invariant":"CheckFunds","unreached":"UnreachedFunds","claim":"最低余额、账户锁定、冻结资金和透支限额约束决定提款和回滚。","option":0},
+  {"invariant":"CheckConcurrency","unreached":"UnreachedConcurrency","claim":"重叠的普通存取款由账户锁串行处理，每项成功提交的请求共同反映在余额和分录中，竞争提款依次应用资金约束。","option":0}
+]

@@ -1,0 +1,1495 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "queue",
+            "completed": [],
+            "sample": "freeFee",
+            "pending": [
+              1,
+              2,
+              3
+            ],
+            "full": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "observed": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "chosen": 0,
+            "baseline": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "limited": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            }
+          }
+        ],
+        {
+          "name": "Acquire",
+          "location": {
+            "beginLine": 329,
+            "beginColumn": 5,
+            "endLine": 333,
+            "endColumn": 82,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "phase": "locked",
+            "completed": [],
+            "sample": "freeFee",
+            "pending": [
+              1,
+              2,
+              3
+            ],
+            "full": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "observed": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "chosen": 1,
+            "baseline": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "limited": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "phase": "locked",
+            "completed": [],
+            "sample": "freeFee",
+            "pending": [
+              1,
+              2,
+              3
+            ],
+            "full": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "observed": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "chosen": 1,
+            "baseline": {
+              "earned": 0,
+              "opening": 0,
+              "cut": 1,
+              "reason": "initial",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 10000,
+                  "deposits": 10000,
+                  "withdrawals": 0,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 10,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 2,
+                "freeCount": 0
+              },
+              "loaded": 0,
+              "principalRows": 0,
+              "recalculated": false
+            },
+            "limited": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            }
+          }
+        ],
+        {
+          "name": "Apply",
+          "location": {
+            "beginLine": 336,
+            "beginColumn": 5,
+            "endLine": 344,
+            "endColumn": 35,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "phase": "observe",
+            "completed": [
+              {
+                "request": 1,
+                "ok": true
+              }
+            ],
+            "sample": "freeFee",
+            "pending": [
+              2,
+              3
+            ],
+            "full": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "reversed": false,
+                  "id": 2,
+                  "original": 0,
+                  "running": 9000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 9000,
+                "deposits": 10000,
+                "withdrawals": 1000,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 39,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "id": 2,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 3,
+              "freeCount": 1
+            },
+            "observed": {
+              "earned": 39,
+              "opening": 0,
+              "cut": 1,
+              "reason": "commit",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  },
+                  {
+                    "kind": "withdraw",
+                    "day": 4,
+                    "amount": 1000,
+                    "reversed": false,
+                    "id": 2,
+                    "original": 0,
+                    "running": 9000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 9000,
+                  "deposits": 10000,
+                  "withdrawals": 1000,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 39,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  },
+                  {
+                    "kind": "withdraw",
+                    "day": 4,
+                    "amount": 1000,
+                    "id": 2,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 3,
+                "freeCount": 1
+              },
+              "loaded": 1,
+              "principalRows": 1,
+              "recalculated": false
+            },
+            "chosen": 1,
+            "baseline": {
+              "earned": 39,
+              "opening": 0,
+              "cut": 1,
+              "reason": "commit",
+              "state": {
+                "waived": false,
+                "rows": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "reversed": false,
+                    "id": 1,
+                    "original": 0,
+                    "running": 10000
+                  },
+                  {
+                    "kind": "withdraw",
+                    "day": 4,
+                    "amount": 1000,
+                    "reversed": false,
+                    "id": 2,
+                    "original": 0,
+                    "running": 9000
+                  }
+                ],
+                "sum": {
+                  "tax": 0,
+                  "waived": 0,
+                  "interest": 0,
+                  "balance": 9000,
+                  "deposits": 10000,
+                  "withdrawals": 1000,
+                  "fees": 0,
+                  "feeCharge": 0,
+                  "overdraft": 0,
+                  "earned": 39,
+                  "pivot": 0
+                },
+                "journal": [
+                  {
+                    "kind": "deposit",
+                    "day": 1,
+                    "amount": 10000,
+                    "id": 1,
+                    "sign": 1
+                  },
+                  {
+                    "kind": "withdraw",
+                    "day": 4,
+                    "amount": 1000,
+                    "id": 2,
+                    "sign": 1
+                  }
+                ],
+                "start": 1,
+                "nextId": 3,
+                "freeCount": 1
+              },
+              "loaded": 1,
+              "principalRows": 1,
+              "recalculated": false
+            },
+            "limited": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "reversed": false,
+                  "id": 2,
+                  "original": 0,
+                  "running": 9000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 9000,
+                "deposits": 10000,
+                "withdrawals": 1000,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 39,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "id": 2,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 3,
+              "freeCount": 1
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "queue",
+          "completed": [],
+          "sample": "freeFee",
+          "pending": [
+            1,
+            2,
+            3
+          ],
+          "full": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 10000,
+              "deposits": 10000,
+              "withdrawals": 0,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 10,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 2,
+            "freeCount": 0
+          },
+          "observed": {
+            "earned": 0,
+            "opening": 0,
+            "cut": 1,
+            "reason": "initial",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "loaded": 0,
+            "principalRows": 0,
+            "recalculated": false
+          },
+          "chosen": 0,
+          "baseline": {
+            "earned": 0,
+            "opening": 0,
+            "cut": 1,
+            "reason": "initial",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "loaded": 0,
+            "principalRows": 0,
+            "recalculated": false
+          },
+          "limited": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 10000,
+              "deposits": 10000,
+              "withdrawals": 0,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 10,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 2,
+            "freeCount": 0
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "locked",
+          "completed": [],
+          "sample": "freeFee",
+          "pending": [
+            1,
+            2,
+            3
+          ],
+          "full": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 10000,
+              "deposits": 10000,
+              "withdrawals": 0,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 10,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 2,
+            "freeCount": 0
+          },
+          "observed": {
+            "earned": 0,
+            "opening": 0,
+            "cut": 1,
+            "reason": "initial",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "loaded": 0,
+            "principalRows": 0,
+            "recalculated": false
+          },
+          "chosen": 1,
+          "baseline": {
+            "earned": 0,
+            "opening": 0,
+            "cut": 1,
+            "reason": "initial",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 10000,
+                "deposits": 10000,
+                "withdrawals": 0,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 10,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 2,
+              "freeCount": 0
+            },
+            "loaded": 0,
+            "principalRows": 0,
+            "recalculated": false
+          },
+          "limited": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 10000,
+              "deposits": 10000,
+              "withdrawals": 0,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 10,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 2,
+            "freeCount": 0
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "phase": "observe",
+          "completed": [
+            {
+              "request": 1,
+              "ok": true
+            }
+          ],
+          "sample": "freeFee",
+          "pending": [
+            2,
+            3
+          ],
+          "full": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              },
+              {
+                "kind": "withdraw",
+                "day": 4,
+                "amount": 1000,
+                "reversed": false,
+                "id": 2,
+                "original": 0,
+                "running": 9000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 9000,
+              "deposits": 10000,
+              "withdrawals": 1000,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 39,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              },
+              {
+                "kind": "withdraw",
+                "day": 4,
+                "amount": 1000,
+                "id": 2,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 3,
+            "freeCount": 1
+          },
+          "observed": {
+            "earned": 39,
+            "opening": 0,
+            "cut": 1,
+            "reason": "commit",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "reversed": false,
+                  "id": 2,
+                  "original": 0,
+                  "running": 9000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 9000,
+                "deposits": 10000,
+                "withdrawals": 1000,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 39,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "id": 2,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 3,
+              "freeCount": 1
+            },
+            "loaded": 1,
+            "principalRows": 1,
+            "recalculated": false
+          },
+          "chosen": 1,
+          "baseline": {
+            "earned": 39,
+            "opening": 0,
+            "cut": 1,
+            "reason": "commit",
+            "state": {
+              "waived": false,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "reversed": false,
+                  "id": 1,
+                  "original": 0,
+                  "running": 10000
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "reversed": false,
+                  "id": 2,
+                  "original": 0,
+                  "running": 9000
+                }
+              ],
+              "sum": {
+                "tax": 0,
+                "waived": 0,
+                "interest": 0,
+                "balance": 9000,
+                "deposits": 10000,
+                "withdrawals": 1000,
+                "fees": 0,
+                "feeCharge": 0,
+                "overdraft": 0,
+                "earned": 39,
+                "pivot": 0
+              },
+              "journal": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 10000,
+                  "id": 1,
+                  "sign": 1
+                },
+                {
+                  "kind": "withdraw",
+                  "day": 4,
+                  "amount": 1000,
+                  "id": 2,
+                  "sign": 1
+                }
+              ],
+              "start": 1,
+              "nextId": 3,
+              "freeCount": 1
+            },
+            "loaded": 1,
+            "principalRows": 1,
+            "recalculated": false
+          },
+          "limited": {
+            "waived": false,
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "reversed": false,
+                "id": 1,
+                "original": 0,
+                "running": 10000
+              },
+              {
+                "kind": "withdraw",
+                "day": 4,
+                "amount": 1000,
+                "reversed": false,
+                "id": 2,
+                "original": 0,
+                "running": 9000
+              }
+            ],
+            "sum": {
+              "tax": 0,
+              "waived": 0,
+              "interest": 0,
+              "balance": 9000,
+              "deposits": 10000,
+              "withdrawals": 1000,
+              "fees": 0,
+              "feeCharge": 0,
+              "overdraft": 0,
+              "earned": 39,
+              "pivot": 0
+            },
+            "journal": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 10000,
+                "id": 1,
+                "sign": 1
+              },
+              {
+                "kind": "withdraw",
+                "day": 4,
+                "amount": 1000,
+                "id": 2,
+                "sign": 1
+              }
+            ],
+            "start": 1,
+            "nextId": 3,
+            "freeCount": 1
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "limited",
+    "sample",
+    "phase",
+    "pending",
+    "chosen",
+    "full",
+    "observed",
+    "baseline",
+    "completed"
+  ]
+}
