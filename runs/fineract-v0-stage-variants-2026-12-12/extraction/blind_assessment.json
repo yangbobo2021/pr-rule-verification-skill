@@ -1,0 +1,51 @@
+{
+  "E3-01": {
+    "blind": "none",
+    "blind_rules": [],
+    "candidate": "none",
+    "candidate_rules": [],
+    "diagnosis": "Scope and evidence gap. The rules cover standalone Data Table operations. No rule applies to deleting the owning application and its linked entries."
+  },
+  "E3-02": {
+    "blind": "partial",
+    "blind_rules": ["E3-02-R01", "E3-02-R08"],
+    "candidate": "partial",
+    "candidate_rules": ["E3-02-R01", "E3-02-R05", "E3-02-R08"],
+    "diagnosis": "Extraction omission. The contemporary test checks the fresh destination balance. The frozen rules cover persistence or paging, and the contention candidate requires a surfaced write conflict and replay."
+  },
+  "E3-03": {
+    "blind": "partial",
+    "blind_rules": ["E3-03-R03", "E3-03-R05"],
+    "candidate": "direct",
+    "candidate_rules": ["E3-03-R14"],
+    "diagnosis": "Selection loss. R14 requires replay when an otherwise valid reversal changes an earlier repayment. The recorded reversal fails."
+  },
+  "E3-04": {
+    "blind": "none",
+    "blind_rules": [],
+    "candidate": "partial",
+    "candidate_rules": ["E3-04-R03"],
+    "diagnosis": "Scope and evidence gap. R03 checks the history after a successful run. The frozen candidates leave other accounts' commits after a mixed run unresolved."
+  },
+  "E3-05": {
+    "blind": "none",
+    "blind_rules": [],
+    "candidate": "direct",
+    "candidate_rules": ["E3-05-R08", "E3-07-R09"],
+    "diagnosis": "Selection loss in the shared #1933 core. Financial parity and ordinary posting continuation each reject the missing due credits on a positive carried balance."
+  },
+  "E3-06": {
+    "blind": "partial",
+    "blind_rules": ["E3-06-R03"],
+    "candidate": "partial",
+    "candidate_rules": ["E3-06-R03"],
+    "diagnosis": "Scope and evidence gap. The amount rule covers monthly spans without base-changing compounding. The defect omits the later daily-compounded span of a quarterly posting."
+  },
+  "E3-07": {
+    "blind": "direct",
+    "blind_rules": ["E3-07-R01"],
+    "candidate": "direct",
+    "candidate_rules": ["E3-07-R01"],
+    "diagnosis": "R01 requires immediate reversal in cutoff mode after an accepted in-window balance change. Affected accruals remain active after the deposit."
+  }
+}

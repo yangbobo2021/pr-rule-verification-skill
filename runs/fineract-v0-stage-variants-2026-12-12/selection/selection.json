@@ -1,0 +1,23 @@
+[
+  {"id": "E3-01-R01", "pr": 5776, "reason": "The create and filtered-listing tests directly establish the new loan and product registrations and their separation from the paired term-loan registrations."},
+  {"id": "E3-01-R06", "pr": 5776, "reason": "The row lifecycle verifies that changes persist against the addressed entry. The one-to-many API contract adds the material requirement to preserve sibling rows."},
+  {"id": "E3-01-R14", "pr": 5776, "reason": "The documented office boundary and the new working capital loan lookup establish which offices can read and change loan datatable entries."},
+  {"id": "E3-02-R01", "pr": 6078, "reason": "The commit makes isolation the main purpose of the batch change, and scheduler tests verify that an instruction failure leaves successful transfers booked."},
+  {"id": "E3-02-R06", "pr": 6078, "reason": "A separate reader-stage check verifies that paying earlier instructions cannot cause other mandates to be missed or repeated across pages of the shrinking due set."},
+  {"id": "E3-02-R03", "pr": 6078, "reason": "The explicit business-date claim contract checks duplicate payments on repeat runs and preserves eligibility after a rollback."},
+  {"id": "E3-03-R03", "pr": 5102, "reason": "The feature and calculator tests give a concrete payable-interest date boundary and borrower-facing amounts for one of the new re-aging options."},
+  {"id": "E3-03-R07", "pr": 5102, "reason": "Tests for both options establish equal installments, final-installment rounding, and reconciliation of the rescheduled amounts to the re-age transaction."},
+  {"id": "E3-03-R18", "pr": 5102, "reason": "The ticket expressly requires replay after a prior-effective repayment or reversal. This checks whether the new schedule and active re-age reflect a corrected history."},
+  {"id": "E3-04-R04", "pr": 4885, "reason": "The per-entry amount assertion and product day-count setting give a concrete financial check for the job's daily recognition of savings interest."},
+  {"id": "E3-04-R07", "pr": 4885, "reason": "The original description and journal assertions establish the new receivable and income account treatment for overdraft accruals."},
+  {"id": "E3-04-R09", "pr": 4885, "reason": "The existing date and journal ID checks support testing that a completed accrual is recognized only once across sequential runs."},
+  {"id": "E3-07-R06", "pr": 1933, "reason": "The feature description and integration assertion pin down the primary date restriction, including a concrete API outcome for the too-early deposit."},
+  {"id": "E3-07-R11", "pr": 1933, "reason": "The main optimization promises a shorter history read using the existing summary. Its financial consequence is preserved interest when older balances carry into the inclusive window."},
+  {"id": "E3-07-R14", "pr": 1933, "reason": "The compatibility requirement and retained repost path support checking correction of an already effective posting after an admitted earlier-dated write."},
+  {"id": "E3-06-R02", "pr": 4886, "reason": "The mixed-balance tests assert both amounts in each sign-change direction, covering the rate, day-count and effective-date arithmetic of the main posting change."},
+  {"id": "E3-06-R04", "pr": 4886, "reason": "The description names Interest Receivable and the changed journal path gives a concrete amount and credit account to check after the savings posting."},
+  {"id": "E3-06-R06", "pr": 4886, "reason": "The same-date, type-specific lookup supports checking that a repeat run keeps one active posting per type with the original amounts."},
+  {"id": "E3-07-R01", "pr": 4904, "reason": "The feature description and direct integration assertions establish immediate reversal on and after the balance-change date and preservation of earlier accruals."},
+  {"id": "E3-07-R02", "pr": 4904, "reason": "The correction purpose and explicit period-end replacement logic support checking the recalculated accrual on a later run, including the reversed-date exception for a zero closing balance."},
+  {"id": "E3-07-R03", "pr": 4904, "reason": "The existing-date guard supports checking that subsequent runs preserve a single active accrual once the original or corrected amount has been recognized."}
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "E3-01-R01",
+    "pr": 5776,
+    "reason": "Creation and immediate registration are the entry point for both new entities, with explicit API documentation and an integration assertion for each."
+  },
+  {
+    "id": "E3-01-R06",
+    "pr": 5776,
+    "reason": "The default row mode must support the complete entry lifecycle. Integration scenarios verify the saved value, changed value, and deletion outcome for both new entities."
+  },
+  {
+    "id": "E3-01-R11",
+    "pr": 5776,
+    "reason": "The documented office restriction protects loan entry data even when the caller has operation permission. The new account scope explicitly joins the borrower’s office."
+  },
+  {
+    "id": "E3-02-R01",
+    "pr": 6078,
+    "reason": "The commit identifies isolation of successful transfers as the primary purpose, and scheduler integration tests verify balances and committed success history for mixed outcomes."
+  },
+  {
+    "id": "E3-02-R06",
+    "pr": 6078,
+    "reason": "The commit promises protection against duplicate payments when runs repeat or overlap. Claim, transfer, and history share a transaction, and the duplicate path has focused tests."
+  },
+  {
+    "id": "E3-02-R08",
+    "pr": 6078,
+    "reason": "Committing a page changes the set of due mandates. The documented paging requirement and a multi-page scheduler test directly support reaching all later payments."
+  },
+  {
+    "id": "E3-03-R03",
+    "pr": 5102,
+    "reason": "The payable-interest option determines the borrower’s replacement debt using the effective date. A partial-payment integration fixture and calculator tests specify that amount."
+  },
+  {
+    "id": "E3-03-R04",
+    "pr": 5102,
+    "reason": "The full-interest option carries debt through original maturity. A matched integration fixture demonstrates the larger interest amount, and the calculator tests support conservation."
+  },
+  {
+    "id": "E3-03-R05",
+    "pr": 5102,
+    "reason": "Installment count, dates, and final rounding define the equal-amortization schedule. Integration scenarios demonstrate those outcomes for both named interest modes."
+  },
+  {
+    "id": "E3-04-R04",
+    "pr": 4885,
+    "reason": "Product settings define how much interest the job recognizes. The original description and integration assertions support the amount for both savings and overdraft accruals."
+  },
+  {
+    "id": "E3-04-R08",
+    "pr": 4885,
+    "reason": "Overdraft routing is a new accounting outcome in the original description. A dedicated integration fixture verifies the configured receivable and income ledgers."
+  },
+  {
+    "id": "E3-04-R09",
+    "pr": 4885,
+    "reason": "The original description explicitly promises fallback when the new mapping is absent. Affected products must still recognize eligible accruals, even though exact fallback ledger IDs are unspecified."
+  },
+  {
+    "id": "E3-07-R03",
+    "pr": 1933,
+    "reason": "The feature description promises the cutoff and the global override. The integration test identifies the rejection and its error, and the shared validator establishes the date comparison and covered call sites."
+  },
+  {
+    "id": "E3-05-R03",
+    "pr": 1933,
+    "reason": "The grace setting creates a separate date boundary for direct movements. The migration, validator, and history loader support the same inclusive boundary."
+  },
+  {
+    "id": "E3-07-R07",
+    "pr": 1933,
+    "reason": "Using fewer transactions must preserve customers’ accumulated funds and movement totals. The paired history modes give a concrete comparison after an accepted movement."
+  },
+  {
+    "id": "E3-06-R01",
+    "pr": 4886,
+    "reason": "Posting both types after a balance sign change is the feature’s stated example. Integration tests assert one of each type for both positive and negative period-end balances."
+  },
+  {
+    "id": "E3-06-R03",
+    "pr": 4886,
+    "reason": "Correct interest amounts matter independently of posting counts. Two integration fixtures show which rate and balance apply on either side of the balance-changing transaction."
+  },
+  {
+    "id": "E3-06-R05",
+    "pr": 4886,
+    "reason": "The feature explicitly preserves existing posting and accounting for products without the receivable mapping, and the removed writer and calculator supply a contemporary baseline."
+  },
+  {
+    "id": "E3-07-R01",
+    "pr": 4904,
+    "reason": "Immediate reversal of affected accruals is the express feature promise. The integration test checks reversal flags around an accepted movement date, and the history setting is a relevant supported interaction."
+  },
+  {
+    "id": "E3-07-R02",
+    "pr": 4904,
+    "reason": "A corrected accrual needs to be recognized on the next eligible run. The change introduces reversed-date handling and zero-closing-balance eligibility, though the test covers immediate reversal only."
+  }
+]
