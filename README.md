@@ -12,6 +12,6 @@
 
 ## 基准
 
-[Fineract 七例 v0](benchmark/fineract/frozen-v0/PROTOCOL.md) 固定了同期开发材料、独立的缺陷评估材料和判定标准。首次评估聚焦规则提取。运行者按照协议只分发对应阶段的材料。
+[Fineract 七例 v0](benchmark/fineract/frozen-v0/PROTOCOL.md) 固定了同期开发材料、独立的缺陷评估材料和判定标准。首次评估聚焦规则提取。运行者按照协议只分发对应阶段的材料。 [首次规则提取结果](runs/fineract-v0-rules-2026-12-12/README.md)。
 
 本仓库的 Skill 和评估工具使用 Apache-2.0。Fineract 差异和提交材料来自 Apache Fineract，源位置与许可见 [数据来源](benchmark/fineract/frozen-v0/SOURCES.md) 和 [NOTICE](NOTICE)。

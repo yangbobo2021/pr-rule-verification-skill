@@ -1,0 +1,72 @@
+{
+  "E3-01": {
+    "blind": "none",
+    "blind_rules": [],
+    "diagnosis": "Feature-time evidence covers Data Table operations. No candidate or source in the blind packet establishes application deletion with owned rows.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-01"
+    ]
+  },
+  "E3-02": {
+    "blind": "direct",
+    "blind_rules": [
+      "E3-02-R01"
+    ],
+    "diagnosis": "The documented failing mixed-outcome fixture has a sibling instruction-specific failure and an undercredited shared destination despite successful source debits and stored deposits.",
+    "supplement": "none",
+    "supplement_rules": []
+  },
+  "E3-03": {
+    "blind": "partial",
+    "blind_rules": [
+      "E3-03-R07"
+    ],
+    "diagnosis": "The frozen rule covers the first re-aged installment allocation. Unselected E3-03-R18 directly covers the failed reversal under the original ticket, making this selection loss.",
+    "supplement": "none",
+    "supplement_rules": []
+  },
+  "E3-04": {
+    "blind": "partial",
+    "blind_rules": [
+      "E3-04-R04",
+      "E3-04-R06"
+    ],
+    "diagnosis": "Normal accrual and journal outcomes lack a mixed-run persistence guarantee. G07 identifies the missing contemporary requirement or failure example.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-04"
+    ]
+  },
+  "E3-05": {
+    "blind": "direct",
+    "blind_rules": [
+      "E3-05-R05"
+    ],
+    "diagnosis": "The ordinary scheduled calculation dropped an idle positive carried balance in cutoff mode. The missing calculated periods and interest violate the carry-forward contribution in the frozen rule.",
+    "supplement": "partial",
+    "supplement_rules": [
+      "BS-06"
+    ]
+  },
+  "E3-06": {
+    "blind": "partial",
+    "blind_rules": [
+      "E3-06-R01"
+    ],
+    "diagnosis": "The closest rules use monthly fixtures. Coverage of the full quarterly interval and both positive-balance spans is missing from candidate wording and contemporary examples.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-06"
+    ]
+  },
+  "E3-07": {
+    "blind": "partial",
+    "blind_rules": [
+      "E3-07-R01"
+    ],
+    "diagnosis": "The frozen immediate reversal rule requires the false branch. The affected accepted deposit used the true cutoff branch, a combined scope gap recorded in G02.",
+    "supplement": "none",
+    "supplement_rules": []
+  }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "E3-01-R01",
+    "pr": 5776,
+    "reason": "Registration and filtering establish support for both working capital entities. Paired end-to-end assertions establish their separation from term-loan registrations."
+  },
+  {
+    "id": "E3-01-R06",
+    "pr": 5776,
+    "reason": "Entry-specific updates and deletions protect sibling data for both parent types. The API documents the one-to-many operations, and end-to-end tests exercise the targeted writes."
+  },
+  {
+    "id": "E3-01-R14",
+    "pr": 5776,
+    "reason": "Adding a loan entity must preserve the documented office boundary on its entries. The new loan-to-client-office lookup is concrete evidence for applying that boundary."
+  },
+  {
+    "id": "E3-02-R01",
+    "pr": 6078,
+    "reason": "Keeping successful transfers committed when another mandate fails is the stated purpose of the batching change. Scheduler tests observe the resulting balances and histories in the same chunk and across partitions."
+  },
+  {
+    "id": "E3-02-R02",
+    "pr": 6078,
+    "reason": "The failed mandate must remain observable after rollback. The commit and tests support durable attribution, and the history tests establish the recorded monetary amounts."
+  },
+  {
+    "id": "E3-02-R03",
+    "pr": 6078,
+    "reason": "The same-business-date contract protects against duplicate transfers and history while preserving eligibility after rollback. The date claim and transfer share the transaction."
+  },
+  {
+    "id": "E3-03-R03",
+    "pr": 5102,
+    "reason": "The payable option's effective-date cutoff defines how much interest the borrower owes after re-aging. The API fixture and calculator assertions quantify the transferred components."
+  },
+  {
+    "id": "E3-03-R04",
+    "pr": 5102,
+    "reason": "The full option's original-maturity cutoff is the other core financial choice. The matched loan fixture establishes a distinct interest amount and its reconciliation to the new schedule."
+  },
+  {
+    "id": "E3-03-R07",
+    "pr": 5102,
+    "reason": "Equal installment totals and final-installment rounding define the resulting repayment obligation. Both modes have tested schedules, including a concrete fee residual."
+  },
+  {
+    "id": "E3-04-R04",
+    "pr": 4885,
+    "reason": "The positive daily accrual amount directly exercises the commitment to use product settings. The fixture provides a numeric expectation from principal, rate and year basis."
+  },
+  {
+    "id": "E3-04-R06",
+    "pr": 4885,
+    "reason": "The expense and payable pair is the central ledger effect for positive savings accrual. The integration test observes both directions and the configured account IDs."
+  },
+  {
+    "id": "E3-04-R07",
+    "pr": 4885,
+    "reason": "The new receivable mapping changes recognition for overdraft accrual. The integration test verifies the receivable and income directions and account IDs."
+  },
+  {
+    "id": "E3-05-R01",
+    "pr": 1933,
+    "reason": "The global opt-out is an explicit compatibility commitment. The migration and configuration assertions establish the defaults, and the validator gate explains how the setting keeps prior date eligibility."
+  },
+  {
+    "id": "E3-05-R05",
+    "pr": 1933,
+    "reason": "The inclusive calculation window and carried account state are central to the stated optimization. The retrieval boundary and opening balance are more directly supported than broader claims about every later posting."
+  },
+  {
+    "id": "E3-07-R06",
+    "pr": 1933,
+    "reason": "The unrelaxed date restriction is the main customer-facing change. The integration test establishes the specific rejection for deposits, and the strict comparison establishes that equality passes the date check."
+  },
+  {
+    "id": "E3-06-R01",
+    "pr": 4886,
+    "reason": "Seeing both kinds of interest for one monthly period is the central new transaction behavior. Direct tests cover both signs of closing balance."
+  },
+  {
+    "id": "E3-06-R04",
+    "pr": 4886,
+    "reason": "The configured Interest Receivable credit is the stated accounting change. The posting and scheduler code trace the mapped account and amount to the linked journal."
+  },
+  {
+    "id": "E3-06-R05",
+    "pr": 4886,
+    "reason": "The PR explicitly commits to compatibility for products without Interest Receivable. The former scheduler code provides a concrete journal baseline alongside the previous posting calculation."
+  },
+  {
+    "id": "E3-07-R01",
+    "pr": 4904,
+    "reason": "Immediate inclusive-date reversal is the feature's explicit result. The withdrawal test observes it in transaction history, and both deposit and withdrawal invoke the shared helper in the stated path."
+  },
+  {
+    "id": "E3-07-R03",
+    "pr": 4904,
+    "reason": "The duplicate check protects amounts already recognized when a later run encounters an active accrual on the same date. Its premise is concrete and independent of how a replacement was created."
+  },
+  {
+    "id": "E3-07-R04",
+    "pr": 4904,
+    "reason": "Preserving accrual identity during interest calculation protects history outside the intended reversal window. The changed recalculation condition explicitly excludes accruals from the overdraft-related copy path."
+  }
+]
