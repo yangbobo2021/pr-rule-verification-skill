@@ -1,0 +1,10 @@
+Original PR #4885 description. GitHub updated_at and merged_at both 2025-08-20T21:00:09Z.
+
+## Description
+
+Accruals added for savings accounts
+
+-Generate the accruals job.
+-Add the corresponding change to the savings account functionality.
+-Transactions will be posted according to the product configuration.
+-Accounting accounts that are positive point to the default values in the code, and negative accounts that are negative point to the new accounting account. If the accounting account is not configured, it will point to the default accounting accounts.

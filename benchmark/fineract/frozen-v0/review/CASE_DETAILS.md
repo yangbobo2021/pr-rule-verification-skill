@@ -1,0 +1,13 @@
+# Fixed observations for evaluation
+
+Use [case registry](CASES.md) for upstream issue links, repair references and commits. These additional observations describe the previously selected behavior within each issue. The evaluator can inspect the linked upstream evidence when needed.
+
+| Sample | Applicability and observable failure |
+| --- | --- |
+| E3-01 | An otherwise deletable submitted working-capital loan application owns Data Table entries. Deleting it is blocked with a 403 because the entries still refer to the application. The relevant business decision is whether a valid deletion should succeed and remove those application-owned entries. |
+| E3-02 | Multiple parallel partitions create successful Standing Instruction transfers to the same savings account. Both transfers are present, yet the final destination balance can include only one of them. The original integration test provides a balance-summing observation. |
+| E3-03 | A progressive loan uses equal amortization re-age with an unpaid charge spread across the replacement installments. The recorded case reverses an earlier repayment after the re-age. It can fail with HTTP 500 or 403, or leave duplicate installment numbers. A rule may cover the documented failed reversal even if it has no independent duplicate-installment check. |
+| E3-04 | In the savings accrual batch, one otherwise eligible account hits its own write failure (for example a closed posting period). Other eligible accounts in that batch lose results that should have been saved independently. The sample concerns preserving the other accounts after a mixed-outcome run. An all-success test of accrual generation does not settle this condition. |
+| E3-05 | The cutoff mode is enabled, the account starts the interest period with a positive carried balance, and there are no new savings transactions for the entire period. Interest posting is omitted even though that balance should still accrue interest. |
+| E3-06 | With overdraft supported and ordinary deposits bearing interest, the balance stays positive. Daily balance calculation, daily compounding, quarterly posting, a 10% annual rate, and a 365-day year are configured. Deposits of 10,000 on Jan 1 and Feb 15 yield two 45-day spans. The issue records 124.03 instead of 373.64. The monthly and sign-change tests do not alone specify this quarterly case. |
+| E3-07 | In cutoff mode, a deposit (or withdrawal) whose date is within the valid window changes a time span with existing savings accruals. The underlying transaction is accepted; original accruals dated on or after the transaction remain active. The deposit observation is sufficient for one defect count. Missing reversal journal entries and effects on re-accrual are separate observations. |

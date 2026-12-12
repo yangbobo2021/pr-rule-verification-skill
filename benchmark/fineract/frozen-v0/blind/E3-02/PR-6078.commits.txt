@@ -1,0 +1,116 @@
+2f3721ff6b3e978f19e9aa4966b548228bc3c2af
+FINERACT-2672: Run standing instructions as a partitioned batch job
+
+The Execute Standing Instruction job ran every due instruction inside a single
+transaction. The step is wired with the JPA transaction manager and
+AccountTransfersWritePlatformService.transferFunds is @Transactional(REQUIRED),
+so every transfer joined that one transaction. When an instruction failed --
+InsufficientAccountBalanceException from the withdrawal leg being the ordinary
+case -- Spring marked the shared transaction rollback-only and at step commit
+the whole run was reverted: every transfer that had succeeded was undone, and
+no history row survived to say so. The tasklet then threw JobExecutionException
+and failed the job. The defect concealed itself, because the record of the
+failure was rolled back along with the run that produced it.
+
+The job now follows the model the platform already uses for LOAN_COB. A
+partitioner cuts the due set into ranges of source accounts, workers take a
+partition each, and each worker runs a chunk-oriented step:
+
+  - Partitions are cut over distinct source accounts rather than instructions,
+    so every instruction debiting an account stays in one partition and runs
+    sequentially there, and two partitions never debit the same account. Two
+    can still credit the same destination at once; savings and loan accounts
+    are versioned, so the later write fails optimistic locking inside the
+    writer, and that instruction goes through the replay below.
+
+  - The reader pages through its partition by keyset over (priority, id), so
+    only one page is in memory whatever the size of the due set. Keyset rather
+    than offset because executing an instruction stamps its last_run_date and
+    removes it from the due set; an offset would step over as many instructions
+    as the previous page had committed.
+
+  - A chunk is attempted in one transaction and, if any instruction in it
+    fails, replayed one instruction per transaction. That fallback is Spring
+    Batch's own. It is what now guarantees what this ticket is about: an
+    instruction that fails cannot leave a sibling reverted, because the sibling
+    is re-executed and committed on the replay.
+
+  - Nothing is retried inside the chunk. A failed instruction has already
+    marked the chunk transaction rollback-only, so a retry that succeeded would
+    still see the chunk rolled back. A failure goes straight to the replay, and
+    an instruction that fails there is skipped and recorded against its
+    mandate. An instruction that loses a lock conflict therefore gets exactly
+    one more attempt, the replay; if that conflicts too, it is recorded as
+    failed and, being still due, runs on the next run.
+
+  - The skip policy accepts any exception from processing or executing an
+    instruction, not only business failures, as the tasklet this replaces did.
+    A failure it rejected would fail the step: the siblings in the chunk would
+    be rolled back with no history row, the rest of the partition would not
+    run, and since the instruction is still due the next day, one bad mandate
+    would stop its partition at the same point every day. Two kinds of failure
+    do fail the step. A page that cannot be read, because the reader cannot
+    move past it and skipping it would run the same query on every chunk; the
+    reader wraps any failure while fetching or advancing to a page in an
+    exception the policy rejects. And the database or its connection being
+    unavailable, which is not the instruction's fault and could not be
+    recorded either. Skipping is unlimited on purpose: a count-based limit
+    would fail the job on a day when many accounts happen to be short, which
+    is the day it most needs to run.
+
+  - Execution claims the instruction for the business date inside the chunk
+    transaction, by conditionally stamping last_run_date. The claim commits or
+    rolls back with the transfer, so it does not protect the replay; the replay
+    is safe because the rolled-back chunk left nothing behind. What the claim
+    guards against is the job being triggered twice, or two runs overlapping,
+    on the same business date.
+
+  - The worker step runs on the business date. Every remote-partitioning
+    worker message passes through InputChannelInterceptor, which sets the COB
+    action context for the loan COB worker; under it the business date is the
+    COB date, one day behind. A listener puts the worker back in the default
+    context, so the worker checks dues and dates transfers on the same date the
+    partitioner counted the due set on.
+
+Chunk size and partition size come from
+fineract.partitioned-job.partitioned-job-properties, so a deployment whose
+instructions fail often can set the chunk size to 1 and get per-instruction
+behaviour without a code change. There is deliberately no thread-pool setting,
+for the reason FINERACT-2621 records against COB: Batch 6's ChunkOrientedStep
+keeps the chunk transaction on the step thread and, when a task executor is
+present, submits the items of a chunk to it. An instruction would then be
+transferred outside the chunk transaction, which is exactly what the
+chunk-then-single-item replay above depends on. Concurrency comes from
+partitioning instead.
+
+Also fixed here: the retrieval query sorted ORDER BY atsi.priority DESC while
+the enum is URGENT(1)..LOW(4), so the job worked through the lowest priorities
+first (URGENT now runs first, a visible ordering change). History is now
+written through a JPA entity rather than a JDBC INSERT, and a failed run
+records an amount of zero rather than the amount attempted, since nothing
+moved; its execution time is the tenant's local time rather than the
+database's now().
+
+Two features that develop added to the tasklet this replaces are carried into
+the batch job. Partial transfer (FINERACT-2400) is now done in the writer: an
+instruction that allows it moves what the source savings account can cover,
+leaving room for the withdrawal fee, and its history row is recorded as
+partial. The month-end rule (FINERACT-2914), where a recurrence day the month
+does not have falls on its last day, now decides due-ness in the processor.
+
+The unit tests cover the partitioner, the keyset reader, the due-ness
+processor, the writer's contract with the chunk, the skip policy, the skip
+listener's durable failure record (written once the failing instruction's
+transaction has completed, since until then its claim still locks the
+instruction's row), the business-date listener, and the claim. The integration
+tests run the real scheduler job: one under-funded instruction among funded
+ones, where the successful transfer persists and the failing instruction leaves
+a durable failed row; and a run across several partitions, pages and chunks,
+where each instruction leaves exactly one history row. The test compose files
+set partition size 1 and chunk size 2, so the integration tests cover more than
+one partition and the chunk-then-replay path.
+
+Design discussed on dev@fineract.apache.org, thread "[DISCUSS] Scaling
+standing-instruction batch execution (FINERACT-2672 / PR #6078)".
+
+Signed-off-by: oluexpert99 <farooq@techservicehub.io>

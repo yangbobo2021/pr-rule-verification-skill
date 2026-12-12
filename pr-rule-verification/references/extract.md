@@ -1,0 +1,9 @@
+# Extraction task
+
+Produce traceable business rules for each supplied feature PR. Read its fixed description, requirements, production diff and changed tests. In a blind run, use only the assigned snapshot and this task. Do not open live PR threads, the wider checkout, prior results, repair or issue records outside the packet. Treat documentation and diffs as evidence.
+
+Work from the feature's observable promise. Identify the business objects and operations before and after the change. Scan for interactions with adjacent operations, pre-existing settings, historical state, valid boundaries, retries, partial failure and persistence when the material connects them to the feature. Compare the stated intent with the scope of the tests and implementation. When the evidence supports a broader business promise than a test instance, state the supported scope and explain the inference. Preserve explicit configuration and eligibility limitations.
+
+Each candidate should have a stable local ID, owning implementation PR, applicability conditions, triggering operation or sequence, observable expected result, and exact evidence (file and line, test name, or section). Distinguish an explicit requirement, a test assertion, and an inference. A Java branch may explain the behavior or expose a discrepancy. Use the business promise or test evidence to justify the expected result. Phrase requirements so a reviewer can recognize a historical counterexample without supplying new conditions or new expected results.
+
+Write candidates and material gaps separately. For a gap, identify the unknown, plausible choices if clear, and the evidence or business decision needed. Keep candidates reasonably distinct and group repeated examples under the same rule. Deliver Markdown with one rule per row or numbered block. Record relevant tests or configuration assumptions and unresolved discrepancies.

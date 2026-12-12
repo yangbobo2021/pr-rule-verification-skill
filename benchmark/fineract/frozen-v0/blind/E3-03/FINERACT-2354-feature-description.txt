@@ -1,0 +1,28 @@
+FINERACT-2354 is the feature ticket named in PR #5102 and its merge-time commits.
+Created 2025-08-25. The complete Jira changelog shows no edit to the description field.
+This file contains only the contemporaneous description field.
+
+h3. Re-Aging Requirement Details
+ # Allow re-aging from any date of loan cycle.
+
+ # Re-aging date should not be before the last repayment date.
+
+ # Charge-back interest and Principal amount of previous will be split accordingly.
+
+ # Can be applied on charge-off loan account as well.
+
+ # N+1 Installment amount will be adjusted as part of reverse replay.
+
+ # Backdated repayment or reversal are allowed- re-aging will be reversed and replayed accordingly.
+
+ # Re-aging can be reversed - until it is the latest transaction on the loan.
+
+ # Charges/fees with due-date after the re-age date will be waived off.
+
+ # Charges/fees with due-date before the re-age date will be split equally among new installments.
+
+ # The charge/fees equal split is applicable for non-interest bearing loans as well(previous implementation on charge handling to be changed)
+
+ # Down-payment amounts will not have any impact from re-aging
+
+ # Partial Paid amount on the installments before re-aging will remain as is, only unpaid amount will be re-aged.
