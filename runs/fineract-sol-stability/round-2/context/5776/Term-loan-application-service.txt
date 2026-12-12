@@ -1,0 +1,37 @@
+ 480:     @Transactional
+ 481:     @Override
+ 482:     public CommandProcessingResult deleteApplication(final Long loanId) {
+ 483: 
+ 484:         final Loan loan = retrieveLoanBy(loanId);
+ 485:         loanApplicationTransitionValidator.checkClientOrGroupActive(loan);
+ 486: 
+ 487:         if (loan.isNotSubmittedAndPendingApproval()) {
+ 488:             throw new LoanApplicationNotInSubmittedAndPendingApprovalStateCannotBeDeleted(loanId);
+ 489:         }
+ 490: 
+ 491:         final List<Note> relatedNotes = this.noteRepository.findByLoanId(loan.getId());
+ 492:         this.noteRepository.deleteAllInBatch(relatedNotes);
+ 493: 
+ 494:         final AccountAssociations accountAssociations = this.accountAssociationsRepository.findByLoanIdAndType(loanId,
+ 495:                 AccountAssociationType.LINKED_ACCOUNT_ASSOCIATION.getValue());
+ 496:         if (accountAssociations != null) {
+ 497:             this.accountAssociationsRepository.delete(accountAssociations);
+ 498:         }
+ 499: 
+ 500:         // Note: check if releaseAttachedCollaterals method can be used here
+ 501:         Set<LoanCollateralManagement> loanCollateralManagements = loan.getLoanCollateralManagements();
+ 502:         for (LoanCollateralManagement loanCollateralManagement : loanCollateralManagements) {
+ 503:             BigDecimal quantity = loanCollateralManagement.getQuantity();
+ 504:             ClientCollateralManagement clientCollateralManagement = loanCollateralManagement.getClientCollateralManagement();
+ 505:             clientCollateralManagement.updateQuantityAfterLoanClosed(quantity);
+ 506:             loanCollateralManagement.setIsReleased(true);
+ 507:             loanCollateralManagement.setClientCollateralManagement(clientCollateralManagement);
+ 508:         }
+ 509: 
+ 510:         this.loanRepositoryWrapper.delete(loanId);
+ 511: 
+ 512:         return new CommandProcessingResultBuilder() //
+ 513:                 .withEntityId(loanId) //
+ 514:                 .withEntityExternalId(loan.getExternalId()) //
+ 515:                 .withOfficeId(loan.getOfficeId()) //
+ 516:                 .withClientId(loan.getClientId()) //

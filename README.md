@@ -25,4 +25,6 @@
 
 [本轮待确认规则评测](runs/fineract-rules-with-confirmation/README.md)和[此前五轮评测](runs/fineract-final-rules/README.md)保存了冻结规则、独立复核和可重算的统计。
 
+[GPT-6.2 SOL 三轮稳定性测试](runs/fineract-sol-stability/README.md)固定同一版 Skill，三轮均从头提取七个 PR 的规则并独立复核。
+
 本仓库的 Skill 和评估工具使用 Apache-2.0。Fineract 差异和提交材料来自 Apache Fineract，源位置与许可见 [数据来源](benchmark/fineract/frozen-v0/SOURCES.md) 和 [NOTICE](NOTICE)。

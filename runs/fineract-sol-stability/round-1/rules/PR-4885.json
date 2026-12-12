@@ -1,0 +1,155 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "applies": "储蓄预提批次及其账户交易、进度和总账，按账户状态、产品会计方式、余额和利率配置判断。",
+      "trigger": "运行“Add Accrual Transactions For Savings”，包括首次运行、业务日推进后运行和同一截止日重跑。",
+      "status": "settled",
+      "expected": "以租户业务日为截止，只为活动且采用定期权责发生制的合格账户确认预提。首次计算从激活日开始，后续从已覆盖区间衔接，已处理的计提日保持唯一。跨期或当期没有新交易时，仍承接账史中最近的有效余额及产品配置要求延续的复利状态。按产品的余额计算法、适用利率、年计息天数、起息门槛和复利周期计算金额。按日余额、稳定余额的测试配置下，每个到期计提日一条记录，金额以当日计息本金乘对应年利率再除以年计息天数计算，按币种精度核对每笔及合计。正余额使用存款利率，透支余额使用透支利率和限额配置，普通存款利率为零时仍应确认符合条件的透支利息。账户预提交易保存应计金额的绝对值，保持本金及定期利息入账安排。每笔正利息预提等额借记储蓄利息费用、贷记应付利息。透支利息预提等额借记产品配置的应收利息、贷记透支利息收入，缺少新增科目映射时沿用产品原有的默认会计科目。按账户与交易核对分录，跨账户汇总到同一科目时，科目增减总额等于各笔应入账金额之和。重复执行不重复增加交易、预提金额或分录。",
+      "rationale": "说明将记账和映射交由产品配置，两组分录断言确认按利息方向入账。提取日期、金额、交易和分录可以检验一次完整批次。透支测试把两种利率恰好设为同值，因此透支专用利率及对应正利率为零的场景要通过产品配置承诺和两条独立取率路径推导。已有日期和账户进度提供连续运行的观察点，静默窗口检验旧余额能否承接。",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 230,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 358,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 432,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 433,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 611,
+          "end": 628,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 977,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1058,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1099,
+          "end": 1108,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1231,
+          "end": 1261,
+          "kind": "test"
+        }
+      ],
+      "id": "PR-4885-R01"
+    },
+    {
+      "applies": "同一次储蓄预提批次有多个应处理账户，至少一个可完整处理且至少一个在生成交易或会计分录时失败。",
+      "trigger": "批次处理部分账户时出现可归属到该账户的错误，之后可能重跑该批次。",
+      "status": "needs_confirmation",
+      "question": "整体作业已应报告失败。对于该次运行中计算成功的其他账户，其预提记录、账户进度和分录是一起提交，还是随整个批次一起回滚？",
+      "options": [
+        "按账户提交。整体作业报告失败，失败账户三项均无部分写入，成功账户三项均持久可见，共享科目保留成功账户的增减。重跑只补未完成的计提。",
+        "整批回滚。整体作业报告失败，失败账户和成功账户三项均恢复到运行前，共享科目无本次增减。重跑重新处理整批。"
+      ],
+      "rationale": "新增流程捕获逐账户错误、尝试继续并在最后报告失败，外层同时标注事务。现有贷款预提中有按贷款事务的版本，也有外层事务的版本。现有储蓄利息批次发生任一账户错误便不执行批量更新。说明和正常路径测试没有指定此新批次的持久化边界。",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 138,
+          "end": 147,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 204,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 378,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 455,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 5,
+          "end": 20,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 39,
+          "end": 81,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 2,
+          "end": 31,
+          "kind": "inference"
+        }
+      ],
+      "id": "PR-4885-R02"
+    }
+  ]
+}

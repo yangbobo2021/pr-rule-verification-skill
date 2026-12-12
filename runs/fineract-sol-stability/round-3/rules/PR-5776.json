@@ -1,0 +1,183 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "applies": "注册到营运资金贷款或营运资金贷款产品的数据表，涵盖单行、多行及对应的普通贷款实体",
+      "trigger": "创建、按应用实体列出、注销、重新注册到原应用实体或删除数据表",
+      "status": "settled",
+      "expected": "营运资金贷款使用 wc_loan_id，营运资金贷款产品使用 wc_product_loan_id。省略 multiRow 时按单行处理。单行的归属键是唯一且有索引的主键，多行的归属键有索引且允许重复，由条目 ID 区分行。有效登记的数据表在其应用实体的列表中出现，营运资金实体和对应普通实体互不串列。注销后从注册列表消失，重新注册后恢复原实体的可见性，删除后不再列出。",
+      "rationale": "API 支持两个新增的应用实体，测试分别读取归属键约束和两类实体的列表，并验证注销、重新注册和删除后的列表。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 802,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        }
+      ],
+      "id": "PR-5776-R01"
+    },
+    {
+      "applies": "营运资金贷款和营运资金贷款产品的数据表结构，涵盖单行和多行及省略 apptableName 的结构更新",
+      "trigger": "在创建表时声明自定义列，或对已登记的表新增、改名、删除列",
+      "status": "settled",
+      "expected": "新增有效自定义列后元数据可见，改名后仅新名可见，删列后该列消失。id 和目标实体自身的归属键属于系统保留名。创建时声明保留名须返回 HTTP 400；结构更新中添加保留名、把列改成保留名或改动、删除系统归属列须被拒绝，原有列和行归属保持正确。更新 id 的测试断言 HTTP 400，省略 apptableName 时更新归属键的同期测试断言 HTTP 403，业务断言以拒绝并保留结构为准。",
+      "rationale": "正常结构修改和拒绝保留列的测试覆盖两个实体。测试注释明确记录 PUT 归属键经数据库层返回 403 的现状及统一为 400 的意图，注册实体所决定的列保护独立于错误映射。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 637,
+          "end": 663,
+          "kind": "test"
+        }
+      ],
+      "id": "PR-5776-R02"
+    },
+    {
+      "applies": "营运资金贷款和营运资金贷款产品单行或多行数据表中的条目",
+      "trigger": "在已有且授权访问的父记录下新建、读取、修改、删除条目，包括同父多行、多个父记录以及对已有单行再次创建",
+      "status": "settled",
+      "expected": "单行数据表每个父记录至多有一行，第二次创建被拒绝且原行值仍可读。多行数据表允许同一父记录拥有不同条目 ID 的多行，通过父 ID 批量读取其行，通过父 ID 与条目 ID 读、更新或删除单一行时只作用于匹配行，同父其他行和其他父记录的行均保持原值。删除父记录下全部条目的数据表入口清空其条目，其他父记录和父记录本身保留。营运资金贷款的归属按该贷款客户的机构层级和数据表权限校验，层级外请求不能读改其数据；产品条目按有效产品 ID 和权限归属，采用产品的访问范围。",
+      "rationale": "父记录键的唯一性和 CRUD 测试共同确定行隔离。按条目 ID 的 API 同时接收父记录 ID。API 权限约定和新增的数据范围分支分别将贷款绑定客户的机构、将产品按其自身 ID 查找。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 802,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1248,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1328,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1348,
+          "kind": "inference"
+        }
+      ],
+      "id": "PR-5776-R03"
+    },
+    {
+      "applies": "已附加单行或多行数据表条目的营运资金贷款申请",
+      "trigger": "通过内部 ID 或外部 ID 修改或删除申请，分别覆盖已提交待审批和其他状态，并覆盖多张表与其他贷款已有数据",
+      "status": "settled",
+      "expected": "在已提交待审批状态，符合原有修改条件的申请可修改，已有条目继续归属于同一申请且值保留。符合原有删除条件的申请可删除，结果返回该申请 ID，申请与其所属数据表条目一并清除；数据表定义与其他申请的条目保留。删除若失败，申请及其所有条目都保留。其他状态的修改或删除仍被拒绝，申请和条目不发生变动。",
+      "rationale": "两个 ID 路径的同期 API 有相同的申请状态契约，既有测试证实待审批删除返回原 ID。数据表行通过贷款 ID 依附该申请，普通贷款删除在同一事务中先处理关联记录再删申请，为保留原有删除能力并清理所属条目提供业务先例。",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 56,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 18,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 30,
+          "end": 37,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 803,
+          "end": 815,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 869,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1338,
+          "end": 1343,
+          "kind": "inference"
+        }
+      ],
+      "id": "PR-5776-R04"
+    }
+  ]
+}

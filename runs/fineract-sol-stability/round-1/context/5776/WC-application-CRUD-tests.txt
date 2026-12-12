@@ -1,0 +1,20 @@
+ 607:         productHelper.deleteWorkingCapitalLoanProductById(productId);
+ 608:     }
+ 609: 
+ 610:     @Test
+ 611:     public void testDeleteWorkingCapitalLoan() {
+ 612:         final Long productId = createProduct();
+ 613:         final Long clientId = createClient();
+ 614:         final Long loanId = applicationHelper.submit(new WorkingCapitalLoanApplicationTestBuilder() //
+ 615:                 .withClientId(clientId) //
+ 616:                 .withProductId(productId) //
+ 617:                 .withPrincipal(BigDecimal.valueOf(5000)) //
+ 618:                 .withPeriodPaymentRate(BigDecimal.ONE) //
+ 619:                 .withTotalPayment(BigDecimal.valueOf(5500)) //
+ 620:                 .buildSubmitJson());
+ 621: 
+ 622:         final Long deletedId = applicationHelper.deleteById(loanId);
+ 623: 
+ 624:         assertEquals(loanId, deletedId);
+ 625:         productHelper.deleteWorkingCapitalLoanProductById(productId);
+ 626:     }

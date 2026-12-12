@@ -1,0 +1,317 @@
+{
+  "pr": 1933,
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "applies": "普通储蓄账户的直接存取款、交易撤销、资金冻结与解冻，以及显式指定日期的利息入账。",
+      "trigger": "提交在原业务规则下合法的操作。分别使用无截点的账户、已有入账截点的账户、两种全局主开关状态，以及已启用或停用的宽限天数设置。",
+      "status": "settled",
+      "rationale": "同期功能说明要求通过全局开关保留原有补录能力。集成测试用已经入账的账户关闭允许补录开关，验证前一日存款的拒绝结果。校验按租户本地日比较，并把宽限日数同时用于历史读取和日期门槛。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 25,
+          "end": 46,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 500,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2430,
+          "end": 2435,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2832,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2865,
+          "end": 2884,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2951,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3029,
+          "end": 3038,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3427,
+          "end": 3466,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3763,
+          "end": 3784,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3831,
+          "end": 3846,
+          "kind": "test"
+        }
+      ],
+      "expected": "默认允许按原规则补录。关闭允许补录开关且已存在截点时，有效截点为利息入账日，宽限开启时再向前减去配置天数，未配置天数按零处理。业务日期严格早于有效截点才触发这项限制，等于或晚于截点继续按原业务规则校验。撤销按原交易日判断，冻结仍须满足原最近交易日和可取余额约束，指定日期入账仍须满足原激活日及最近交易日约束。因截点拒绝的请求返回 403 和 error.msg.savings.transaction.is.not.allowed，不生成交易或会计分录，也不改变余额、冻结金额、原交易或解冻关联。允许补录开关开启或尚无截点时，继续依照原规则处理。"
+    },
+    {
+      "id": "PR-1933-R02",
+      "applies": "采用截点模式的普通储蓄账户，以及同一账户在计算、入账、资金变动和重新读取时的摘要、交易明细与会计分录。",
+      "trigger": "对比同一产品和历史的全量计算与截点计算。覆盖没有截点的既有账户、窗口前有本金但窗口内没有新资金变动、截点当天多笔记录、宽限内补录需重算已入账期间、重复计算或入账，以及手动和计划任务触发入账。对同时到达的存取款，以实际提交顺序核对账务。",
+      "status": "settled",
+      "rationale": "功能说明将过滤描述为复用摘要的计算优化。原全量余额公式、已有已入账交易识别、税额、费用、余额校验及分录增量路径共同确定业务结果。测试区分了仅计算和实际入账能否更新摘要日期。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 815,
+          "end": 854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 859,
+          "end": 903,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 925,
+          "end": 939,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1005,
+          "end": 1042,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1275,
+          "end": 1318,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1322,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1749,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1817,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1900,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2017,
+          "end": 2019,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2137,
+          "end": 2146,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2216,
+          "end": 2255,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2335,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2721,
+          "end": 2742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2986,
+          "end": 3016,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3234,
+          "end": 3264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3598,
+          "end": 3613,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3791,
+          "end": 3799,
+          "kind": "test"
+        }
+      ],
+      "expected": "相同的有效交易和计息配置应产生与全量处理相同的逐笔余额、可用余额、累计存取款、利息、各项费用及代扣税、会计分录和应计未入账利息。历史窗口为空或没有新资金变动时，窗口前的本金和各累计金额仍参与结果，已有余额也仍可通过正确的存取款校验。窗口起点前的余额贡献和窗口内每笔有效变动各计一次，宽限内的合法补录只修正受影响的利息及相关税额和分录，既有扣费、撤销或转息的账务效果必须保留。重复运行而无新的应计入账差额时不增加累计利息、交易或分录。仅计算未入账利息不推进截点。产生有效普通利息入账时，账户摘要持久化并读出最近一笔有效利息入账日 interestPostedTillDate，实际余额和累计利息按净变动更新。无截点的账户可按完整历史建立首个截点。并发的成功操作各入账一次，失败操作没有残留账务效果。"
+    },
+    {
+      "id": "PR-1933-R03",
+      "applies": "普通储蓄账户的补录入口范围，涉及交易调整、账户间转账和手工支付费用。",
+      "trigger": "全局配置已限制补录，已有截点且这些入口原本允许将普通储蓄账户的现金流落到有效截点之前。例如调整一笔可撤销交易并将替换交易改到截点之前，或在有不同截点的储蓄账户之间补录转账。",
+      "status": "needs_confirmation",
+      "rationale": "功能说明概括限制补录交易，直接存款测试只约束直接入口。撤销有明确的日期门槛，调整、转账和手工缴费调用路径则继续按全历史处理，现有材料没有业务断言说明这些调用是有意保留的例外还是应采用同一截止政策。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 175,
+          "end": 197,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3051,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3123,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3277,
+          "end": 3289,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3763,
+          "end": 3784,
+          "kind": "test"
+        }
+      ],
+      "question": "限制是否也覆盖通过这些入口写入、替换或冲销截点前的储蓄现金流？",
+      "options": [
+        "按现金流日期统一执行限制。调整涉及的原日期和替换日期、手工缴费日期和转账每个受约束的储蓄账户分别过各自截点，任一不合规则整项拒绝，无冲销、资金移动、费用支付或分录。",
+        "这些入口继续依其原业务规则和完整历史处理。合法的历史调整、转账和费用支付可以成功，并按实际交易、利息修正和分录落账，直接交易和直接撤销仍遵守截点。"
+      ]
+    },
+    {
+      "id": "PR-1933-R04",
+      "applies": "普通储蓄账户中普通利息与透支利息采用不同交易类型时的截点。",
+      "trigger": "账户最新一次有效利息入账为透支利息，且此前无普通利息入账或最近普通利息入账更早。",
+      "status": "needs_confirmation",
+      "rationale": "原先检测已入账期间的路径把普通利息和透支利息都算入，现有按日查找也识别两类。新增摘要截点只从普通利息交易取值，功能说明没有区分两类，测试也没有覆盖只发生透支利息的截点。",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 925,
+          "end": 939,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1244,
+          "end": 1269,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2233,
+          "end": 2247,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2971,
+          "end": 2978,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test"
+        }
+      ],
+      "question": "透支利息入账是否更新对外摘要的截点并限制后续补录？",
+      "options": [
+        "普通利息和透支利息使用同一截点，摘要显示较晚的有效入账日，并以该日及宽限天数判断补录。",
+        "截点只由普通利息入账推进，透支利息仍照常计算和入账。没有普通利息时摘要截点为空，有普通利息时仍用其最近入账日判断补录。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "营运资金贷款和营运资金贷款产品的扩展数据表，含普通期限贷款及其产品作为对照",
+      "trigger": "创建单行或多行数据表，按所属实体筛选列表，随后注销、重新注册或删除数据表。",
+      "status": "settled",
+      "rationale": "测试验证两类实体各自的关联键、行数策略和双向列表隔离，并覆盖了注销及重新注册的可见性。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 102,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        }
+      ],
+      "expected": "贷款数据表绑定 m_wc_loan，关联列为 wc_loan_id。产品数据表绑定 m_wc_loan_product，关联列为 wc_product_loan_id。默认单行及显式单行时关联列是唯一且有索引的主键，多行时关联列有索引且可重复，每条记录有独立行 ID。列表按其注册实体精确呈现，营运资金贷款和期限贷款及各自产品的列表彼此隔离。注销后表不再出现在对应列表，重新注册到同一实体后恢复可见；删除后从列表移除。"
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "已注册的两类营运资金扩展数据表，包含单行、多行和多个父记录",
+      "trigger": "对关联记录新增、按父 ID 查询、按父 ID 和行 ID 读取或更新，并按行或按父 ID 删除。",
+      "status": "settled",
+      "rationale": "同期场景验证读写后的值、删除后的空结果、拒绝重复单行及读取指定多行记录。对彼此独立父记录的隔离由父表键、查询契约及数据范围共同支持。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1249,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1327,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1337,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "expected": "已有且范围内的父记录可保存和读取其扩展字段。单行表同一父记录至多保留一行，第二次新增被拒绝并保留原值，同时新增时也至多有一条成功记录。多行表允许同一父记录有多行，按父 ID 查询返回该父记录的行，按父 ID 与行 ID 读、更新或删除只影响指定行。按父 ID 删除移除该父记录所有扩展行，未受操作影响的同父记录兄弟行和其他父记录仍可按原值读取。不存在或范围外的父记录及与父记录不匹配的行 ID 不提供有效读写结果。贷款范围以所属客户机构为准，产品按全局产品 ID 定位并遵循数据表操作权限。"
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "新建或已有的营运资金贷款和贷款产品扩展数据表",
+      "trigger": "创建表或执行添加、改名、删除列的操作，包含省略 apptableName 的日常更新请求。",
+      "status": "settled",
+      "rationale": "两类表的正常变更和受保护列均有实测。更新时缺少 apptableName 会改变校验路径，保护列和已有记录仍须受相同业务约束。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 13,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 577,
+          "end": 581,
+          "kind": "test"
+        }
+      ],
+      "expected": "允许新增、改名和删除合法的自定义列，更新后元数据与变更一致，自定义列改名保留已存值。系统保留 id 及实体自己的关联列名。创建时用户定义保留列返回 HTTP 400。已有表上添加、改名为或删除保留列均被拒绝，id 返回 HTTP 400，省略 apptableName 时仍须保护实体关联列。被拒绝的请求不改变表结构、现有行或父记录关联，并返回可诊断的错误信息。"
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "根据信息表名更新已经注册的营运资金贷款或贷款产品扩展数据表，请求正文省略 apptableName",
+      "trigger": "尝试新增该实体的外键列、将现存自定义列改为该名称或删除该关联列。",
+      "status": "needs_confirmation",
+      "rationale": "同期测试固定了数据库完整性错误的 HTTP 403，同时同一测试注释说明契约依据倾向一致的 HTTP 400 且计划修正。拒绝和数据保护已有明确依据，兼容客户端所观察的状态码仍需决策。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 66,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 577,
+          "end": 581,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1013,
+          "end": 1044,
+          "kind": "test"
+        }
+      ],
+      "question": "修改表结构时触碰实体关联列，客户端应收到统一的 HTTP 400，还是保持测试中观察到的 HTTP 403？",
+      "options": [
+        "返回 HTTP 400 的参数校验错误，与 id 及创建表时的保留名处理一致。",
+        "保持当前 HTTP 403 的完整性错误响应，客户端按此响应识别对关联列的禁止修改。"
+      ]
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "营运资金贷款申请，包括经内部 ID 或外部 ID 操作的申请，已有一个或多个单行或多行扩展数据表记录",
+      "trigger": "按既有应用 API 修改或删除申请，申请可能待审批或处于其他状态。",
+      "status": "settled",
+      "rationale": "原 API 明确允许修改和删除已提交待审批申请，既有 CRUD 断言删除返回相同贷款 ID。新扩展记录按贷款 ID 归属，期限贷款的事务性删除也先清理同属申请的附属记录，因此扩展关联不应使原本允许的删除失败或留下孤儿。",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 31,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 57,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 19,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 30,
+          "end": 37,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 102,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 869,
+          "end": 900,
+          "kind": "test"
+        }
+      ],
+      "expected": "待审批申请执行合法修改时更新申请字段，原扩展行仍归同一申请且原值可读。对原本可删除的待审批申请，关联扩展行不构成额外障碍。删除成功返回该贷款 ID，贷款与其扩展行一并消失，数据表定义、其他贷款和产品的行保持可用。其他状态的修改或删除继续按原契约拒绝，申请和扩展行均保留。删除中的失败同样不留下只删除申请或只删除扩展行的部分结果。"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "为营运资金贷款 m_wc_loan 和营运资金贷款产品 m_wc_loan_product 创建并维护数据表，涵盖单行与多行策略。",
+      "trigger": "创建、按实体查询注册表、取消注册并重新注册、删除数据表，或增加、重命名、删除用户列及尝试操作保留列。",
+      "status": "settled",
+      "rationale": "API 将两种营运资金实体列为注册目标。端到端断言给出各自的父键、索引属性、与定期贷款的隔离、注册生命周期、用户列变更和保留列拒绝。修改请求里的父实体参数可省略，因此业务保护应以现有实际关联为准。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 13,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1056,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        }
+      ],
+      "expected": "注册后的表只在正确的实体过滤结果中出现，营运资金和定期贷款的表双向隔离。取消注册即隐藏，重新注册到原实体后重新出现，删除后不再列出。贷款表父键为 wc_loan_id，产品表父键为 wc_product_loan_id。单行模式及省略模式时父键唯一且为主键；多行模式父键有索引且可重复，每条明细以独立记录标识区分。合法的新增、重命名和删除用户列反映在读取结果中，其余列和关联保持有效。创建用户列时使用 id 或本实体父键须以 HTTP 400 拒绝。修改数据表时，无论请求有无父实体字段，添加、重命名为、修改或删除保留列都被拒绝，原列、关联与记录仍可按原定义读取。"
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "营运资金贷款和产品下已经注册的单行或多行数据表，包含记录访问权限及适用的机构层级范围。",
+      "trigger": "在两个父记录相同字段或数字标识重叠时执行增查改删；单行尝试再次插入，多行对同一父记录添加多条明细并以另一父记录配合明细 ID 查改删；使用不同机构范围的调用者复查。",
+      "status": "settled",
+      "rationale": "两类父实体的实际测试覆盖增查改删、单行拒绝第二条和按明细 ID 查询。API 明确按父记录定位并校验数据权限。营运资金贷款以客户所在机构确立访问范围，产品沿用无客户和机构归属的贷款产品范围。",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1225,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1248,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1325,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1337,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "expected": "有权限的请求只对该数据表注册的实际父实体和指定父记录生效，成功写入可读。单行表每个父记录最多一条，第二次创建失败且原行内容保留。多行表允许同一父记录多条，按明细 ID 定位时须同时匹配父记录，查改删一条不会改变同父的其他明细；按父记录删除全部时只清除此父记录的行。不存在、实体不匹配或越出机构层级的贷款均无法借另一类型的同号记录或另一贷款的明细 ID 读取或改变数据。产品按产品权限和存在性判断，产品 ID 不绑定借款人机构。"
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "已有数据表明细的营运资金贷款申请，含通过内部 ID 和外部 ID 操作。产品适用其原有可删除路径。",
+      "trigger": "先写入单行或多行数据，再编辑或删除父实体；覆盖贷款原本可编辑、可删除和原本不允许操作的状态，同一数据表另有其他父记录。",
+      "status": "settled",
+      "rationale": "同期贷款 API 对内部和外部 ID 给出相同状态门槛，CRUD 测试验证合法删除返回父贷款 ID。定期贷款服务在同一事务中清理所属记录后再移除贷款，是扩展数据表归属与删除行为的业务先例。可删除的原路径应对新关联继续成立。",
+      "basis": [
+        {
+          "file": "PR-5776.commits.txt",
+          "start": 1,
+          "end": 5,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 30,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 56,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 19,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 31,
+          "end": 37,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 102,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        }
+      ],
+      "expected": "满足原有条件的贷款编辑成功，关联到同一贷款 ID 的数据表行及值仍可读取。已提交待审批的贷款满足其余删除条件时，即使有数据表行也可直接删除并返回该贷款 ID。贷款及所属数据表行均被移除，已注册的表和其他父实体的记录仍在。原本可删除的产品也可在有关联数据时删除。若产品记录被实际移除，所属数据表行随之移除。状态或其他业务校验拒绝的删改请求下，父记录和所属数据表记录均不产生部分变更。"
+    }
+  ]
+}
