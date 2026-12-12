@@ -153,7 +153,7 @@ def verify_case(path, case, args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('version',choices=['v0','v1'])
+    parser.add_argument('version',choices=['v0','v1','v2'])
     parser.add_argument('--case',choices=list(META),action='append')
     parser.add_argument('--evidence-only',action='store_true')
     parser.add_argument('--replay',type=Path,help='New output root for TLC replay')

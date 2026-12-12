@@ -29,7 +29,7 @@ def measure(root, version, sample):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('version', choices=['v0','v1'])
+    parser.add_argument('version', choices=['v0','v1','v2'])
     parser.add_argument('replay_dir', type=Path)
     args = parser.parse_args()
     cases = {k:measure(args.replay_dir, args.version, k) for k in registry()}

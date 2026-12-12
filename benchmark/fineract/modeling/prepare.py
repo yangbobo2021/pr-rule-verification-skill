@@ -91,8 +91,14 @@ def main():
     parser.add_argument('repo', type=Path, help='Fineract checkout containing the requested commits')
     parser.add_argument('case', choices=sorted(registry()))
     parser.add_argument('output', type=Path)
-    parser.add_argument('--skill', default='v0', choices=['v0', 'v1'])
+    parser.add_argument('--skill', default='v0', choices=['v0', 'v1', 'v2'])
+    parser.add_argument('--map-only', action='store_true', help='Prepare the v2 source reader input')
+    parser.add_argument('--paths', type=Path, help='Use a newly written v2 path map instead of the archived one')
     args = parser.parse_args()
+    if (args.map_only or args.paths) and args.skill != 'v2':
+        parser.error('Only v2 uses an independent map')
+    if args.map_only and args.paths:
+        parser.error('A map reader cannot receive another map')
     if args.output.exists():
         parser.error('Choose a new output directory')
     case = args.case
@@ -102,14 +108,21 @@ def main():
     if before != spec['revision'] or paths_hash(files) != spec['source_index_sha256']:
         raise ValueError('The checkout does not match the frozen source manifest')
     args.output.mkdir(parents=True)
-    (args.output / 'out').mkdir()
+    if not args.map_only:
+        (args.output / 'out').mkdir()
     rule_path = args.output / 'rule.json'
     rule_path.write_text(json.dumps(selected(case), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if digest(rule_path) != spec['rule_sha256']:
         raise ValueError('Frozen rule mismatch')
     (args.output / 'revision.txt').write_text(before + '\n', encoding='ascii')
     shutil.copyfile(RUN / args.skill / 'skill/SKILL.md', args.output / 'SKILL.md')
-    shutil.copyfile(Path(__file__).with_name('TASK.txt'), args.output / 'TASK.txt')
+    task = Path(__file__).with_name('TASK.txt')
+    if args.skill == 'v2':
+        task = RUN / args.skill / ('MAP.txt' if args.map_only else 'TASK.txt')
+        if not args.map_only:
+            source = args.paths or RUN / args.skill / case / 'PATHS.md'
+            shutil.copyfile(source, args.output / 'PATHS.md')
+    shutil.copyfile(task, args.output / 'TASK.txt')
     materialize(args.repo, files, args.output / 'src')
     print(case, before, len(files), 'files', args.output)
 

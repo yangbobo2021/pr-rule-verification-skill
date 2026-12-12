@@ -116,7 +116,7 @@ def check_case(version,case,args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('version',choices=['v0','v1'])
+    parser.add_argument('version',choices=['v0','v1','v2'])
     parser.add_argument('--case',choices=registry(),action='append')
     modes=parser.add_mutually_exclusive_group()
     modes.add_argument('--capture',action='store_true',help='First capture of the probes in a new archive')
