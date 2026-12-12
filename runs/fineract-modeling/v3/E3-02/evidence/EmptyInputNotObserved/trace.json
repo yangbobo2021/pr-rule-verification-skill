@@ -1,0 +1,3010 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "manager",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "version": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "version": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "version": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Manager",
+          "location": {
+            "beginLine": 268,
+            "beginColumn": 5,
+            "endLine": 275,
+            "endColumn": 59,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "running",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "fetch",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "running",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "fetch",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 522,
+            "beginColumn": 8,
+            "endLine": 523,
+            "endColumn": 48,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "running",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "running",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 522,
+            "beginColumn": 8,
+            "endLine": 523,
+            "endColumn": 48,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "config": {
+              "name": "empty",
+              "partitions": 100,
+              "batch": 100,
+              "isolation": "RC",
+              "fault": "",
+              "historyFailure": false
+            },
+            "db": {
+              "balance": [
+                20,
+                10,
+                10,
+                0,
+                0,
+                0
+              ],
+              "version": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [],
+              "ledger": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "history": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "job": "completed",
+            "worker": [
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              },
+              {
+                "first": [],
+                "cursor": 0,
+                "snapshot": {
+                  "balance": [
+                    20,
+                    10,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  "version": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "marks": []
+                },
+                "locks": [],
+                "claims": [],
+                "cash": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "staged": [],
+                "attempt": {
+                  "source": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "destination": {
+                    "balance": -1,
+                    "version": -1
+                  },
+                  "status": "success",
+                  "id": 0,
+                  "due": 0,
+                  "moved": 0,
+                  "sourceAfterDebit": -1,
+                  "debit": 0,
+                  "lockConflict": false
+                },
+                "phase": "done",
+                "mode": "chunk",
+                "exhausted": false,
+                "page": [],
+                "prepared": [],
+                "index": 1,
+                "failures": [],
+                "resume": "fetch",
+                "seen": [],
+                "filtered": [],
+                "prepSkipped": [],
+                "writeSkipped": [],
+                "recordMisses": [],
+                "replayed": [],
+                "conflict": [],
+                "repeatConflict": [],
+                "cleanConflictReplay": [],
+                "noop": [],
+                "crossed": false,
+                "aborted": "",
+                "rolledSiblings": [],
+                "rollbackVisible": false,
+                "denyDebit": [],
+                "fatalPrior": [],
+                "fatalLeft": [],
+                "overlappingRead": false
+              }
+            ]
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "config": {
+            "name": "empty",
+            "partitions": 100,
+            "batch": 100,
+            "isolation": "RC",
+            "fault": "",
+            "historyFailure": false
+          },
+          "db": {
+            "balance": [
+              20,
+              10,
+              10,
+              0,
+              0,
+              0
+            ],
+            "version": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "marks": [],
+            "ledger": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "job": "manager",
+          "worker": [
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "version": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "version": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "version": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            }
+          ]
+        }
+      ],
+      [
+        2,
+        {
+          "config": {
+            "name": "empty",
+            "partitions": 100,
+            "batch": 100,
+            "isolation": "RC",
+            "fault": "",
+            "historyFailure": false
+          },
+          "db": {
+            "balance": [
+              20,
+              10,
+              10,
+              0,
+              0,
+              0
+            ],
+            "version": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "marks": [],
+            "ledger": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "job": "running",
+          "worker": [
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "fetch",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            }
+          ]
+        }
+      ],
+      [
+        3,
+        {
+          "config": {
+            "name": "empty",
+            "partitions": 100,
+            "batch": 100,
+            "isolation": "RC",
+            "fault": "",
+            "historyFailure": false
+          },
+          "db": {
+            "balance": [
+              20,
+              10,
+              10,
+              0,
+              0,
+              0
+            ],
+            "version": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "marks": [],
+            "ledger": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "job": "running",
+          "worker": [
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            }
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "config": {
+            "name": "empty",
+            "partitions": 100,
+            "batch": 100,
+            "isolation": "RC",
+            "fault": "",
+            "historyFailure": false
+          },
+          "db": {
+            "balance": [
+              20,
+              10,
+              10,
+              0,
+              0,
+              0
+            ],
+            "version": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "marks": [],
+            "ledger": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "job": "completed",
+          "worker": [
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            },
+            {
+              "first": [],
+              "cursor": 0,
+              "snapshot": {
+                "balance": [
+                  20,
+                  10,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                "version": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "marks": []
+              },
+              "locks": [],
+              "claims": [],
+              "cash": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "staged": [],
+              "attempt": {
+                "source": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "destination": {
+                  "balance": -1,
+                  "version": -1
+                },
+                "status": "success",
+                "id": 0,
+                "due": 0,
+                "moved": 0,
+                "sourceAfterDebit": -1,
+                "debit": 0,
+                "lockConflict": false
+              },
+              "phase": "done",
+              "mode": "chunk",
+              "exhausted": false,
+              "page": [],
+              "prepared": [],
+              "index": 1,
+              "failures": [],
+              "resume": "fetch",
+              "seen": [],
+              "filtered": [],
+              "prepSkipped": [],
+              "writeSkipped": [],
+              "recordMisses": [],
+              "replayed": [],
+              "conflict": [],
+              "repeatConflict": [],
+              "cleanConflictReplay": [],
+              "noop": [],
+              "crossed": false,
+              "aborted": "",
+              "rolledSiblings": [],
+              "rollbackVisible": false,
+              "denyDebit": [],
+              "fatalPrior": [],
+              "fatalLeft": [],
+              "overlappingRead": false
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "config",
+    "db",
+    "worker",
+    "job"
+  ]
+}
