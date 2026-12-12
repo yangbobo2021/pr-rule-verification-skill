@@ -1,0 +1,143 @@
+{
+  "scope": "revise",
+  "checks": {
+    "Allowed": {
+      "support": "supported",
+      "reason": "严格窗口只含入息 30，取 50 经普通验资拒绝，全量仍有旧本金。"
+    },
+    "Rejected": {
+      "support": "conditional",
+      "reason": "首轨显示拒绝分类差异，未观察受限事务自身拒绝后的回滚。"
+    },
+    "DateFloor": {
+      "support": "conditional",
+      "reason": "源码比较严格早于，探针不要求下界当日实际提交。"
+    },
+    "EndBalance": {
+      "support": "supported",
+      "reason": "期初为零且窗口外 1000 本金未进入持久余额重算。"
+    },
+    "AvailableBalance": {
+      "support": "supported",
+      "reason": "读端直接使用持久余额并扣冻结与留置，首轨无冻结。"
+    },
+    "RunningBalance": {
+      "support": "supported",
+      "reason": "受限重放从零起算，未覆盖缺失或有效标志变化的交易。"
+    },
+    "Totals": {
+      "support": "supported",
+      "reason": "首轨源码支持存款总额覆写，未独立命中其他金额列。"
+    },
+    "HistoryCarry": {
+      "support": "supported",
+      "reason": "原存款留在账本却被限制摘要重算排除。"
+    },
+    "NoPivot": {
+      "support": "conditional",
+      "reason": "无截点装载全量，探针以两侧成功为前提且普通费仍可错。"
+    },
+    "QuietEntity": {
+      "support": "conditional",
+      "reason": "空窗重算能清零，仍需从同批其他账户入账推出原始无结息截点。"
+    },
+    "Accrued": {
+      "support": "supported",
+      "reason": "D−1 承接成功且 D 无行时，计息期初仍为零。"
+    },
+    "RetroPost": {
+      "support": "conditional",
+      "reason": "回溯旧息可重算不同，精确期段和税息初态未重建。"
+    },
+    "Entry": {
+      "support": "conditional",
+      "reason": "旧行反向分录可分流，新 ID 及集合不能检验借贷多重性。"
+    },
+    "WithdrawalFee": {
+      "support": "supported",
+      "reason": "常规细分入窗并即时扣费，最终汇总余额遗漏费用。"
+    },
+    "Waiver": {
+      "support": "conditional",
+      "reason": "确认关联和业务日期，漏减免累计并借用了另一验资流程。"
+    },
+    "ExplicitReverse": {
+      "support": "supported",
+      "reason": "真实反转旧 ID 和凭证；截点前本金仍从余额丢失。"
+    },
+    "ZeroReversal": {
+      "support": "conditional",
+      "reason": "DTO 漏读并可覆写反转标志，需有新增交易且批次成功。"
+    },
+    "ReplacementLinks": {
+      "support": "contradicted",
+      "reason": "真实转出提款、转入存款，模型以同一旧提款 ID 代两端。"
+    },
+    "FundingLimits": {
+      "support": "conditional",
+      "reason": "普通边界有源码基础，未与非空截点和强制提款等交叉。"
+    },
+    "JointCommits": {
+      "support": "conditional",
+      "reason": "首轨一笔成功一笔误拒，覆盖串行重算错基数。"
+    },
+    "JobBalance": {
+      "support": "conditional",
+      "reason": "限制账户因空窗内联被略过，未观测限制提交后状态。"
+    },
+    "SilentJob": {
+      "support": "conditional",
+      "reason": "空窗与过滤后空输入均有略过路径，探针未区分批次提交门槛。"
+    },
+    "JobTaxOnce": {
+      "support": "conditional",
+      "reason": "旧税可重复累计，模型首轨 29 中的新税无法由真实 DTO 产生。"
+    },
+    "JobGL": {
+      "support": "supported",
+      "reason": "具备两项映射且有新增时，限制新行会计科目为空，违反列约束。"
+    },
+    "StaleCommit": {
+      "support": "conditional",
+      "reason": "版本条件拒绝旧快照，当前断言未要求实际执行 CAS。"
+    },
+    "NoHistoryJob": {
+      "support": "supported",
+      "reason": "交易内联在两模式均略过空历史零本金账户。"
+    },
+    "NegativeInterest": {
+      "support": "conditional",
+      "reason": "首探针是无截点实体，判据允许两边没有新增负息。"
+    },
+    "FeeTier": {
+      "support": "supported",
+      "reason": "额度用尽走 false 分路，费用未进入受限验资、摘要及会计桥。"
+    },
+    "FeeFunding": {
+      "support": "supported",
+      "reason": "取 99 加应收费 2 超过余额 100，受限窗口漏费而通过。"
+    },
+    "JobFirst": {
+      "support": "conditional",
+      "reason": "先调度后存款导致窗口丢本金，新增利息金额取自实现结果且漏查分录。"
+    },
+    "CarryOrder": {
+      "support": "conditional",
+      "reason": "承接用 ID、重放用创建顺序，倒序历史仍待证实。"
+    },
+    "StablePost": {
+      "support": "conditional",
+      "reason": "同金额不反转守卫存在，探针未排除新增税息与其他分录变更。"
+    },
+    "JobTaxDetails": {
+      "support": "contradicted",
+      "reason": "真实调度税组关联为空，新增税轨迹无入口可达。"
+    }
+  },
+  "limits": [
+    "有限场景直接装配期初和历史。本金先于无入息截点、创建时间与 ID 倒序及恰好等额结息的历史，需要独立构造。",
+    "探针到达仅指有界谓词。成功守卫、同侧共享算子和场景名守卫不能证明运行时分支可达或覆盖每个业务效果。",
+    "JPA 原子提交、ORM 级联、数据库锁和驱动更新计数未经实际运行。模型未覆盖 JPA 减免与调度互相重叠、调度锁后重试和批次分页。",
+    "期间、舍入、币种、正负利率、手续费重置、减免累计、会计科目、税组件及分录重复性有缺项。"
+  ]
+}

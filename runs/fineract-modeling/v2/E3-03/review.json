@@ -1,0 +1,36 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "InitialAge": {"support":"supported","reason":"正常放款重放保存渐进模型，重排读取有效历史和参数并保存结果。"},
+    "BackAccepted": {"support":"supported","reason":"无日期及状态阻挡的部分本金还款进入事务写入，早于重排触发全段重放。"},
+    "BackRecalculated": {"support":"supported","reason":"先分配至原到期分期，按复制参数重排剩余本金，变化金额触发替换。"},
+    "ReverseAccepted": {"support":"supported","reason":"无关联拒付的普通还款允许零额调整，冲正后保存。"},
+    "ReverseRecalculated": {"support":"supported","reason":"零额替代项不加入历史，原款冲正后过滤，按保留参数重放。"},
+    "PayoffConserved": {"support":"supported","reason":"单笔放款纯本金全额还款耗尽分期未付本金，重排金额为零。"},
+    "PayoffReverseReplaysAge": {"support":"supported","reason":"反例有据，零额重排旧项被冲正，替换也已冲正，后续有效查询排除重排。"},
+    "PayoffReverseBalanceRestored": {"support":"supported","reason":"全额原款被过滤，原计划纯本金还原至150。"},
+    "RepeatStable": {"support":"conditional","reason":"正式重算入口存在，同日可重建原条款及相同有效历史是有界前提。"},
+    "UndoLatestAccepted": {"support":"supported","reason":"有有效重排即进入撤销，单重排最新样例可成功。"},
+    "UndoLatestRestores": {"support":"supported","reason":"重新生成原计划，冲正有效重排后重放剩余交易。"},
+    "UndoLaterRejected": {"support":"supported","reason":"反例有据，撤销仅查有效重排，没有比较更晚的普通还款。"},
+    "UndoSameDayRejected": {"support":"supported","reason":"反例有据，相同生效和提交日可按不同创建时间形成后序，撤销无相应守卫。"},
+    "UndoLaterPreserves": {"support":"supported","reason":"反例有据，重排冲正并重放原计划，尚欠总额可相同而计划不同。"},
+    "UndoLaterBalance": {"support":"supported","reason":"纯本金样例中仍有效的还款被重新分配，没有增加或重复扣减总本金。"},
+    "UndoMissingRejected": {"support":"supported","reason":"曾有重排通过存在校验，但全已冲正时没有候选并抛错。"},
+    "AdditionalAmount": {"support":"conditional","reason":"规则型无重算拒付以真实原付款为基础，晚于末期续记独立尾期，其他贡献及重建路径未覆盖。"},
+    "AdditionalDate": {"support":"conditional","reason":"同一尾期只后延；样例常量未检验所有持久化原到期及重建后对应关系。"},
+    "AbsorbedOnce": {"support":"supported","reason":"共同策略从原期扣除未付本金后用于新摊销，样例可独立核对总额。"},
+    "AbsorbedDue": {"support":"conditional","reason":"早于或等于新期的有界例通过，贷记标记不能代表全部搬迁本金的新到期。"},
+    "MaturityUsesExisting": {"support":"supported","reason":"规则型无重算拒付恰在最后到期日且无未来普通期时记入原末期。"},
+    "CollisionDate": {"support":"conditional","reason":"生产辅助函数按期号比较并保留较晚附加期和已付金额，局部状态未由真实历史生成。"},
+    "CommonAmounts": {"support":"conditional","reason":"分支和摊销有源码依据，到日利息、费罚输入来自手工场景。"},
+    "EmiLift": {"support":"conditional","reason":"本金上界和附加期扣减公式有据，输入及完整利息与排程未由业务事件生成。"},
+    "UnsupportedFails": {"support":"conditional","reason":"源码指定分支抛异常，模型直接赋拒绝结果，未验证调用及事务回滚。"}
+  },
+  "limits": [
+    "串行单次重排、单次放款、无利息费罚的整笔用例；有息与EMI只查看局部计算。",
+    "未完整建模原到期日内已付款存根、复杂日期与多个重排、期限变更、复杂分配和完整N+1来源。",
+    "触发探针为存在性证据；部分判据共享模型事件分类或有效标记，未观察每个阶段的旧新持久化记录。",
+    "未验证并发隔离、异常回滚、跨业务日重复、原排程无法生成或保存模型缺失，以及实际服务读回。"
+  ]
+}
