@@ -1,0 +1,144 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "OrdinaryAccrual": {
+      "support": "supported",
+      "reason": "单日当日存入 100000，作业写入一笔 100，客户余额为 100000。见作业 addAccrualTransactions 192–215 行。"
+    },
+    "AllowCash": {
+      "support": "conditional",
+      "reason": "AllowCashTrigger 按脚本排除余额、关账、未来日等。服务另验证账户状态、冻结、余额和配置，结论适用于所走输入。"
+    },
+    "AllowBoundary": {
+      "support": "supported",
+      "reason": "validateTransactionWithPivotDate 97–105 行只在早于 P 或 P−N 时拒绝。脚本覆盖两种等日的存取款。"
+    },
+    "RejectDate": {
+      "support": "supported",
+      "reason": "validateTransactionWithPivotDate 92–108 行严格拒绝较早日期。withdrawal 已保存的支付资料依赖外层事务回滚。"
+    },
+    "FullReversal": {
+      "support": "supported",
+      "reason": "deposit、withdraw 全历史分支对原行标记冲销，reverseAccrualsFrom 包含 D，两类交易均经原行 ID 回读。"
+    },
+    "RestrictedReversal": {
+      "support": "supported",
+      "reason": "反例可达。受限且 P 为空的同日存款进入临时集合，旧应计仍有效，受限取款走同样的绕行。"
+    },
+    "Unaffected": {
+      "support": "supported",
+      "reason": "日期谓词排除 D 前原行且存取款以当前账户为写范围。模型的较早应计与不同账户触发应分开理解。"
+    },
+    "NoExtra": {
+      "support": "supported",
+      "reason": "无受影响有效原行时无新冲销分录。脚本覆盖 D 后没有旧行及重复操作只剩旧已冲销行。"
+    },
+    "NoDuplicateMirror": {
+      "support": "supported",
+      "reason": "deriveAccountingBridgeData 排除从操作开始就已冲销的已知 ID。支持串行重复存取款。"
+    },
+    "ExactMirror": {
+      "support": "supported",
+      "reason": "受限反例中的旧应计没有发生冲销标志迁移，因而不会向会计侧发送镜像请求。"
+    },
+    "FullMirror": {
+      "support": "supported",
+      "reason": "镜像读取同会计交易号的原系统分录，按原科目和原金额交换借贷。适用于有原系统账的记录。"
+    },
+    "RemappedMirror": {
+      "support": "supported",
+      "reason": "产品可更新现有 GL 映射，镜像从已持久分录取科目。更换后的新应计使用当前映射。"
+    },
+    "CustomerBalance": {
+      "support": "supported",
+      "reason": "有 P 且无放宽时从 P 装载，重算以临时期初零取代截窗前本金，产生 110000 的摘要缺口。"
+    },
+    "RollbackBalance": {
+      "support": "supported",
+      "reason": "取款日余额验证在领域已准备冲销之后、存款账户及分录写入之前抛错。事务边界支持回滚。"
+    },
+    "RollbackClosed": {
+      "support": "conditional",
+      "reason": "会计检查在储蓄写入后抛错，源码事务支持整笔回滚。模型预检关账并直接返回旧状态。"
+    },
+    "ClosedAfterMirror": {
+      "support": "conditional",
+      "reason": "较新的旧应计在列表中先于追加的补录交易，可先保存镜像再遇关账。探针仅见日期条件及最终状态。"
+    },
+    "RollbackClosedJob": {
+      "support": "conditional",
+      "reason": "作业先刷新账户与游标，再生成 GL。每账户 REQUIRES_NEW 支持回滚，TLC 只观察预检失败结果。"
+    },
+    "GlobalRejection": {
+      "support": "supported",
+      "reason": "validateTransactionDate 40–50 行支持容忍天数零的失败路径。大于零的独立边界未展开。"
+    },
+    "FutureRejection": {
+      "support": "supported",
+      "reason": "SavingsAccount.deposit 877–887、withdraw 1003–1012 行拒绝晚于业务日的交易。探针实际为取款。"
+    },
+    "JobSuccess": {
+      "support": "conditional",
+      "reason": "覆盖选中的可运行场景。查询绑定、缺失映射以外的筛选条件及会计写入异常未验证。"
+    },
+    "RebuildAmount": {
+      "support": "conditional",
+      "reason": "作业允许仅有冲销行的日期重新入账。该通过限于脚本枚举子集，CropInterest 与 SpanInterest 显示广义重算仍会偏差。"
+    },
+    "RestrictedRecomputed": {
+      "support": "supported",
+      "reason": "受限无 P 同日补存之后，原 100 继续占用该日，作业写入守卫阻止确认 150。"
+    },
+    "RestrictedRecomputedPivot": {
+      "support": "supported",
+      "reason": "可先手工付息取得 P，P−1 补录重报后日期 3 的原 200 仍有效，作业无法确认补入份额。"
+    },
+    "ZeroClosingBalance": {
+      "support": "supported",
+      "reason": "平均法区间内先有 100000 后全取，期末为零仍有带日数的本金。作业只以应计额为零跳过。"
+    },
+    "ZeroInterest": {
+      "support": "supported",
+      "reason": "旧行先被全历史交易冲销，重算为零则无新行。原 GL 镜像和旧账相抵。"
+    },
+    "OnePerDay": {
+      "support": "conditional",
+      "reason": "按同日快照检查，串行及每轮区间结束日唯一时成立。缺并发交错及可验证的存储层唯一约束。"
+    },
+    "RerunStable": {
+      "support": "supported",
+      "reason": "同日同一脚本紧邻重跑，原有效日期保留且已冲销日期生成后再次受守卫。观察量限于交易、余额和游标。"
+    },
+    "TotalInterest": {
+      "support": "supported",
+      "reason": "平均法运行区间从 [1,1] 扩至 [1,2]，日 1 原应计在边界外保留，再写日 2 累计应计，实计 200 对应本金利息 100。"
+    },
+    "TotalGL": {
+      "support": "conditional",
+      "reason": "首反例在科目未变时确有两笔同向 100。通用判据将所有有效历史按当前映射解释，未验证较早有效行保留旧科目。"
+    },
+    "CropInterest": {
+      "support": "supported",
+      "reason": "存款段跨日裁剪分支跳过本金加法，旧日经替换仍只有 100，新日也只有 100，独立历史均为 150。"
+    },
+    "SpanInterest": {
+      "support": "supported",
+      "reason": "仅推进业务日不更新已保存余额段，作业未重建余额段，非空段也不触发空期间补齐，实计 250 对比应计 400。"
+    },
+    "EnumInterest": {
+      "support": "supported",
+      "reason": "日余额法加周年月过账值 8 解成 INVALID 复利，首笔应计得零。该探针是生产者诊断，未达到已有有效应计的规则前提。"
+    },
+    "MissingMapping": {
+      "support": "conditional",
+      "reason": "作业按产品透支标志及联接所得类型 18 跳过。联接未限定映射产品类型，需无同 ID 的其他类型命中。"
+    }
+  },
+  "limits": [
+    "30 条固定串行脚本仅遍历模型内前缀。触发的存在证据不等于所有子分支均被观测。",
+    "原服务的候选查询声明 savingsId 但未在 JPQL 引用，也按 productId 联接而未过滤映射产品类型。仓库启动、参数绑定及单账户 COB 路由结果未验证。",
+    "模型原子地返回事务前状态，未模拟写入顺序、事务传播实效，也未展开存取款与应计作业或两个作业的交错提交。",
+    "余额和规则应计判据限制于同月固定产品与无费用、税、冻结、转账的历史。普通付息净额取自结果，未独立核验所有付息金额。脚本未覆盖历史重叠跨月、会计模式切换后的冲销或旧迁移分录。",
+    "缺映射及周年月是作业诊断。首条累计反例只有一次新增取款和下一次作业，早于多次补录后才触发的文字场景。"
+  ]
+}

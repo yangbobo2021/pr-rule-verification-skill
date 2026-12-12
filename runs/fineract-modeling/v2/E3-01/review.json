@@ -1,0 +1,19 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "ModifySucceeds": {"support": "supported", "reason": "所选合法申请字段通过校验后在原贷款实体保存，两个入口收敛到同一内部 ID。"},
+    "ModifyReadback": {"support": "conditional", "reason": "保留贷款以及行的内部归属，但改客户后的原读者必须仍有机构范围权限，主检查仅用覆盖新旧机构的读者。"},
+    "DeleteSucceeds": {"support": "supported", "reason": "标准单行和多行表外键没有删除级联，删除服务不清理自定义表，首个失败轨迹可行。"},
+    "DeleteEffects": {"support": "conditional", "reason": "登记预置无外键表后可留下可按表级查询观察的孤儿行，取决于租户物理表定义。"},
+    "OtherObjectsOnDelete": {"support": "supported", "reason": "标准清理按目标主键，外键阻断时业务表回滚，表登记独立。"},
+    "OtherObjectsOnCommittedDelete": {"support": "supported", "reason": "在模型所选的普通级联或无外键结构中，删除不改表定义和其他申请的行，成功探针见证级联路径。"},
+    "NonPendingModifyRejected": {"support": "supported", "reason": "组装和保存前的统一待审批守卫支持已审批轨迹及其他非待审批状态。"},
+    "NonPendingDeleteRejected": {"support": "supported", "reason": "加载后、清理前先拒绝非待审批，已审批对照有正常来源。"}
+  },
+  "limits": [
+    "模型和证据为有界串行分析，未实测租户 DDL、机构配置或服务响应。",
+    "探针只单独见证数字 ID 和单行表的属性触发，辅助对照未见独立 TLC 运行。",
+    "原读者机构范围、预置表的其他外键动作以及脱离原父键的行身份需要额外判据。",
+    "并发、复核、批次事务及其他独立存储约束未纳入业务断言。"
+  ]
+}
