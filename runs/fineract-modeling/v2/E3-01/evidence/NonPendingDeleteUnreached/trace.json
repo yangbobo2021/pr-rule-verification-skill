@@ -1,0 +1,3489 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "ready",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "none",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 0
+          }
+        ],
+        {
+          "name": "Approve",
+          "location": {
+            "beginLine": 81,
+            "beginColumn": 5,
+            "endLine": 86,
+            "endColumn": 91,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "phase": "ready",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "none",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 0
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "phase": "ready",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "none",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 0
+          }
+        ],
+        {
+          "name": "BeginRequest",
+          "location": {
+            "beginLine": 89,
+            "beginColumn": 5,
+            "endLine": 96,
+            "endColumn": 75,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "phase": "requested",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 0
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "phase": "requested",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 0
+          }
+        ],
+        {
+          "name": "ResolveId",
+          "location": {
+            "beginLine": 99,
+            "beginColumn": 5,
+            "endLine": 108,
+            "endColumn": 68,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "phase": "routed",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 17
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "phase": "routed",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "waiting",
+            "internalId": 17
+          }
+        ],
+        {
+          "name": "Validate",
+          "location": {
+            "beginLine": 111,
+            "beginColumn": 5,
+            "endLine": 121,
+            "endColumn": 80,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "phase": "returned",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "stateRejected",
+            "internalId": 17
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "phase": "returned",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "stateRejected",
+            "internalId": 17
+          }
+        ],
+        {
+          "name": "Observe",
+          "location": {
+            "beginLine": 164,
+            "beginColumn": 5,
+            "endLine": 166,
+            "endColumn": 88,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "phase": "observed",
+            "before": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "candidateId": 0,
+            "returnedId": 0,
+            "db": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 200
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [
+                17
+              ],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "draft": {
+              "loans": [
+                {
+                  "id": 17,
+                  "account": "A0",
+                  "external": "a",
+                  "client": 31,
+                  "status": 100
+                },
+                {
+                  "id": 18,
+                  "account": "B0",
+                  "external": "b",
+                  "client": 34,
+                  "status": 100
+                }
+              ],
+              "tables": {
+                "S": {
+                  "name": "S",
+                  "origin": "created",
+                  "parent": "m_wc_loan",
+                  "primaryKey": "wc_loan_id",
+                  "constraint": "restrict",
+                  "columns": [
+                    "wc_loan_id",
+                    "Memo",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "M": {
+                  "name": "M",
+                  "origin": "absent",
+                  "parent": "absent",
+                  "primaryKey": "id",
+                  "constraint": "absent",
+                  "columns": []
+                }
+              },
+              "rows": [
+                {
+                  "id": 17,
+                  "table": "S",
+                  "owner": 17,
+                  "memo": "s"
+                },
+                {
+                  "id": 18,
+                  "table": "S",
+                  "owner": 18,
+                  "memo": "sb"
+                }
+              ],
+              "notes": [
+                17,
+                18
+              ],
+              "amortization": [],
+              "ownedDetails": [
+                17,
+                18
+              ],
+              "originators": []
+            },
+            "req": {
+              "operation": "delete",
+              "key": "id",
+              "payload": "none"
+            },
+            "result": "stateRejected",
+            "internalId": 17
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "ready",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "none",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "waiting",
+          "internalId": 0
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "ready",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "none",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "waiting",
+          "internalId": 0
+        }
+      ],
+      [
+        3,
+        {
+          "phase": "requested",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "delete",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "waiting",
+          "internalId": 0
+        }
+      ],
+      [
+        4,
+        {
+          "phase": "routed",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "delete",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "waiting",
+          "internalId": 17
+        }
+      ],
+      [
+        5,
+        {
+          "phase": "returned",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "delete",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "stateRejected",
+          "internalId": 17
+        }
+      ],
+      [
+        6,
+        {
+          "phase": "observed",
+          "before": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "candidateId": 0,
+          "returnedId": 0,
+          "db": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 200
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [
+              17
+            ],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "draft": {
+            "loans": [
+              {
+                "id": 17,
+                "account": "A0",
+                "external": "a",
+                "client": 31,
+                "status": 100
+              },
+              {
+                "id": 18,
+                "account": "B0",
+                "external": "b",
+                "client": 34,
+                "status": 100
+              }
+            ],
+            "tables": {
+              "S": {
+                "name": "S",
+                "origin": "created",
+                "parent": "m_wc_loan",
+                "primaryKey": "wc_loan_id",
+                "constraint": "restrict",
+                "columns": [
+                  "wc_loan_id",
+                  "Memo",
+                  "createdAt",
+                  "updatedAt"
+                ]
+              },
+              "M": {
+                "name": "M",
+                "origin": "absent",
+                "parent": "absent",
+                "primaryKey": "id",
+                "constraint": "absent",
+                "columns": []
+              }
+            },
+            "rows": [
+              {
+                "id": 17,
+                "table": "S",
+                "owner": 17,
+                "memo": "s"
+              },
+              {
+                "id": 18,
+                "table": "S",
+                "owner": 18,
+                "memo": "sb"
+              }
+            ],
+            "notes": [
+              17,
+              18
+            ],
+            "amortization": [],
+            "ownedDetails": [
+              17,
+              18
+            ],
+            "originators": []
+          },
+          "req": {
+            "operation": "delete",
+            "key": "id",
+            "payload": "none"
+          },
+          "result": "stateRejected",
+          "internalId": 17
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "phase",
+    "db",
+    "before",
+    "req",
+    "internalId",
+    "draft",
+    "candidateId",
+    "result",
+    "returnedId"
+  ]
+}

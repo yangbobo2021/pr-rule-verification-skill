@@ -1,0 +1,10 @@
+[
+  {"invariant":"ModifySucceeds","unreached":"ModifyUnreached","claim":"合法待审批修改经数字 ID 或外部 ID 可提交","option":0},
+  {"invariant":"ModifyReadback","unreached":"ModifyEffectsUnreached","claim":"合法修改后新资料可回读，申请内部 ID 及自定义原行和子行 ID 可读","option":0},
+  {"invariant":"DeleteSucceeds","unreached":"DeleteUnreached","claim":"其他条件满足时，单张或多张表的关联行不阻断待审批申请删除","option":0},
+  {"invariant":"DeleteEffects","unreached":"DeleteEffectsUnreached","claim":"待审批申请成功删除后，父申请及其物理关联行均消失","option":0},
+  {"invariant":"OtherObjectsOnDelete","unreached":"DeleteUnreached","claim":"删除处理保留其他申请、原有数据行与数据表定义","option":0},
+  {"invariant":"OtherObjectsOnCommittedDelete","unreached":"DeleteEffectsUnreached","claim":"成功删除后仍可回读其他申请的原行与数据表定义","option":0},
+  {"invariant":"NonPendingModifyRejected","unreached":"NonPendingModifyUnreached","claim":"非待审批申请拒绝修改并保留申请原状和自定义行","option":0},
+  {"invariant":"NonPendingDeleteRejected","unreached":"NonPendingDeleteUnreached","claim":"非待审批申请拒绝删除并保留申请原状和自定义行","option":0}
+]

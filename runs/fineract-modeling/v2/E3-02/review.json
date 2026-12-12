@@ -1,0 +1,35 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "PriorityOrder": {"support": "conditional", "reason": "SQL 和 writer 支持优先级顺序，败方历史依赖逐笔扫描和跳过回调。"},
+    "TieOrder": {"support": "conditional", "reason": "相同优先级按 ID 升序，较大 ID 的失败历史依赖框架回调。"},
+    "PageCoverage": {"support": "supported", "reason": "重查业务日候选并使用优先级和 ID 游标，成功前项退出仍读到尾项。"},
+    "CalendarEligibility": {"support": "supported", "reason": "状态、有效期、空分区、周期分支有源码依据，首探针仅见空分区。"},
+    "DuesAmounts": {"support": "supported", "reason": "SQL 筛选到期未完成分期，processor 按策略查询和选择固定金额或应付款。"},
+    "PartialEffects": {"support": "conditional", "reason": "固定费用及可取额计算受支持，实际提款还依赖逐笔余额、真实冻结和费用配置。"},
+    "DispatchEffects": {"support": "conditional", "reason": "转账分支有依据，贷款来源成功需存量数据及超额还款等条件，贷转贷通过当前创建入口无保存路径。"},
+    "ReplayEffects": {"support": "conditional", "reason": "生产配置启用无批内重试的容错写入，逐笔扫描尾项与回调仍依赖 Batch。"},
+    "RepriceOnReplay": {"support": "conditional", "reason": "writer 入口重算，旧来源版本何时失败和重放读取新余额依赖隔离与实体状态。"},
+    "PrepareSkip": {"support": "conditional", "reason": "日间隔零触发取模异常，现有创建及更新拒绝该值。零额失败历史需跳过回调。"},
+    "ContinueAfterManySkips": {"support": "conditional", "reason": "策略不限制数量，任务完成和尾项处理依赖实际扫描及管理端汇总。"},
+    "HistoryDownContinues": {"support": "supported", "reason": "失败历史独立事务且监听器捕获保存异常，指令保持资格。"},
+    "TenantHistoryTime": {"support": "supported", "reason": "成功与失败历史构造器采样租户当地时间，历史 API 另降精度为日期。"},
+    "SavingsSharedCredits": {"support": "conditional", "reason": "源码先锁后装配目标。并发累计取决于提交可见性和锁异常处理，首个累计探针同分区串行。"},
+    "WaitForSavingsLock": {"support": "supported", "reason": "储转储在提款前执行按 ID 排序的悲观写锁查询，模型有真实竞争状态。"},
+    "ConflictGetsOneReplay": {"support": "conditional", "reason": "贷款有版本及显式 flush，冲突须在 Batch 能逐笔重放的边界被识别。"},
+    "SecondConflictSkip": {"support": "conditional", "reason": "重复失效轨迹满足模型断言，真实异常时序和监听器持久化须运行时确认。"},
+    "ClaimOnce": {"support": "conditional", "reason": "条件更新支持唯一入账。实际双运行正常受调度拦截，更新也可能抛序列化异常。"},
+    "PriorDateEligibility": {"support": "supported", "reason": "旧日可重新认领，同日排除。原历史保留，旧日先于当前生效日可来自事后修改。"},
+    "FatalReadKeepsCommitted": {"support": "conditional", "reason": "读异常包装不可跳过，非法月份要求异常存量。最终任务报告依赖元数据及框架。"},
+    "FatalResourceKeepsCommitted": {"support": "conditional", "reason": "故障分类只查顶层四种类型，检查点恢复和失败写入仍需数据库。首探针仅命中分区查询。"},
+    "RecoveryResumes": {"support": "conditional", "reason": "新实例重查可恢复。StartDown 首个见证没有先前提交，持续停库的报告及旧实例重启未验证。"},
+    "CommittedBothSides": {"support": "conditional", "reason": "源码组装两端交易引用和按原指令写历史，模型余额和核对共用同一 flow，缺少独立存储观察。"}
+  },
+  "limits": [
+    "每条反向探针只保存一个首见状态，复合场景与每组配置没有逐分支的原始见证。部分触发依赖模型已生成的重放或冲突事件。",
+    "批次扫描、提交异常、租户库隔离、首次或重复加载的实体可见性、跨 chunk 和跨账户锁冲突及异常翻译需要运行时验证。",
+    "零间隔、非法月份、贷款来源或贷款到贷款模型样本的存量可达性需与当前创建和更新允许的输入区分。",
+    "完全停库时无法从模型推出任务和调度元数据会持久化为失败，恢复检查的是同一业务日的新运行。",
+    "金额只覆盖常见两位小数、固定手续费与小余额，未交叉覆盖比例费、币种舍入、贷款分配、配置明细独立读回和真实日历全域。"
+  ]
+}
