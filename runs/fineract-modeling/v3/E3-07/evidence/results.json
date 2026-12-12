@@ -1,0 +1,946 @@
+{
+  "inputs": {
+    "Model.tla": "a3070c3b051215c1b979215b82f97dcef0ba0270b5cca11cc23f4371ebb237dd",
+    "checks.json": "3d5cba99f5334343e5fa9e4122b9e4f834871ccef99a8db8d0720160cd7c7ec9",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 437,
+  "total_seconds": 87.948,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 3310,
+    "distinct": 2141,
+    "queue": 0,
+    "depth": 5,
+    "failed": [],
+    "seconds": 2.965,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "CheckAllowedSuccess",
+      "unreached": "NoAllowedSuccess",
+      "claim": "应可接受的日期和余额提交普通存取款",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckFullDeposit",
+      "unreached": "NoFullDeposit",
+      "claim": "全历史补录存款立即冲销生效日及之后的有效应计",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckFullWithdrawal",
+      "unreached": "NoFullWithdrawal",
+      "claim": "全历史补录取款立即冲销生效日及之后的有效应计",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckRestrictedDeposit",
+      "unreached": "NoRestrictedDeposit",
+      "claim": "受限配置补录存款立即冲销生效日及之后的有效应计",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckRestrictedWithdrawal",
+      "unreached": "NoRestrictedWithdrawal",
+      "claim": "受限配置补录取款立即冲销生效日及之后的有效应计",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckTraceability",
+      "unreached": "NoTraceability",
+      "claim": "已存在的原应计仍可用原交易标识、账户、日期和金额追溯",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckUntouched",
+      "unreached": "NoUntouched",
+      "claim": "早于生效日及其他账户的应计反转标志保持不变",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckNoRepeat",
+      "unreached": "NoRepeatCase",
+      "claim": "已有反转的应计仍为已冲销且无重复会计分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckNoAffected",
+      "unreached": "NoNoAffectedCase",
+      "claim": "没有受影响应计时不会产生新增反转或冲销会计分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckGLMirror",
+      "unreached": "NoGLMirror",
+      "claim": "逐笔镜像原会计科目及金额，并保留原分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckCustomer",
+      "unreached": "NoCustomer",
+      "claim": "余额只计实际存取款及适用的自动手续费",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckFeeBalance",
+      "unreached": "NoFeeBalance",
+      "claim": "自动收取固定取款费时余额扣除取款本金及该笔规费",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckRepostedBalance",
+      "unreached": "NoRepostedBalance",
+      "claim": "早于已付息日的业务只额外承担当期重新付息造成的净额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckCutoffDay",
+      "unreached": "NoCutoffDay",
+      "claim": "最近付息日及放宽天数确定的截止日当天允许存款或取款",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckEarlyCutoff",
+      "unreached": "NoEarlyCutoff",
+      "claim": "早于截点的存取款拒绝，余额、应计和分录原子保持",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckBalanceFailure",
+      "unreached": "NoBalanceFailure",
+      "claim": "余额不足的取款失败，暂存的交易、冲销和分录均未提交",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckGLClosureFailure",
+      "unreached": "NoGLClosureFailure",
+      "claim": "会计日期已关账时不提交交易、应计反转和任何分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckLateLedgerRollback",
+      "unreached": "NoLateLedgerRollback",
+      "claim": "写入后续日期的暂存冲销分录后遇到存取款会计关账，整笔会计和交易原子回滚",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckReplacement",
+      "unreached": "NoReplacement",
+      "claim": "旧应计已反转且同日重算有利息时替换为一笔新有效应计",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckZeroClose",
+      "unreached": "NoZeroClose",
+      "claim": "重算期末余额为零仍补记此前已赚取的利息",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckZeroAmount",
+      "unreached": "NoZeroAmount",
+      "claim": "已反转日期重算金额为零时无有效金额，总账两边净额为零",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckUnique",
+      "unreached": "NoUnique",
+      "claim": "作业后每个日期最多一笔有效应计",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CheckRecomputedDays",
+      "unreached": "NoRecomputedDays",
+      "claim": "作业后各期间的有效金额按修正后的余额轨迹计算",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckAccrualTotal",
+      "unreached": "NoAccrualTotal",
+      "claim": "多笔补录和作业后累计有效应计等于最终轨迹的应计金额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckLedgerTotal",
+      "unreached": "NoLedgerTotal",
+      "claim": "多笔补录和作业后原分录、反转分录及替换分录的净额等于最终重算",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckAdvanceTotal",
+      "unreached": "NoAdvanceTotal",
+      "claim": "整段应计作业推进截至日后，累计有效金额等于最终完整余额轨迹",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CheckRerun",
+      "unreached": "NoRerun",
+      "claim": "没有再发生余额变动的相同截至日作业重跑不增加交易或分录",
+      "option": 0,
+      "result": "pass"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.965,
+      "predicate": "TypeOK"
+    },
+    "NoAllowedSuccess": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoAllowedSuccess"
+      ],
+      "seconds": 1.148,
+      "predicate": "NoAllowedSuccess",
+      "trace_states": 2
+    },
+    "CheckAllowedSuccess": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 3.41,
+      "predicate": "CheckAllowedSuccess"
+    },
+    "NoFullDeposit": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoFullDeposit"
+      ],
+      "seconds": 1.091,
+      "predicate": "NoFullDeposit",
+      "trace_states": 2
+    },
+    "CheckFullDeposit": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.727,
+      "predicate": "CheckFullDeposit"
+    },
+    "NoFullWithdrawal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 13,
+      "distinct": 13,
+      "queue": 11,
+      "depth": 2,
+      "failed": [
+        "NoFullWithdrawal"
+      ],
+      "seconds": 1.122,
+      "predicate": "NoFullWithdrawal",
+      "trace_states": 2
+    },
+    "CheckFullWithdrawal": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.75,
+      "predicate": "CheckFullWithdrawal"
+    },
+    "NoRestrictedDeposit": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 43,
+      "distinct": 43,
+      "queue": 36,
+      "depth": 2,
+      "failed": [
+        "NoRestrictedDeposit"
+      ],
+      "seconds": 1.171,
+      "predicate": "NoRestrictedDeposit",
+      "trace_states": 2
+    },
+    "CheckRestrictedDeposit": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 43,
+      "distinct": 43,
+      "queue": 36,
+      "depth": 2,
+      "failed": [
+        "CheckRestrictedDeposit"
+      ],
+      "seconds": 1.158,
+      "predicate": "CheckRestrictedDeposit",
+      "trace_states": 2
+    },
+    "NoRestrictedWithdrawal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 46,
+      "distinct": 46,
+      "queue": 39,
+      "depth": 2,
+      "failed": [
+        "NoRestrictedWithdrawal"
+      ],
+      "seconds": 1.21,
+      "predicate": "NoRestrictedWithdrawal",
+      "trace_states": 2
+    },
+    "CheckRestrictedWithdrawal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 46,
+      "distinct": 46,
+      "queue": 39,
+      "depth": 2,
+      "failed": [
+        "CheckRestrictedWithdrawal"
+      ],
+      "seconds": 1.493,
+      "predicate": "CheckRestrictedWithdrawal",
+      "trace_states": 2
+    },
+    "NoTraceability": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoTraceability"
+      ],
+      "seconds": 1.133,
+      "predicate": "NoTraceability",
+      "trace_states": 2
+    },
+    "CheckTraceability": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 3.03,
+      "predicate": "CheckTraceability"
+    },
+    "NoUntouched": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoUntouched"
+      ],
+      "seconds": 1.489,
+      "predicate": "NoUntouched",
+      "trace_states": 2
+    },
+    "CheckUntouched": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 3.563,
+      "predicate": "CheckUntouched"
+    },
+    "NoRepeatCase": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 74,
+      "distinct": 74,
+      "queue": 61,
+      "depth": 3,
+      "failed": [
+        "NoRepeatCase"
+      ],
+      "seconds": 1.199,
+      "predicate": "NoRepeatCase",
+      "trace_states": 3
+    },
+    "CheckNoRepeat": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.096,
+      "predicate": "CheckNoRepeat"
+    },
+    "NoNoAffectedCase": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16,
+      "distinct": 16,
+      "queue": 13,
+      "depth": 2,
+      "failed": [
+        "NoNoAffectedCase"
+      ],
+      "seconds": 0.896,
+      "predicate": "NoNoAffectedCase",
+      "trace_states": 2
+    },
+    "CheckNoAffected": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.087,
+      "predicate": "CheckNoAffected"
+    },
+    "NoGLMirror": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoGLMirror"
+      ],
+      "seconds": 0.918,
+      "predicate": "NoGLMirror",
+      "trace_states": 2
+    },
+    "CheckGLMirror": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.094,
+      "predicate": "CheckGLMirror"
+    },
+    "NoCustomer": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 12,
+      "distinct": 12,
+      "queue": 10,
+      "depth": 2,
+      "failed": [
+        "NoCustomer"
+      ],
+      "seconds": 0.919,
+      "predicate": "NoCustomer",
+      "trace_states": 2
+    },
+    "CheckCustomer": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 53,
+      "depth": 2,
+      "failed": [
+        "CheckCustomer"
+      ],
+      "seconds": 0.969,
+      "predicate": "CheckCustomer",
+      "trace_states": 2
+    },
+    "NoFeeBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 13,
+      "distinct": 13,
+      "queue": 11,
+      "depth": 2,
+      "failed": [
+        "NoFeeBalance"
+      ],
+      "seconds": 0.913,
+      "predicate": "NoFeeBalance",
+      "trace_states": 2
+    },
+    "CheckFeeBalance": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.183,
+      "predicate": "CheckFeeBalance"
+    },
+    "NoRepostedBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 68,
+      "distinct": 68,
+      "queue": 57,
+      "depth": 2,
+      "failed": [
+        "NoRepostedBalance"
+      ],
+      "seconds": 1.222,
+      "predicate": "NoRepostedBalance",
+      "trace_states": 2
+    },
+    "CheckRepostedBalance": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.36,
+      "predicate": "CheckRepostedBalance"
+    },
+    "NoCutoffDay": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 51,
+      "distinct": 51,
+      "queue": 43,
+      "depth": 2,
+      "failed": [
+        "NoCutoffDay"
+      ],
+      "seconds": 0.929,
+      "predicate": "NoCutoffDay",
+      "trace_states": 2
+    },
+    "CheckCutoffDay": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.259,
+      "predicate": "CheckCutoffDay"
+    },
+    "NoEarlyCutoff": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 50,
+      "distinct": 50,
+      "queue": 42,
+      "depth": 2,
+      "failed": [
+        "NoEarlyCutoff"
+      ],
+      "seconds": 0.915,
+      "predicate": "NoEarlyCutoff",
+      "trace_states": 2
+    },
+    "CheckEarlyCutoff": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.124,
+      "predicate": "CheckEarlyCutoff"
+    },
+    "NoBalanceFailure": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 14,
+      "distinct": 14,
+      "queue": 12,
+      "depth": 2,
+      "failed": [
+        "NoBalanceFailure"
+      ],
+      "seconds": 0.83,
+      "predicate": "NoBalanceFailure",
+      "trace_states": 2
+    },
+    "CheckBalanceFailure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.138,
+      "predicate": "CheckBalanceFailure"
+    },
+    "NoGLClosureFailure": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 15,
+      "distinct": 15,
+      "queue": 12,
+      "depth": 2,
+      "failed": [
+        "NoGLClosureFailure"
+      ],
+      "seconds": 0.822,
+      "predicate": "NoGLClosureFailure",
+      "trace_states": 2
+    },
+    "CheckGLClosureFailure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.082,
+      "predicate": "CheckGLClosureFailure"
+    },
+    "NoLateLedgerRollback": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 71,
+      "distinct": 71,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "NoLateLedgerRollback"
+      ],
+      "seconds": 0.978,
+      "predicate": "NoLateLedgerRollback",
+      "trace_states": 2
+    },
+    "CheckLateLedgerRollback": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 1.967,
+      "predicate": "CheckLateLedgerRollback"
+    },
+    "NoReplacement": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 77,
+      "distinct": 77,
+      "queue": 64,
+      "depth": 3,
+      "failed": [
+        "NoReplacement"
+      ],
+      "seconds": 0.891,
+      "predicate": "NoReplacement",
+      "trace_states": 3
+    },
+    "CheckReplacement": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.034,
+      "predicate": "CheckReplacement"
+    },
+    "NoZeroClose": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 227,
+      "distinct": 223,
+      "queue": 191,
+      "depth": 3,
+      "failed": [
+        "NoZeroClose"
+      ],
+      "seconds": 0.982,
+      "predicate": "NoZeroClose",
+      "trace_states": 3
+    },
+    "CheckZeroClose": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 2.449,
+      "predicate": "CheckZeroClose"
+    },
+    "NoZeroAmount": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 147,
+      "distinct": 143,
+      "queue": 120,
+      "depth": 3,
+      "failed": [
+        "NoZeroAmount"
+      ],
+      "seconds": 1.129,
+      "predicate": "NoZeroAmount",
+      "trace_states": 3
+    },
+    "CheckZeroAmount": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 1.939,
+      "predicate": "CheckZeroAmount"
+    },
+    "NoUnique": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 77,
+      "distinct": 77,
+      "queue": 64,
+      "depth": 3,
+      "failed": [
+        "NoUnique"
+      ],
+      "seconds": 0.965,
+      "predicate": "NoUnique",
+      "trace_states": 3
+    },
+    "CheckUnique": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 1.928,
+      "predicate": "CheckUnique"
+    },
+    "NoRecomputedDays": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 77,
+      "distinct": 77,
+      "queue": 64,
+      "depth": 3,
+      "failed": [
+        "NoRecomputedDays"
+      ],
+      "seconds": 0.926,
+      "predicate": "NoRecomputedDays",
+      "trace_states": 3
+    },
+    "CheckRecomputedDays": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 341,
+      "distinct": 337,
+      "queue": 293,
+      "depth": 3,
+      "failed": [
+        "CheckRecomputedDays"
+      ],
+      "seconds": 1.316,
+      "predicate": "CheckRecomputedDays",
+      "trace_states": 3
+    },
+    "NoAccrualTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 540,
+      "distinct": 511,
+      "queue": 436,
+      "depth": 4,
+      "failed": [
+        "NoAccrualTotal"
+      ],
+      "seconds": 1.324,
+      "predicate": "NoAccrualTotal",
+      "trace_states": 4
+    },
+    "CheckAccrualTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 911,
+      "distinct": 843,
+      "queue": 569,
+      "depth": 4,
+      "failed": [
+        "CheckAccrualTotal"
+      ],
+      "seconds": 1.552,
+      "predicate": "CheckAccrualTotal",
+      "trace_states": 4
+    },
+    "NoLedgerTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 540,
+      "distinct": 511,
+      "queue": 436,
+      "depth": 4,
+      "failed": [
+        "NoLedgerTotal"
+      ],
+      "seconds": 1.122,
+      "predicate": "NoLedgerTotal",
+      "trace_states": 4
+    },
+    "CheckLedgerTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 911,
+      "distinct": 843,
+      "queue": 569,
+      "depth": 4,
+      "failed": [
+        "CheckLedgerTotal"
+      ],
+      "seconds": 1.61,
+      "predicate": "CheckLedgerTotal",
+      "trace_states": 4
+    },
+    "NoAdvanceTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 253,
+      "distinct": 249,
+      "queue": 214,
+      "depth": 3,
+      "failed": [
+        "NoAdvanceTotal"
+      ],
+      "seconds": 1.011,
+      "predicate": "NoAdvanceTotal",
+      "trace_states": 3
+    },
+    "CheckAdvanceTotal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 283,
+      "distinct": 279,
+      "queue": 241,
+      "depth": 3,
+      "failed": [
+        "CheckAdvanceTotal"
+      ],
+      "seconds": 1.076,
+      "predicate": "CheckAdvanceTotal",
+      "trace_states": 3
+    },
+    "NoRerun": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 546,
+      "distinct": 517,
+      "queue": 439,
+      "depth": 4,
+      "failed": [
+        "NoRerun"
+      ],
+      "seconds": 1.361,
+      "predicate": "NoRerun",
+      "trace_states": 4
+    },
+    "CheckRerun": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 3310,
+      "distinct": 2141,
+      "queue": 0,
+      "depth": 5,
+      "failed": [],
+      "seconds": 1.973,
+      "predicate": "CheckRerun"
+    }
+  }
+}

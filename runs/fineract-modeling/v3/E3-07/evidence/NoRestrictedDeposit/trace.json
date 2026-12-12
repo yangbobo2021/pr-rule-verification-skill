@@ -1,0 +1,2016 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "before": {
+              "gl": [
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 1,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 1,
+                  "gl": 6
+                },
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 2,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 2,
+                  "gl": 6
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 3,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 3,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 4,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 4,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 5,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 5,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 6,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 6,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 7,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 7,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 8,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 8,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 9,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 9,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 10,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 10,
+                  "gl": 2
+                }
+              ],
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                }
+              ],
+              "balance": {
+                "A": 1000,
+                "B": 1000
+              },
+              "accrued": {
+                "A": 1,
+                "B": 1
+              }
+            },
+            "writes": 0,
+            "evt": {
+              "kind": "none",
+              "day": 0,
+              "amount": 0
+            },
+            "sinceJob": 0,
+            "lastJob": 0,
+            "jobs": 0,
+            "profile": "noPivot",
+            "result": "initial",
+            "commits": 0,
+            "saved": {
+              "gl": [
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 1,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 1,
+                  "gl": 6
+                },
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 2,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 2,
+                  "gl": 6
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 3,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 3,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 4,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 4,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 5,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 5,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 6,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 6,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 7,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 7,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 8,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 8,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 9,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 9,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 10,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 10,
+                  "gl": 2
+                }
+              ],
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                }
+              ],
+              "balance": {
+                "A": 1000,
+                "B": 1000
+              },
+              "accrued": {
+                "A": 1,
+                "B": 1
+              }
+            }
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 247,
+            "beginColumn": 10,
+            "endLine": 247,
+            "endColumn": 38,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "before": {
+              "gl": [
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 1,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 1,
+                  "gl": 6
+                },
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 2,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 2,
+                  "gl": 6
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 3,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 3,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 4,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 4,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 5,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 5,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 6,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 6,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 7,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 7,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 8,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 8,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 9,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 9,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 10,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 10,
+                  "gl": 2
+                }
+              ],
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                }
+              ],
+              "balance": {
+                "A": 1000,
+                "B": 1000
+              },
+              "accrued": {
+                "A": 1,
+                "B": 1
+              }
+            },
+            "writes": 1,
+            "evt": {
+              "kind": "deposit",
+              "day": 1,
+              "amount": 1000
+            },
+            "sinceJob": 1,
+            "lastJob": 0,
+            "jobs": 0,
+            "profile": "noPivot",
+            "result": "committed",
+            "commits": 1,
+            "saved": {
+              "gl": [
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 1,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 1,
+                  "gl": 6
+                },
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 2,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 2,
+                  "gl": 6
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 3,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 3,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 4,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 4,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 5,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 5,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 6,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 6,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 7,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 7,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 8,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 8,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 9,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 9,
+                  "gl": 2
+                },
+                {
+                  "amount": 1,
+                  "debit": true,
+                  "id": 10,
+                  "gl": 1
+                },
+                {
+                  "amount": 1,
+                  "debit": false,
+                  "id": 10,
+                  "gl": 2
+                },
+                {
+                  "amount": 1000,
+                  "debit": true,
+                  "id": 11,
+                  "gl": 5
+                },
+                {
+                  "amount": 1000,
+                  "debit": false,
+                  "id": 11,
+                  "gl": 6
+                }
+              ],
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 4,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 2,
+                  "days": 1,
+                  "run": 2000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 3,
+                  "days": 1,
+                  "run": 2000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 4,
+                  "days": 1,
+                  "run": 2000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 1,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 2,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 3,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "accrual",
+                  "day": 4,
+                  "amount": 1,
+                  "owner": "B",
+                  "reversed": false,
+                  "finish": 0,
+                  "days": 0,
+                  "run": 1000
+                },
+                {
+                  "kind": "deposit",
+                  "day": 1,
+                  "amount": 1000,
+                  "owner": "A",
+                  "reversed": false,
+                  "finish": 1,
+                  "days": 1,
+                  "run": 2000
+                }
+              ],
+              "balance": {
+                "A": 2000,
+                "B": 1000
+              },
+              "accrued": {
+                "A": 1,
+                "B": 1
+              }
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "before": {
+            "gl": [
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 1,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 1,
+                "gl": 6
+              },
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 2,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 2,
+                "gl": 6
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 3,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 3,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 4,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 4,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 5,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 5,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 6,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 6,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 7,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 7,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 8,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 8,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 9,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 9,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 10,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 10,
+                "gl": 2
+              }
+            ],
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "A",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "B",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              }
+            ],
+            "balance": {
+              "A": 1000,
+              "B": 1000
+            },
+            "accrued": {
+              "A": 1,
+              "B": 1
+            }
+          },
+          "writes": 0,
+          "evt": {
+            "kind": "none",
+            "day": 0,
+            "amount": 0
+          },
+          "sinceJob": 0,
+          "lastJob": 0,
+          "jobs": 0,
+          "profile": "noPivot",
+          "result": "initial",
+          "commits": 0,
+          "saved": {
+            "gl": [
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 1,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 1,
+                "gl": 6
+              },
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 2,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 2,
+                "gl": 6
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 3,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 3,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 4,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 4,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 5,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 5,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 6,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 6,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 7,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 7,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 8,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 8,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 9,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 9,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 10,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 10,
+                "gl": 2
+              }
+            ],
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "A",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "B",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              }
+            ],
+            "balance": {
+              "A": 1000,
+              "B": 1000
+            },
+            "accrued": {
+              "A": 1,
+              "B": 1
+            }
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "before": {
+            "gl": [
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 1,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 1,
+                "gl": 6
+              },
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 2,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 2,
+                "gl": 6
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 3,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 3,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 4,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 4,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 5,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 5,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 6,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 6,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 7,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 7,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 8,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 8,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 9,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 9,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 10,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 10,
+                "gl": 2
+              }
+            ],
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "A",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "B",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              }
+            ],
+            "balance": {
+              "A": 1000,
+              "B": 1000
+            },
+            "accrued": {
+              "A": 1,
+              "B": 1
+            }
+          },
+          "writes": 1,
+          "evt": {
+            "kind": "deposit",
+            "day": 1,
+            "amount": 1000
+          },
+          "sinceJob": 1,
+          "lastJob": 0,
+          "jobs": 0,
+          "profile": "noPivot",
+          "result": "committed",
+          "commits": 1,
+          "saved": {
+            "gl": [
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 1,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 1,
+                "gl": 6
+              },
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 2,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 2,
+                "gl": 6
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 3,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 3,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 4,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 4,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 5,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 5,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 6,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 6,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 7,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 7,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 8,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 8,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 9,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 9,
+                "gl": 2
+              },
+              {
+                "amount": 1,
+                "debit": true,
+                "id": 10,
+                "gl": 1
+              },
+              {
+                "amount": 1,
+                "debit": false,
+                "id": 10,
+                "gl": 2
+              },
+              {
+                "amount": 1000,
+                "debit": true,
+                "id": 11,
+                "gl": 5
+              },
+              {
+                "amount": 1000,
+                "debit": false,
+                "id": 11,
+                "gl": 6
+              }
+            ],
+            "rows": [
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "A",
+                "reversed": false,
+                "finish": 1,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "B",
+                "reversed": false,
+                "finish": 4,
+                "days": 4,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 1,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 2,
+                "days": 1,
+                "run": 2000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 3,
+                "days": 1,
+                "run": 2000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "A",
+                "reversed": false,
+                "finish": 4,
+                "days": 1,
+                "run": 2000
+              },
+              {
+                "kind": "accrual",
+                "day": 1,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 2,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 3,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "accrual",
+                "day": 4,
+                "amount": 1,
+                "owner": "B",
+                "reversed": false,
+                "finish": 0,
+                "days": 0,
+                "run": 1000
+              },
+              {
+                "kind": "deposit",
+                "day": 1,
+                "amount": 1000,
+                "owner": "A",
+                "reversed": false,
+                "finish": 1,
+                "days": 1,
+                "run": 2000
+              }
+            ],
+            "balance": {
+              "A": 2000,
+              "B": 1000
+            },
+            "accrued": {
+              "A": 1,
+              "B": 1
+            }
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "profile",
+    "saved",
+    "before",
+    "evt",
+    "result",
+    "writes",
+    "commits",
+    "jobs",
+    "sinceJob",
+    "lastJob"
+  ]
+}
