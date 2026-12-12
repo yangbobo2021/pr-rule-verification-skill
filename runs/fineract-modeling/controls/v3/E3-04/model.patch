@@ -1,0 +1,47 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -105,7 +105,7 @@
+ 
+ SaveAccount ==
+     /\ s.phase = "save"
+-    /\ ~FaultHere("accountFlush") /\ ~s.unusable
++    /\ ~FaultHere("accountFlush")
+     /\ s' = [s EXCEPT !.phase = "bridge", !.work = AccountWrites]
+ 
+ PrepareBridge ==
+@@ -136,30 +136,24 @@
+ FlushJournal ==
+     /\ s.phase = "flush"
+     /\ ~FaultHere("journalFlush")
+-    /\ s' = [s EXCEPT !.phase = "load", !.cursor = @ + 1]
++    /\ s' = [s EXCEPT !.phase = "load", !.cursor = @ + 1, !.db = s.work]
+ 
+ CatchFault ==
+     LET calc == s.phase = "calculate" /\ FaultHere("calculation")
+-        save == s.phase = "save" /\ (FaultHere("accountFlush") \/ s.unusable)
++        save == s.phase = "save" /\ FaultHere("accountFlush")
+         closed == s.phase = "preDebit" /\ FaultHere("closure")
+         credit == s.phase = "credit" /\ FaultHere("creditMapping")
+         flush == s.phase = "flush" /\ FaultHere("journalFlush")
+     IN
+     /\ (calc \/ save \/ closed \/ credit \/ flush)
+     /\ s' = [s EXCEPT !.phase = "load", !.cursor = @ + 1,
+-              !.failed = @ \cup {s.cursor},
+-              !.rollbackOnly = @ \/ ~calc,
+-              !.unusable = @ \/ (input.poison /\ (save \/ flush)),
+-              !.work = IF save /\ ~s.unusable THEN AccountWrites ELSE @]
++              !.failed = @ \cup {s.cursor}, !.work = s.db]
+ 
+ FinishRound ==
+     /\ s.phase = "load"
+     /\ s.cursor = 4
+-    /\ LET rollback == s.failed # {} \/ s.rollbackOnly
+-       IN s' = [s EXCEPT !.phase = "between",
+-                         !.reported = IF rollback THEN "failed" ELSE "completed",
+-                         !.db = IF rollback THEN @ ELSE s.work,
+-                         !.work = IF rollback THEN s.db ELSE @]
++    /\ s' = [s EXCEPT !.phase = "between",
++              !.reported = IF s.failed # {} THEN "failed" ELSE "completed"]
+ 
+ Terminal == s.phase = "between" /\ s.run = 3 /\ UNCHANGED Vars
+ 

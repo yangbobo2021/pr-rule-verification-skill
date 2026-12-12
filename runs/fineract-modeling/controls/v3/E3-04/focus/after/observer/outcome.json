@@ -1,0 +1,41 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 14712,
+    "distinct": 14424,
+    "queue": 0,
+    "depth": 61,
+    "failed": [],
+    "seconds": 1.447,
+    "predicate": "ClosedAccountErasesHealthyJournals"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "6dc9997c07c8ffc7f1d16e63abc492c28c07afba135b39b5bc133a78e942fcdb",
+    "Observer.tla": "57b3ec35e0b753d818de3edd49f2494abaf7726669f110d16b43cc47a8ee6d81"
+  }
+}

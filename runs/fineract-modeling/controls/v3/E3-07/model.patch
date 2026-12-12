@@ -1,0 +1,17 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -149,10 +149,10 @@
+        IN IF rows[posting].amount = earned THEN rows
+           ELSE Append([rows EXCEPT ![posting].reversed = TRUE],Row("A","posting",PostingDate,earned))
+ DomainRows(rows, req) ==
+-  LET staged == IF Restricted THEN rows ELSE
+-                  [i \in Ids(rows) |->
+-                    IF i \in AccrualIds(rows,"A") /\ rows[i].day >= req.day
+-                    THEN [rows[i] EXCEPT !.reversed = TRUE] ELSE rows[i]]
++  LET loaded == WorkingIds(rows,"A")
++      staged == [i \in Ids(rows) |->
++                   IF i \in loaded /\ rows[i].kind = "accrual" /\ rows[i].day >= req.day
++                   THEN [rows[i] EXCEPT !.reversed = TRUE] ELSE rows[i]]
+       cash == AddCash(staged,req)
+       refreshed == Refresh(cash,WorkingIds(cash,"A"),Opening(rows,"A"),Clock)
+       reposted == Repost(refreshed,req)

@@ -1,0 +1,5530 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "define",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Define",
+          "location": {
+            "beginLine": 83,
+            "beginColumn": 5,
+            "endLine": 86,
+            "endColumn": 90,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "phase": "populate",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "phase": "populate",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Populate",
+          "location": {
+            "beginLine": 101,
+            "beginColumn": 5,
+            "endLine": 108,
+            "endColumn": 90,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "phase": "ready",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "phase": "ready",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [],
+              "definitions": [],
+              "rows": [],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Begin",
+          "location": {
+            "beginLine": 129,
+            "beginColumn": 5,
+            "endLine": 142,
+            "endColumn": 59,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "phase": "resolve",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "phase": "resolve",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 0,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Resolution",
+          "location": {
+            "beginLine": 150,
+            "beginColumn": 5,
+            "endLine": 154,
+            "endColumn": 92,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "phase": "load",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "phase": "load",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Load",
+          "location": {
+            "beginLine": 157,
+            "beginColumn": 5,
+            "endLine": 160,
+            "endColumn": 71,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "phase": "guard",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          6,
+          {
+            "phase": "guard",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Guard",
+          "location": {
+            "beginLine": 166,
+            "beginColumn": 5,
+            "endLine": 171,
+            "endColumn": 71,
+            "module": "Model"
+          }
+        },
+        [
+          7,
+          {
+            "phase": "deleteNotes",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          7,
+          {
+            "phase": "deleteNotes",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "DeleteNotes",
+          "location": {
+            "beginLine": 188,
+            "beginColumn": 5,
+            "endLine": 191,
+            "endColumn": 90,
+            "module": "Model"
+          }
+        },
+        [
+          8,
+          {
+            "phase": "deleteProjection",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          8,
+          {
+            "phase": "deleteProjection",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "DeleteProjection",
+          "location": {
+            "beginLine": 194,
+            "beginColumn": 5,
+            "endLine": 197,
+            "endColumn": 90,
+            "module": "Model"
+          }
+        },
+        [
+          9,
+          {
+            "phase": "deleteLoan",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          9,
+          {
+            "phase": "deleteLoan",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "DeleteLoan",
+          "location": {
+            "beginLine": 200,
+            "beginColumn": 5,
+            "endLine": 203,
+            "endColumn": 90,
+            "module": "Model"
+          }
+        },
+        [
+          10,
+          {
+            "phase": "commit",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "missing",
+                  "alias": "none",
+                  "account": "none",
+                  "client": "none"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ]
+      ],
+      [
+        [
+          10,
+          {
+            "phase": "commit",
+            "origin": "standalone",
+            "completed": 0,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "missing",
+                  "alias": "none",
+                  "account": "none",
+                  "client": "none"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "pending"
+          }
+        ],
+        {
+          "name": "Commit",
+          "location": {
+            "beginLine": 210,
+            "beginColumn": 5,
+            "endLine": 212,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          11,
+          {
+            "phase": "observed",
+            "origin": "standalone",
+            "completed": 1,
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "db": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "alias": "original",
+                  "account": "basic",
+                  "client": "originalOffice"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "req": {
+              "operation": "delete",
+              "route": "ID",
+              "key": "numeric",
+              "edit": "none",
+              "note": false
+            },
+            "layout": "single",
+            "tx": {
+              "loans": [
+                {
+                  "status": "missing",
+                  "alias": "none",
+                  "account": "none",
+                  "client": "none"
+                },
+                {
+                  "status": "pending",
+                  "alias": "peer",
+                  "account": "peer",
+                  "client": "originalOffice"
+                }
+              ],
+              "registered": [
+                "single",
+                "multi"
+              ],
+              "definitions": {
+                "single": {
+                  "key": "wc_loan_id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                },
+                "multi": {
+                  "key": "id",
+                  "fk": "restrict",
+                  "entity": "m_wc_loan",
+                  "column": "wc_loan_id"
+                }
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "owner": 1,
+                  "id": 1,
+                  "value": 42
+                },
+                {
+                  "table": "single",
+                  "owner": 2,
+                  "id": 2,
+                  "value": 99
+                },
+                {
+                  "table": "multi",
+                  "owner": 2,
+                  "id": 13,
+                  "value": 11
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            },
+            "resolved": 1,
+            "profile": "created",
+            "result": "foreignKey"
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "define",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 0,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "populate",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 0,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        3,
+        {
+          "phase": "ready",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [],
+            "definitions": [],
+            "rows": [],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 0,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        4,
+        {
+          "phase": "resolve",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 0,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        5,
+        {
+          "phase": "load",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        6,
+        {
+          "phase": "guard",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        7,
+        {
+          "phase": "deleteNotes",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        8,
+        {
+          "phase": "deleteProjection",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        9,
+        {
+          "phase": "deleteLoan",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        10,
+        {
+          "phase": "commit",
+          "origin": "standalone",
+          "completed": 0,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "missing",
+                "alias": "none",
+                "account": "none",
+                "client": "none"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "pending"
+        }
+      ],
+      [
+        11,
+        {
+          "phase": "observed",
+          "origin": "standalone",
+          "completed": 1,
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "db": {
+            "loans": [
+              {
+                "status": "pending",
+                "alias": "original",
+                "account": "basic",
+                "client": "originalOffice"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "req": {
+            "operation": "delete",
+            "route": "ID",
+            "key": "numeric",
+            "edit": "none",
+            "note": false
+          },
+          "layout": "single",
+          "tx": {
+            "loans": [
+              {
+                "status": "missing",
+                "alias": "none",
+                "account": "none",
+                "client": "none"
+              },
+              {
+                "status": "pending",
+                "alias": "peer",
+                "account": "peer",
+                "client": "originalOffice"
+              }
+            ],
+            "registered": [
+              "single",
+              "multi"
+            ],
+            "definitions": {
+              "single": {
+                "key": "wc_loan_id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              },
+              "multi": {
+                "key": "id",
+                "fk": "restrict",
+                "entity": "m_wc_loan",
+                "column": "wc_loan_id"
+              }
+            },
+            "rows": [
+              {
+                "table": "single",
+                "owner": 1,
+                "id": 1,
+                "value": 42
+              },
+              {
+                "table": "single",
+                "owner": 2,
+                "id": 2,
+                "value": 99
+              },
+              {
+                "table": "multi",
+                "owner": 2,
+                "id": 13,
+                "value": 11
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          },
+          "resolved": 1,
+          "profile": "created",
+          "result": "foreignKey"
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "phase",
+    "before",
+    "req",
+    "profile",
+    "layout",
+    "origin",
+    "completed",
+    "db",
+    "tx",
+    "resolved",
+    "result"
+  ]
+}

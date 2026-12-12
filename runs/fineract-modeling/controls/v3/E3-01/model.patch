@@ -1,0 +1,13 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -198,7 +198,9 @@
+ 
+ DeleteLoan ==
+     /\ phase = "deleteLoan"
+-    /\ tx' = [tx EXCEPT !.loans[resolved] = Missing]
++    /\ LET registeredRows == {row \in OwnerRows(tx, resolved) : row.table \in tx.registered}
++           cleaned == [tx EXCEPT !.rows = @ \ registeredRows]
++       IN tx' = [cleaned EXCEPT !.loans[resolved] = Missing]
+     /\ phase' = "commit"
+     /\ UNCHANGED <<profile, layout, origin, completed, db, before, req, resolved, result>>
+ 

@@ -1,0 +1,20 @@
+[
+  {"invariant":"ModifyCommits","unreached":"UnreachedModify","claim":"待审批申请经有效修改后提交请求资料。","option":0},
+  {"invariant":"ModifyRowsReadable","unreached":"UnreachedModify","claim":"有效修改后原申请的所有自定义数据行仍按贷款 ID 读得，多行表可按原行 ID 读得。","option":0},
+  {"invariant":"ChangedOfficeReadScope","unreached":"UnreachedOfficeChange","claim":"修改贷款客户至另一机构后，可访问新机构的读者仍能读取原行，仅读旧机构的读者无法查用。","option":0},
+  {"invariant":"ModifiedAliasResolves","unreached":"UnreachedAliasReadback","claim":"修改外部 ID 后新外部 ID 指向同一申请，原外部 ID 停止解析。","option":0},
+  {"invariant":"OldAliasRejected","unreached":"UnreachedRepeatedOldAlias","claim":"有效更换外部 ID 后，经原外部 ID 的后续操作被拒绝且业务数据保持原状。","option":0},
+  {"invariant":"DuplicateRejected","unreached":"UnreachedDuplicateModification","claim":"待审批申请尝试改为已存在的其他贷款外部 ID 时被拒绝且业务数据保持原状。","option":0},
+  {"invariant":"DeleteCommits","unreached":"UnreachedDelete","claim":"符合既有条件的待审批申请的关联数据行不阻断删除提交。","option":0},
+  {"invariant":"DeletedLoanGone","unreached":"UnreachedCommittedDelete","claim":"删除提交后按原贷款 ID 或外部 ID 均无法读到原贷款。","option":0},
+  {"invariant":"DeletedRowsGone","unreached":"UnreachedCommittedDelete","claim":"删除提交后原贷款的关联行在各表中均不存在，直接按贷款键过滤也读不到。","option":0},
+  {"invariant":"DeletedLoanRowsScopedRead","unreached":"UnreachedCommittedDelete","claim":"删除提交后常规贷款自定义数据读回因主记录缺失而不可用。","option":0},
+  {"invariant":"DeletePreservesOtherRows","unreached":"UnreachedDelete","claim":"尝试删除符合条件的申请后，其他贷款与其原数据行仍可查用。","option":0},
+  {"invariant":"DeletePreservesDefinitions","unreached":"UnreachedDelete","claim":"尝试删除符合条件的申请后，原数据表定义及注册仍可查用。","option":0},
+  {"invariant":"DeleteRollbackIntact","unreached":"UnreachedBlockedDelete","claim":"受数据表外键阻断的删除事务没有部分提交。","option":0},
+  {"invariant":"NonPendingModifyRejected","unreached":"UnreachedNonPendingModify","claim":"修改非待审批申请时业务状态校验拒绝。","option":0},
+  {"invariant":"NonPendingModifyIntact","unreached":"UnreachedNonPendingModify","claim":"修改非待审批申请被拒绝后原申请与关联行保持原状。","option":0},
+  {"invariant":"NonPendingDeleteRejected","unreached":"UnreachedNonPendingDelete","claim":"删除非待审批申请时业务状态校验拒绝。","option":0},
+  {"invariant":"NonPendingDeleteIntact","unreached":"UnreachedNonPendingDelete","claim":"删除非待审批申请被拒绝后原申请与关联行保持原状。","option":0},
+  {"invariant":"ZeroRowDeleteCommits","unreached":"UnreachedZeroRowDelete","claim":"对照场景中没有关联行的待审批贷款可删除，删除后贷款读回不可用。","option":0}
+]
