@@ -1,0 +1,993 @@
+{
+  "pr": 1933,
+  "title": "Filter transactions from last interest posting date",
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "title": "Apply the tenant's savings backdating policy",
+      "when": "A savings account is operated through a command covered by the posting-date gate.",
+      "trigger": "A tenant uses the global settings or a covered command submits an effective date.",
+      "checks": [
+        "The tenant's allow-backdated-transaction-before-interest-posting setting defaults to enabled with value 0. Enabled permits otherwise eligible earlier dates under the existing validations. Disabled activates the gate.",
+        "With the gate active and a recorded posting date, the effective cutoff is that date. The allow-backdated-transaction-before-interest-posting-date-for-days setting defaults to disabled with value 0. Enabling it with a positive N moves the cutoff N tenant calendar days earlier. Enabled zero leaves the cutoff on the posting date. The relaxed date is a policy boundary and the reported posting date still identifies the actual posting.",
+        "The shared gate rejects dates strictly before the effective cutoff. A date on or after the boundary passes the gate itself. An account without a recorded posting date has no cutoff at this gate.",
+        "For a deposit refused by the cutoff, return HTTP 403 and error code error.msg.savings.transaction.is.not.allowed. The rejected operation creates no savings deposit and credits no funds. The withdrawal gate likewise runs before the savings debit.",
+        "Apply the gate to the requested dates of direct deposits, withdrawals and explicit as-of interest postings, the original transaction date for an undo and the assembled transaction dates for holds and releases.",
+        "Apply the operation's remaining rules to eligible dates, including account or client status, blocking, as-of posting chronology and restrictions on undoing transfer-related transactions."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement",
+          "note": "Specifies a global option preserving backdating and a cutoff mode restricting it."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 24,
+          "end": 50,
+          "kind": "inference",
+          "note": "The tenant configuration lookup makes the gate active when the main option is disabled and reads the current relaxation value, with a null value treated as zero."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference",
+          "note": "The tenant-local cutoff is shifted by the configured calendar days. The comparison rejects strictly earlier dates and is guarded by the presence of a recorded date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3658,
+          "end": 3662,
+          "kind": "inference",
+          "note": "The migration declares a nullable stored marker and seeds both configuration defaults."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3827,
+          "end": 3846,
+          "kind": "test",
+          "note": "The global default configuration fixture specifies the enabled flag and zero value of both options."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3759,
+          "end": 3784,
+          "kind": "test",
+          "note": "The test disables the main option and asserts HTTP 403 and the savings cutoff error for a deposit dated one day before the stored date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2815,
+          "end": 2846,
+          "kind": "inference",
+          "note": "The cutoff rejects a direct deposit before the savings deposit handler is called. Existing client or group and command checks still run."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2858,
+          "end": 2884,
+          "kind": "inference",
+          "note": "Direct withdrawal checks the request date before creating the savings withdrawal, and still checks client or group status."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1796,
+          "end": 1804,
+          "kind": "inference",
+          "note": "Withdrawal keeps the account-block check in the shared service."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1871,
+          "end": 1878,
+          "kind": "inference",
+          "note": "Deposit keeps the account and credit-block checks in the shared service."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2951,
+          "kind": "inference",
+          "note": "The as-of date is gated separately from existing account inception and latest-transaction requirements."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3029,
+          "end": 3038,
+          "kind": "inference",
+          "note": "Undo gates the original transaction date and retains the existing transfer-related restriction."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3426,
+          "end": 3466,
+          "kind": "inference",
+          "note": "Hold and release both gate the date of the assembled transaction before the write shown here. The source of the release transaction's date lies outside this hunk."
+        }
+      ],
+      "drafts": [
+        "E3-05-D01",
+        "E3-05-D02",
+        "E3-05-D03",
+        "E3-05-D07",
+        "E3-07-D02",
+        "E3-07-D08"
+      ]
+    },
+    {
+      "id": "PR-1933-R02",
+      "title": "Carry the savings position into the cutoff calculation",
+      "when": "Savings interest is calculated in cutoff mode for an account with existing activity.",
+      "trigger": "Calculate or post interest, or recalculate after an eligible transaction on the cutoff path.",
+      "checks": [
+        "Use the existing account summary to carry the financial effect of earlier activity into subsequent interest and balance calculations. Earlier deposits and debits continue to affect the balance and resulting interest.",
+        "With a recorded posting date, combine the carried position with transactions dated on or after the effective cutoff. Use the same configured calendar-day relaxation as the eligibility gate when choosing the window.",
+        "Later activity changes its own cumulative amounts and the derived running and end-of-day balances in date order. Earlier transaction records remain available in savings history.",
+        "With no recorded posting date, use the account's history for calculation, including the first posting. With unrestricted backdating enabled, the regular full-history calculation path remains available."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement",
+          "note": "Explicitly requires fewer transactions to be traversed by reusing the existing summary and introducing a cutoff. This is the basis for the financial continuity expectation."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1749,
+          "kind": "inference",
+          "note": "The assembler loads from the effective date or all available transactions when the date is absent and supplies a running balance."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2325,
+          "end": 2335,
+          "kind": "inference",
+          "note": "The bounded query includes the cutoff date and orders transactions by date. The query selects records for calculation and leaves stored history in place."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1000,
+          "end": 1042,
+          "kind": "inference",
+          "note": "The cutoff branch supplies a running balance to end-of-day calculation and updates the account summary from the interest periods."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1063,
+          "end": 1121,
+          "kind": "inference",
+          "note": "The same daily-balance routine uses the ordered selected set or the existing full-history set and updates derived balances."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2149,
+          "end": 2165,
+          "kind": "inference",
+          "note": "The cutoff summary's incremental branches add a qualifying deposit and subtract a qualifying withdrawal from the stored balance and update cumulative amounts."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1820,
+          "end": 1835,
+          "kind": "inference",
+          "note": "Eligible withdrawals route into savings interest calculation or reposting under the selected mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1896,
+          "end": 1914,
+          "kind": "inference",
+          "note": "Eligible deposits route into savings interest calculation or reposting under the selected mode."
+        }
+      ],
+      "drafts": [
+        "E3-05-D01",
+        "E3-05-D03",
+        "E3-05-D06",
+        "E3-07-D03"
+      ]
+    },
+    {
+      "id": "PR-1933-R03",
+      "title": "Report the date through which savings interest is posted",
+      "when": "A savings account summary is read before or after an effective regular interest posting.",
+      "trigger": "Read the summary after calculating or posting interest.",
+      "checks": [
+        "Expose interestPostedTillDate in the savings summary once there is a qualifying posting, including with the default permissive setting.",
+        "Derive the marker from the most recent effective regular interest posting, skipping reversed posting records. A later qualifying posting advances the marker to its actual date.",
+        "Report the posting date separately from lastInterestCalculationDate and from ordinary transaction chronology. A calculation alone does not advance the date when the summary already reflects the posting history.",
+        "Allow the summary to have an unset date before the marker has been established. The shared deposit-account read mapper also carries a stored date into the summary data for deposit accounts it maps."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-07",
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test",
+          "note": "On the active savings fixture, calculate-interest leaves the summary equal to its snapshot and post-interest exposes a non-null posted-through date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3754,
+          "end": 3765,
+          "kind": "test",
+          "note": "A posting produces the date before the test switches away from the permissive configuration."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2122,
+          "end": 2146,
+          "kind": "inference",
+          "note": "The summary stores the posting marker separately from the last calculation date and refreshes it from transactions on the full-history path."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2233,
+          "end": 2256,
+          "kind": "inference",
+          "note": "The reverse scan selects the first active regular interest posting it encounters and sets the marker from that posting's date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 415,
+          "end": 449,
+          "kind": "inference",
+          "note": "The savings response field list and summary DTO explicitly expose the new field."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2721,
+          "end": 2742,
+          "kind": "inference",
+          "note": "The savings read mapper supplies the stored date as a separate field in the summary."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2441,
+          "end": 2463,
+          "kind": "inference",
+          "note": "The common deposit read mapper likewise populates the field in the DTO. Endpoint serialization coverage is not shown."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3658,
+          "end": 3658,
+          "kind": "inference",
+          "note": "The stored date is nullable and defaults to null."
+        }
+      ],
+      "drafts": [
+        "E3-05-D04",
+        "E3-05-D05",
+        "E3-07-D04"
+      ]
+    },
+    {
+      "id": "PR-1933-R04",
+      "title": "Preserve the monetary effects of calculating and posting savings interest",
+      "when": "An active savings account is eligible for interest calculation or posting under its product rules.",
+      "trigger": "Calculate interest without posting, post eligible interest or process an accepted deposit or withdrawal that affects a posted period.",
+      "checks": [
+        "Calculate-interest alone creates no interest credit through the posting action. The newly tested active account has the same full summary before and after its calculate-interest request.",
+        "A qualifying posting produces the applicable interest credit or overdraft-interest debit and any applicable withholding under the existing rate and tax rules. Posted transactions affect the savings balance and cumulative amounts according to their type.",
+        "If an accepted earlier deposit or withdrawal changes a posted period, use the corrected underlying activity to revisit the affected interest and applicable withholding.",
+        "Preserve the existing minimum-balance interest condition. In the established fixture, posting leaves all other summary fields equal to their pre-posting values after interestPostedTillDate is excluded."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement",
+          "note": "A calculation optimization that reuses account summaries implies continuity of the existing business calculation. The mode changes how much history is processed."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test",
+          "note": "The added fixture checks summary equality after calculate-interest, then separately invokes post-interest."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3788,
+          "end": 3800,
+          "kind": "test",
+          "note": "The existing minimum-balance fixture keeps its summary equality assertion after removing the new date field."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2897,
+          "end": 2919,
+          "kind": "inference",
+          "note": "The calculate command invokes the calculation routine and saves its results without invoking the posting routine."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 815,
+          "end": 903,
+          "kind": "inference",
+          "note": "The posting method still calculates periods, adds interest or overdraft-interest and handles tax in the respective transaction collection."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 922,
+          "end": 963,
+          "kind": "inference",
+          "note": "Active regular or overdraft entries can be matched by date. The preserved withholding path uses the tax group, applicable date and positive tax amount."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2137,
+          "end": 2146,
+          "kind": "inference",
+          "note": "The established summary calculation adds interest credits and subtracts overdraft interest and withholding."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1820,
+          "end": 1835,
+          "kind": "inference",
+          "note": "A withdrawal preceding the last posting period invokes reposting rather than only recalculating."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1896,
+          "end": 1914,
+          "kind": "inference",
+          "note": "A deposit preceding the last posting period invokes reposting rather than only recalculating."
+        }
+      ],
+      "drafts": [
+        "E3-05-D05",
+        "E3-05-D06",
+        "E3-07-D03",
+        "E3-07-D05"
+      ]
+    },
+    {
+      "id": "PR-1933-R05",
+      "title": "Enforce the available-funds rules for savings debits and holds",
+      "when": "A savings debit, hold or release is subject to existing available-balance and hold rules.",
+      "trigger": "Submit an otherwise date-eligible withdrawal or hold, or release a valid existing hold.",
+      "checks": [
+        "Evaluate withdrawals using the carried balance and qualifying later activity. Refuse a withdrawal that violates the applicable balance limit, including the minimum required balance and funds on hold.",
+        "A hold must satisfy the account's withdrawable-balance check and cannot be dated before the account's latest transaction. These remain independent of the cutoff check.",
+        "A valid release lowers the held amount and records the release transaction against the original hold."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1275,
+          "end": 1318,
+          "kind": "inference",
+          "note": "The changed validation picks the history set and carries a running balance in cutoff mode. It preserves the minimum-balance inputs and still receives holds."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1838,
+          "end": 1848,
+          "kind": "inference",
+          "note": "The withdrawal service forwards unreversed on-hold transactions to the balance validator before saving the withdrawal."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 515,
+          "end": 531,
+          "kind": "inference",
+          "note": "Hold validation retains the withdrawable-balance and latest-transaction checks while selecting the date using the current mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1633,
+          "end": 1643,
+          "kind": "inference",
+          "note": "In cutoff mode the last transaction is selected from the ordered transaction set."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3426,
+          "end": 3466,
+          "kind": "inference",
+          "note": "The hold is assembled before the shared date gate. An eligible release lowers the held amount and links its ID back to the hold."
+        }
+      ],
+      "drafts": [
+        "E3-05-D07",
+        "E3-07-D07",
+        "E3-07-D08"
+      ]
+    },
+    {
+      "id": "PR-1933-R06",
+      "title": "Apply savings withdrawal fees and charge waivers",
+      "when": "A savings withdrawal attracts an applicable fee, or a savings fee or penalty qualifies for a waiver under the affected processing path.",
+      "trigger": "Complete the withdrawal or waive the charge.",
+      "checks": [
+        "Treat an applicable paid withdrawal fee as a debit and update the applicable fee totals and linked charge. Continue applying existing fee eligibility, including payment-type conditions.",
+        "Record an applicable waiver against its charge and update the corresponding fee or penalty waiver total. A waiver has no payment debit."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1170,
+          "end": 1223,
+          "kind": "inference",
+          "note": "The withdrawal still calls its automatic fee handling. Charge eligibility remains in the surrounding code while the modified calls pass the selected mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1498,
+          "end": 1503,
+          "kind": "inference",
+          "note": "The waiver still updates the target savings charge and records the waived amount."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1525,
+          "end": 1572,
+          "kind": "inference",
+          "note": "Fee payments and waivers retain the charge-to-transaction link. The cutoff collection feeds the incremental summary."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2167,
+          "end": 2198,
+          "kind": "inference",
+          "note": "This diff adds distinct summary branches for fee debits, paid charges and fee or penalty waiver totals."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3208,
+          "end": 3264,
+          "kind": "inference",
+          "note": "The waiver command loads the selected transaction set, saves its results and retains the accounting call."
+        }
+      ],
+      "drafts": [
+        "E3-05-D06",
+        "E3-07-D07"
+      ]
+    },
+    {
+      "id": "PR-1933-R07",
+      "title": "Journal newly recorded and newly reversed savings transactions",
+      "when": "Accounting applies to an eligible savings deposit, withdrawal, interest posting or charge waiver.",
+      "trigger": "The operation records a new transaction or newly reverses an existing transaction.",
+      "checks": [
+        "Create the applicable journal entries for each new accounting-relevant transaction under the existing savings accounting rules.",
+        "Create the applicable journal effects for a reversal first produced by the operation.",
+        "Previously recorded transactions and previously processed reversals do not produce duplicate entries merely because the calculation window still contains them."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1322,
+          "end": 1390,
+          "kind": "inference",
+          "note": "The bridge switches between collection sources while retaining prior-ID inputs and the existing new or newly reversed transaction filter."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1805,
+          "end": 1854,
+          "kind": "inference",
+          "note": "Withdrawal snapshots current transaction and reversal IDs before applying changes and then calls the journal service."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1884,
+          "end": 1927,
+          "kind": "inference",
+          "note": "Deposit snapshots current IDs, applies changes and hands the delta to journaling."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1958,
+          "end": 1981,
+          "kind": "inference",
+          "note": "The accounting bridge receives the mode and tracking sets, and still calls the journal writer."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2971,
+          "end": 3016,
+          "kind": "inference",
+          "note": "Posting snapshots transaction and reversal IDs before changes, saves the changes and calls journaling."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3208,
+          "end": 3264,
+          "kind": "inference",
+          "note": "The waiver path similarly captures previous state and calls journaling with the selected mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3345,
+          "end": 3365,
+          "kind": "inference",
+          "note": "The command service reads the same mode-specific old IDs and passes them to the existing savings journal writer."
+        }
+      ],
+      "drafts": [
+        "E3-05-D08",
+        "E3-07-D06"
+      ]
+    },
+    {
+      "id": "PR-1933-R08",
+      "title": "Keep named connected workflows on their established calculation path",
+      "when": "A workflow explicitly routed through full-history processing uses a savings, fixed-deposit or recurring-deposit account.",
+      "trigger": "Execute an otherwise eligible transfer, refund, dividend, term-deposit operation or named savings lifecycle operation.",
+      "checks": [
+        "The tenant setting leaves the existing calculation path available to account transfers between savings and loan accounts and between savings accounts, loan refunds paid into savings, and interoperation debits and credits. The savings side still records its debit or credit under that workflow's eligibility rules.",
+        "A scheduled share dividend still credits the designated savings account and records the dividend as posted with the savings transaction reference.",
+        "The shown fixed and recurring deposit paths continue to use their existing term rules for deposits or withdrawals, interest, maturity and early closure, including applicable withholding.",
+        "Savings opening deposits and activation charges, charge payments, adjustment calculation and closing withdrawals continue to use full-history processing in the named paths. The adjustment can still invoke reposting for either affected date. The policy for admitting the dates on those paths remains a separate question."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 56,
+          "end": 74,
+          "kind": "inference",
+          "note": "Interoperation explicitly selects full history for its existing debit and credit handlers."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 172,
+          "end": 229,
+          "kind": "inference",
+          "note": "The account transfer command selects full history for its savings debits and credits and retains the transfer's prior conditions."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 230,
+          "end": 326,
+          "kind": "inference",
+          "note": "Programmatic savings transfer and loan refund paths likewise route the savings-side changes through full-history processing."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3621,
+          "end": 3631,
+          "kind": "inference",
+          "note": "Dividend payout explicitly uses full history and keeps the credit, posted status and saved transaction reference."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 536,
+          "end": 569,
+          "kind": "inference",
+          "note": "The term-deposit domain services explicitly keep full history for shown withdrawal and deposit workflows."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 600,
+          "end": 669,
+          "kind": "inference",
+          "note": "Fixed deposits keep the existing posting horizon, withholding and early-closure calculations."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 695,
+          "end": 763,
+          "kind": "inference",
+          "note": "Recurring deposits likewise keep their existing maturity horizon, early-closure calculations and withholding."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2471,
+          "end": 2551,
+          "kind": "inference",
+          "note": "Fixed and recurring deposit activation and interest commands use the existing path."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1433,
+          "end": 1475,
+          "kind": "inference",
+          "note": "Savings activation charge payment explicitly avoids the cutoff mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2792,
+          "end": 2811,
+          "kind": "inference",
+          "note": "Activation continues processing a positive opening deposit and related actions on the established path."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3123,
+          "kind": "inference",
+          "note": "The adjustment path explicitly uses full history for the replacement, recalculation, balance validation and accounting."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3127,
+          "end": 3141,
+          "kind": "inference",
+          "note": "Savings closure retains closing validation, linked-loan checks and the established withdrawal path."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3277,
+          "end": 3325,
+          "kind": "inference",
+          "note": "Manual and due-charge payments retain full-history calculation and reposting calls."
+        }
+      ],
+      "drafts": [
+        "E3-05-D09",
+        "E3-07-D09"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "PR-1933-Q01",
+      "question": "Should the published cutoff rule say 'on or after' and what should a same-day request return at the command boundary?",
+      "reason": "Both the shared comparison and the calculation query include equality. The exception text says 'should be after' and the integration test checks only an earlier date. Other command-specific checks can independently refuse the date.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference",
+          "note": "The validator throws only when the cutoff is later than the transaction date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2332,
+          "kind": "inference",
+          "note": "The repository includes transactions on the effective date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2430,
+          "end": 2435,
+          "kind": "inference",
+          "note": "The message uses the strictly worded 'should be after'."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3763,
+          "end": 3784,
+          "kind": "test",
+          "note": "The sole test of the new gate submits a deposit dated the day before."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q02",
+      "question": "Is the days allowance temporary, how is it reset, and which numeric values are supported?",
+      "reason": "The seed describes a one-time relaxation, while the visible validator and loader read the current setting with each use. The packet establishes the disabled zero default and subtraction, with no test of administrative limits, automatic reset or a negative value.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 32,
+          "end": 46,
+          "kind": "inference",
+          "note": "The service supplies the current enabled flag and value, with null defaulted to zero."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference",
+          "note": "The validator reads the configured days when the setting is enabled."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1733,
+          "kind": "inference",
+          "note": "The loader also applies the currently configured value."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3662,
+          "end": 3662,
+          "kind": "inference",
+          "note": "The seed describes this as a one-time configuration."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q03",
+      "question": "Which additional workflows should enforce the date gate, and which date should they check?",
+      "reason": "The feature description covers backdated transactions broadly. The shown adjustment and charge payment use full-history processing and the waiver uses cutoff calculation, with no equivalent date gate visible in those hunks. The release gates an assembled transaction, whose effective-date source is outside the excerpt. Adjustment policy may involve the original and the replacement date.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement",
+          "note": "The feature says backdated transactions are restricted in the cutoff mode without listing all command entry points."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3029,
+          "end": 3038,
+          "kind": "inference",
+          "note": "Direct undo explicitly validates the original date."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3123,
+          "kind": "inference",
+          "note": "Adjustment explicitly checks both effective dates when selecting reposting, while the shown path supplies full-history mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3208,
+          "end": 3245,
+          "kind": "inference",
+          "note": "The waiver uses the configured mode for calculating but no equivalent gate is shown."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3277,
+          "end": 3325,
+          "kind": "inference",
+          "note": "The charge-payment path intentionally passes full-history mode."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3452,
+          "end": 3466,
+          "kind": "inference",
+          "note": "The release gate consumes the date supplied by the assembled release."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q04",
+      "question": "When should a pre-existing account establish, replace or clear the posted-through date?",
+      "reason": "The migration adds an unset date without backfilling. The marker scan looks for a regular active posting and shows no fallback when the last such posting is reversed, only overdraft interest exists or no posting is produced. Only the savings response is asserted; public response coverage across term-deposit endpoints is also unverified.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3658,
+          "end": 3662,
+          "kind": "inference",
+          "note": "The date is added nullable, without any marker backfill in this migration."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2233,
+          "end": 2257,
+          "kind": "inference",
+          "note": "The scan updates from a regular non-reversed posting when it finds one."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2441,
+          "end": 2463,
+          "kind": "inference",
+          "note": "The term-deposit mapper establishes DTO population only."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test",
+          "note": "The added test establishes a non-null date after a normal savings posting."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q05",
+      "question": "How should undated manual posting and scheduled posting select their dates and transaction history once a cutoff exists?",
+      "reason": "The direct command passes the nullable date to the gate before handling the optional as-of date. The scheduler passes the tenant mode after assigning helpers. Its hunk does not establish the new service dependency's initialization or loading the same bounded history for each account.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference",
+          "note": "When the cutoff is active and present its comparison has no null-date branch."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2935,
+          "kind": "inference",
+          "note": "The gate runs before the as-of-date branch."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3582,
+          "end": 3615,
+          "kind": "inference",
+          "note": "The scheduler adds a configuration dependency and passes the selected mode after the shown helper assignment."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3855,
+          "end": 3864,
+          "kind": "inference",
+          "note": "The test helper change adjusts waiting rather than asserting a posting outcome."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q06",
+      "question": "What exact monetary and persistence outcomes apply when cutoff inputs overlap stored totals or the retained set is empty?",
+      "reason": "The general continuity requirement is supported. The initializer reads a last row from a non-null list and the summary starts with previously stored interest and tax amounts before traversing retained postings. No changed numerical assertion covers repeated postings, an unchanged rerun, a cutoff-day posting already reflected in the summary, a relaxed period requiring correction, cumulative withholding, overdraft-only postings, or the exhausted free-withdrawal allowance path.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement",
+          "note": "Specifies a reduced calculation window using the existing summary, but gives no numeric acceptance examples."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1224,
+          "end": 1237,
+          "kind": "inference",
+          "note": "An exhausted free-withdrawal allowance routes through a full-history fee call even though ordinary fees may take the cutoff path."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1749,
+          "kind": "inference",
+          "note": "After bounded loading, the initializer reads the balance from the last row of the returned list."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 1820,
+          "end": 1854,
+          "kind": "inference",
+          "note": "The withdrawal excerpt saves its own transaction and account. The persistence of every derived change lacks a separate assertion."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 2216,
+          "end": 2257,
+          "kind": "inference",
+          "note": "The summary initializes from prior interest and tax totals and accumulates retained postings. It does not show a disjoint opening total."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3679,
+          "end": 3719,
+          "kind": "test",
+          "note": "Despite its name, the test asserts summary equality for its calculation fixture and presence of a date after posting, with no running-balance parity assertion."
+        },
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 3791,
+          "end": 3800,
+          "kind": "test",
+          "note": "The minimum-balance assertion compares a single scenario and excludes the new date."
+        }
+      ]
+    },
+    {
+      "id": "PR-1933-Q07",
+      "question": "Was a change in the status of a guarantor's linked savings association intended?",
+      "reason": "The fourth association argument changes from literal true to the false value used for full-history mode. The packet does not establish the argument's convention or an expected guarantor outcome.",
+      "evidence": [
+        {
+          "sample": "E3-05",
+          "file": "PR-1933.diff",
+          "start": 331,
+          "end": 347,
+          "kind": "inference",
+          "note": "The association argument changed alongside the assembler mode with no visible guarantor status assertion."
+        }
+      ]
+    }
+  ]
+}

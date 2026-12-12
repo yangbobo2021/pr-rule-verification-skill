@@ -1,0 +1,605 @@
+{
+  "pr": 4885,
+  "title": "Accruals added for savings accounts",
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "title": "Provide the savings accrual scheduler job",
+      "when": "The feature is installed for a tenant.",
+      "trigger": "An operator inspects the job configuration or runs savings accruals manually.",
+      "checks": [
+        "The scheduler exposes Add Accrual Transactions For Savings and allows it to run on demand.",
+        "The seeded automatic schedule is inactive by default. Its editable default time is daily at 00:01 in the scheduler's time zone.",
+        "A run takes the tenant's business date as its accrual cutoff."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement",
+          "note": "Requires a savings accrual job that posts savings transactions."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1229,
+          "end": 1243,
+          "kind": "test",
+          "note": "Executes the named job and retrieves the accrual transactions it created."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 757,
+          "end": 770,
+          "kind": "inference",
+          "note": "The scheduler's tenant seed defines the visible name, default cron schedule, inactive state and editability."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference",
+          "note": "The tasklet submits the tenant business date directly as the accrual cutoff."
+        }
+      ],
+      "drafts": [
+        "E3-04-D01"
+      ]
+    },
+    {
+      "id": "PR-4885-R02",
+      "title": "Install the savings accrual permission in the tenant catalog",
+      "when": "The feature is installed for a tenant.",
+      "trigger": "The accounting permission catalog is queried.",
+      "checks": [
+        "The accounting permissions include EXECUTEFORSAVINGS for the EXECUTE action on PERIODICACCRUALACCOUNTINGFORSAVINGS.",
+        "The permission definition has maker-checker disabled."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 809,
+          "end": 816,
+          "kind": "inference",
+          "note": "The migration creates this tenant permission record and explicitly sets its maker-checker flag. This is evidence for the catalog entry only."
+        }
+      ],
+      "drafts": [
+        "E3-04-D02"
+      ]
+    },
+    {
+      "id": "PR-4885-R03",
+      "title": "Scope the job to eligible periodic-accrual savings accounts",
+      "when": "The job evaluates a tenant's accounts.",
+      "trigger": "It checks whether an account and its savings product are eligible for periodic accruals.",
+      "checks": [
+        "An active savings account with interest to recognize on a periodic accrual accounting product can receive accrual transactions. This covers funded savings and an outstanding overdraft whose applicable accounts are mapped.",
+        "Accounts in other statuses or on products using another accounting rule receive no accrual transactions from this job."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement",
+          "note": "Requires savings accrual transactions according to product configuration."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1203,
+          "end": 1243,
+          "kind": "test",
+          "note": "Exercises accrual on a funded active savings account on an accrual-based product."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1056,
+          "kind": "test",
+          "note": "Exercises accrual on an active overdraft-enabled account with product mappings."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 231,
+          "end": 236,
+          "kind": "inference",
+          "note": "The accrual job explicitly passes active status and periodic accrual accounting as selection parameters."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 611,
+          "end": 628,
+          "kind": "inference",
+          "note": "Both filters are conjunctive in the selection query, so other statuses and other accounting rules are excluded."
+        }
+      ],
+      "drafts": [
+        "E3-04-D03"
+      ]
+    },
+    {
+      "id": "PR-4885-R04",
+      "title": "Create and date accrual transactions for elapsed periods",
+      "when": "An eligible account has elapsed periods to accrue.",
+      "trigger": "The job calculates catch-up through the cutoff.",
+      "checks": [
+        "Each new period it recognizes is shown in the savings transaction history as an accrual transaction dated at the period end. The processing horizon is the job's business date.",
+        "When there is no previous accrual-through date, catch-up starts from account activation.",
+        "For an accrued daily-balance, daily-compounding, monthly-interest-posting product with a constant funded balance, the ten-day fixture yields a count within elapsed days through elapsed days plus one.",
+        "A wholly unfunded period that ends at zero produces no accrual transaction."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement",
+          "note": "Calls for the job and accrual transaction postings according to the product."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1192,
+          "end": 1249,
+          "kind": "test",
+          "note": "Checks the classification and accepted count for funded catch-up on a ten-day daily fixture."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 363,
+          "end": 370,
+          "kind": "inference",
+          "note": "The service uses the saved start date and falls back to activation when absent."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 400,
+          "end": 425,
+          "kind": "inference",
+          "note": "The period calculation receives start and cutoff and skips future period ends."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 452,
+          "kind": "inference",
+          "note": "Each generated accrual copies its period end and generation requires a nonzero closing balance. This supports excluding wholly unfunded periods."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 664,
+          "end": 669,
+          "kind": "inference",
+          "note": "The transaction factory marks the period transaction as an accrual in savings history."
+        }
+      ],
+      "drafts": [
+        "E3-04-D04"
+      ]
+    },
+    {
+      "id": "PR-4885-R05",
+      "title": "Prevent duplicate accruals on a sequential repeat run",
+      "when": "An eligible account already has an accrual transaction for a period end.",
+      "trigger": "The job revisits that period on unchanged data.",
+      "checks": [
+        "The existing accrual stays in history and the run creates no additional transaction for that account and period end.",
+        "The repeated period produces no additional recognition journal for that accrual. A later eligible period can generate its own transaction and recognition journal."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 384,
+          "end": 388,
+          "kind": "inference",
+          "note": "Posting snapshots existing transaction IDs and reversed IDs before adding accruals."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference",
+          "note": "Period-end recognition checks existing accrual dates and uses the existing IDs when posting journals, supporting only the unchanged-data sequential rerun outcome."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 561,
+          "end": 563,
+          "kind": "inference",
+          "note": "The lookup selects accrual transactions from the account itself."
+        }
+      ],
+      "drafts": [
+        "E3-04-D05"
+      ]
+    },
+    {
+      "id": "PR-4885-R06",
+      "title": "Calculate the amount recognized for the savings period",
+      "when": "The job generates an accrual for an interest-bearing savings balance or qualifying overdraft.",
+      "trigger": "It uses the product's interest inputs to calculate the recognized amount.",
+      "checks": [
+        "In the tested constant-balance daily fixtures, a transaction displays the magnitude of one day's interest using the magnitude of principal, the annual rate and the product's days-in-year basis.",
+        "The per-transaction fixture expectation applies HALF_EVEN at the configured currency scale. An overdraft displays a positive magnitude for the interest receivable.",
+        "The funded ten-day fixture's total corresponds to its daily calculated amount times the number of accruals, with the total rounded to the fixture's two-decimal currency scale."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 8,
+          "end": 9,
+          "kind": "requirement",
+          "note": "Requires accrual postings according to the product configuration."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 997,
+          "end": 1002,
+          "kind": "test",
+          "note": "Asserts the amount of each positive-balance accrual."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1078,
+          "end": 1108,
+          "kind": "test",
+          "note": "Sets the expected overdraft amount at a positive magnitude and computes the per-day expectation with the configured basis, scale and rounding."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1251,
+          "end": 1261,
+          "kind": "test",
+          "note": "Asserts the summed accrual for the daily fixture."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 391,
+          "end": 428,
+          "kind": "inference",
+          "note": "The calculation takes product interest rate, year basis, balance inputs and other interest parameters."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 450,
+          "kind": "inference",
+          "note": "The transaction records the absolute value of the calculated interest. The fixtures do not isolate sign changes or separately varying rate parameters."
+        }
+      ],
+      "drafts": [
+        "E3-04-D06"
+      ]
+    },
+    {
+      "id": "PR-4885-R07",
+      "title": "Post the payable and receivable accrual journals to their respective GL accounts",
+      "when": "A new savings accrual has a positive recognized amount and the applicable product accounting mappings are available.",
+      "trigger": "The ledger recognizes savings interest payable or overdraft interest receivable.",
+      "checks": [
+        "The journal is linked to the savings accrual transaction. Both sides carry its recognized amount.",
+        "For interest payable to a saver, debit Interest on Savings expense and credit Interest Payable liability.",
+        "For interest receivable on an overdraft, debit the configured Interest Receivable asset and credit Overdraft Interest Income."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 9,
+          "end": 10,
+          "kind": "requirement",
+          "note": "Distinguishes the positive/default and negative/new product-account routing and calls for a fallback when mappings are absent. The fallback boundary is pending."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 941,
+          "end": 995,
+          "kind": "test",
+          "note": "Asserts the linked journal and both positive-balance account/direction combinations."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1014,
+          "end": 1076,
+          "kind": "test",
+          "note": "Asserts the linked journal and both mapped overdraft account/direction combinations."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 65,
+          "end": 85,
+          "kind": "inference",
+          "note": "The journal processor uses a common amount on both sides and routes the savings and overdraft accruals to the stated accounting roles."
+        }
+      ],
+      "drafts": [
+        "E3-04-D07"
+      ]
+    },
+    {
+      "id": "PR-4885-R08",
+      "title": "Report when an account fails savings accrual processing",
+      "when": "The scheduler has selected accounts for a run.",
+      "trigger": "Processing an individual savings account raises an exception.",
+      "checks": [
+        "The run logs which savings account failed and proceeds to attempt other selected accounts.",
+        "After processing the selection, the run reports a job execution failure when account processing encountered errors."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 379,
+          "kind": "inference",
+          "note": "The service deliberately handles exceptions within the account loop, associates each error with its account, then throws a job execution exception after the loop. This supports the run outcome and further attempts without asserting which writes survive."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference",
+          "note": "The tasklet invokes the operation without treating a job execution exception as a successful run."
+        }
+      ],
+      "drafts": []
+    }
+  ],
+  "pending": [
+    {
+      "id": "PR-4885-Q01",
+      "question": "Which default GL accounts should be used when an overdraft accrual does not have its Interest Receivable or Overdraft Interest Income mapping?",
+      "reason": "The written requirement explicitly calls for a fallback, but the implementation skips an overdraft-enabled savings product whose Interest Receivable mapping is absent, before checking the balance. The test supplies both mappings. Outcomes for a missing income mapping or both mappings, and the eligibility of even a positive balance when the receivable mapping is absent, remain unsettled.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885-original-description.txt",
+          "start": 9,
+          "end": 10,
+          "kind": "requirement",
+          "note": "Requires default GL accounts when a relevant account is unconfigured."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 355,
+          "end": 361,
+          "kind": "inference",
+          "note": "The per-account gate skips overdraft-enabled savings products without the Interest Receivable mapping, ahead of accrual calculation."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 611,
+          "end": 625,
+          "kind": "inference",
+          "note": "Shows the query's flag for the interest-receivable mapping."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1014,
+          "end": 1035,
+          "kind": "test",
+          "note": "Creates both overdraft mappings for the integration test."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1054,
+          "end": 1076,
+          "kind": "test",
+          "note": "Asserts journals only with the mappings provided."
+        }
+      ]
+    },
+    {
+      "id": "PR-4885-Q02",
+      "question": "Which savings and deposit lifecycle and interest-rate boundaries should determine eligibility?",
+      "reason": "The selection requires a positive nominal savings rate and active status, checks closure date, and filters saved accrual dates against the cutoff. The overdraft fixture sets the nominal and overdraft rates to the same positive value, so the packet does not resolve a zero or absent savings rate with a separately positive overdraft rate. Coverage for other deposit types or closure catch-up is unverified.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 231,
+          "end": 236,
+          "kind": "inference",
+          "note": "Identifies the job's active and periodic selection parameters."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 611,
+          "end": 628,
+          "kind": "inference",
+          "note": "Shows selection by rate, status, accounting rule, closure and prior accrual date."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1049,
+          "kind": "test",
+          "note": "Overdraft test configures identical nonzero rates on an individual account."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1218,
+          "end": 1229,
+          "kind": "test",
+          "note": "Funded test covers active individual savings only."
+        }
+      ]
+    },
+    {
+      "id": "PR-4885-Q03",
+      "question": "Which precise period boundaries, calculation configurations and zero limits apply?",
+      "reason": "The catch-up test accepts two adjacent counts without checking individual dates. The packet leaves open whether both activation and business date accrue, how to treat a closing-zero period with earlier balance, and how to treat a nonzero balance whose interest rounds to zero. Alternative posting and compounding periods, changing balances, separate overdraft rates and the rounding of those cases have no direct assertions.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1192,
+          "end": 1261,
+          "kind": "test",
+          "note": "The funded test establishes a count range and total for one configuration."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1078,
+          "end": 1108,
+          "kind": "test",
+          "note": "Calculates the fixture expectation using the nominal rate, which equals the overdraft rate in this fixture."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 391,
+          "end": 428,
+          "kind": "inference",
+          "note": "Computes intervals and interest using configurable inputs."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 452,
+          "kind": "inference",
+          "note": "Creates transactions based on closing balance rather than rounded interest."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 65,
+          "end": 85,
+          "kind": "inference",
+          "note": "Journal recognition requires a positive transaction amount."
+        }
+      ]
+    },
+    {
+      "id": "PR-4885-Q04",
+      "question": "How should accrual progress, corrections, settlement and customer balance effects work?",
+      "reason": "The service reads an accrued-through date and falls back to activation, then stores the same start value after the run. Posting filters existing transaction dates and has no distinct expectation for reversed accruals or backdated corrections. The tests establish recognition entries and journals, leaving balance effects and later interest settlement without an asserted outcome.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 363,
+          "end": 370,
+          "kind": "inference",
+          "note": "Reads the progress date with activation fallback."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference",
+          "note": "Documents the date-based skip and assignment of the original start date."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 561,
+          "end": 563,
+          "kind": "inference",
+          "note": "Accrual lookup filters by type, without showing a reversal filter in this excerpt."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 974,
+          "end": 1002,
+          "kind": "test",
+          "note": "Asserts savings accrual transactions and recognition journals."
+        }
+      ]
+    },
+    {
+      "id": "PR-4885-Q05",
+      "question": "What authorizes manual execution of the savings accrual job?",
+      "reason": "The migration establishes a savings accrual permission definition. The scheduler test uses normal authenticated setup and supplies no evidence linking that specific permission to execution or defining denial behavior.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 809,
+          "end": 816,
+          "kind": "inference",
+          "note": "Registers the accounting permission."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1180,
+          "end": 1189,
+          "kind": "test",
+          "note": "Uses the shared authenticated test setup."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 1231,
+          "end": 1232,
+          "kind": "test",
+          "note": "Triggers the job by scheduler name."
+        }
+      ]
+    },
+    {
+      "id": "PR-4885-Q06",
+      "question": "Which writes survive when one account fails accrual processing?",
+      "reason": "The code reports the job failure after attempting the loop in a transactional operation. The packet does not assert the accounting outcome of an account failure, nor say whether successfully attempted account accruals and journals must survive.",
+      "evidence": [
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 379,
+          "kind": "inference",
+          "note": "Shows the aggregate failure inside the transactional service."
+        },
+        {
+          "sample": "E3-04",
+          "file": "PR-4885.diff",
+          "start": 455,
+          "end": 457,
+          "kind": "inference",
+          "note": "Shows where account save and journal posting take place."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "pr": 4886,
+  "title": "Post interest with adjustments for savings accounts",
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "title": "Post earned and overdraft interest separately for the completed month",
+      "when": "An active, overdraft-enabled accrual-accounting savings account has Interest Receivable mapped. The observed calculation uses daily balances, monthly posting and annual compounding.",
+      "trigger": "The scheduled Post Interest For Savings job posts the completed monthly period.",
+      "checks": [
+        "With positive balances throughout the tested period, post exactly one earned savings-interest transaction and zero overdraft-interest transactions on the posting date.",
+        "With negative balances throughout the tested period, post exactly one overdraft-interest transaction and zero earned-interest transactions on the posting date. Its displayed running balance is negative in this case.",
+        "When the balance crosses from positive to overdrawn or from overdrawn to positive within the period and both amounts accrue, post exactly one transaction of each type on the same monthly posting date. The tested February amounts post on March 1.",
+        "With a zero balance throughout the entire period, post neither interest type.",
+        "Verify the earned-interest amount independently. For each tested constant positive balance segment, multiply the positive balance by the nominal annual savings rate as a fraction and by its eligible days divided by the configured days in year. Round to currency precision using half-even rounding.",
+        "Verify the overdraft-interest amount independently. Use the magnitude of the negative balance and the nominal annual overdraft rate with the equivalent day count and rounding. Record the overdraft charge as a positive transaction amount.",
+        "For the two single sign changes exercised, count days at the first balance up to but excluding the crossing transaction date. Assign that date to the second balance and count through the day before posting."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886-original-description.txt",
+          "start": 8,
+          "end": 8,
+          "kind": "requirement",
+          "note": "Requires both postings when the month includes overdraft activity and closes positive. The test establishes that period closure here concerns an active account."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 792,
+          "end": 817,
+          "kind": "test",
+          "note": "Positive-only monthly product scenario asserts amount, date, one earned-interest posting and no overdraft posting."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 846,
+          "end": 872,
+          "kind": "test",
+          "note": "Overdraft-only scenario asserts amount, date, negative running balance and posting counts."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 902,
+          "end": 941,
+          "kind": "test",
+          "note": "Positive-to-negative scenario asserts both transaction types and both amounts using the withdrawal as the day-count boundary."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 971,
+          "end": 1009,
+          "kind": "test",
+          "note": "Negative-to-positive scenario asserts both transaction types and both amounts using the deposit as the day-count boundary."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 1030,
+          "end": 1059,
+          "kind": "test",
+          "note": "Product setup and expected-amount helpers establish the tested configurations, nominal rates, day-count factors and rounding."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 386,
+          "end": 402,
+          "kind": "inference",
+          "note": "Empty activity lists yield no posting period. Together with the strict sign filters, this supports the narrow zero-throughout boundary."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 490,
+          "kind": "inference",
+          "note": "Strictly negative and strictly positive running balances populate the different period inputs, leaving a zero-only history with neither."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 355,
+          "end": 372,
+          "kind": "inference",
+          "note": "A negative calculated contribution is negated when recorded as an overdraft-interest transaction, consistent with the observed positive charge amount."
+        }
+      ],
+      "drafts": [
+        "E3-06-D01",
+        "E3-06-D02"
+      ]
+    },
+    {
+      "id": "PR-4886-R02",
+      "title": "Journal the two interest transaction types using the mapped accounts",
+      "when": "The scheduled savings posting creates an interest transaction for an accrual-accounting product with Interest Receivable and the other required journal accounts configured.",
+      "trigger": "The scheduled job writes journal entries for the interest transaction.",
+      "checks": [
+        "For an overdraft-interest transaction, credit the product's Interest Receivable account.",
+        "For an overdraft-interest transaction with a positive posting running balance, debit Savings Control. With a negative posting running balance, debit Overdraft Portfolio.",
+        "For an earned savings-interest transaction, debit the product's Interest Payable and credit Savings Control, including when both posting types appear for the same date.",
+        "For each interest transaction, both journal sides carry that transaction's amount, date and savings transaction reference. Check the debit and credit accounts independently."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 7,
+          "kind": "requirement",
+          "note": "Explicitly requires recognition of Interest Receivable when posting for an overdrawn account."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 535,
+          "end": 551,
+          "kind": "inference",
+          "note": "The read path selects the mapped account roles used for this accounting behavior."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 567,
+          "end": 578,
+          "kind": "inference",
+          "note": "The posting account data carries the selected account IDs through to the posting path."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference",
+          "note": "The write path deliberately assigns debit and credit by actual posting type and uses the overdraft transaction running balance for the debit choice. This supports the observable account mapping as an inference."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference",
+          "note": "The scheduled writer consumes those selected accounts in distinct debit and credit entries and carries the posted transaction's date, amount and reference. The added tests verify savings transaction history only."
+        }
+      ],
+      "drafts": [
+        "E3-06-D03",
+        "E3-06-D04"
+      ]
+    },
+    {
+      "id": "PR-4886-R03",
+      "title": "Preserve interest posting on products without Interest Receivable",
+      "when": "An existing savings product lacks an Interest Receivable mapping, including a product that permits overdrafts.",
+      "trigger": "The scheduled job calculates and posts savings interest.",
+      "checks": [
+        "Keep the product eligible for its existing posting flow without requiring a new Interest Receivable mapping.",
+        "Preserve the product's pre-existing interest calculation and savings transaction outcomes.",
+        "Preserve the product's pre-existing journal treatment independently of the savings transaction result."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 7,
+          "kind": "requirement",
+          "note": "Explicitly protects products that do not have the Interest Receivable account configured."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 454,
+          "kind": "inference",
+          "note": "Mapping absent selects the unsplit transaction input, supporting the intended calculation scope but not proving complete fallback parity."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 624,
+          "end": 674,
+          "kind": "inference",
+          "note": "The scheduler diff exposes the old and new journal choices. The downstream change is not guarded by the Interest Receivable mapping, so this is an explicit requirement with unresolved implementation coverage."
+        }
+      ],
+      "drafts": [
+        "E3-06-D05"
+      ]
+    },
+    {
+      "id": "PR-4886-R04",
+      "title": "Match existing interest postings by type and date",
+      "when": "An overdraft-enabled savings deposit with Interest Receivable mapped can have two types of posting on the same date.",
+      "trigger": "The scheduled posting path checks for an existing posting while calculating interest for that date.",
+      "checks": [
+        "Match a savings-interest amount to an active savings-interest posting on the same date.",
+        "Match an overdraft-interest amount to an active overdraft-interest posting on the same date.",
+        "Keep the other posting type independently eligible for creation or adjustment. Reversed entries and reversal transactions do not satisfy either active type's match."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference",
+          "note": "On overdraft-enabled savings deposits, posting first performs a type-specific lookup and then selects creation or adjustment. Matching by date alone would prevent independent handling of the two postings required on the same date."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference",
+          "note": "The lookup requires the same date, requested interest type, active status and exclusion of reversal transactions."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test",
+          "note": "Initial positive-to-negative scenario establishes the business need for separate same-date records, with no pre-existing-posting test."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test",
+          "note": "Initial negative-to-positive scenario likewise asserts coexistence of two types."
+        }
+      ],
+      "drafts": [
+        "E3-06-D06"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "PR-4886-Q01",
+      "question": "How is the required compatibility achieved end to end when Interest Receivable is absent?",
+      "reason": "The requirement to preserve existing behavior is clear. The split calculation has a mapping gate, but the type lookup and GL selection can change independently of it. All added test products supply the mapping.",
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 7,
+          "kind": "requirement",
+          "note": "States the missing-mapping protection."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 351,
+          "kind": "inference",
+          "note": "Type-specific lookup depends on savings deposit and overdraft permission rather than the mapping."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 454,
+          "kind": "inference",
+          "note": "The split calculation has a separate mapping gate and fallback."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference",
+          "note": "The journal account selection code lacks an Interest Receivable presence guard."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 624,
+          "end": 674,
+          "kind": "inference",
+          "note": "The new journal writer uses selected transaction accounts under the older general mapping guard."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 1030,
+          "end": 1041,
+          "kind": "test",
+          "note": "Common fixture provides Interest Receivable for all added scenarios."
+        }
+      ]
+    },
+    {
+      "id": "PR-4886-Q02",
+      "question": "What posting and journal results are expected for an exact-zero overdraft posting balance, partial account mappings, or a product with overdraft disabled?",
+      "reason": "For overdraft journal debits the else branch would route zero with negative balances, but the packet does not show whether a valid posting reaches that boundary. General mapping guards differ from selected accounts. The new mapping lookups are joined by numeric product ID, so they do not establish behavior if another product type shares the identifier.",
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 535,
+          "end": 551,
+          "kind": "inference",
+          "note": "The new mapping joins omit the type predicate used by the older account joins."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 596,
+          "end": 610,
+          "kind": "inference",
+          "note": "Account selection tests positive versus the alternative for overdraft and otherwise selects the earned-interest pair."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference",
+          "note": "The scheduler uses selected accounts but retains a guard on Savings Control and Interest on Savings."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 1030,
+          "end": 1041,
+          "kind": "test",
+          "note": "Only the fully configured overdraft-enabled accrual-accounting product is exercised."
+        }
+      ]
+    },
+    {
+      "id": "PR-4886-Q03",
+      "question": "How should interest post for multiple sign changes, a return to zero, a carried balance without new transactions, or different calendar and product settings?",
+      "reason": "The direct scenarios cover one February period and at most one sign change under a daily-balance, monthly-posting and annual-compounding setup. The month filters and fallbacks do not settle the additional balance histories, minimum-balance configurations, compounding across periods or other calendars/frequencies.",
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 792,
+          "end": 817,
+          "kind": "test",
+          "note": "One positive period."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 846,
+          "end": 872,
+          "kind": "test",
+          "note": "One negative period."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 902,
+          "end": 941,
+          "kind": "test",
+          "note": "One positive-to-negative crossing."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 971,
+          "end": 1009,
+          "kind": "test",
+          "note": "One negative-to-positive crossing."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 1030,
+          "end": 1059,
+          "kind": "test",
+          "note": "Test setup fixes monthly posting, annual compounding and daily-balance calculation."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 258,
+          "kind": "inference",
+          "note": "Compounding carries a value across posting months, but the change has no corresponding multi-month assertion."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 386,
+          "end": 402,
+          "kind": "inference",
+          "note": "Empty-list handling and an opening/closing zero filter do not establish a policy for nonzero carried balances or activity that ends at zero."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 505,
+          "kind": "inference",
+          "note": "Sign filters and ordering inspect transaction running balances for the month and do not settle additional patterns."
+        }
+      ]
+    },
+    {
+      "id": "PR-4886-Q04",
+      "question": "Which posting, reversal and replacement entries are required on rerun, after backdated changes, during account closure or via manual posting?",
+      "reason": "Added scenarios use one scheduled job run on active accounts. Type-specific matching is visible in the diff, but the tests do not establish the full correction workflow, journal reversals, idempotence or other entry points.",
+      "evidence": [
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference",
+          "note": "Shows type-specific lookup in creation and adjustment paths without the complete adjustment contract."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference",
+          "note": "Defines active type and date matching but supplies no rerun assertion."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 792,
+          "end": 817,
+          "kind": "test",
+          "note": "Activates the account and invokes the scheduled job on the monthly posting date."
+        },
+        {
+          "sample": "E3-06",
+          "file": "PR-4886.diff",
+          "start": 971,
+          "end": 1009,
+          "kind": "test",
+          "note": "The active account closes the month positive and receives two postings, without closing the savings account."
+        }
+      ]
+    }
+  ]
+}

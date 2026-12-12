@@ -1,0 +1,657 @@
+{
+  "pr": 6078,
+  "title": "Run standing instructions as a partitioned batch job",
+  "rules": [
+    {
+      "id": "PR-6078-R01",
+      "title": "Isolate mandate failures and report failures of the run",
+      "when": "The scheduler is processing eligible standing instructions.",
+      "trigger": "Preparation or execution of one mandate fails, or its worker encounters a failure that prevents continued processing.",
+      "checks": [
+        "A skippable mandate exception, including insufficient funds, validation errors and unexpected instruction-level errors, leaves no committed debit or credit for that failed attempt.",
+        "A chunk that failed during transfers is replayed one instruction at a time. Payable siblings whose initial transfers were rolled back commit their individual payments on replay.",
+        "The rest of the partition continues after an isolated skip. Payable instructions in other partitions also proceed. A run with only mandate-level failures completes, even when the number of skips is high.",
+        "An initial destination write conflict receives exactly one more attempt in isolation. A successful replay commits the payment once. A second conflict produces a failed mandate outcome and leaves it eligible for a later run if still due.",
+        "A failure to fetch or advance a page fails the affected step and stops that partition. An unavailable database or connection, inability to begin a transaction, or a fatal runtime error also fails the step. These failures are reported as a failed run and are not treated as a skipped payment for a mandate. Work that did not commit can remain due on a subsequent run."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 15,
+          "end": 24,
+          "kind": "requirement",
+          "note": "Mandates sharing a source stay together and a destination conflict goes through replay."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 32,
+          "end": 59,
+          "kind": "requirement",
+          "note": "Specifies isolation, the one extra lock-conflict attempt, unlimited skips and fatal read or database failures."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3417,
+          "end": 3447,
+          "kind": "test",
+          "note": "Scheduler run completes, funds move for funded mandates and short-account balances stay unchanged."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test",
+          "note": "Asserts successful work in the failed instruction’s chunk and in another partition."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2514,
+          "end": 2535,
+          "kind": "test",
+          "note": "Both page-fetch and cursor-advance failures raise the non-skippable read error."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3078,
+          "end": 3127,
+          "kind": "test",
+          "note": "Distinguishes mandate-level exceptions and lock conflict from reader errors, outages, transaction-start failure and non-Exception errors."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1452,
+          "end": 1481,
+          "kind": "inference",
+          "note": "The skip policy's documented failed-step behavior and categories connect infrastructure failures to run failure and later eligibility."
+        }
+      ],
+      "drafts": [
+        "E3-02-D01",
+        "E3-02-D06"
+      ]
+    },
+    {
+      "id": "PR-6078-R02",
+      "title": "Record the outcome and amount of a mandate execution",
+      "when": "A selected mandate commits a transfer or is skipped for an attributable processing or execution failure.",
+      "trigger": "The transfer commits or the scheduler completes handling the instruction failure.",
+      "checks": [
+        "History associates the outcome with the mandate. A full transfer records one success entry and a reduced payment that moves funds records one partial entry. Each records the amount actually transferred.",
+        "A skipped mandate records one durable failed entry for that failed execution, with zero amount and the available diagnostic. This covers preparation failures and a transfer rolled back before the failure entry is written.",
+        "The history execution timestamp uses tenant local time. An error description longer than the 500-character capacity preserves its first 500 characters.",
+        "If saving the failed outcome itself raises an error, the system logs that error and continues processing the remaining instructions."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 108,
+          "kind": "requirement",
+          "note": "Specifies amount zero for failure, tenant local time, partial status and a failure record independent of transfer rollback."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3433,
+          "end": 3447,
+          "kind": "test",
+          "note": "Compares durable status and count for underfunded and funded mandates."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3579,
+          "end": 3585,
+          "kind": "test",
+          "note": "Asserts the post-replay history counts and statuses."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2177,
+          "end": 2239,
+          "kind": "test",
+          "note": "Asserts recording by mandate, diagnostics, deferred save, continuation on save error and processing-stage skip."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3289,
+          "end": 3303,
+          "kind": "test",
+          "note": "Asserts recorded success and exact transferred amount."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3323,
+          "end": 3356,
+          "kind": "test",
+          "note": "Asserts the actual partial amount, failed status and diagnostic, and exact truncation to the field length."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 197,
+          "end": 226,
+          "kind": "inference",
+          "note": "The shared constructor assigns tenant local time, and the failure factory stores zero and keeps the diagnostic within storage capacity."
+        }
+      ],
+      "drafts": [
+        "E3-02-D02"
+      ]
+    },
+    {
+      "id": "PR-6078-R03",
+      "title": "Post a mandate at most once per business date",
+      "when": "A mandate is considered more than once on a business date.",
+      "trigger": "A repeat invocation, overlapping jobs or batch replay presents the same mandate again.",
+      "checks": [
+        "After a full or partial transfer commits, a repeat presentation produces no additional debit, credit or execution-history entry for that presentation and does not stop later mandates.",
+        "A rolled-back claim leaves no prior payment behind and permits a replay. A failed attempt with no committed transfer leaves the date available if the mandate is presented again while due."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 38,
+          "end": 44,
+          "kind": "requirement",
+          "note": "A conflicted replay that fails remains due for a later run."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 61,
+          "end": 66,
+          "kind": "requirement",
+          "note": "The date claim shares the transfer transaction and prevents repeated or overlapping runs from paying the same mandate twice."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3305,
+          "end": 3321,
+          "kind": "test",
+          "note": "A rejected claim neither transfers nor writes history."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2654,
+          "end": 2667,
+          "kind": "test",
+          "note": "The writer proceeds to a later mandate when one has already run."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test",
+          "note": "Integration assertions confirm single financial and historical effects after replay."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1590,
+          "end": 1621,
+          "kind": "inference",
+          "note": "The date claim and successful history share the transfer transaction, while failure history uses a separate transaction."
+        }
+      ],
+      "drafts": [
+        "E3-02-D03"
+      ]
+    },
+    {
+      "id": "PR-6078-R04",
+      "title": "Reach payable mandates across pages and partitions",
+      "when": "The run has payable instructions spanning processing pages or partitions.",
+      "trigger": "Completing one page removes successfully processed mandates from the due set.",
+      "checks": [
+        "Later pages remain reachable, including when one source account has more than a page of due instructions.",
+        "Payable mandates in all partitions run. Each contributes its debit, credit and history once, and a shared destination receives the sum of all committed credits."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 26,
+          "end": 30,
+          "kind": "requirement",
+          "note": "Explains that the due set shrinks on each committed page and requires continuation that leaves no due candidate behind."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 105,
+          "end": 111,
+          "kind": "requirement",
+          "note": "Describes the end-to-end coverage across partitions, pages and chunks."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2471,
+          "end": 2489,
+          "kind": "test",
+          "note": "The next page starts after the previous page's last priority and ID."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3549,
+          "end": 3585,
+          "kind": "test",
+          "note": "End-to-end balance and history assertions cover several sources, multiple same-source pages and a shared destination."
+        }
+      ],
+      "drafts": [
+        "E3-02-D04"
+      ]
+    },
+    {
+      "id": "PR-6078-R05",
+      "title": "Process same-source mandates in priority order",
+      "when": "Several payable instructions debit the same account.",
+      "trigger": "Their order affects the remaining balance available for later debits.",
+      "checks": [
+        "Mandates that debit the same account are processed sequentially. The highest priority comes first, with URGENT first and LOW last. For equal priority the lower mandate ID comes first.",
+        "When available funds cover either full-only payment but cannot cover both, the earlier mandate's successful debit commits and the later mandate fails for insufficient funds.",
+        "The same order applies across pages in a partition. Separate partitions can progress concurrently."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 15,
+          "end": 24,
+          "kind": "requirement",
+          "note": "Specifies sequential execution within one source-account partition."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 26,
+          "end": 30,
+          "kind": "requirement",
+          "note": "Specifies the priority and ID continuation key."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 88,
+          "kind": "requirement",
+          "note": "Intentionally corrects priority so URGENT runs first."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3554,
+          "end": 3583,
+          "kind": "test",
+          "note": "Tests earlier payable and later impossible debit from one constrained source, with the earlier one committed."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1684,
+          "end": 1745,
+          "kind": "inference",
+          "note": "The shared source key keeps an account in a single partition, and the query explicitly orders pages by ascending priority and ID. The test fixture does not compare different priorities."
+        }
+      ],
+      "drafts": [
+        "E3-02-D05"
+      ]
+    },
+    {
+      "id": "PR-6078-R06",
+      "title": "Run scheduled transfers on the standing-instruction business date",
+      "when": "The scheduler or a remote worker evaluates a run, including under close-of-business context.",
+      "trigger": "The job checks candidate dates and posts a payable transfer.",
+      "checks": [
+        "The manager and workers use the same business date for validity, periodic recurrence and same-date execution checks, including when a worker is handed close-of-business context with a different date.",
+        "The transfer uses the business date as its transaction date and uses the instructed source, destination, account types and transfer purpose."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 61,
+          "end": 73,
+          "kind": "requirement",
+          "note": "Defines the job's business-date claim, default worker context and alignment of transfer and selection date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2100,
+          "end": 2108,
+          "kind": "test",
+          "note": "Worker step restores the business date in a close-of-business context."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2320,
+          "end": 2327,
+          "kind": "test",
+          "note": "The due transfer carries the business date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2624,
+          "end": 2636,
+          "kind": "test",
+          "note": "Verifies the transfer uses the source and destination IDs from the mandate."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1283,
+          "end": 1291,
+          "kind": "inference",
+          "note": "The transfer receives the instructed account types and transfer purpose with the evaluated date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1695,
+          "kind": "inference",
+          "note": "Both reader and manager queries use a common predicate for the business-date candidate window."
+        }
+      ],
+      "drafts": [
+        "E3-02-D07"
+      ]
+    },
+    {
+      "id": "PR-6078-R07",
+      "title": "Filter ineligible and nonpayable mandates",
+      "when": "The scheduler evaluates mandates for the business date.",
+      "trigger": "A mandate is inactive, is outside its validity window, is unscheduled, has already run, or has no positive transfer amount.",
+      "checks": [
+        "A candidate must be active. The validity start date is inclusive, the end date is exclusive, and an absent end date leaves the interval open.",
+        "An instruction that already transferred on the business date produces no additional payment or history entry.",
+        "An unscheduled mandate or one without a positive amount is filtered before transfer and creates neither money movement nor execution history.",
+        "A run with nothing eligible or payable completes with no payments and no execution-history entries."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2329,
+          "end": 2346,
+          "kind": "test",
+          "note": "Asserts unscheduled and zero-amount instructions are filtered."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2835,
+          "end": 2848,
+          "kind": "test",
+          "note": "Exercises empty due-set partition handling."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2504,
+          "end": 2509,
+          "kind": "test",
+          "note": "An empty partition reads no instruction."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1710,
+          "kind": "inference",
+          "note": "The old and new predicates have the same start, end and same-date bounds, preserving eligibility."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1354,
+          "end": 1362,
+          "kind": "inference",
+          "note": "The partitioner requests active instructions and deliberately allows a normal run on an empty due set."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1000,
+          "end": 1002,
+          "kind": "inference",
+          "note": "Filtering before the writer prevents transfer and transfer history."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1032,
+          "end": 1035,
+          "kind": "inference",
+          "note": "The payable guard also covers null and negative amounts."
+        }
+      ],
+      "drafts": [
+        "E3-02-D08"
+      ]
+    },
+    {
+      "id": "PR-6078-R08",
+      "title": "Preserve periodic recurrence and month-end fallback",
+      "when": "An active periodic instruction is within its validity window.",
+      "trigger": "The scheduler evaluates a date against the configured frequency, interval and recurrence day.",
+      "checks": [
+        "Monthly and yearly instructions fall on the configured day when it exists. In shorter target months, the last day is due, including the applicable February 28 or 29. Later months retain the configured day.",
+        "The first scheduled date is at or after validFrom. If the candidate date is earlier than validFrom, the first occurrence moves to the next month for monthly schedules or the configured month in the next year for yearly schedules. Measure the repeat interval from that first occurrence.",
+        "Daily and weekly instructions continue to follow their existing interval schedule from validFrom."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 99,
+          "kind": "requirement",
+          "note": "Explicitly preserves the missing-day month-end rule in the batch job."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2927,
+          "end": 2940,
+          "kind": "test",
+          "note": "Asserts a monthly 31st instruction starting in a shorter month is due on April 30."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1038,
+          "end": 1063,
+          "kind": "inference",
+          "note": "The recurrence contract explicitly retains daily and weekly schedules, and the calendar computation explains yearly, leap-month, start-date and interval behavior."
+        }
+      ],
+      "drafts": [
+        "E3-02-D09"
+      ]
+    },
+    {
+      "id": "PR-6078-R09",
+      "title": "Apply loan dues according to the instruction's schedule and amount type",
+      "when": "A standing instruction pays into a loan.",
+      "trigger": "A periodic occurrence falls due or an as-per-dues recurrence examines the destination loan's installment.",
+      "checks": [
+        "A periodic instruction follows its configured schedule. A due periodic instruction with a dues amount uses the destination loan's total due. A fixed amount remains the amount stated in the mandate.",
+        "An as-per-dues recurrence is payable for an installment due on the comparison date or earlier. An absent or future installment date produces no transfer. The clock when tenant local and business dates differ remains unresolved.",
+        "An as-per-dues instruction still uses its configured amount type to choose between its fixed amount and the destination loan's total due. A computed amount that is absent or nonpositive is filtered."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2320,
+          "end": 2327,
+          "kind": "test",
+          "note": "Fixed amount is preserved."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2348,
+          "end": 2398,
+          "kind": "test",
+          "note": "Tests destination total due and as-per-dues current, overdue and future conditions using local date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1011,
+          "end": 1035,
+          "kind": "inference",
+          "note": "Separately evaluates the schedule and amount type and filters nonpositive results."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1065,
+          "end": 1067,
+          "kind": "inference",
+          "note": "The installment guard excludes a missing due date."
+        }
+      ],
+      "drafts": [
+        "E3-02-D10"
+      ]
+    },
+    {
+      "id": "PR-6078-R10",
+      "title": "Transfer a fee-covered partial amount for an opted-in savings mandate",
+      "when": "A payable standing instruction draws on savings with partial transfer enabled, or follows the ordinary full-payment path.",
+      "trigger": "The run compares the full amount and its withdrawal fee with available savings funds.",
+      "checks": [
+        "If the full amount plus the fee fits in the withdrawable balance, the full amount is transferred and history records success.",
+        "If the full amount and fee exceed the withdrawable balance, compute coverage by reserving the fee on the withdrawable balance and rounding down to currency precision. When this leaves a positive amount smaller than the amount due, transfer the reduced amount and record it as partial.",
+        "Use withdrawable balance with any applicable overdraft limit, enforced minimum and holds. The amount calculation applies to fixed and loan-dues payments using a savings source.",
+        "If no positive covered amount exists, attempt the full amount and record a zero-amount failure when the underfunded transfer is rejected. A source other than savings or a mandate without the opt-in follows the ordinary full-payment rules."
+      ],
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 98,
+          "kind": "requirement",
+          "note": "Requires savings partial transfer with a fee reserve and partial history."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2670,
+          "end": 2731,
+          "kind": "test",
+          "note": "Checks opt-in, full and reduced amounts, flat and percentage fee coverage and what is attempted at zero coverage."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3323,
+          "end": 3334,
+          "kind": "test",
+          "note": "Checks partial history with the actual amount moved."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1241,
+          "end": 1280,
+          "kind": "inference",
+          "note": "The writer limits opt-in coverage to savings, reserves available-balance fees, rounds down and keeps the full amount as the attempted transfer when no positive amount fits."
+        }
+      ],
+      "drafts": [
+        "E3-02-D11"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "PR-6078-Q01",
+      "question": "Which date determines whether the destination loan's installment is due when tenant local date and the standing-instruction business date differ?",
+      "reason": "The written requirement describes workers checking dues on the manager's business date. Both the current processor and contemporary tests explicitly use tenant local date for the installment comparison. Validity, periodic recurrence and transfer dating have independent evidence.",
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement",
+          "note": "States that the worker checks dues and dates transfers on the manager's date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2362,
+          "end": 2397,
+          "kind": "test",
+          "note": "Intentionally defines installment expectations relative to local tenant date."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 1065,
+          "end": 1067,
+          "kind": "inference",
+          "note": "The implemented comparison explicitly reads tenant local date."
+        }
+      ]
+    },
+    {
+      "id": "PR-6078-Q02",
+      "question": "What empty diagnostic value should history expose for a successful or partial transfer?",
+      "reason": "The removed success assertion expected an empty string. The replacement stores null, and the new success and partial assertions establish amount and status without testing the outward error-field shape.",
+      "evidence": [
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 2975,
+          "end": 2984,
+          "kind": "inference",
+          "note": "Removed test supplies the prior empty-string expectation."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 206,
+          "end": 214,
+          "kind": "inference",
+          "note": "Successful transfer factory passes null."
+        },
+        {
+          "sample": "E3-02",
+          "file": "PR-6078.diff",
+          "start": 3289,
+          "end": 3334,
+          "kind": "test",
+          "note": "Replacement outcome tests do not assert the success or partial error field."
+        }
+      ]
+    }
+  ]
+}
