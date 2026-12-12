@@ -1,0 +1,44 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Intersection.tla"
+  ],
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 210,
+    "distinct": 191,
+    "queue": 18,
+    "depth": 8,
+    "failed": [
+      "Separate"
+    ],
+    "seconds": 1.09,
+    "predicate": "Separate",
+    "trace_states": 8
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Intersection.tla": "444540410330fe5692096040e8e0851d28d61b99cdfe2eccceba82b1cdb71afa",
+    "Model.tla": "3d9539b9e056b224f82d5529b6c27d76edf06e3e23b2f07eaea3791a302f5550"
+  }
+}

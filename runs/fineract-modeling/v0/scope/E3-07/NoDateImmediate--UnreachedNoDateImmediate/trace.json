@@ -1,0 +1,1509 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "before": {
+              "a": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              },
+              "b": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              }
+            },
+            "successfulJobs": 0,
+            "mode": "cutoff-no-posting",
+            "writes": 0,
+            "changedSinceJob": false,
+            "trajectory": [
+              {
+                "delta": 200,
+                "day": 1
+              },
+              {
+                "delta": 100,
+                "day": 2
+              }
+            ],
+            "event": {
+              "kind": "initial",
+              "date": 0,
+              "delta": 0,
+              "result": "none",
+              "dirty": false,
+              "injected": false,
+              "rerun": false
+            },
+            "book": {
+              "a": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              },
+              "b": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              }
+            },
+            "step": 0,
+            "jobs": 0,
+            "profile": "daily"
+          }
+        ],
+        {
+          "name": "Advance",
+          "location": {
+            "beginLine": 212,
+            "beginColumn": 5,
+            "endLine": 221,
+            "endColumn": 16,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "before": {
+              "a": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              },
+              "b": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              }
+            },
+            "successfulJobs": 0,
+            "mode": "cutoff-no-posting",
+            "writes": 1,
+            "changedSinceJob": true,
+            "trajectory": [
+              {
+                "delta": 200,
+                "day": 1
+              },
+              {
+                "delta": 100,
+                "day": 2
+              },
+              {
+                "delta": -150,
+                "day": 1
+              }
+            ],
+            "event": {
+              "kind": "cash",
+              "date": 1,
+              "delta": -150,
+              "result": "ok",
+              "dirty": false,
+              "injected": false,
+              "rerun": false
+            },
+            "book": {
+              "a": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 0
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 0
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 3,
+                    "count": 2
+                  },
+                  {
+                    "kind": "W",
+                    "day": 1,
+                    "amount": 150,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  },
+                  {
+                    "day": 1,
+                    "amount": 150,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 4
+                  },
+                  {
+                    "day": 1,
+                    "amount": -150,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 4
+                  }
+                ],
+                "balance": 150,
+                "accruedFrom": 1
+              },
+              "b": {
+                "rows": [
+                  {
+                    "kind": "D",
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "last": 1,
+                    "count": 1
+                  },
+                  {
+                    "kind": "D",
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "last": 2,
+                    "count": 1
+                  },
+                  {
+                    "kind": "A",
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "last": 0,
+                    "count": 0
+                  }
+                ],
+                "gl": [
+                  {
+                    "day": 1,
+                    "amount": 200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 1
+                  },
+                  {
+                    "day": 1,
+                    "amount": -200,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 1
+                  },
+                  {
+                    "day": 2,
+                    "amount": 100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "cash",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": -100,
+                    "rev": false,
+                    "isAccrual": false,
+                    "account": "control",
+                    "id": 2
+                  },
+                  {
+                    "day": 2,
+                    "amount": 1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldExpense",
+                    "id": 3
+                  },
+                  {
+                    "day": 2,
+                    "amount": -1,
+                    "rev": false,
+                    "isAccrual": true,
+                    "account": "oldPayable",
+                    "id": 3
+                  }
+                ],
+                "balance": 300,
+                "accruedFrom": 1
+              }
+            },
+            "step": 1,
+            "jobs": 0,
+            "profile": "daily"
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "before": {
+            "a": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            },
+            "b": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            }
+          },
+          "successfulJobs": 0,
+          "mode": "cutoff-no-posting",
+          "writes": 0,
+          "changedSinceJob": false,
+          "trajectory": [
+            {
+              "delta": 200,
+              "day": 1
+            },
+            {
+              "delta": 100,
+              "day": 2
+            }
+          ],
+          "event": {
+            "kind": "initial",
+            "date": 0,
+            "delta": 0,
+            "result": "none",
+            "dirty": false,
+            "injected": false,
+            "rerun": false
+          },
+          "book": {
+            "a": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            },
+            "b": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            }
+          },
+          "step": 0,
+          "jobs": 0,
+          "profile": "daily"
+        }
+      ],
+      [
+        2,
+        {
+          "before": {
+            "a": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            },
+            "b": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            }
+          },
+          "successfulJobs": 0,
+          "mode": "cutoff-no-posting",
+          "writes": 1,
+          "changedSinceJob": true,
+          "trajectory": [
+            {
+              "delta": 200,
+              "day": 1
+            },
+            {
+              "delta": 100,
+              "day": 2
+            },
+            {
+              "delta": -150,
+              "day": 1
+            }
+          ],
+          "event": {
+            "kind": "cash",
+            "date": 1,
+            "delta": -150,
+            "result": "ok",
+            "dirty": false,
+            "injected": false,
+            "rerun": false
+          },
+          "book": {
+            "a": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 0
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 0
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 3,
+                  "count": 2
+                },
+                {
+                  "kind": "W",
+                  "day": 1,
+                  "amount": 150,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                },
+                {
+                  "day": 1,
+                  "amount": 150,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 4
+                },
+                {
+                  "day": 1,
+                  "amount": -150,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 4
+                }
+              ],
+              "balance": 150,
+              "accruedFrom": 1
+            },
+            "b": {
+              "rows": [
+                {
+                  "kind": "D",
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "last": 1,
+                  "count": 1
+                },
+                {
+                  "kind": "D",
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "last": 2,
+                  "count": 1
+                },
+                {
+                  "kind": "A",
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "last": 0,
+                  "count": 0
+                }
+              ],
+              "gl": [
+                {
+                  "day": 1,
+                  "amount": 200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 1
+                },
+                {
+                  "day": 1,
+                  "amount": -200,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 1
+                },
+                {
+                  "day": 2,
+                  "amount": 100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "cash",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": -100,
+                  "rev": false,
+                  "isAccrual": false,
+                  "account": "control",
+                  "id": 2
+                },
+                {
+                  "day": 2,
+                  "amount": 1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldExpense",
+                  "id": 3
+                },
+                {
+                  "day": 2,
+                  "amount": -1,
+                  "rev": false,
+                  "isAccrual": true,
+                  "account": "oldPayable",
+                  "id": 3
+                }
+              ],
+              "balance": 300,
+              "accruedFrom": 1
+            }
+          },
+          "step": 1,
+          "jobs": 0,
+          "profile": "daily"
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "profile",
+    "mode",
+    "book",
+    "before",
+    "trajectory",
+    "event",
+    "writes",
+    "jobs",
+    "step",
+    "changedSinceJob",
+    "successfulJobs"
+  ]
+}

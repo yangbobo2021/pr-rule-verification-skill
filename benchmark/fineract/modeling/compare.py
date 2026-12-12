@@ -23,6 +23,9 @@ def compare(version, previous):
     paired = RUN/'controls'/version
     result = checked(base/'RESULTS.json', 'verify.py', version)
     controls = checked(paired/'RESULTS.json', 'controls.py', version)
+    overlap = checked(base/'SCOPE.json', 'scope.py', version, '--inspect', str(base/'scope'))
+    scoped = [row for rows in overlap.values() for row in rows]
+    require(len(scoped) == result['checks'].get('violation', 0), 'Missing trigger checks')
     if (paired/'DIAGNOSTICS.json').exists():
         checked(paired/'DIAGNOSTICS.json', 'controls.py', version, '--extra')
     measurement = read(base/'MEASUREMENT.json')
@@ -57,6 +60,8 @@ def compare(version, previous):
         'matched_change':[c for c, r in controls.items() if r['matched_change']],
         'full_property_cleared':[c for c, r in controls.items() if r['full_property']==['violation','complete']],
         'checks':result['checks'], 'unique_invariants':result['unique_invariants'],
+        'trigger_and_violation':len(scoped),
+        'same_first_trace':sum(row['same_first_trace'] for row in scoped),
         'other':result['other'], 'tlc':totals,
     }
 

@@ -32,7 +32,10 @@ python3 rule-to-tla/scripts/check.py runs/fineract-modeling/v0/E3-01/model /tmp/
 ```sh
 python3 -B benchmark/fineract/modeling/scope.py v1 --output /tmp/paired
 python3 -B benchmark/fineract/modeling/scope.py v1 --inspect /tmp/paired
+python3 -B benchmark/fineract/modeling/scope.py v1 --inspect runs/fineract-modeling/v1/scope
 ```
+
+第三条命令直接核对归档的交叉检查，不启动 TLC。每次检查保留原模型及补充模块摘要、配置、日志和反例。`compare.py` 对每一轮重算这些结果，分别汇总条件与失败同时出现的次数、首条反例也相同的次数。两项统计都只说明模型中的检查是否对准，历史缺陷的匹配另行评估。
 
 ## 重建一条原始检查
 

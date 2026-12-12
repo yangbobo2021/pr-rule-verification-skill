@@ -1,0 +1,3111 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "results": [],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "new",
+              "new"
+            ],
+            "owner": 0
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "results": [],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "waiting",
+              "new"
+            ],
+            "owner": 0
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "results": [],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "waiting",
+              "new"
+            ],
+            "owner": 0
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "results": [],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "locked",
+              "new"
+            ],
+            "owner": 1
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                }
+              ],
+              "bal": 21,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 9,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ]
+              ],
+              "pivot": 4,
+              "free": 0
+            },
+            "results": [],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "locked",
+              "new"
+            ],
+            "owner": 1
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "new"
+            ],
+            "owner": 0
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "new"
+            ],
+            "owner": 0
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "waiting"
+            ],
+            "owner": 0
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "waiting"
+            ],
+            "owner": 0
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "locked"
+            ],
+            "owner": 2
+          }
+        ]
+      ],
+      [
+        [
+          6,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "locked"
+            ],
+            "owner": 2
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 307,
+            "beginColumn": 10,
+            "endLine": 307,
+            "endColumn": 66,
+            "module": "Model"
+          }
+        },
+        [
+          7,
+          {
+            "scenario": "strict",
+            "reference": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": false,
+                  "marker": false,
+                  "running": 21
+                },
+                {
+                  "id": 3,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 10,
+                  "void": false,
+                  "marker": false,
+                  "running": 31
+                }
+              ],
+              "bal": 31,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 12,
+                "W": 0,
+                "V": 0,
+                "I": 19,
+                "O": 0
+              },
+              "earned": 26,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  6,
+                  10,
+                  1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "actual": {
+              "start": 1,
+              "history": [
+                {
+                  "id": 1,
+                  "day": 1,
+                  "kind": "D",
+                  "amt": 12,
+                  "void": false,
+                  "marker": false,
+                  "running": 12
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 9,
+                  "void": true,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 4,
+                  "day": 6,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                },
+                {
+                  "id": 5,
+                  "day": 4,
+                  "kind": "I",
+                  "amt": 0,
+                  "void": false,
+                  "marker": false,
+                  "running": 0
+                }
+              ],
+              "bal": 0,
+              "sums": {
+                "F": 0,
+                "T": 0,
+                "D": 0,
+                "W": 0,
+                "V": 0,
+                "I": 0,
+                "O": 0
+              },
+              "earned": 0,
+              "journal": [
+                [
+                  "D",
+                  1,
+                  12,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  1
+                ],
+                [
+                  "I",
+                  4,
+                  9,
+                  -1
+                ]
+              ],
+              "pivot": 6,
+              "free": 0
+            },
+            "results": [
+              {
+                "funds": false,
+                "pivot": 4,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 2,
+                "jechange": 1,
+                "unchanged": false,
+                "overlap": false
+              },
+              {
+                "funds": false,
+                "pivot": 6,
+                "ok": true,
+                "window": 1,
+                "op": {
+                  "day": 6,
+                  "kind": "P",
+                  "amt": 0
+                },
+                "should": true,
+                "txchange": 1,
+                "jechange": 0,
+                "unchanged": false,
+                "overlap": false
+              }
+            ],
+            "plan": [
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              }
+            ],
+            "phases": [
+              "done",
+              "done"
+            ],
+            "owner": 0
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "results": [],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "new",
+            "new"
+          ],
+          "owner": 0
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "results": [],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "waiting",
+            "new"
+          ],
+          "owner": 0
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              }
+            ],
+            "bal": 21,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 9,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ]
+            ],
+            "pivot": 4,
+            "free": 0
+          },
+          "results": [],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "locked",
+            "new"
+          ],
+          "owner": 1
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              },
+              {
+                "id": 3,
+                "day": 6,
+                "kind": "I",
+                "amt": 10,
+                "void": false,
+                "marker": false,
+                "running": 31
+              }
+            ],
+            "bal": 31,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 19,
+              "O": 0
+            },
+            "earned": 26,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                6,
+                10,
+                1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": true,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 4,
+                "day": 6,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              }
+            ],
+            "bal": 0,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 0,
+              "W": 0,
+              "V": 0,
+              "I": 0,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                -1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "results": [
+            {
+              "funds": false,
+              "pivot": 4,
+              "ok": true,
+              "window": 1,
+              "op": {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              "should": true,
+              "txchange": 2,
+              "jechange": 1,
+              "unchanged": false,
+              "overlap": false
+            }
+          ],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "done",
+            "new"
+          ],
+          "owner": 0
+        }
+      ],
+      [
+        5,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              },
+              {
+                "id": 3,
+                "day": 6,
+                "kind": "I",
+                "amt": 10,
+                "void": false,
+                "marker": false,
+                "running": 31
+              }
+            ],
+            "bal": 31,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 19,
+              "O": 0
+            },
+            "earned": 26,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                6,
+                10,
+                1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": true,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 4,
+                "day": 6,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              }
+            ],
+            "bal": 0,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 0,
+              "W": 0,
+              "V": 0,
+              "I": 0,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                -1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "results": [
+            {
+              "funds": false,
+              "pivot": 4,
+              "ok": true,
+              "window": 1,
+              "op": {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              "should": true,
+              "txchange": 2,
+              "jechange": 1,
+              "unchanged": false,
+              "overlap": false
+            }
+          ],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "done",
+            "waiting"
+          ],
+          "owner": 0
+        }
+      ],
+      [
+        6,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              },
+              {
+                "id": 3,
+                "day": 6,
+                "kind": "I",
+                "amt": 10,
+                "void": false,
+                "marker": false,
+                "running": 31
+              }
+            ],
+            "bal": 31,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 19,
+              "O": 0
+            },
+            "earned": 26,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                6,
+                10,
+                1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": true,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 4,
+                "day": 6,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              }
+            ],
+            "bal": 0,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 0,
+              "W": 0,
+              "V": 0,
+              "I": 0,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                -1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "results": [
+            {
+              "funds": false,
+              "pivot": 4,
+              "ok": true,
+              "window": 1,
+              "op": {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              "should": true,
+              "txchange": 2,
+              "jechange": 1,
+              "unchanged": false,
+              "overlap": false
+            }
+          ],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "done",
+            "locked"
+          ],
+          "owner": 2
+        }
+      ],
+      [
+        7,
+        {
+          "scenario": "strict",
+          "reference": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": false,
+                "marker": false,
+                "running": 21
+              },
+              {
+                "id": 3,
+                "day": 6,
+                "kind": "I",
+                "amt": 10,
+                "void": false,
+                "marker": false,
+                "running": 31
+              }
+            ],
+            "bal": 31,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 12,
+              "W": 0,
+              "V": 0,
+              "I": 19,
+              "O": 0
+            },
+            "earned": 26,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                6,
+                10,
+                1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "actual": {
+            "start": 1,
+            "history": [
+              {
+                "id": 1,
+                "day": 1,
+                "kind": "D",
+                "amt": 12,
+                "void": false,
+                "marker": false,
+                "running": 12
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "kind": "I",
+                "amt": 9,
+                "void": true,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 4,
+                "day": 6,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              },
+              {
+                "id": 5,
+                "day": 4,
+                "kind": "I",
+                "amt": 0,
+                "void": false,
+                "marker": false,
+                "running": 0
+              }
+            ],
+            "bal": 0,
+            "sums": {
+              "F": 0,
+              "T": 0,
+              "D": 0,
+              "W": 0,
+              "V": 0,
+              "I": 0,
+              "O": 0
+            },
+            "earned": 0,
+            "journal": [
+              [
+                "D",
+                1,
+                12,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                1
+              ],
+              [
+                "I",
+                4,
+                9,
+                -1
+              ]
+            ],
+            "pivot": 6,
+            "free": 0
+          },
+          "results": [
+            {
+              "funds": false,
+              "pivot": 4,
+              "ok": true,
+              "window": 1,
+              "op": {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              "should": true,
+              "txchange": 2,
+              "jechange": 1,
+              "unchanged": false,
+              "overlap": false
+            },
+            {
+              "funds": false,
+              "pivot": 6,
+              "ok": true,
+              "window": 1,
+              "op": {
+                "day": 6,
+                "kind": "P",
+                "amt": 0
+              },
+              "should": true,
+              "txchange": 1,
+              "jechange": 0,
+              "unchanged": false,
+              "overlap": false
+            }
+          ],
+          "plan": [
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            },
+            {
+              "day": 6,
+              "kind": "P",
+              "amt": 0
+            }
+          ],
+          "phases": [
+            "done",
+            "done"
+          ],
+          "owner": 0
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "plan",
+    "phases",
+    "owner",
+    "actual",
+    "reference",
+    "results"
+  ]
+}

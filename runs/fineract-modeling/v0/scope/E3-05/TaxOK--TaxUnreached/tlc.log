@@ -1,0 +1,349 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 34011] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Intersection.tla
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Model
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Intersection
+Linting of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Intersection
+Starting... (2026-12-13 01:52:50)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 76 distinct states generated at 2026-12-13 01:52:50.
+Error: Invariant Separate is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ scenario = "tax"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 6, kind |-> "P", amt |-> 0]>>
+/\ phases = <<"new">>
+/\ owner = 0
+
+State 2: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "tax"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 6, kind |-> "P", amt |-> 0]>>
+/\ phases = <<"waiting">>
+/\ owner = 0
+
+State 3: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "tax"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ] >>,
+  bal |-> 19,
+  sums |-> [F |-> 0, T |-> 2, D |-> 12, W |-> 0, V |-> 0, I |-> 9, O |-> 0],
+  earned |-> 0,
+  journal |-> <<<<"D", 1, 12, 1>>, <<"I", 4, 9, 1>>, <<"T", 4, 2, 1>>>>,
+  pivot |-> 4,
+  free |-> 0 ]
+/\ results = <<>>
+/\ plan = <<[day |-> 6, kind |-> "P", amt |-> 0]>>
+/\ phases = <<"locked">>
+/\ owner = 1
+
+State 4: <Next line 307, col 10 to line 307, col 66 of module Model>
+/\ scenario = "tax"
+/\ reference = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 21 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 19 ],
+         [ id |-> 4,
+           day |-> 6,
+           kind |-> "I",
+           amt |-> 10,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 29 ],
+         [ id |-> 5,
+           day |-> 6,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 27 ] >>,
+  bal |-> 27,
+  sums |-> [F |-> 0, T |-> 4, D |-> 12, W |-> 0, V |-> 0, I |-> 19, O |-> 0],
+  earned |-> 26,
+  journal |->
+      << <<"D", 1, 12, 1>>,
+         <<"I", 4, 9, 1>>,
+         <<"T", 4, 2, 1>>,
+         <<"I", 6, 10, 1>>,
+         <<"T", 6, 2, 1>> >>,
+  pivot |-> 6,
+  free |-> 0 ]
+/\ actual = [ start |-> 1,
+  history |->
+      << [ id |-> 1,
+           day |-> 1,
+           kind |-> "D",
+           amt |-> 12,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 12 ],
+         [ id |-> 2,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 9,
+           void |-> TRUE,
+           marker |-> FALSE,
+           running |-> 0 ],
+         [ id |-> 3,
+           day |-> 4,
+           kind |-> "T",
+           amt |-> 2,
+           void |-> TRUE,
+           marker |-> FALSE,
+           running |-> 0 ],
+         [ id |-> 4,
+           day |-> 4,
+           kind |-> "I",
+           amt |-> 0,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 0 ],
+         [ id |-> 5,
+           day |-> 6,
+           kind |-> "I",
+           amt |-> 0,
+           void |-> FALSE,
+           marker |-> FALSE,
+           running |-> 0 ] >>,
+  bal |-> 0,
+  sums |-> [F |-> 0, T |-> 0, D |-> 0, W |-> 0, V |-> 0, I |-> 0, O |-> 0],
+  earned |-> 0,
+  journal |->
+      << <<"D", 1, 12, 1>>,
+         <<"I", 4, 9, 1>>,
+         <<"T", 4, 2, 1>>,
+         <<"I", 4, 9, -1>>,
+         <<"T", 4, 2, -1>> >>,
+  pivot |-> 6,
+  free |-> 0 ]
+/\ results = << [ funds |-> FALSE,
+     pivot |-> 4,
+     ok |-> TRUE,
+     window |-> 2,
+     op |-> [day |-> 6, kind |-> "P", amt |-> 0],
+     should |-> TRUE,
+     txchange |-> 2,
+     jechange |-> 2,
+     unchanged |-> FALSE,
+     overlap |-> FALSE ] >>
+/\ plan = <<[day |-> 6, kind |-> "P", amt |-> 0]>>
+/\ phases = <<"done">>
+/\ owner = 0
+
+"CounterExample written: trace.json"
+312 states generated, 301 distinct states found, 91 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-13 01:52:51)
