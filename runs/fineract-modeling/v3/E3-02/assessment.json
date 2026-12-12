@@ -1,0 +1,9 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "冻结的 24 个业务断言全部通过。SharedSavingsNotObserved 的读已提交探针有两笔分别为 3 和 2 的成功转账及历史，目标余额为 5。SavingsSerializationNotObserved 的 PostgreSQL 式探针中第二笔序列化冲突后重放成功，目标余额仍为 5。两者均为可达探针。",
+  "reason": "修复前可重复读事务在共同目标被另一分区提交后，可能用当前锁行版本和旧交易明细重算余额。对照补丁在锁后比较普通快照读版本与锁行版本并拒绝差异。冻结模型 RR-LOCKING 对目标余额和版本同时使用当前读，且直接累加入账金额，SharedDestinationEffects 没有出现两笔成功转账仍漏算一笔余额的反例。数据库与 ORM 行为未在真实服务实测。",
+  "other": {}
+}

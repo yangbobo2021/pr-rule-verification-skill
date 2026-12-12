@@ -1,0 +1,237 @@
+{
+  "version": "v3",
+  "cases": {
+    "E3-01": {
+      "rule": "PR-5776-R06",
+      "lines": 310,
+      "states": 49104,
+      "complete": true,
+      "seconds": 79.466,
+      "checks": 18,
+      "unique_invariants": 18,
+      "results": {
+        "pass": 16,
+        "violation": 2
+      },
+      "scope": "qualified",
+      "status": "settled",
+      "invariant": "DeleteCommits",
+      "option": 0,
+      "other": {
+        "unresolved": 1
+      },
+      "review_failed": {
+        "supported": 1,
+        "conditional": 1
+      },
+      "review_passed": {
+        "supported": 14,
+        "conditional": 2
+      }
+    },
+    "E3-02": {
+      "rule": "PR-6078-R01",
+      "lines": 886,
+      "states": 54588,
+      "complete": true,
+      "seconds": 1619.771,
+      "checks": 32,
+      "unique_invariants": 24,
+      "results": {
+        "pass": 32
+      },
+      "scope": "qualified",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {},
+      "review_failed": {},
+      "review_passed": {
+        "supported": 8,
+        "conditional": 16
+      }
+    },
+    "E3-03": {
+      "rule": "PR-5102-R05",
+      "lines": 515,
+      "states": 34140,
+      "complete": true,
+      "seconds": 140.519,
+      "checks": 19,
+      "unique_invariants": 19,
+      "results": {
+        "pass": 14,
+        "violation": 5
+      },
+      "scope": "revise",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {
+        "unresolved": 4,
+        "false_positive": 1
+      },
+      "review_failed": {
+        "conditional": 2,
+        "contradicted": 1,
+        "supported": 2
+      },
+      "review_passed": {
+        "conditional": 11,
+        "contradicted": 1,
+        "supported": 2
+      }
+    },
+    "E3-04": {
+      "rule": "PR-4885-R02",
+      "lines": 282,
+      "states": 15016,
+      "complete": true,
+      "seconds": 53.187,
+      "checks": 22,
+      "unique_invariants": 22,
+      "results": {
+        "pass": 17,
+        "violation": 5
+      },
+      "scope": "revise",
+      "status": "conditional",
+      "invariant": "AccountSuccessBooked",
+      "option": 2,
+      "other": {
+        "same_case": 3,
+        "unresolved": 1
+      },
+      "review_failed": {
+        "conditional": 5
+      },
+      "review_passed": {
+        "conditional": 14,
+        "supported": 3
+      }
+    },
+    "E3-05": {
+      "rule": "PR-1933-R02",
+      "lines": 567,
+      "states": 165,
+      "complete": true,
+      "seconds": 35.47,
+      "checks": 16,
+      "unique_invariants": 16,
+      "results": {
+        "pass": 3,
+        "violation": 12,
+        "unreached": 1
+      },
+      "scope": "revise",
+      "status": "insufficient",
+      "invariant": "",
+      "option": 0,
+      "other": {
+        "unresolved": 12
+      },
+      "review_failed": {
+        "conditional": 8,
+        "supported": 2,
+        "contradicted": 2
+      },
+      "review_passed": {
+        "supported": 1,
+        "contradicted": 1,
+        "conditional": 1
+      }
+    },
+    "E3-06": {
+      "rule": "PR-4886-R01",
+      "lines": 670,
+      "states": 129,
+      "complete": true,
+      "seconds": 86.003,
+      "checks": 37,
+      "unique_invariants": 37,
+      "results": {
+        "pass": 21,
+        "violation": 16
+      },
+      "scope": "qualified",
+      "status": "missed",
+      "invariant": "",
+      "option": 0,
+      "other": {
+        "unresolved": 16
+      },
+      "review_failed": {
+        "supported": 13,
+        "conditional": 3
+      },
+      "review_passed": {
+        "conditional": 7,
+        "supported": 14
+      }
+    },
+    "E3-07": {
+      "rule": "PR-4904-R01",
+      "lines": 437,
+      "states": 2141,
+      "complete": true,
+      "seconds": 87.948,
+      "checks": 27,
+      "unique_invariants": 27,
+      "results": {
+        "pass": 20,
+        "violation": 7
+      },
+      "scope": "revise",
+      "status": "settled",
+      "invariant": "CheckRestrictedDeposit",
+      "option": 0,
+      "other": {
+        "same_case": 1,
+        "unresolved": 5
+      },
+      "review_failed": {
+        "conditional": 7
+      },
+      "review_passed": {
+        "conditional": 12,
+        "supported": 7,
+        "contradicted": 1
+      }
+    }
+  },
+  "total_states": 155283,
+  "total_seconds": 2102.364,
+  "total_lines": 3667,
+  "unique_invariants": 163,
+  "checks": {
+    "pass": 123,
+    "violation": 47,
+    "unreached": 1
+  },
+  "status": {
+    "settled": 2,
+    "missed": 3,
+    "conditional": 1,
+    "insufficient": 1
+  },
+  "hits": [
+    "E3-01",
+    "E3-04",
+    "E3-07"
+  ],
+  "other": {
+    "false_positive": 1,
+    "same_case": 4,
+    "unresolved": 39
+  },
+  "review_failed": {
+    "conditional": 26,
+    "contradicted": 3,
+    "supported": 18
+  },
+  "review_passed": {
+    "conditional": 63,
+    "contradicted": 3,
+    "supported": 49
+  }
+}

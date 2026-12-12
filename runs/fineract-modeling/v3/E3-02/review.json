@@ -1,0 +1,108 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "PriorityBySource": {
+      "support": "supported",
+      "reason": "按来源分区，页按优先级与 ID 升序，writer 顺序遍历"
+    },
+    "PriorityTieDecidesFunding": {
+      "support": "conditional",
+      "reason": "样本余额竞争有独立预期，依赖保序回放"
+    },
+    "CoverageAfterShrink": {
+      "support": "supported",
+      "reason": "按严格大于页末元组续页，轨迹命中已有提交后再取页"
+    },
+    "OrderFunds": {
+      "support": "conditional",
+      "reason": "普通账户固定费预期有源码依据，结果依赖扣款与回放语义"
+    },
+    "CandidateFilters": {
+      "support": "supported",
+      "reason": "查询有效期和认领谓词，处理器再过滤非到期或无正额项目"
+    },
+    "RollbackDiscardsSiblingWrites": {
+      "support": "conditional",
+      "reason": "两端写同一事务，真实回滚依赖框架，模型直接丢弃暂存"
+    },
+    "ReplayKeepsSuccessfulSiblings": {
+      "support": "conditional",
+      "reason": "逐笔回放和已准备对象的复用依赖批框架"
+    },
+    "CommittedTransferEffects": {
+      "support": "conditional",
+      "reason": "同事务更新认领、转账和历史，仍需实际数据库及产品语义"
+    },
+    "PreparationFailure": {
+      "support": "conditional",
+      "reason": "查询异常可跳过且事务可恢复时，监听器按原指令记零额"
+    },
+    "ReplayWriteFailure": {
+      "support": "conditional",
+      "reason": "拒存与余额不足路径可行，历史依赖逐笔事务和回调"
+    },
+    "FailureRecordingIsolated": {
+      "support": "supported",
+      "reason": "记录失败的新事务抛出运行时异常时，监听器捕获并继续"
+    },
+    "TenantExecutionTime": {
+      "support": "supported",
+      "reason": "三种状态均以租户钟写时间列，读 API 只映射日期"
+    },
+    "ContinuesAfterManyFailures": {
+      "support": "conditional",
+      "reason": "策略不设次数上限，实效仍取决于批框架回放"
+    },
+    "SharedDestinationEffects": {
+      "support": "conditional",
+      "reason": "储蓄锁与贷款版本有依据，只覆盖单笔并发及预设快照行为"
+    },
+    "ConflictGetsOneReplay": {
+      "support": "conditional",
+      "reason": "首轨迹为重叠认领，目标并发另有轨迹，须实际逐笔回放"
+    },
+    "ReplayConflictIsIsolated": {
+      "support": "conditional",
+      "reason": "贷款二次失效样本成立，依赖冲突分类及失败历史可写"
+    },
+    "ConflictReplayKeepsWrites": {
+      "support": "conditional",
+      "reason": "首轨迹命中成功暂存后提交，回放期间加载新版本依赖运行时"
+    },
+    "ChainBalances": {
+      "support": "conditional",
+      "reason": "源码先读部分额再锁，已有实体是否刷新依赖 ORM，探针未要求交叠"
+    },
+    "DuesPreparation": {
+      "support": "conditional",
+      "reason": "聚合空集有源码依据，金额取决于样本的贷款还款分配"
+    },
+    "DuesUseBusinessAndTenantDates": {
+      "support": "supported",
+      "reason": "样本覆盖业务日聚合与租户日到期判断的区别"
+    },
+    "PercentFeeLeavesRoom": {
+      "support": "supported",
+      "reason": "普通比例费样本符合源码公式，支付类型与免费费分支未覆盖"
+    },
+    "ClaimsAreExclusive": {
+      "support": "conditional",
+      "reason": "同日条件更新支持排他，双 worker 同读需要额外重叠入口"
+    },
+    "EmptyInputCompletes": {
+      "support": "supported",
+      "reason": "空候选提供空分区，读到空页后无交易或历史"
+    },
+    "FatalOutcome": {
+      "support": "conditional",
+      "reason": "已确认回滚和顶层资源异常支持样本，提交未知与异常包装无实测"
+    }
+  },
+  "limits": [
+    "有限样本覆盖已有记录，初始历史及旧交易前史为抽象。贷款来源历史记录未得到证实。",
+    "并发样本批大小为 1，未覆盖大批次多账户锁成环和同时发生的分区故障。",
+    "Spring Batch 的回放、异常传播、回调以及 EclipseLink 快照与数据库隔离均未实测。",
+    "故障检查限可识别的异常和可以确认回滚的提交结果。",
+    "观察历史表的金额和时间列，探针命中不等于业务性质在真实运行中验证。"
+  ]
+}

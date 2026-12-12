@@ -1,0 +1,26 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "evidence/Quarter/trace.json 的唯一季度场景在第二个月支取转负，已提交普通利息 8 分与期望相等，漏记的是应有的 175 分透支利息。该场景采用年度复利和 360 天年基准。历史是两笔存款、全期正余额、每日复利、365 天年基准，普通利息由应有的 373.64 少付为 124.03。",
+  "reason": "冻结模型没有全正季度，原 Quarter 触发还要求两类预期金额均非零。修复前源码的月份筛选在历史输入下丢弃次月正余额流水，在模型反例中丢弃次月负余额流水。对照补丁改为按余额区间与期间的包含或重叠筛选。共享机制不能替代触发与结果匹配，历史包也无应收映射和批写条件的运行时快照。",
+  "other": {
+    "SameDay": "unresolved",
+    "MonthCarry": "unresolved",
+    "PivotCarry": "unresolved",
+    "PivotJournal": "unresolved",
+    "YearBoundary": "unresolved",
+    "Quarter": "unresolved",
+    "Anniversary": "unresolved",
+    "DailyCompounding": "unresolved",
+    "MonthlyCompounding": "unresolved",
+    "AnnualCompounding": "unresolved",
+    "NetCustomer": "unresolved",
+    "CorrectToZero": "unresolved",
+    "LegacyJournal": "unresolved",
+    "LegacyRepeat": "unresolved",
+    "NewTax": "unresolved",
+    "TaxCorrection": "unresolved"
+  }
+}
