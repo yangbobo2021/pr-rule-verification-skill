@@ -1,0 +1,29 @@
+{
+  "scope": "revise",
+  "checks": {
+    "BackPaymentAccepted": {"support": "conditional", "reason": "较早付款确实触发重建，模型预先加入交易并假设成功提交。"},
+    "ReversalAccepted": {"support": "conditional", "reason": "零额调整会冲正目标且不保存替代付款，模型直接移除目标且无失败提交。"},
+    "ChronologicalReprocessing": {"support": "conditional", "reason": "源码按生效日、提交日和创建时间排序，断言只核对日期及一对同日付款。"},
+    "CorrectionAllocations": {"support": "conditional", "reason": "支付分配和搬迁有源码路径，按到期日聚合不能覆盖目标分期身份和分量正确性。"},
+    "CorrectionAmount": {"support": "conditional", "reason": "关闭重算时实际分期与EMI已付利息可分歧，未验证首例具体利率和金额。"},
+    "CorrectionParameter": {"support": "contradicted", "reason": "源码复制参数，但允许分量未变且同日无先行替换时复用旧版本，断言统一要求版本递增。"},
+    "CorrectionPlanDates": {"support": "conditional", "reason": "源码支持按原参数生成并接续分期，断言仅固定两期和有限天数。"},
+    "CorrectionBalances": {"support": "conditional", "reason": "利息差机制有源码依据，只核对总额不能发现分量错配。"},
+    "ReversalDropsPayment": {"support": "supported", "reason": "原还款被标记冲正，重放筛选明确排除冲正交易，断言另按输入核对已付总额。"},
+    "SameHistoryReplay": {"support": "conditional", "reason": "清理并按历史重算可行，检查只比第二次重放前后，未检查首次漂移和真实存储身份。"},
+    "ExtraDueIsSafe": {"support": "conditional", "reason": "源码有延后及防提前合并保护，模型省略内嵌已结期与新尾期共存。"},
+    "ExtraCreditAllocation": {"support": "conditional", "reason": "源码可读取重放后的原付款分量，单笔退单或零的预期省略其他合法附加期分量。"},
+    "ExtraChangesWithAllocation": {"support": "conditional", "reason": "探针确实改变附加期分量，触发器仅用历史和配置代理原付款分量变化。"},
+    "ExtraSettlementPreserved": {"support": "conditional", "reason": "源码保留部分结算附加期，具体金额依赖产品且没有验证映射身份。"},
+    "ExtraBalanceOnce": {"support": "contradicted", "reason": "与总余额断言使用同一公式，首例附加期无欠款且费用只计一次，差额全部来自利息。"},
+    "UndoLatestSucceeds": {"support": "supported", "reason": "正常贷款有效重排会被冲正，样本为不存在日期更晚交易的撤销。"},
+    "UndoRestores": {"support": "conditional", "reason": "源码先重建再重放，检查缺少完整逐期基准和仓储读回。"},
+    "UndoLaterRejected": {"support": "supported", "reason": "源码支持失败见证，只筛选最新有效重排并未拒绝更晚普通还款。"},
+    "UndoLaterPreserves": {"support": "supported", "reason": "源码支持失败见证，冲正并重建会更改计划及有效历史，即使总未付一致。"}
+  },
+  "limits": [
+    "TLC 证据限单贷款、选定等额模式、固定日期和金额抽样，九个探针只证明其首个模型触发。",
+    "复核未运行服务或数据库，计息轨迹、分期实体身份、关联写回、事务回滚和并发均未验证。",
+    "未覆盖同日更晚的撤销守卫、连续多笔重排、归零自动冲正及受支持的默认重排模式。"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "MixedFailureReported": {
+      "support": "conditional",
+      "reason": "循环后汇总抛出，Batch 到 Quartz 的失败传播和 null cause 格式化仍待验证。"
+    },
+    "OtherCandidateAttempted": {
+      "support": "supported",
+      "reason": "按 ID 遍历，每户 Exception 捕获后继续装载后续合格户；连接失败时仍可尝试。"
+    },
+    "FailedAccountClean": {
+      "support": "conditional",
+      "reason": "应计、分录和进度加入同一事务；计算异常后的提交结果依赖 tasklet 回滚。"
+    },
+    "RetrySucceeded": {
+      "support": "conditional",
+      "reason": "新 run.id 重查候选；仍依赖故障确实修复、业务日和其他输入保持所设条件。"
+    },
+    "RetrySingleEffect": {
+      "support": "conditional",
+      "reason": "同日有效行与旧 ID 阻止重复记账；提交、修复及并发边界适用，净额基于分录。"
+    },
+    "SameDayReplayStable": {
+      "support": "conditional",
+      "reason": "同日数据稳定时守卫与旧 ID 生效，仍调用会计及 flush，不能外推跨日或外部变化。"
+    },
+    "NormalSucceeded": {
+      "support": "conditional",
+      "reason": "基线有两户完成轨迹，需候选 JPQL 可执行并成功提交。"
+    },
+    "NormalEffects": {
+      "support": "supported",
+      "reason": "正常夹具的日利息、进度、各行借贷关联及共享总账分录净额与源码一致。"
+    },
+    "AllAccountsRolledBack": {
+      "support": "conditional",
+      "reason": "应计与会计同事务，整轮回滚需 Batch 对传播的 checked 异常执行回滚。"
+    },
+    "AllAccountsReprocessed": {
+      "support": "conditional",
+      "reason": "回滚后新 run.id 重查并重写，需保持同一业务日、合格候选和已修复条件。"
+    },
+    "SuccessfulAccountRetained": {
+      "support": "conditional",
+      "reason": "首例两户均未完成，分辨力不足；A 已完成且 B 关账失败的替代路径在共享事务下支持违反。"
+    },
+    "PreviouslySuccessfulAccountNotRebooked": {
+      "support": "conditional",
+      "reason": "首例 A 到第二轮才完成，首轮无旧 ID 可保留；A 暂写后整轮回滚的替代路径支持第二轮新生效。"
+    }
+  },
+  "limits": [
+    "仅覆盖固定版本的独立 tasklet 和指定帐户历史；JPQL 未使用命名参数及映射连接需运行验证。",
+    "包内没有 Batch 默认事务实现的运行证据，也没有持久化的 Quartz 失败历史。",
+    "溢出、版本冲突后的连接状态及实际分录 flush 异常未实测；并发成功和 COB 不在保证范围。",
+    "同日按结束日期去重，跨业务日的时间覆盖唯一性未查证；共享总账观察为已提交分录净额。"
+  ]
+}
