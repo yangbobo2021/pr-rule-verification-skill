@@ -1,0 +1,11 @@
+{
+  "status": "conditional",
+  "invariant": "SuccessfulAccountRetained",
+  "option": 2,
+  "trace": "observer/trace.json",
+  "observation": "原始首迹是 B 金额超限、A 因连接不可继续而失败，首轮无完成账户。补充观察在第 12 态见证 A 已暂写 1.00 应计、两条分录和进度，第 18 态 B 在暂写应计后因办公室关账失败，第 22 态模型报告失败并回滚两户，共享总账分录净变动为零，且原断言为假。",
+  "reason": "E3-04 要求其他账户的完整结果在混合失败轮中保留。修复前关账运行时异常经过参与共享事务的会计调用，A 与 B 的暂写随整轮回滚。对照版本通过每户 REQUIRES_NEW 使 A 可独立提交，B 回滚后仍汇总抛错。该对照依赖作业能触发、候选 JPQL 可执行、关账和账户夹具成立，以及 Spring/JPA 和 Batch 的事务语义。本包未执行服务或核验 Quartz 历史。",
+  "other": {
+    "PreviouslySuccessfulAccountNotRebooked": "same_case"
+  }
+}

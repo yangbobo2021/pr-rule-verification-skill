@@ -1,0 +1,42 @@
+{
+  "invariant": "SuccessfulAccountRetained",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "observer_sha256": "10e70485faf2ab7facf52e0a9feba9eeccf398b4fdab7f207362cb867836acc3",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 1205,
+    "distinct": 1195,
+    "queue": 51,
+    "depth": 22,
+    "failed": [
+      "NoHistoricalMixedRollback"
+    ],
+    "seconds": 0.761,
+    "predicate": "NoHistoricalMixedRollback",
+    "trace_states": 22
+  }
+}
