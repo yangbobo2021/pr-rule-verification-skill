@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from prepare import ROOT, RUN, digest, read, selected
+from prepare import ROOT, RUN, digest, read, selected, feature_files
 sys.path.insert(0, str(ROOT / 'rule-to-tla/scripts'))
 from check import parse, read_checks
 
@@ -103,6 +103,8 @@ def verify_observer(path, args):
 
 def verify_case(path, case, args):
     verify_manifest(path / 'FROZEN_SHA256SUMS',path)
+    if path.parent.name == 'v3':
+        require(read(path/'features.json') == feature_files(case)[1], f'PR input changed for {case}')
     rule = read(path / 'rule.json')
     require(rule == selected(case) and digest(path/'rule.json') == META[case]['rule_sha256'], f'Rule changed: {case}')
     require((path / 'revision.txt').read_text().strip()==META[case]['revision'], 'Revision mismatch')
@@ -153,7 +155,7 @@ def verify_case(path, case, args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('version',choices=['v0','v1','v2'])
+    parser.add_argument('version',choices=['v0','v1','v2','v3'])
     parser.add_argument('--case',choices=list(META),action='append')
     parser.add_argument('--evidence-only',action='store_true')
     parser.add_argument('--replay',type=Path,help='New output root for TLC replay')

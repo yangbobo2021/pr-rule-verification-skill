@@ -38,7 +38,7 @@ def main():
     parser.add_argument('repo', type=Path)
     parser.add_argument('case', choices=registry())
     parser.add_argument('output', type=Path)
-    parser.add_argument('--skill', default='v0', choices=['v0', 'v1', 'v2'])
+    parser.add_argument('--skill', default='v0', choices=['v0', 'v1', 'v2', 'v3'])
     args = parser.parse_args()
     dest = args.output
     base = RUN / args.skill / args.case
@@ -49,6 +49,8 @@ def main():
                     args.case, str(dest), '--skill', args.skill], check=True)
     (dest / 'out').rmdir()
     (dest / 'PATHS.md').unlink(missing_ok=True)
+    if args.skill == 'v3':
+        shutil.rmtree(dest/'feature')
     for name in ['rule.json', 'revision.txt']:
         if digest(dest / name) != digest(base / name):
             raise ValueError(f'Mismatched {name}')

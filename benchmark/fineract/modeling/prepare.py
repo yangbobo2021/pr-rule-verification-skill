@@ -22,6 +22,19 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def feature_files(case):
+    """Only the materials from the frozen author packet, never the later review."""
+    blind = REGISTRY.parents[1]/'blind'/case
+    expected = {}
+    for row in (blind.parents[1]/'SHA256SUMS').read_text().splitlines():
+        sha, name = row.split('  ', 1)
+        if (ROOT/name).parent == blind:
+            expected[Path(name).name] = sha
+    if not expected or {p.name:digest(p) for p in blind.iterdir() if p.is_file()} != expected:
+        raise ValueError(f'Changed original PR material in {case}')
+    return blind, expected
+
+
 def registry():
     result = {}
     for row in REGISTRY.read_text(encoding='utf-8').splitlines():
@@ -91,7 +104,7 @@ def main():
     parser.add_argument('repo', type=Path, help='Fineract checkout containing the requested commits')
     parser.add_argument('case', choices=sorted(registry()))
     parser.add_argument('output', type=Path)
-    parser.add_argument('--skill', default='v0', choices=['v0', 'v1', 'v2'])
+    parser.add_argument('--skill', default='v0', choices=['v0', 'v1', 'v2', 'v3'])
     parser.add_argument('--map-only', action='store_true', help='Prepare the v2 source reader input')
     parser.add_argument('--paths', type=Path, help='Use a newly written v2 path map instead of the archived one')
     args = parser.parse_args()
@@ -122,6 +135,12 @@ def main():
         if not args.map_only:
             source = args.paths or RUN / args.skill / case / 'PATHS.md'
             shutil.copyfile(source, args.output / 'PATHS.md')
+    if args.skill == 'v3':
+        task = RUN / 'v3/TASK.txt'
+        folder, frozen = feature_files(case)
+        (args.output/'feature').mkdir()
+        for name in frozen:
+            shutil.copyfile(folder/name, args.output/'feature'/name)
     shutil.copyfile(task, args.output / 'TASK.txt')
     materialize(args.repo, files, args.output / 'src')
     print(case, before, len(files), 'files', args.output)

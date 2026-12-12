@@ -37,7 +37,7 @@ def check_case(root, output, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('version', choices=['v0','v1','v2'])
+    parser.add_argument('version', choices=['v0','v1','v2','v3'])
     parser.add_argument('--case', choices=registry(), action='append')
     parser.add_argument('--java', default=os.environ.get('TLC_JAVA','java'))
     parser.add_argument('--jar', type=Path, default=os.environ.get('TLA2TOOLS_JAR'))

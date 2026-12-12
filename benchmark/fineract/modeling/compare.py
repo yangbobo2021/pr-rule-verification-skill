@@ -66,9 +66,9 @@ def main():
     parser.add_argument('versions', nargs='*', help='Consecutive complete rounds, e.g. v0 v1')
     args = parser.parse_args()
     rounds, previous = {}, None
-    for version in args.versions or ['v0','v1','v2']:
-        if version not in ('v0','v1','v2') or version in rounds:
-            parser.error('Use each of v0 v1 v2 at most once')
+    for version in args.versions or ['v0','v1','v2','v3']:
+        if version not in ('v0','v1','v2','v3') or version in rounds:
+            parser.error('Use each of v0 v1 v2 v3 at most once')
         rounds[version] = compare(version, previous)
         previous = set(rounds[version]['hits'])
     print(json.dumps(rounds, indent=2, ensure_ascii=False))
