@@ -1,0 +1,11 @@
+{
+  "status": "settled",
+  "invariant": "DeleteSucceeds",
+  "option": 0,
+  "trace": "evidence/DeleteSucceeds/trace.json",
+  "observation": "原反例第 7 状态显示，数字 ID 删除仍待审批且无发起人关联的申请 17 时，标准新建单行表的普通外键阻止提交，结果为 constraintFailed，申请与数据行保留。TLC 抽象事务失败，HTTP 403 由修复前异常映射及历史记录支持。",
+  "reason": "标准创建及插入路径可达。原删除命令未清除通过 wc_loan_id 引用目标的自定义表行，外键阻止父申请删除并导致事务回滚。对照版在相同父申请删除前逐表按 wc_loan_id 清理，解除阻断。原轨迹的触发、因果及结果与 FINERACT-3008 一致。",
+  "other": {
+    "DeleteEffects": "unresolved"
+  }
+}
