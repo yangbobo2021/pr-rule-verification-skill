@@ -1,0 +1,37 @@
+{
+  "E3-01": {
+    "blind": "none",
+    "blind_rules": [],
+    "diagnosis": "Application DELETE returns 403 with an attached row. The packet covers Data Table entry and table operations and supplies no application-deletion cleanup requirement."
+  },
+  "E3-02": {
+    "blind": "direct",
+    "blind_rules": ["E3-02-R01"],
+    "diagnosis": "FINERACT-3196 records failures of the cited mixed-outcome partition fixture's destination balance assertion. Expected 1850 and observed 1550 or 1300 with all 850 in successful credits present."
+  },
+  "E3-03": {
+    "blind": "direct",
+    "blind_rules": ["E3-03-R16"],
+    "diagnosis": "FINERACT-2354 requires accepting and replaying a reversal affecting earlier history. FINERACT-3343 records HTTP 500 reversing the April 20 repayment after the November 22 Payable re-age with a split charge."
+  },
+  "E3-04": {
+    "blind": "partial",
+    "blind_rules": ["E3-04-R08"],
+    "diagnosis": "Ordinary catch-up requires due accrual records. The mixed-outcome case requires other accounts' records to remain durable after one account fails, a condition absent from the rule, other candidates and contemporary tests."
+  },
+  "E3-05": {
+    "blind": "direct",
+    "blind_rules": ["E3-05-R04", "E3-05-R06"],
+    "diagnosis": "The next eligible scheduled run in cutoff mode created no credit on the positive carried balance and left interestPostedTillDate at August 1. The rules require the later date to advance and a new credit from the carried balance."
+  },
+  "E3-06": {
+    "blind": "partial",
+    "blind_rules": ["E3-06-R01"],
+    "diagnosis": "The selected monthly type count does not reject 124.03 against 373.64 on the mapped quarterly daily-compounding product. The unselected amount candidate is monthly with annual compounding."
+  },
+  "E3-07": {
+    "blind": "direct",
+    "blind_rules": ["E3-07-R01"],
+    "diagnosis": "An accepted in-window cutoff-mode deposit left affected original accruals active. The contemporary balance-change promise and immediate withdrawal check support the rule requiring reversal flags on and after the deposit date."
+  }
+}

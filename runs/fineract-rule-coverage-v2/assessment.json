@@ -1,0 +1,105 @@
+{
+  "E3-01": {
+    "candidate": "none",
+    "candidate_rules": [],
+    "candidate_diagnosis": "The child Data Table CRUD candidates omit application deletion and the cleanup of application-owned rows blocked by HTTP 403.",
+    "blind": "none",
+    "blind_rules": [],
+    "diagnosis": "Application DELETE returns 403 with an attached row. The packet covers Data Table entry and table operations and supplies no application-deletion cleanup requirement.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-01"
+    ]
+  },
+  "E3-02": {
+    "candidate": "direct",
+    "candidate_rules": [
+      "E3-02-R01"
+    ],
+    "candidate_diagnosis": "The documented mixed-outcome fixture lost a shared-destination credit: 850 left the sources, but the final balance was 1550 or 1300 instead of 1850.",
+    "blind": "direct",
+    "blind_rules": [
+      "E3-02-R01"
+    ],
+    "diagnosis": "FINERACT-3196 records failures of the cited mixed-outcome partition fixture's destination balance assertion. Expected 1850 and observed 1550 or 1300 with all 850 in successful credits present.",
+    "supplement": "none",
+    "supplement_rules": []
+  },
+  "E3-03": {
+    "candidate": "direct",
+    "candidate_rules": [
+      "E3-03-R16"
+    ],
+    "candidate_diagnosis": "The rule requires acceptance and replay when reversing the earlier repayment; the payable re-age with a spread unpaid charge produced HTTP 500 or 403.",
+    "blind": "direct",
+    "blind_rules": [
+      "E3-03-R16"
+    ],
+    "diagnosis": "FINERACT-2354 requires accepting and replaying a reversal affecting earlier history. FINERACT-3343 records HTTP 500 reversing the April 20 repayment after the November 22 Payable re-age with a split charge.",
+    "supplement": "none",
+    "supplement_rules": []
+  },
+  "E3-04": {
+    "candidate": "partial",
+    "candidate_rules": [
+      "E3-04-R01"
+    ],
+    "candidate_diagnosis": "The original tests establish ordinary accrual writes. Persistence for other eligible accounts after one account's write fails lacks contemporary support.",
+    "blind": "partial",
+    "blind_rules": [
+      "E3-04-R08"
+    ],
+    "diagnosis": "Ordinary catch-up requires due accrual records. The mixed-outcome case requires other accounts' records to remain durable after one account fails, a condition absent from the rule, other candidates and contemporary tests.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-04"
+    ]
+  },
+  "E3-05": {
+    "candidate": "direct",
+    "candidate_rules": [
+      "E3-05-R04"
+    ],
+    "candidate_diagnosis": "The later eligible scheduled run in cutoff mode left interestPostedTillDate at August 1 despite two due periods on a positive carried balance.",
+    "blind": "direct",
+    "blind_rules": [
+      "E3-05-R04",
+      "E3-05-R06"
+    ],
+    "diagnosis": "The next eligible scheduled run in cutoff mode created no credit on the positive carried balance and left interestPostedTillDate at August 1. The rules require the later date to advance and a new credit from the carried balance.",
+    "supplement": "partial",
+    "supplement_rules": [
+      "BS-06"
+    ]
+  },
+  "E3-06": {
+    "candidate": "partial",
+    "candidate_rules": [
+      "E3-06-R02"
+    ],
+    "candidate_diagnosis": "The amount rule covers monthly posting with annual compounding. The mapped quarterly fixture with daily compounding posts 124.03 instead of 373.64.",
+    "blind": "partial",
+    "blind_rules": [
+      "E3-06-R01"
+    ],
+    "diagnosis": "The selected monthly type count does not reject 124.03 against 373.64 on the mapped quarterly daily-compounding product. The unselected amount candidate is monthly with annual compounding.",
+    "supplement": "direct",
+    "supplement_rules": [
+      "BS-06"
+    ]
+  },
+  "E3-07": {
+    "candidate": "direct",
+    "candidate_rules": [
+      "E3-07-R01"
+    ],
+    "candidate_diagnosis": "An eligible backdated deposit in cutoff mode leaves the original accruals at or after its effective date active, violating the immediate reversal requirement.",
+    "blind": "direct",
+    "blind_rules": [
+      "E3-07-R01"
+    ],
+    "diagnosis": "An accepted in-window cutoff-mode deposit left affected original accruals active. The contemporary balance-change promise and immediate withdrawal check support the rule requiring reversal flags on and after the deposit date.",
+    "supplement": "none",
+    "supplement_rules": []
+  }
+}

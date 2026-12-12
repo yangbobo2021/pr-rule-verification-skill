@@ -1,0 +1,102 @@
+[
+  {
+    "id": "E3-01-R04",
+    "pr": 5776,
+    "reason": "Entity registration is the feature’s entry point. End-to-end tests assert exact listing inclusion and exclusion in both directions for working capital and term loans and products."
+  },
+  {
+    "id": "E3-01-R03",
+    "pr": 5776,
+    "reason": "A second create for the same parent tests single-row integrity independently of custom-column values. Both new entity types have direct rejection assertions."
+  },
+  {
+    "id": "E3-01-R11",
+    "pr": 5776,
+    "reason": "Tests for both entities use the returned entry ID for later writes and read back the changed value and deletion. The API distinguishes deleting one identified row from deleting the parent’s collection."
+  },
+  {
+    "id": "E3-02-R01",
+    "pr": 6078,
+    "reason": "The scheduler’s core isolation promise is backed by end-to-end balances and history. An underfunded instruction cannot undo payable siblings or move funds itself."
+  },
+  {
+    "id": "E3-02-R03",
+    "pr": 6078,
+    "reason": "Keyset traversal must reach all due instructions as committed work leaves the eligible set. Reader exhaustion tests and the three-transfer scheduler case independently support this completeness check."
+  },
+  {
+    "id": "E3-02-R04",
+    "pr": 6078,
+    "reason": "A repeated or overlapping trigger tests the business-date claim after a transfer already committed. The explicit claim contract and duplicate tests support protection against duplicate debits, credits and history."
+  },
+  {
+    "id": "E3-03-R03",
+    "pr": 5102,
+    "reason": "One of the two new interest modes stops at the effective date, even if the first replacement installment is later. End-to-end ledger and schedule reads and calculator comparisons establish the monetary result."
+  },
+  {
+    "id": "E3-03-R04",
+    "pr": 5102,
+    "reason": "The other new mode must carry eligible unpaid interest through original maturity. Its independent ledger, schedule and calculator assertions guard against omitting future unpaid interest."
+  },
+  {
+    "id": "E3-03-R16",
+    "pr": 5102,
+    "reason": "The feature requirement explicitly calls for reversing and replaying re-aging after an earlier-effective repayment or reversal. This tests whether the live loan reflects the revised chronological history once."
+  },
+  {
+    "id": "E3-04-R06",
+    "pr": 4885,
+    "reason": "The configured Interest Receivable mapping is a new accounting commitment. A journal read by savings transaction reference directly checks the asset debit and overdraft income credit."
+  },
+  {
+    "id": "E3-04-R07",
+    "pr": 4885,
+    "reason": "The description explicitly promises default accounting when the dedicated mapping is absent. This checks whether recognition occurs at all for an eligible overdraft and whether it uses the fallback."
+  },
+  {
+    "id": "E3-04-R08",
+    "pr": 4885,
+    "reason": "An existing accrual changes what a later job must do. The catch-up test, period-date guard and existing journal inputs support recognizing each eligible period once across runs."
+  },
+  {
+    "id": "E3-07-R03",
+    "pr": 1933,
+    "reason": "The original requirement and rejection test establish the cutoff as the feature’s date gate. This candidate also bounds the check by the global option and presence of a stored date."
+  },
+  {
+    "id": "E3-05-R04",
+    "pr": 1933,
+    "reason": "Ordinary posting must publish and advance the cutoff used by later transactions. Two separate summary reads establish publication, and the posting date mapping and shared job path support subsequent use."
+  },
+  {
+    "id": "E3-05-R06",
+    "pr": 1933,
+    "reason": "The stated optimization uses the previous summary and a shorter transaction history. Equivalent eligible histories must still yield equivalent interest and durable posting totals, including carried-forward principal."
+  },
+  {
+    "id": "E3-06-R01",
+    "pr": 4886,
+    "reason": "The description and four integration scenarios require independently visible savings and overdraft postings on the applicable date, including when a month with an overdraft ends positive."
+  },
+  {
+    "id": "E3-06-R05",
+    "pr": 4886,
+    "reason": "The opening description expressly protects products without Interest Receivable. The replaced scheduler documents the earlier journal pair, providing a concrete baseline for the compatibility check."
+  },
+  {
+    "id": "E3-06-R06",
+    "pr": 4886,
+    "reason": "A later posting must distinguish an existing savings-interest row from an overdraft-interest row on the same date. The changed type-and-date lookup supports checking duplicate avoidance and completion of a partially posted period."
+  },
+  {
+    "id": "E3-07-R01",
+    "pr": 4904,
+    "reason": "Immediate reversal after an accepted backdated balance change is the stated feature. The changed integration test independently observes affected and unaffected dates and requires a visible reversal."
+  },
+  {
+    "id": "E3-07-R02",
+    "pr": 4904,
+    "reason": "A later accrual job must rebuild recognition after reversal. The changed zero-balance and period-date checks support a replacement on the original date and one active record on an unchanged rerun."
+  }
+]

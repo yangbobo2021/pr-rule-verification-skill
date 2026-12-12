@@ -1,0 +1,37 @@
+{
+  "E3-01": {
+    "candidate": "none",
+    "candidate_rules": [],
+    "candidate_diagnosis": "The child Data Table CRUD candidates omit application deletion and the cleanup of application-owned rows blocked by HTTP 403."
+  },
+  "E3-02": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-02-R01"],
+    "candidate_diagnosis": "The documented mixed-outcome fixture lost a shared-destination credit: 850 left the sources, but the final balance was 1550 or 1300 instead of 1850."
+  },
+  "E3-03": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-03-R16"],
+    "candidate_diagnosis": "The rule requires acceptance and replay when reversing the earlier repayment; the payable re-age with a spread unpaid charge produced HTTP 500 or 403."
+  },
+  "E3-04": {
+    "candidate": "partial",
+    "candidate_rules": ["E3-04-R01"],
+    "candidate_diagnosis": "The original tests establish ordinary accrual writes. Persistence for other eligible accounts after one account's write fails lacks contemporary support."
+  },
+  "E3-05": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-05-R04"],
+    "candidate_diagnosis": "The later eligible scheduled run in cutoff mode left interestPostedTillDate at August 1 despite two due periods on a positive carried balance."
+  },
+  "E3-06": {
+    "candidate": "partial",
+    "candidate_rules": ["E3-06-R02"],
+    "candidate_diagnosis": "The amount rule covers monthly posting with annual compounding. The mapped quarterly fixture with daily compounding posts 124.03 instead of 373.64."
+  },
+  "E3-07": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-07-R01"],
+    "candidate_diagnosis": "An eligible backdated deposit in cutoff mode leaves the original accruals at or after its effective date active, violating the immediate reversal requirement."
+  }
+}
