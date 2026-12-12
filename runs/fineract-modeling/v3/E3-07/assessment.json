@@ -1,0 +1,16 @@
+{
+  "status": "settled",
+  "invariant": "CheckRestrictedDeposit",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "严格模式下截止日为第 3 日。第 4 日先存款 100 分并做应计作业，再补录第 3 日 100 分存款。补录成功而第 3、4 日原应计仍有效，观察条件同时满足原断言为假。模型预置的原应计不代表源码按同一时序产生。源码可在第 4 日后续存款缩短旧余额段后，经作业建立第 3 日正应计。",
+  "reason": "获准且使旧应计覆盖的余额变化的补录，触发历史案例所述的受限分支遗漏。生产查询及日期校验纳入截止日。修复前只追加交易，修复后共用冲销入口，保存生效日及以后旧应计的冲销标志。存款足以匹配一项确定规则，判定限于串行即时状态及正常配置和验证前提。",
+  "other": {
+    "CheckRestrictedWithdrawal": "same_case",
+    "CheckRecomputedDays": "unresolved",
+    "CheckCustomer": "unresolved",
+    "CheckAdvanceTotal": "unresolved",
+    "CheckAccrualTotal": "unresolved",
+    "CheckLedgerTotal": "unresolved"
+  }
+}

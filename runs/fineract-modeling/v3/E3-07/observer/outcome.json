@@ -1,0 +1,42 @@
+{
+  "invariant": "CheckRestrictedDeposit",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "observer_sha256": "dbc52b11a65678b6463e8ac389b535421b7ac2e40d4c12441d54d50b16eb06f5",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 1174,
+    "distinct": 1064,
+    "queue": 650,
+    "depth": 4,
+    "failed": [
+      "ObserveCutoffDeposit"
+    ],
+    "seconds": 2.345,
+    "predicate": "ObserveCutoffDeposit",
+    "trace_states": 4
+  }
+}
