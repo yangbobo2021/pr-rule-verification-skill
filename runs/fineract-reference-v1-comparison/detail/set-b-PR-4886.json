@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "PR-4886-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-06-R01",
+        "E3-06-R02",
+        "E3-06-R03"
+      ],
+      "why": "Covers the same-date counts and independent signed-balance calculations, positive overdraft amount, and negative running balance. Does not explicitly assert two zero counts for a zero-throughout month."
+    },
+    "PR-4886-R02": {
+      "grade": "partial",
+      "ids": [
+        "E3-06-R04"
+      ],
+      "why": "Checks Interest Receivable credit and a balancing debit. Omits the named sign-based debit accounts, both journal accounts for earned interest, and independent date and transaction-reference checks on both sides."
+    },
+    "PR-4886-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-06-R05"
+      ],
+      "why": "States continued eligibility, prior dates, types and amounts, and separate legacy accounting treatment when the mapping is absent."
+    },
+    "PR-4886-R04": {
+      "grade": "partial",
+      "ids": [
+        "E3-06-R06"
+      ],
+      "why": "Checks same-date matching and independent creation where an unchanged posting is due. The expected outcome does not cover changed-amount adjustment or replacing a reversed-only match, although the lookup evidence mentions reversal exclusion."
+    }
+  },
+  "candidates": {
+    "E3-06-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the two independent posting counts under the four tested nonzero histories. Zero-only posting suppression is not stated."
+    },
+    "E3-06-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Checks amounts independently of counts, including nominal rates, the crossing-day boundary and positive magnitude for the overdraft charge."
+    },
+    "E3-06-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the overdraft-interest transaction’s negative running balance, independently of amount and posting counts."
+    },
+    "E3-06-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the overdraft-interest credit account and transaction link. The debit is only described as balancing and the earned-interest leg is absent."
+    },
+    "E3-06-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the missing-mapping compatibility requirement in transactions and independently in the legacy journal. PR-4886-Q01 leaves complete fallback parity open, and the shared account selector can alter the prior journal pair."
+    },
+    "E3-06-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4886-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Checks same-date type matching on a stable rerun. Its cited active lookup supports exclusion of reversals, but full unchanged-rerun and correction workflows are unresolved in PR-4886-Q04, and changed-amount adjustment is omitted."
+    }
+  }
+}

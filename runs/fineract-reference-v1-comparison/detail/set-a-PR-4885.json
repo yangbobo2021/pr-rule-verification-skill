@@ -1,0 +1,174 @@
+{
+  "reference": {
+    "PR-4885-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-04-R01",
+        "E3-04-R10"
+      ],
+      "why": "States the named on-demand job, seeded inactive daily 00:01 schedule and tenant business-date cutoff. The editable default and scheduler-time-zone interpretation are unstated."
+    },
+    "PR-4885-R02": {
+      "grade": "absent",
+      "ids": [],
+      "why": "No candidate names the EXECUTEFORSAVINGS accounting permission, action/entity or disabled maker-checker flag."
+    },
+    "PR-4885-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R02",
+        "E3-04-R03"
+      ],
+      "why": "States accrual for eligible funded and mapped overdraft accounts on active periodic-accrual products and exclusion of other statuses and accounting rules."
+    },
+    "PR-4885-R04": {
+      "grade": "partial",
+      "ids": [
+        "E3-04-R01",
+        "E3-04-R03",
+        "E3-04-R10"
+      ],
+      "why": "States accrued transaction type and period-end dates, activation fallback, business-date cutoff and the ten-day daily count range. The wholly unfunded zero-ending period is missing."
+    },
+    "PR-4885-R05": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R06",
+        "E3-04-R07",
+        "E3-04-R11"
+      ],
+      "why": "States unchanged prior accrual records and journals after a sequential repeat and recognition for a newly due later period. The accounting candidates supply the linked journal consequence of new recognition."
+    },
+    "PR-4885-R06": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R04",
+        "E3-04-R05",
+        "E3-04-R09"
+      ],
+      "why": "States the positive and overdraft one-day amounts with configured basis and HALF_EVEN currency precision, positive overdraft magnitude and the independent ten-day summed amount oracle."
+    },
+    "PR-4885-R07": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R06",
+        "E3-04-R07"
+      ],
+      "why": "States transaction-linked recognition at the accrued amount on both legs, with separate correct expense/payable and receivable/income mappings."
+    },
+    "PR-4885-R08": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R13"
+      ],
+      "why": "States account-number/error logging, continued attempts for later selected accounts and the final failed run result, including when accrual or journal posting throws."
+    }
+  },
+  "candidates": {
+    "E3-04-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R01",
+        "PR-4885-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Covers the named job, on-demand execution, the inactive 00:01 seed and the business-date cutoff. It does not state editable status."
+    },
+    "E3-04-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers active and periodic-accrual selection and both exclusion branches. The more specific ordinary nominal-rate and missing receivable boundaries remain open under PR-4885-Q01 and Q02."
+    },
+    "E3-04-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R03",
+        "PR-4885-R04"
+      ],
+      "duplicate_of": [],
+      "why": "States visible accrual classification for positive and correctly mapped overdraft accounts, plus the daily catch-up fixture's bounded count."
+    },
+    "E3-04-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "Covers amount for each positive one-day record, including rounding and the configured days-in-year basis."
+    },
+    "E3-04-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "Covers amount and positive magnitude for the configured overdraft fixture. Distinct overdraft rate input is visible in PR-4885.diff lines 427–428, but separate rates are unverified in that fixture under PR-4885-Q03."
+    },
+    "E3-04-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R05",
+        "PR-4885-R07"
+      ],
+      "duplicate_of": [],
+      "why": "States the linked and balanced full-amount GL entries for savings interest payable."
+    },
+    "E3-04-R07": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R05",
+        "PR-4885-R07"
+      ],
+      "duplicate_of": [],
+      "why": "States the linked and balanced full-amount GL entries for mapped overdraft interest receivable."
+    },
+    "E3-04-R08": {
+      "kind": "unconfirmed",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "PR-4885-original-description.txt lines 8–10 promises default GL fallback. PR-4885.diff lines 355–361 and 611–625 show the implemented gate skips an overdraft-enabled usual savings product lacking the receivable mapping before calculation. The tested fixture provides the mapping. PR-4885-Q01 retains this conflicting expected outcome and unknown default account IDs."
+    },
+    "E3-04-R09": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "States the count-dependent aggregate expectation including intermediate and currency rounding, and an independent observed sum after readback."
+    },
+    "E3-04-R10": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R01",
+        "PR-4885-R04"
+      ],
+      "duplicate_of": [],
+      "why": "States activation fallback, cutoff and the observable period-end accrual dates. A stored start is used when present; no later advancement is claimed and PR-4885-Q04 tracks progress semantics."
+    },
+    "E3-04-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R05"
+      ],
+      "duplicate_of": [],
+      "why": "States same-date deduplication of accruals and journal records and later recognition after the business date advances. Changes or reversals remain open under PR-4885-Q04."
+    },
+    "E3-04-R12": {
+      "kind": "addition",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "Adds nonconstant balance accrual and balance carry between periods. The PR's product-configuration requirement and the dated history, rates, calculation and minimum-balance inputs and closing-balance carry in PR-4885.diff lines 397–442 and 577–587 support that narrower outcome. Precise behavior across alternative settings is unresolved under PR-4885-Q03, especially because lines 390–395 use calculation and posting getters for the interval and compounding types."
+    },
+    "E3-04-R13": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R08"
+      ],
+      "duplicate_of": [],
+      "why": "States the independent processing or journal exception, account-specific log, attempts of later accounts and final failure. PR-4885-Q06 leaves write survival open."
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "reference": {
+    "PR-4885-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-04-R01"
+      ],
+      "why": "Covers the named operator-triggered job, inactive seed and business-date cutoff. The default daily 00:01 schedule, editability and scheduler-time-zone interpretation are unstated."
+    },
+    "PR-4885-R02": {
+      "grade": "absent",
+      "ids": [],
+      "why": "No candidate states the savings accrual permission definition or maker-checker flag."
+    },
+    "PR-4885-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R01",
+        "E3-04-R04"
+      ],
+      "why": "Covers active periodic-accounting savings with interest due, including the mapped overdraft case, and both excluded status and other-accounting boundaries."
+    },
+    "PR-4885-R04": {
+      "grade": "partial",
+      "ids": [
+        "E3-04-R01",
+        "E3-04-R03",
+        "E3-04-R08",
+        "E3-04-R09"
+      ],
+      "why": "Covers transaction classification, catch-up from activation through the business-date cutoff, the daily fixture count and no accrual for a wholly unfunded zero-closing period. It links accruals to periods but does not state the observable transaction date equals the period end."
+    },
+    "PR-4885-R05": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R05",
+        "E3-04-R06",
+        "E3-04-R08"
+      ],
+      "why": "Covers sequential same-period deduplication of history and journals and recognition of newly due periods. The accounting candidates supply the journal consequence of newly recognized mapped accruals."
+    },
+    "PR-4885-R06": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R02",
+        "E3-04-R03",
+        "E3-04-R04"
+      ],
+      "why": "Covers configured one-day amount basis, precision and positive overdraft magnitude, and the independent funded-window aggregate and count-dependent rounding."
+    },
+    "PR-4885-R07": {
+      "grade": "full",
+      "ids": [
+        "E3-04-R05",
+        "E3-04-R06"
+      ],
+      "why": "Covers linked paired journals and the amount of both legs, including expense/payable and mapped receivable/income account directions."
+    },
+    "PR-4885-R08": {
+      "grade": "absent",
+      "ids": [],
+      "why": "No candidate specifies per-account accrual failure logging, continuing to later accounts and final job failure."
+    }
+  },
+  "candidates": {
+    "E3-04-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R01",
+        "PR-4885-R03",
+        "PR-4885-R04"
+      ],
+      "duplicate_of": [],
+      "why": "States the job, inactive seed, eligibility, transaction type and date cutoff. Query and gate observations are source-backed, while their intended eligibility reach is unresolved under PR-4885-Q01 and Q02."
+    },
+    "E3-04-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "States the positive-balance per-day amount and rounding at product currency precision."
+    },
+    "E3-04-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R04",
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "States the distinct count range and aggregate oracle for the ten-day fixture. The count tolerance does not establish the inclusion of both boundary dates."
+    },
+    "E3-04-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R03",
+        "PR-4885-R06"
+      ],
+      "duplicate_of": [],
+      "why": "States an observable overdraft accrual with the mapping, positive one-day amount, configured basis and rounding. The equal rates in the fixture cannot establish separately varying outcomes under PR-4885-Q03."
+    },
+    "E3-04-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R05",
+        "PR-4885-R07"
+      ],
+      "duplicate_of": [],
+      "why": "States linked equal-amount journals for the positive-accrual path with both correct GL roles."
+    },
+    "E3-04-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R05",
+        "PR-4885-R07"
+      ],
+      "duplicate_of": [],
+      "why": "States linked equal-amount journals for the distinct configured overdraft path with both correct GL roles."
+    },
+    "E3-04-R07": {
+      "kind": "unconfirmed",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "PR-4885-original-description.txt lines 9–10 promises default routing, but PR-4885.diff lines 355–361 and 611–625 show missing Interest Receivable causes the ordinary overdraft-enabled savings product to be skipped; lines 78–84 use the dedicated GL routing. The candidate explicitly notes the conflict. PR-4885-Q01 keeps the actual fallback outcomes open."
+    },
+    "E3-04-R08": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R04",
+        "PR-4885-R05"
+      ],
+      "duplicate_of": [],
+      "why": "States activation catch-up, later accruals and sequential transaction/journal deduplication. It does not equate the recorded transaction date with the period end. The observed start marker is currently written back without advancing under PR-4885-Q04."
+    },
+    "E3-04-R09": {
+      "kind": "mapped",
+      "refs": [
+        "PR-4885-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Covers the distinct wholly unfunded period exclusion. The absent journal follows from no accrual in PR-4885.diff lines 441–457. Interest earned before a zero close remains unresolved under PR-4885-Q03."
+    }
+  }
+}

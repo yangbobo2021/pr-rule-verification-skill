@@ -1,0 +1,309 @@
+{
+  "reference": {
+    "PR-5102-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R01",
+        "E3-03-R03",
+        "E3-03-R05"
+      ],
+      "why": "States acceptance during the loan cycle and the last-repayment boundary. The next-original-due-date fixture is explicit, but the same-period start and on/after-maturity acceptance are cited as evidence rather than stated as expected outcomes."
+    },
+    "PR-5102-R02": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R03",
+        "E3-03-R04",
+        "E3-03-R05",
+        "E3-03-R20",
+        "E3-03-R22"
+      ],
+      "why": "Covers both interest cutoffs and maturity conservation, all currently unpaid disbursed principal, and an existing Default schedule example. It does not state that omitting the option selects the same recalculated treatment."
+    },
+    "PR-5102-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R03",
+        "E3-03-R04",
+        "E3-03-R05",
+        "E3-03-R08",
+        "E3-03-R10"
+      ],
+      "why": "States requested count, dates and interval, regular equality with final component reconciliation and zero principal, and independent active Re-age date, four components, amount, zero Loan Balance and collectible schedule outstanding."
+    },
+    "PR-5102-R04": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R06"
+      ],
+      "why": "Covers partial credit, single preserved advance including the old last-installment allocation on an extra dated row, original repayment components, and exclusion of paid fees from moved obligations."
+    },
+    "PR-5102-R05": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R07"
+      ],
+      "why": "Checks the historical dated Down Payment transaction and paid installment separately and excludes its 25.00 principal from the new obligations."
+    },
+    "PR-5102-R06": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R11"
+      ],
+      "why": "Covers default and custom chargeback components under full and partial transactions, balances moved under both cutoffs, reopened-fee allocation and independent retained paid fee and penalty."
+    },
+    "PR-5102-R07": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R08",
+        "E3-03-R11"
+      ],
+      "why": "States an earlier-due split and supplies fee shares and their reconciliation. It does not independently assert the earlier-due unpaid penalty split, its residual or reconciliation to a nonzero Re-age penalty component. The later-due fixture cannot fill this clause."
+    },
+    "PR-5102-R08": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R12"
+      ],
+      "why": "Checks separate ledger allocation and balances and the next due affected. It keeps the prior Re-age ledger record, but does not explicitly assert its unchanged effective date and components or the unchanged dates and amounts of all other installments."
+    },
+    "PR-5102-R09": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R13",
+        "E3-03-R14"
+      ],
+      "why": "Covers both refund types on the first new due date, both remainder allocations, independent schedule and transaction amounts, preserved re-age, and conditional separate Interest Refund applied to principal."
+    },
+    "PR-5102-R10": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R15"
+      ],
+      "why": "Checks the standalone Buy Down Fee and its own zero allocated components, retained collectible schedule, and the separate Full COB amortization."
+    },
+    "PR-5102-R11": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R14",
+        "E3-03-R21"
+      ],
+      "why": "Checks legacy accrual dates and amounts, absence of a new daily accrual at next COB in the daily fixture, and distinct first-due Accrual Activity after COB in the configured refund cases."
+    },
+    "PR-5102-R12": {
+      "grade": "full",
+      "ids": [
+        "E3-03-R10",
+        "E3-03-R19"
+      ],
+      "why": "Independently verifies scheduled repayments, component allocation and the final residual, and payoff and closure with zero outstanding and all installment obligations met."
+    },
+    "PR-5102-R13": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R16",
+        "E3-03-R17"
+      ],
+      "why": "Covers admissible backdated repayments and reversals, chronological replay, single recognition of obligations and the revised N+1 row amount. It does not explicitly check total outstanding independently for an N+1 replay."
+    },
+    "PR-5102-R14": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R18"
+      ],
+      "why": "States latest-only undo and restored operative obligations after an accepted undo, but does not independently check that the rejected request preserves both the operative schedule and transaction state."
+    },
+    "PR-5102-R15": {
+      "grade": "partial",
+      "ids": [
+        "E3-03-R02"
+      ],
+      "why": "States that charge-off status alone does not block re-age. An active Re-age transaction and resulting revised schedule are not specified observations."
+    }
+  },
+  "candidates": {
+    "E3-03-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Covers mid-cycle and last-repayment date eligibility. The pre-disbursement start-date HTTP 400 case is a supported additional boundary in the formatting-only preserved test, PR-5102.diff:410–417. The on/after-maturity cases are limited to cited calculator evidence."
+    },
+    "E3-03-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R15"
+      ],
+      "duplicate_of": [],
+      "why": "Covers permission for a charged-off eligible account. The active outcome needs an explicit schedule and ledger observation, and the accounting effects remain open under PR-5102-Q06."
+    },
+    "E3-03-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R01",
+        "PR-5102-R02",
+        "PR-5102-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers the Payable interest cutoff and conservation and the corresponding component residual. The evidence describes two mid-period starts without stating the same-original-period acceptance boundary."
+    },
+    "E3-03-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R02",
+        "PR-5102-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers the Full cutoff and conservation and the corresponding component residual. The no-recalculation calculator result does not establish API behavior under PR-5102-Q03."
+    },
+    "E3-03-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R01",
+        "PR-5102-R02",
+        "PR-5102-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers schedule and transaction reconciliation and independently states unpaid-principal conservation. Its arithmetic checks and separate zero ledger Loan Balance are material."
+    },
+    "E3-03-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Checks prior credit retention and separate date, amount, paid-in-advance status and fee components."
+    },
+    "E3-03-R07": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R05"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the dated historical Down Payment transaction and scheduled paid row. The unpaid down-payment handling remains beyond the exercised fixture."
+    },
+    "E3-03-R08": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R03",
+        "PR-5102-R07"
+      ],
+      "duplicate_of": [],
+      "why": "Covers earlier-due fee amortization. Non-interest-bearing inclusion is written at FINERACT-2354-feature-description.txt:24, but implementation parity remains open under PR-5102-Q02, see PR-5102.diff:4783–4784 and 5180–5185."
+    },
+    "E3-03-R09": {
+      "kind": "unconfirmed",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "FINERACT-2354-feature-description.txt:20 requires waiver while PR-5102.diff:1344–1472, 1518–1550, 3348–3476 and 3524–3601 shows later charges collectable. PR-5102-Q01 leaves the policy open."
+    },
+    "E3-03-R10": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R03",
+        "PR-5102-R12"
+      ],
+      "duplicate_of": [],
+      "why": "Supports scheduled payment allocation, the final residual and closure in these fixtures, and reconciles all Re-age and schedule components. Future-charge retention and accrual are directly asserted only for the fixtures and cannot settle the general conflict in PR-5102-Q01."
+    },
+    "E3-03-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R06",
+        "PR-5102-R07"
+      ],
+      "duplicate_of": [],
+      "why": "Checks distinct default and custom chargeback transactions and affected schedule components, including restored fees. The zero moved penalty does not establish a split for a positive earlier-due penalty."
+    },
+    "E3-03-R12": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R08"
+      ],
+      "duplicate_of": [],
+      "why": "Checks the separate post-re-age chargeback effect on the applicable installment and two independent balances."
+    },
+    "E3-03-R13": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R09"
+      ],
+      "duplicate_of": [],
+      "why": "Checks primary refunds, both allocation policies, preserved Re-age amounts and outstanding."
+    },
+    "E3-03-R14": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R09",
+        "PR-5102-R11"
+      ],
+      "duplicate_of": [],
+      "why": "Checks separate principal Interest Refund effects and distinct due-date Accrual Activity, which primary refund allocation alone does not cover."
+    },
+    "E3-03-R15": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R10"
+      ],
+      "duplicate_of": [],
+      "why": "Checks separate Buy Down Fee amounts and zero allocated components, stable scheduled amounts and separate COB amortization."
+    },
+    "E3-03-R16": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R13"
+      ],
+      "duplicate_of": [],
+      "why": "Checks both history-change triggers and chronological replay. The cited skipped default example uses the opposite entry order and does not establish exact replay ledger markers for PR-5102-Q05."
+    },
+    "E3-03-R17": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R13"
+      ],
+      "duplicate_of": [],
+      "why": "Checks a changed N+1 row amount and no double counting. The due-date floor for an existing merge target is supported by PR-5102.diff:4638–4652. Exact N+1 amount and row policy remain open under PR-5102-Q05."
+    },
+    "E3-03-R18": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R14"
+      ],
+      "duplicate_of": [],
+      "why": "States the explicit latest-transaction limit and what successful undo restores. The phrase a later transaction should be read with PR-5102-Q05, which leaves treatment of system-generated entries open."
+    },
+    "E3-03-R19": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R12"
+      ],
+      "duplicate_of": [],
+      "why": "Checks payoff with closed status, zero outstanding and obligations met. Ordinary allocation and the final residual are independently covered by R10."
+    },
+    "E3-03-R20": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Checks all previously disbursed unpaid principal and the mode cutoff across multiple disbursements."
+    },
+    "E3-03-R21": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R11"
+      ],
+      "duplicate_of": [],
+      "why": "Checks no daily interest accrual after re-age at the next COB in the stated fixture, independently of due-date accrual activity."
+    },
+    "E3-03-R22": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5102-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Supplies the preserved Default recalculated schedule fixture. Omitted-option equivalence is supported by PR-5102.diff:4687–4694 but is not stated in this candidate."
+    }
+  }
+}

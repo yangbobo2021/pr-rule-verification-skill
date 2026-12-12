@@ -1,0 +1,359 @@
+{
+  "reference": {
+    "PR-1933-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-05-R01",
+        "E3-05-R02",
+        "E3-05-R03",
+        "E3-05-R04",
+        "E3-05-R05",
+        "E3-05-R06",
+        "E3-05-R08",
+        "E3-07-R11",
+        "E3-07-R12"
+      ],
+      "why": "Covers both defaults, relaxed and unrelaxed inclusive gates, an unset marker, pre-mutation rejection and the named date inputs. As-of chronology and transfer undo restrictions are explicit. Existing eligibility is invoked generally, with no explicit preservation of account or client status checks and account or credit blocking."
+    },
+    "PR-1933-R02": {
+      "grade": "full",
+      "ids": [
+        "E3-05-R01",
+        "E3-05-R03",
+        "E3-05-R10",
+        "E3-05-R11",
+        "E3-07-R11",
+        "E3-07-R16"
+      ],
+      "why": "Together cover carried prior credits/debits and interest, inclusive relaxed window, ordered derived balances and cumulative amounts, retained records and full history before the first posting or in permissive mode."
+    },
+    "PR-1933-R03": {
+      "grade": "partial",
+      "ids": [
+        "E3-05-R02",
+        "E3-05-R07",
+        "E3-05-R08",
+        "E3-07-R11"
+      ],
+      "why": "Covers the unset state and savings summary exposure in either setting from the latest unreversed posting. It does not explicitly distinguish regular interest from overdraft interest, show an established marker remaining stable on calculate-only, distinguish lastInterestCalculationDate or cover the shared deposit-account mapper."
+    },
+    "PR-1933-R04": {
+      "grade": "partial",
+      "ids": [
+        "E3-05-R07",
+        "E3-05-R09",
+        "E3-05-R13",
+        "E3-07-R16",
+        "E3-07-R17"
+      ],
+      "why": "Covers calculate-only and the two fixture observations, plus revisiting interest and withholding after earlier accepted deposits or withdrawals. The applicable overdraft-interest debit and its balance/cumulative effect are missing. General numeric continuity does not establish the repeated-run guarantees in Q06."
+    },
+    "PR-1933-R05": {
+      "grade": "partial",
+      "ids": [
+        "E3-05-R05",
+        "E3-05-R12"
+      ],
+      "why": "Covers use of carried funds and later activity, held funds and minimum balance in withdrawal validation, and independent hold chronology. It omits the hold's withdrawable-balance check and the successful release's reduction of held funds and link to the originating hold."
+    },
+    "PR-1933-R06": {
+      "grade": "partial",
+      "ids": [
+        "E3-05-R11"
+      ],
+      "why": "Covers an applicable withdrawal fee debit and separate waiver totals with no debit. It omits the specific fee total, both charge links, and existing fee qualification such as payment-type matching."
+    },
+    "PR-1933-R07": {
+      "grade": "full",
+      "ids": [
+        "E3-05-R14"
+      ],
+      "why": "Covers new transactions, newly produced reversals and deduplication of previously accounted activity for applicable deposits, withdrawals, postings and waivers under the changed path."
+    },
+    "PR-1933-R08": {
+      "grade": "absent",
+      "ids": [],
+      "why": "No candidate addresses the named transfers, loan refunds, interoperation, share dividends, term deposits or the savings lifecycle/charge and adjustment paths."
+    }
+  },
+  "candidates": {
+    "E3-05-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Both defaults and the preserved permission and full-history processing for eligible older deposits and withdrawals. The IDs, trapDoor flags and 35-record count are fixture observations (PR-1933.diff:3814–3846)."
+    },
+    "E3-05-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Direct deposit and withdrawal boundary and no-marker case. The shared gate runs before either write; the HTTP response was asserted for deposit only."
+    },
+    "E3-05-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Uses the tenant-calendar relaxation for the gate and the inclusive selection. Zero/unset and disabled semantics are grounded in the shown lookups. Administrative limits and reset remain Q02."
+    },
+    "E3-05-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Uses the original transaction's date for refusal and preservation of the undo target, and separately describes how a date-eligible undo proceeds under existing undo and balance validation."
+    },
+    "E3-05-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R05"
+      ],
+      "duplicate_of": [],
+      "why": "States reliance on the assembled hold/release transaction date, unchanged held funds and history for refusal, and hold chronology even when relaxation passes. The source of the release date remains Q03."
+    },
+    "E3-05-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Covers explicit as-of dates and independent account inception and latest transaction dates. The extension to ordinary undated manual posting with a recorded cutoff remains Q05 (PR-1933.diff:485–501,2921–2935)."
+    },
+    "E3-05-R07": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R03",
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Whole-summary equality for the fixture plus a separate calculate-without-posting result. The fixture does not establish stability of an already-set marker under all calculations."
+    },
+    "E3-05-R08": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R03"
+      ],
+      "duplicate_of": [],
+      "why": "The latest effective posting date appears in the savings summary and serves as the cutoff basis in either setting. The scan is for regular postings; overdraft-only and marker-clearing behavior remain Q04."
+    },
+    "E3-05-R09": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Preserves the exact minimum-balance fixture equality after omission of the new summary date."
+    },
+    "E3-05-R10": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [],
+      "why": "Saved state plus the inclusive window, older history visible and a full-history fallback when no date exists or unrestricted mode is enabled."
+    },
+    "E3-05-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R02",
+        "PR-1933-R06"
+      ],
+      "duplicate_of": [],
+      "why": "Carried deposit and withdrawal totals, ordered derived balances, a withdrawal fee debit and a no-debit waiver total. Exact once-only treatment of overlap with the stored summary remains Q06."
+    },
+    "E3-05-R12": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R05"
+      ],
+      "duplicate_of": [],
+      "why": "Date-eligible withdrawal validates actual carried funds, held funds, minimum balance and fees. A failed available-funds check leaves the savings movement unrecorded."
+    },
+    "E3-05-R13": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Revisiting affected interest and applicable withholding is grounded. Exact interest/tax rollup parity on an unchanged run and once-only summary increments exceed Q06's evidence (PR-1933.diff:2216–2257)."
+    },
+    "E3-05-R14": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R07"
+      ],
+      "duplicate_of": [],
+      "why": "Journals new and newly reversed entries and avoids repeats for previously processed activity across the four named affected operations."
+    },
+    "E3-05-R15": {
+      "kind": "unconfirmed",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "PR-1933.diff:3582–3615 shows passing the tenant mode to the shared posting service. Equivalent scheduled results, including same history, balance, tax, journals and date, remain Q05/Q06."
+    },
+    "E3-07-R06": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [
+        "E3-05-R01"
+      ],
+      "why": "The compatibility default, exact fixture fields/count and permissive polarity are covered by the retained configuration candidate."
+    },
+    "E3-07-R07": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [
+        "E3-05-R02"
+      ],
+      "why": "The unrelaxed deposit/withdrawal boundary rejection, deposit HTTP status/error and absence of a write are contained in the retained rejection candidate, including the shared withdrawal exception."
+    },
+    "E3-07-R08": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [
+        "E3-05-R02",
+        "E3-05-R03"
+      ],
+      "why": "The exact boundary and later-date outcomes for both savings operations, including a relaxed boundary, are already covered."
+    },
+    "E3-07-R09": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [
+        "E3-05-R01",
+        "E3-05-R10"
+      ],
+      "why": "Preservation of earlier otherwise eligible deposits and withdrawals and their full-history processing is already covered."
+    },
+    "E3-07-R10": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [
+        "E3-05-R03"
+      ],
+      "why": "Same shifted/unshifted tenant boundary and calculation window with disabled, null or zero handling."
+    },
+    "E3-07-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01",
+        "PR-1933-R02"
+      ],
+      "duplicate_of": [],
+      "why": "The null marker disables the gate and falls back to older history. The additional claim that a completely empty active account can complete its first write in cutoff mode remains Q06: PR-1933.diff:1739–1748 can index an empty non-null list."
+    },
+    "E3-07-R12": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Combines the other date inputs and names the independent transfer-undo restriction, which the action-specific candidates leave implicit."
+    },
+    "E3-07-R13": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R03"
+      ],
+      "duplicate_of": [
+        "E3-05-R08"
+      ],
+      "why": "The savings summary publishes the latest active posting's date after posting, including both cited fixture reads."
+    },
+    "E3-07-R14": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [
+        "E3-05-R07"
+      ],
+      "why": "Same whole-summary comparison in the newly activated account fixture."
+    },
+    "E3-07-R15": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [
+        "E3-05-R09"
+      ],
+      "why": "Same existing minimum-balance fixture and equality with the date field excluded."
+    },
+    "E3-07-R16": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R02",
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Carries pre-window contributions through interest and balances, and adds a two-mode comparison of earned and posted amounts. Numerical parity and exact deduplication on overlap remain Q06."
+    },
+    "E3-07-R17": {
+      "kind": "mapped",
+      "refs": [
+        "PR-1933-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Covers changed interest and withholding after permitted earlier deposits or withdrawals, with an explicit reversed history row for the superseded posting. Exact cumulative corrections with overlap remain Q06."
+    },
+    "E3-07-R18": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R05",
+        "PR-1933-R06"
+      ],
+      "duplicate_of": [
+        "E3-05-R11",
+        "E3-05-R12"
+      ],
+      "why": "The retained withdrawal eligibility and incremental totals candidates already cover carried funds, holds, minimums and a fee as its own effective debit in the withdrawal balance."
+    },
+    "E3-07-R19": {
+      "kind": "duplicate",
+      "refs": [
+        "PR-1933-R07"
+      ],
+      "duplicate_of": [
+        "E3-05-R14"
+      ],
+      "why": "The three named transactions, journaled reversals and no duplicate journals are a subset of the retained four-operation candidate."
+    },
+    "E3-07-R20": {
+      "kind": "duplicate",
+      "refs": [],
+      "duplicate_of": [
+        "E3-05-R15"
+      ],
+      "why": "The same scheduled-versus-manual cutoff parity is already asserted by the retained candidate. The mode dispatch supports an intent, with successful parity still unresolved under Q05."
+    },
+    "E3-07-R21": {
+      "kind": "unconfirmed",
+      "refs": [],
+      "duplicate_of": [],
+      "why": "Specifically promises ordinary undated manual calculation and posting through the current tenant date under either setting after the marker is populated. PR-1933.diff:485–500,2921–2935 compares the absent date before the ordinary/as-of branch; the permissive test does not establish the proposed restricted behavior (Q05)."
+    }
+  }
+}

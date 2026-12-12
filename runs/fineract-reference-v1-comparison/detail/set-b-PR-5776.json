@@ -1,0 +1,165 @@
+{
+  "reference": {
+    "PR-5776-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-01-R01",
+        "E3-01-R04",
+        "E3-01-R05",
+        "E3-01-R06"
+      ],
+      "why": "Covers creation, exact filtered inclusion and exclusion, deregistration, re-registration and both filtered and unfiltered deletion. It does not state the unfiltered effects of registration, deregistration or re-registration."
+    },
+    "PR-5776-R02": {
+      "grade": "full",
+      "ids": [
+        "E3-01-R02",
+        "E3-01-R03",
+        "E3-01-R11",
+        "E3-01-R12"
+      ],
+      "why": "Covers both link columns, full flags, default single-row strategy, duplicate failure with the original row retained and individually addressable multi-row entries."
+    },
+    "PR-5776-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-01-R10",
+        "E3-01-R11",
+        "E3-01-R12"
+      ],
+      "why": "Covers all entry operations and observations for both cardinalities, including the default JSON shape, retained siblings after targeted deletion, and empty collection after deletion by parent ID."
+    },
+    "PR-5776-R04": {
+      "grade": "full",
+      "ids": [
+        "E3-01-R07",
+        "E3-01-R09"
+      ],
+      "why": "Covers add, rename and drop and the corresponding readback. The shared request builders referenced by the ordinary-change candidate are described as omitting apptableName in the reserved-update candidate."
+    },
+    "PR-5776-R05": {
+      "grade": "full",
+      "ids": [
+        "E3-01-R08",
+        "E3-01-R09"
+      ],
+      "why": "Covers reserved-name creation and all three updates, the settled status observations and nonblank messages. The 403 observation is restricted to the contemporary PUT scenario under PR-5776-Q01."
+    },
+    "PR-5776-R06": {
+      "grade": "full",
+      "ids": [
+        "E3-01-R13"
+      ],
+      "why": "Covers the applicable permission, allowed and denied WC loan office scopes and product-ID scoping independent of the borrower's office hierarchy."
+    }
+  },
+  "candidates": {
+    "E3-01-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Both permitted app table names create and register to the exact entity, with matching filtered retrieval and listing."
+    },
+    "E3-01-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R02"
+      ],
+      "duplicate_of": [],
+      "why": "States both generated parent column names, all key/unique/index metadata and the omitted multiRow default."
+    },
+    "E3-01-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R02"
+      ],
+      "duplicate_of": [],
+      "why": "States the single-row limit and the independently permitted multi-row capacity. The fixture checks status at least 400 and leaves the exact response open under PR-5776-Q03."
+    },
+    "E3-01-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R01"
+      ],
+      "duplicate_of": [],
+      "why": "States exact registration-based filtering in both directions for both WC/Term pairs."
+    },
+    "E3-01-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Covers deregistration, same-entity restoration and continued term-list exclusion. It applies to filtered listings."
+    },
+    "E3-01-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R01"
+      ],
+      "duplicate_of": [],
+      "why": "States omission from filtered and unfiltered lists after deletion. The latter is inferred from the current-registration contract."
+    },
+    "E3-01-R07": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R04"
+      ],
+      "duplicate_of": [],
+      "why": "Covers each successful custom-column mutation and readback. The shared bodies in PR-5776.diff lines 637–664 omit apptableName, a condition identified explicitly in E3-01-R09."
+    },
+    "E3-01-R08": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R05"
+      ],
+      "duplicate_of": [],
+      "why": "States create-time rejection for both names and both entities, including status and developer message. The strategy-independent validator supports the generalization beyond the single-row fixtures."
+    },
+    "E3-01-R09": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R04",
+        "PR-5776-R05"
+      ],
+      "duplicate_of": [],
+      "why": "Covers every reserved-name update, exact tested statuses and developer messages. It also states the shared ordinary update bodies omit apptableName. The uniform-status issue remains open under PR-5776-Q01."
+    },
+    "E3-01-R10": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers single-row create, update and delete with independent reads of stored values or the empty state."
+    },
+    "E3-01-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R02",
+        "PR-5776-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers the returned multi-row entry ID, collection readback, targeted update and deletion, sibling preservation and deletion of all entries for the parent."
+    },
+    "E3-01-R12": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R02",
+        "PR-5776-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers a specific multi-row entry and the default keyed object. It also describes the generic tabular response, supported by PR-5776.diff lines 1216–1225 and 1262–1269."
+    },
+    "E3-01-R13": {
+      "kind": "mapped",
+      "refs": [
+        "PR-5776-R06"
+      ],
+      "duplicate_of": [],
+      "why": "States permissions and distinct parent scopes. The added nonexistent-parent denial is supported at the scope level by PR-5776.diff lines 1333–1347, with the exact response open under PR-5776-Q03."
+    }
+  }
+}

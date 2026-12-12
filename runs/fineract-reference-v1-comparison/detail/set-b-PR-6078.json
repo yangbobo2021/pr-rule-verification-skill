@@ -1,0 +1,208 @@
+{
+  "reference": {
+    "PR-6078-R01": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R01",
+        "E3-02-R05",
+        "E3-02-R12"
+      ],
+      "why": "Covers isolation and continuation, unlimited categorized skips, a destination conflict's single replay and fatal step errors. It omits the scheduler-visible failed run and later eligibility specifically after fatal errors, and does not state general one-instruction replay for failed chunks as explicitly as its lock-conflict special case."
+    },
+    "PR-6078-R02": {
+      "grade": "full",
+      "ids": [
+        "E3-02-R01",
+        "E3-02-R02",
+        "E3-02-R04",
+        "E3-02-R09",
+        "E3-02-R10",
+        "E3-02-R12"
+      ],
+      "why": "Covers a single success or partial history for the amount moved, durable attributable failures in both phases, zero failure amount, tenant-local time and diagnostic truncation, plus logging and continuity when recording a failure raises."
+    },
+    "PR-6078-R03": {
+      "grade": "full",
+      "ids": [
+        "E3-02-R04",
+        "E3-02-R12"
+      ],
+      "why": "Explicitly covers committed success and partial success across repeat/overlap, no second financial or history effects, continuing with later mandates and replay or later eligibility after rollback."
+    },
+    "PR-6078-R04": {
+      "grade": "full",
+      "ids": [
+        "E3-02-R01",
+        "E3-02-R03"
+      ],
+      "why": "Covers continuation over shrinking pages, same-source multipage transfers, one debit, credit and history per completed mandate and the combined credit from partitions to one destination."
+    },
+    "PR-6078-R05": {
+      "grade": "full",
+      "ids": [
+        "E3-02-R01",
+        "E3-02-R03",
+        "E3-02-R11"
+      ],
+      "why": "States sequential per-source priority and ID ordering, priority/ID continuation across pages, first-funded and later-insufficient results, and parallel independent partitions."
+    },
+    "PR-6078-R06": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R04",
+        "E3-02-R06",
+        "E3-02-R09"
+      ],
+      "why": "Manager and worker date alignment through COB and posting to the nominated IDs are covered. The nominated account types and transfer purpose are missing."
+    },
+    "PR-6078-R07": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R03",
+        "E3-02-R04",
+        "E3-02-R07",
+        "E3-02-R08",
+        "E3-02-R09"
+      ],
+      "why": "Covers an empty run, same-day no-op, validity for periodic instructions, unscheduled cases and a zero-amount filter. Active and validity scope is not stated for other recurrences, and filtering absent or negative amounts is missing."
+    },
+    "PR-6078-R08": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R07"
+      ],
+      "why": "Covers monthly/yearly short-month fallback, a periodic example and a weekly anchor. It omits daily anchoring and the first-occurrence rollover and interval anchor when the configured monthly/yearly date precedes validFrom."
+    },
+    "PR-6078-R09": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R07",
+        "E3-02-R08",
+        "E3-02-R09"
+      ],
+      "why": "Covers periodic dates, fixed-versus-dues amount selection and current/overdue/missing/future installment eligibility. It lacks a positive-amount guard on computed loan dues, including missing and negative amounts. PR-6078-Q01 remains open for divergent clocks."
+    },
+    "PR-6078-R10": {
+      "grade": "partial",
+      "ids": [
+        "E3-02-R10"
+      ],
+      "why": "Covers fee-aware positive partials, full payments, fixed and dues-based savings, zero coverage with full attempt, and opt-out. It omits rounding down to currency precision, overdraft/minimum/hold inputs to withdrawable balance, and the ordinary path for non-savings sources."
+    }
+  },
+  "candidates": {
+    "E3-02-R01": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R01",
+        "PR-6078-R02",
+        "PR-6078-R04",
+        "PR-6078-R05"
+      ],
+      "duplicate_of": [],
+      "why": "End-to-end financial and history isolation and sibling outcomes cover separate material clauses beyond just the skip policy."
+    },
+    "E3-02-R02": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R02"
+      ],
+      "duplicate_of": [],
+      "why": "The failure record covers both phases and survives rollback. Its generic exception message is distinct from the database connection exceptions excluded by the skip policy."
+    },
+    "E3-02-R03": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R04",
+        "PR-6078-R05",
+        "PR-6078-R07"
+      ],
+      "duplicate_of": [],
+      "why": "Covers consuming more than one page in a shrinking due set, ordered paging and normal completion without eligible work."
+    },
+    "E3-02-R04": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R02",
+        "PR-6078-R03",
+        "PR-6078-R06",
+        "PR-6078-R07"
+      ],
+      "duplicate_of": [],
+      "why": "States that success and partial success leave no later transfer or history, fixes the claim date to the business date, and makes the rolled-back claim available to replay."
+    },
+    "E3-02-R05": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R01"
+      ],
+      "duplicate_of": [],
+      "why": "Covers distinct read and infrastructure fatal paths versus unlimited local skips. The cited policy evidence names transaction creation failure as fatal."
+    },
+    "E3-02-R06": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R06"
+      ],
+      "duplicate_of": [],
+      "why": "Aligns manager/worker dates, including on return from COB context. It also invokes the tenant-local installment cutoff, which is implemented but the intended divergent-date contract remains open under PR-6078-Q01."
+    },
+    "E3-02-R07": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R07",
+        "PR-6078-R08",
+        "PR-6078-R09"
+      ],
+      "duplicate_of": [],
+      "why": "States active and window rules for periodic mandates and weekly/month-end schedule decisions. It does not state daily or the initial monthly/yearly interval anchor."
+    },
+    "E3-02-R08": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R07",
+        "PR-6078-R09"
+      ],
+      "duplicate_of": [],
+      "why": "Covers independent recurrence and amount types. The explicit tenant-local comparison is evidenced but the intended contract for differing dates remains open under PR-6078-Q01."
+    },
+    "E3-02-R09": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R02",
+        "PR-6078-R06",
+        "PR-6078-R07",
+        "PR-6078-R09"
+      ],
+      "duplicate_of": [],
+      "why": "Covers fixed positive amount, zero filtering, nominated IDs, business-date posting and exact success history. Account types and transfer purpose are unstated."
+    },
+    "E3-02-R10": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R02",
+        "PR-6078-R10"
+      ],
+      "duplicate_of": [],
+      "why": "Covers full, partial and fallback outcomes, including fixed and loan-dues flows. Its numeric examples do not establish the general downward precision rule or withdrawable balance inputs."
+    },
+    "E3-02-R11": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R05"
+      ],
+      "duplicate_of": [],
+      "why": "States separate source-account partitions, priority and ID order, and the constrained-balance outcome with parallel independent sources."
+    },
+    "E3-02-R12": {
+      "kind": "mapped",
+      "refs": [
+        "PR-6078-R01",
+        "PR-6078-R02",
+        "PR-6078-R03"
+      ],
+      "duplicate_of": [],
+      "why": "Covers a one-time isolated lock-conflict replay, durable failure after a second conflict, and future eligibility after no committed claim."
+    }
+  }
+}
