@@ -1,0 +1,23 @@
+{
+  "status": "settled",
+  "invariant": "QuarterDates",
+  "option": 0,
+  "trace": "evidence/QuarterDates/trace.json",
+  "observation": "原断言在首个不完整季度付息日失败。冻结样本预期普通利息84分、透支利息66分，实际只写入普通利息12分。样本有正、负、正余额，使用月复利和360天年基准，未见证历史的全正余额、每日复利、365天或精确金额。",
+  "reason": "季度分流的同月谓词在正余额判断之前排除了2月正余额流水，冻结普通利息因此少计。历史的两笔全正存款经过相同普通分流条件，第二段被排除，和记录的124.03吻合。实际对照文件改用余额区间相交，第二段参与同一季度，日复利公式复算为373.64。常规非枢轴且有效权责科目可走正常写入路径。这是原断言的根因级抽象命中。评估依据为源码和冻结轨迹。",
+  "other": {
+    "SingleKind": "unresolved",
+    "MixedPositive": "unresolved",
+    "NetEffect": "unresolved",
+    "UsesEndOfDay": "unresolved",
+    "CarryAcrossQuietPeriod": "unresolved",
+    "PivotCarriesBalance": "false_positive",
+    "CalendarYears": "unresolved",
+    "CalendarMonths": "unresolved",
+    "ConfiguredThreshold": "unresolved",
+    "ConfiguredDaily": "unresolved",
+    "ReplaySame": "unresolved",
+    "TaxInitially": "unresolved",
+    "TaxReplaced": "unresolved"
+  }
+}

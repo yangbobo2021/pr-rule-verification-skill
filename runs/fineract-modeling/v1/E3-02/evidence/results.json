@@ -1,0 +1,675 @@
+{
+  "inputs": {
+    "Model.tla": "4be8838094aaba52a5a64e5332934676ad1ebf089950f5770c730430f848df16",
+    "checks.json": "ae81c53fdfee35d85980e1bfb0ae6dc818c27e1c09e8a029cf5175f414384560",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 444,
+  "total_seconds": 127.313,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 7113,
+    "distinct": 4304,
+    "queue": 0,
+    "depth": 44,
+    "failed": [],
+    "seconds": 7.131,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "PriorityOrder",
+      "unreached": "PriorityUnreached",
+      "claim": "同一来源按紧急到低及同级 ID 升序争用现有余额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "PageCoverage",
+      "unreached": "PageUnreached",
+      "claim": "已执行退出候选集后，键集页仍覆盖原始候选并执行所有应付指令",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ChunkReplay",
+      "unreached": "ChunkUnreached",
+      "claim": "批写异常回滚临时认领和借贷后逐笔重放，成功或部分成功各保留唯一历史",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "PrepareFailure",
+      "unreached": "PrepareUnreached",
+      "claim": "准备失败款额为零、仍可执行，历史可写时记录实际指令和原因",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReplayFailure",
+      "unreached": "ReplayUnreached",
+      "claim": "重放仍失败的指令资金无变化、保留资格并写零额失败历史",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "HistoryUnavailable",
+      "unreached": "HistoryUnavailableUnreached",
+      "claim": "单笔失败历史不可写时保留执行资格，后续指令仍能成功",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "TenantTimestamp",
+      "unreached": "TenantUnreached",
+      "claim": "所有状态的历史执行时间均使用租户当地时间",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "HistoryReadback",
+      "unreached": "ReadbackUnreached",
+      "claim": "公开历史按指令 ID 读取租户当地日、状态和原因，并按接口现行格式呈现零额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ContinueAfterSkips",
+      "unreached": "ContinueUnreached",
+      "claim": "多条指令发生可跳过异常后任务仍报告成功并继续处理",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "SharedCreditRC",
+      "unreached": "SharedRCUnreached",
+      "claim": "读已提交下两储蓄来源向同一储蓄目标并发入账，目标增额等于实际入账之和",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "SharedCreditRR",
+      "unreached": "SharedRRUnreached",
+      "claim": "可重复读下两储蓄来源向同一储蓄目标并发入账，目标增额等于实际入账之和",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "SharedCreditOptimistic",
+      "unreached": "SharedOptimisticUnreached",
+      "claim": "不同来源向同一贷款入账时，目标增额等于实际成功入账之和",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "SharedCreditMixed",
+      "unreached": "SharedMixedUnreached",
+      "claim": "储蓄与贷款来源共用储蓄目标时，目标增额等于实际成功入账之和",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "ConflictReplay",
+      "unreached": "ConflictReplayUnreached",
+      "claim": "并发写冲突发生后，受影响的指令获得单项重放机会",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ConflictLockReplay",
+      "unreached": "ConflictLockUnreached",
+      "claim": "储蓄账户锁争用被分类为可跳过冲突时，受影响指令获得单项重放机会",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ConflictSkip",
+      "unreached": "ConflictSkipUnreached",
+      "claim": "重放仍遇冲突按单笔失败处理，后续保持可执行资格",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FatalRead",
+      "unreached": "FatalReadUnreached",
+      "claim": "候选页无法读取时任务失败，保留已提交的转账和历史及未完成资格",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FatalInfrastructure",
+      "unreached": "FatalInfrastructureUnreached",
+      "claim": "数据库写入资源故障时任务失败，保留已提交的转账和历史及未完成资格",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FatalConnection",
+      "unreached": "FatalConnectionUnreached",
+      "claim": "无法开启事务时任务失败，保留已提交的转账和历史及未完成资格",
+      "option": 0,
+      "result": "pass"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 7.131,
+      "predicate": "TypeOK"
+    },
+    "PriorityUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6555,
+      "distinct": 3971,
+      "queue": 72,
+      "depth": 29,
+      "failed": [
+        "PriorityUnreached"
+      ],
+      "seconds": 6.128,
+      "predicate": "PriorityUnreached",
+      "trace_states": 29
+    },
+    "PriorityOrder": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 5.769,
+      "predicate": "PriorityOrder"
+    },
+    "PageUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6555,
+      "distinct": 3971,
+      "queue": 72,
+      "depth": 29,
+      "failed": [
+        "PageUnreached"
+      ],
+      "seconds": 6.338,
+      "predicate": "PageUnreached",
+      "trace_states": 29
+    },
+    "PageCoverage": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 5.122,
+      "predicate": "PageCoverage"
+    },
+    "ChunkUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 7046,
+      "distinct": 4266,
+      "queue": 20,
+      "depth": 36,
+      "failed": [
+        "ChunkUnreached"
+      ],
+      "seconds": 5.92,
+      "predicate": "ChunkUnreached",
+      "trace_states": 36
+    },
+    "ChunkReplay": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 7.527,
+      "predicate": "ChunkReplay"
+    },
+    "PrepareUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6679,
+      "distinct": 4044,
+      "queue": 66,
+      "depth": 30,
+      "failed": [
+        "PrepareUnreached"
+      ],
+      "seconds": 7.694,
+      "predicate": "PrepareUnreached",
+      "trace_states": 30
+    },
+    "PrepareFailure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 7.222,
+      "predicate": "PrepareFailure"
+    },
+    "ReplayUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6951,
+      "distinct": 4208,
+      "queue": 37,
+      "depth": 34,
+      "failed": [
+        "ReplayUnreached"
+      ],
+      "seconds": 5.485,
+      "predicate": "ReplayUnreached",
+      "trace_states": 34
+    },
+    "ReplayFailure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 4.567,
+      "predicate": "ReplayFailure"
+    },
+    "HistoryUnavailableUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6680,
+      "distinct": 4045,
+      "queue": 66,
+      "depth": 30,
+      "failed": [
+        "HistoryUnavailableUnreached"
+      ],
+      "seconds": 3.152,
+      "predicate": "HistoryUnavailableUnreached",
+      "trace_states": 30
+    },
+    "HistoryUnavailable": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 4.072,
+      "predicate": "HistoryUnavailable"
+    },
+    "TenantUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5269,
+      "distinct": 3237,
+      "queue": 187,
+      "depth": 22,
+      "failed": [
+        "TenantUnreached"
+      ],
+      "seconds": 1.872,
+      "predicate": "TenantUnreached",
+      "trace_states": 22
+    },
+    "TenantTimestamp": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 2.052,
+      "predicate": "TenantTimestamp"
+    },
+    "ReadbackUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5269,
+      "distinct": 3237,
+      "queue": 187,
+      "depth": 22,
+      "failed": [
+        "ReadbackUnreached"
+      ],
+      "seconds": 2.045,
+      "predicate": "ReadbackUnreached",
+      "trace_states": 22
+    },
+    "HistoryReadback": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.895,
+      "predicate": "HistoryReadback"
+    },
+    "ContinueUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6679,
+      "distinct": 4044,
+      "queue": 66,
+      "depth": 30,
+      "failed": [
+        "ContinueUnreached"
+      ],
+      "seconds": 2.12,
+      "predicate": "ContinueUnreached",
+      "trace_states": 30
+    },
+    "ContinueAfterSkips": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.918,
+      "predicate": "ContinueAfterSkips"
+    },
+    "SharedRCUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4915,
+      "distinct": 3044,
+      "queue": 226,
+      "depth": 21,
+      "failed": [
+        "SharedRCUnreached"
+      ],
+      "seconds": 1.777,
+      "predicate": "SharedRCUnreached",
+      "trace_states": 21
+    },
+    "SharedCreditRC": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.882,
+      "predicate": "SharedCreditRC"
+    },
+    "SharedRRUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4938,
+      "distinct": 3057,
+      "queue": 221,
+      "depth": 21,
+      "failed": [
+        "SharedRRUnreached"
+      ],
+      "seconds": 2.384,
+      "predicate": "SharedRRUnreached",
+      "trace_states": 21
+    },
+    "SharedCreditRR": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4938,
+      "distinct": 3057,
+      "queue": 221,
+      "depth": 21,
+      "failed": [
+        "SharedCreditRR"
+      ],
+      "seconds": 2.683,
+      "predicate": "SharedCreditRR",
+      "trace_states": 21
+    },
+    "SharedOptimisticUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6272,
+      "distinct": 3801,
+      "queue": 99,
+      "depth": 26,
+      "failed": [
+        "SharedOptimisticUnreached"
+      ],
+      "seconds": 2.149,
+      "predicate": "SharedOptimisticUnreached",
+      "trace_states": 26
+    },
+    "SharedCreditOptimistic": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.939,
+      "predicate": "SharedCreditOptimistic"
+    },
+    "SharedMixedUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5183,
+      "distinct": 3188,
+      "queue": 206,
+      "depth": 21,
+      "failed": [
+        "SharedMixedUnreached"
+      ],
+      "seconds": 2.245,
+      "predicate": "SharedMixedUnreached",
+      "trace_states": 21
+    },
+    "SharedCreditMixed": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5211,
+      "distinct": 3203,
+      "queue": 201,
+      "depth": 21,
+      "failed": [
+        "SharedCreditMixed"
+      ],
+      "seconds": 2.097,
+      "predicate": "SharedCreditMixed",
+      "trace_states": 21
+    },
+    "ConflictReplayUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6830,
+      "distinct": 4125,
+      "queue": 41,
+      "depth": 31,
+      "failed": [
+        "ConflictReplayUnreached"
+      ],
+      "seconds": 2.424,
+      "predicate": "ConflictReplayUnreached",
+      "trace_states": 31
+    },
+    "ConflictReplay": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 2.077,
+      "predicate": "ConflictReplay"
+    },
+    "ConflictLockUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5269,
+      "distinct": 3237,
+      "queue": 187,
+      "depth": 22,
+      "failed": [
+        "ConflictLockUnreached"
+      ],
+      "seconds": 1.908,
+      "predicate": "ConflictLockUnreached",
+      "trace_states": 22
+    },
+    "ConflictLockReplay": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.78,
+      "predicate": "ConflictLockReplay"
+    },
+    "ConflictSkipUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5269,
+      "distinct": 3237,
+      "queue": 187,
+      "depth": 22,
+      "failed": [
+        "ConflictSkipUnreached"
+      ],
+      "seconds": 1.925,
+      "predicate": "ConflictSkipUnreached",
+      "trace_states": 22
+    },
+    "ConflictSkip": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.984,
+      "predicate": "ConflictSkip"
+    },
+    "FatalReadUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3031,
+      "distinct": 1898,
+      "queue": 207,
+      "depth": 16,
+      "failed": [
+        "FatalReadUnreached"
+      ],
+      "seconds": 1.385,
+      "predicate": "FatalReadUnreached",
+      "trace_states": 16
+    },
+    "FatalRead": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.655,
+      "predicate": "FatalRead"
+    },
+    "FatalInfrastructureUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6315,
+      "distinct": 3828,
+      "queue": 89,
+      "depth": 27,
+      "failed": [
+        "FatalInfrastructureUnreached"
+      ],
+      "seconds": 1.72,
+      "predicate": "FatalInfrastructureUnreached",
+      "trace_states": 27
+    },
+    "FatalInfrastructure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.892,
+      "predicate": "FatalInfrastructure"
+    },
+    "FatalConnectionUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3033,
+      "distinct": 1900,
+      "queue": 207,
+      "depth": 16,
+      "failed": [
+        "FatalConnectionUnreached"
+      ],
+      "seconds": 1.669,
+      "predicate": "FatalConnectionUnreached",
+      "trace_states": 16
+    },
+    "FatalConnection": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 7113,
+      "distinct": 4304,
+      "queue": 0,
+      "depth": 44,
+      "failed": [],
+      "seconds": 1.709,
+      "predicate": "FatalConnection"
+    }
+  }
+}

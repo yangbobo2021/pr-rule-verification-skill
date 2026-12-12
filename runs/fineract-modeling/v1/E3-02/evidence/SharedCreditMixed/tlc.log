@@ -1,0 +1,1611 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 59108] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 00:50:47)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 37 distinct states generated at 2026-12-13 00:50:47.
+Error: Invariant SharedCreditMixed is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ overlap = FALSE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<>>, <<>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 2: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = FALSE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "prepare",
+     last |-> FALSE,
+     raw |-> <<1>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 3: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = FALSE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "prepare",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 4: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = FALSE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "write",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 5: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = FALSE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 0,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> FALSE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 6: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "prepare",
+     last |-> FALSE,
+     raw |-> <<2>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 7: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "prepare",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 8: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "write",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<2>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 9: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 4,
+     cursor |-> 2,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<2>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {2},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 10: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 4,
+     cursor |-> 2,
+     phase |-> "debit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<2>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {2},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 11: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 4,
+     cursor |-> 2,
+     phase |-> "credit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<2>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 4, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {2},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 12: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 4,
+     cursor |-> 2,
+     phase |-> "write",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 4, 0, 0, 0, 0>>,
+     staged |-> <<0, 4, 0, 0, 0, 0>>,
+     reserved |-> {2},
+     stagedHist |->
+         << <<>>,
+            << [ id |-> 2,
+                 status |-> "success",
+                 amount |-> 4,
+                 time |-> 25,
+                 error |-> "" ] >>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> TRUE,
+     target |-> 9 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 13: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 5
+/\ replayed = {}
+/\ version = 0
+/\ debits = <<0, 0, 0, 0, 0, 0>>
+/\ history = <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>
+/\ credits = <<0, 0, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 4,
+     cursor |-> 2,
+     phase |-> "commit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<2>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 4, 0, 0, 0, 0>>,
+     staged |-> <<0, 4, 0, 0, 0, 0>>,
+     reserved |-> {2},
+     stagedHist |->
+         << <<>>,
+            << [ id |-> 2,
+                 status |-> "success",
+                 amount |-> 4,
+                 time |-> 25,
+                 error |-> "" ] >>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> TRUE,
+     target |-> 9 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {}
+
+State 14: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 9
+/\ replayed = {}
+/\ version = 1
+/\ debits = <<0, 4, 0, 0, 0, 0>>
+/\ history = << <<>>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<0, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "load",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {2}
+
+State 15: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 9
+/\ replayed = {}
+/\ version = 1
+/\ debits = <<0, 4, 0, 0, 0, 0>>
+/\ history = << <<>>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<0, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "debit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 1,
+     held |-> TRUE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {2}
+
+State 16: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 9
+/\ replayed = {}
+/\ version = 1
+/\ debits = <<0, 4, 0, 0, 0, 0>>
+/\ history = << <<>>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<0, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "credit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<1>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<3, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 1,
+     held |-> TRUE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {2}
+
+State 17: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 9
+/\ replayed = {}
+/\ version = 1
+/\ debits = <<0, 4, 0, 0, 0, 0>>
+/\ history = << <<>>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<0, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "write",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<3, 0, 0, 0, 0, 0>>,
+     staged |-> <<3, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |->
+         << << [ id |-> 1,
+                 status |-> "success",
+                 amount |-> 3,
+                 time |-> 25,
+                 error |-> "" ] >>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 1,
+     held |-> TRUE,
+     target |-> 8 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {2}
+
+State 18: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 9
+/\ replayed = {}
+/\ version = 1
+/\ debits = <<0, 4, 0, 0, 0, 0>>
+/\ history = << <<>>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<0, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 3,
+     cursor |-> 1,
+     phase |-> "commit",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<1>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<3, 0, 0, 0, 0, 0>>,
+     staged |-> <<3, 0, 0, 0, 0, 0>>,
+     reserved |-> {1},
+     stagedHist |->
+         << << [ id |-> 1,
+                 status |-> "success",
+                 amount |-> 3,
+                 time |-> 25,
+                 error |-> "" ] >>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>>,
+            <<>> >>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 1,
+     held |-> TRUE,
+     target |-> 8 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {2}
+
+State 19: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 8
+/\ replayed = {}
+/\ version = 2
+/\ debits = <<3, 4, 0, 0, 0, 0>>
+/\ history = << << [ id |-> 1,
+        status |-> "success",
+        amount |-> 3,
+        time |-> 25,
+        error |-> "" ] >>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<3, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {1, 2}
+
+State 20: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 8
+/\ replayed = {}
+/\ version = 2
+/\ debits = <<3, 4, 0, 0, 0, 0>>
+/\ history = << << [ id |-> 1,
+        status |-> "success",
+        amount |-> 3,
+        time |-> 25,
+        error |-> "" ] >>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<3, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "done",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "between",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {1, 2}
+
+State 21: <Next line 303, col 9 to line 308, col 40 of module Model>
+/\ overlap = TRUE
+/\ skips = <<"", "", "", "", "", "">>
+/\ attempts = <<<<1>>, <<2>>>>
+/\ historyDown = FALSE
+/\ fatalBefore = [ claims |-> {},
+  cause |-> "",
+  debit |-> <<0, 0, 0, 0, 0, 0>>,
+  credit |-> <<0, 0, 0, 0, 0, 0>>,
+  balance |-> 5,
+  hist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>> ]
+/\ firstConflict = {}
+/\ partitionSize = 1
+/\ scenario = "shared-mixed"
+/\ replayConflict = {}
+/\ chunkSize = 1
+/\ summary = 8
+/\ replayed = {}
+/\ version = 2
+/\ debits = <<3, 4, 0, 0, 0, 0>>
+/\ history = << << [ id |-> 1,
+        status |-> "success",
+        amount |-> 3,
+        time |-> 25,
+        error |-> "" ] >>,
+   << [ id |-> 2,
+        status |-> "success",
+        amount |-> 4,
+        time |-> 25,
+        error |-> "" ] >>,
+   <<>>,
+   <<>>,
+   <<>>,
+   <<>> >>
+/\ credits = <<3, 4, 0, 0, 0, 0>>
+/\ isolation = "RR"
+/\ worker = << [ amt |-> 0,
+     cursor |-> 1,
+     phase |-> "done",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ],
+   [ amt |-> 0,
+     cursor |-> 2,
+     phase |-> "done",
+     last |-> FALSE,
+     raw |-> <<>>,
+     batch |-> <<>>,
+     queue |-> <<>>,
+     todo |-> <<>>,
+     pending |-> {},
+     single |-> FALSE,
+     withdrawn |-> <<0, 0, 0, 0, 0, 0>>,
+     staged |-> <<0, 0, 0, 0, 0, 0>>,
+     reserved |-> {},
+     stagedHist |-> <<<<>>, <<>>, <<>>, <<>>, <<>>, <<>>>>,
+     dbSnapshot |-> 5,
+     snapVersion |-> 0,
+     snapped |-> TRUE,
+     base |-> 5,
+     rowVersion |-> 0,
+     held |-> FALSE,
+     target |-> 5 ] >>
+/\ fetched = <<<<1>>, <<2>>>>
+/\ rolled = {}
+/\ claimed = {1, 2}
+
+"CounterExample written: trace.json"
+5211 states generated, 3203 distinct states found, 201 states left on queue.
+The depth of the complete state graph search is 21.
+Finished in 01s at (2026-12-13 00:50:48)

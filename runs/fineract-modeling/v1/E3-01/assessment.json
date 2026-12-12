@@ -1,0 +1,13 @@
+{
+  "status": "settled",
+  "invariant": "DeleteSingle",
+  "option": 0,
+  "trace": "evidence/DeleteSingle/trace.json",
+  "observation": "原反例第 7 状态经外部 ID 101 删除待审批贷款 1，单行表的关联行仍可读，非级联外键使事务以 fkRejected 失败，提交状态与请求前相同。模型抽象了事务失败，实际 HTTP 403 依赖运行时异常映射；未运行真实服务。",
+  "reason": "修复前可经正常提交建立贷款及附加行，删除命令通过状态检查后直接删除贷款，触发关联行的非级联外键并回滚，符合 E3-01。修复后在同一事务内先按 wc_loan_id 清除各登记表的目标行再删除贷款。预建无外键表的孤儿行有源码依据，但历史材料未记载该情形。",
+  "other": {
+    "DeleteMany": "same_case",
+    "DeleteBoth": "same_case",
+    "DeleteClearsRegisteredRows": "unresolved"
+  }
+}

@@ -1,0 +1,232 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 78821] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 01:08:29)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 6 distinct states generated at 2026-12-13 01:08:29.
+Error: Invariant ZeroCloseUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ db = [ accrual |->
+      { [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+        [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+  reversed |-> {},
+  mapping |-> 1,
+  entries |->
+      { [ value |-> 5,
+          key |-> <<2, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ],
+        [ value |-> 10,
+          key |-> <<1, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ] },
+  flows |-> <<[cents |-> 200, day |-> 1]>>,
+  balance |-> 200,
+  customerGL |-> <<[cents |-> 200, day |-> 1]>>,
+  writes |-> 0,
+  cashTimes |-> <<>>,
+  jobs |-> {} ]
+/\ scenario = "monthly"
+/\ last = [ amount |-> 0,
+  day |-> 0,
+  kind |-> "init",
+  before |->
+      [ accrual |->
+            { [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+              [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+        reversed |-> {},
+        mapping |-> 1,
+        entries |->
+            { [ value |-> 5,
+                key |-> <<2, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ],
+              [ value |-> 10,
+                key |-> <<1, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ] },
+        flows |-> <<[cents |-> 200, day |-> 1]>>,
+        balance |-> 200,
+        customerGL |-> <<[cents |-> 200, day |-> 1]>>,
+        writes |-> 0,
+        cashTimes |-> <<>>,
+        jobs |-> {} ] ]
+/\ step = 0
+/\ closed = 0
+
+State 2: <Next line 114, col 8 to line 117, col 86 of module Model>
+/\ db = [ accrual |->
+      { [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+        [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+  reversed |-> {<<1, 5, 0>>},
+  mapping |-> 1,
+  entries |->
+      { [ value |-> 5,
+          key |-> <<2, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ],
+        [ value |-> 10,
+          key |-> <<1, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ],
+        [ value |-> 10,
+          key |-> <<1, 5, 0>>,
+          debit |-> 3,
+          credit |-> 1,
+          stamp |-> 1,
+          mirror |-> TRUE ] },
+  flows |-> <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+  balance |-> 0,
+  customerGL |-> <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+  writes |-> 1,
+  cashTimes |-> <<1>>,
+  jobs |-> {} ]
+/\ scenario = "monthly"
+/\ last = [ amount |-> -200,
+  day |-> 2,
+  kind |-> "success",
+  before |->
+      [ accrual |->
+            { [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+              [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+        reversed |-> {},
+        mapping |-> 1,
+        entries |->
+            { [ value |-> 5,
+                key |-> <<2, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ],
+              [ value |-> 10,
+                key |-> <<1, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ] },
+        flows |-> <<[cents |-> 200, day |-> 1]>>,
+        balance |-> 200,
+        customerGL |-> <<[cents |-> 200, day |-> 1]>>,
+        writes |-> 0,
+        cashTimes |-> <<>>,
+        jobs |-> {} ] ]
+/\ step = 1
+/\ closed = 0
+
+State 3: <Next line 114, col 8 to line 117, col 86 of module Model>
+/\ db = [ accrual |->
+      { [day |-> 5, account |-> 1, value |-> 2, generation |-> 2],
+        [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+        [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+  reversed |-> {<<1, 5, 0>>},
+  mapping |-> 1,
+  entries |->
+      { [ value |-> 2,
+          key |-> <<1, 5, 2>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 2,
+          mirror |-> FALSE ],
+        [ value |-> 5,
+          key |-> <<2, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ],
+        [ value |-> 10,
+          key |-> <<1, 5, 0>>,
+          debit |-> 1,
+          credit |-> 3,
+          stamp |-> 0,
+          mirror |-> FALSE ],
+        [ value |-> 10,
+          key |-> <<1, 5, 0>>,
+          debit |-> 3,
+          credit |-> 1,
+          stamp |-> 1,
+          mirror |-> TRUE ] },
+  flows |-> <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+  balance |-> 0,
+  customerGL |-> <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+  writes |-> 1,
+  cashTimes |-> <<1>>,
+  jobs |-> {2} ]
+/\ scenario = "monthly"
+/\ last = [ amount |-> 0,
+  day |-> 5,
+  kind |-> "job",
+  before |->
+      [ accrual |->
+            { [day |-> 5, account |-> 1, value |-> 10, generation |-> 0],
+              [day |-> 5, account |-> 2, value |-> 5, generation |-> 0] },
+        reversed |-> {<<1, 5, 0>>},
+        mapping |-> 1,
+        entries |->
+            { [ value |-> 5,
+                key |-> <<2, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ],
+              [ value |-> 10,
+                key |-> <<1, 5, 0>>,
+                debit |-> 1,
+                credit |-> 3,
+                stamp |-> 0,
+                mirror |-> FALSE ],
+              [ value |-> 10,
+                key |-> <<1, 5, 0>>,
+                debit |-> 3,
+                credit |-> 1,
+                stamp |-> 1,
+                mirror |-> TRUE ] },
+        flows |-> <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+        balance |-> 0,
+        customerGL |->
+            <<[cents |-> 200, day |-> 1], [cents |-> -200, day |-> 2]>>,
+        writes |-> 1,
+        cashTimes |-> <<1>>,
+        jobs |-> {} ] ]
+/\ step = 2
+/\ closed = 0
+
+"CounterExample written: trace.json"
+839 states generated, 613 distinct states found, 564 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 01s at (2026-12-13 01:08:30)

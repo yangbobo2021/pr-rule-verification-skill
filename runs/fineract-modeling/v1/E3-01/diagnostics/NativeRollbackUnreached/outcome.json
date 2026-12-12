@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "Model.tla": "d96873bd9ce81abb74bbe3f595465be5fb17641bebd9a8d0594f59ca4e324094",
+    "checks.json": "65c6059cbf2faf609b9297d7a002347edf59617cbf02c206a37d7d41343a1d06",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 2526,
+    "distinct": 2526,
+    "queue": 575,
+    "depth": 7,
+    "failed": [
+      "NativeRollbackUnreached"
+    ],
+    "seconds": 0.784,
+    "predicate": "NativeRollbackUnreached",
+    "trace_states": 7
+  }
+}

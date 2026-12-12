@@ -1,0 +1,9 @@
+[
+  {"invariant":"ContinueAfterError","unreached":"RemainingUnreached","claim":"首账户异常后仍尝试本轮其余符合条件的账户。","option":0},
+  {"invariant":"ReportMixedFailure","unreached":"MixedUnreached","claim":"本来可以成功的账户混有单户异常时，整轮作业报告失败。","option":0},
+  {"invariant":"FailedAccountAtomic","unreached":"FailureUnreached","claim":"失败账户没有留下本轮有效应计、借贷分录或计提进度。","option":0},
+  {"invariant":"RetryCompletesOnce","unreached":"RetryUnreached","claim":"故障排除后的同日重跑补齐应计，每账户的同一笔应计及同 ID 双腿只生效一次，共享余额只计入这些金额。","option":0},
+  {"invariant":"RepeatDoesNotRebook","unreached":"RepeatUnreached","claim":"同日再次执行保留原已生效的应计身份和分录，零金额不生成应计。","option":0},
+  {"invariant":"WholeRoundRollback","unreached":"WholeRoundUnreached","claim":"失败整轮回滚，所有账户的应计、分录、进度及共享余额均无本轮新写入，重跑重新处理整轮。","option":1},
+  {"invariant":"OnlyFailedAccountRollback","unreached":"PerAccountUnreached","claim":"失败账户回滚，成功账户保留本轮应计、借贷及截止期计提进度，共享总账只包含成功账户增量。","option":2}
+]

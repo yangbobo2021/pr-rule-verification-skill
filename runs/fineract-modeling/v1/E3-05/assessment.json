@@ -1,0 +1,25 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "observer/trace.json 在原 BatchCumulative 为假的状态中见证受限批量空计息窗口和 10030 分期初。第 32 日两路均成功新增 281 分利息，累计入账均 311 分。原违例来自摘要差异。BatchEmptyWindow 的原始读取为空且缺锚行，是 SQL 入口差异。",
+  "reason": "历史目标是受限 DTO 批量结息时，旧入账行提供正期初、无新交易且应到期入账，旧 appendPostingPeriodIfAny 却在创建期间前退出。补丁只在普通分支让非零期初和空集合进入逐日余额回退。冻结模型已在相同的抽象触发下从空集合计算正息和生成新行。其余原反例没有对应的触发、因果和漏入账结果。对照仅依据包内源码、补丁与 TLC。",
+  "other": {
+    "CutBalance": "unresolved",
+    "CutRunning": "unresolved",
+    "SilentInterest": "unresolved",
+    "EmptyWindow": "unresolved",
+    "GraceInterest": "unresolved",
+    "ExactAnchor": "unresolved",
+    "RegularFee": "unresolved",
+    "ExhaustedFreeFee": "unresolved",
+    "FeeFollowup": "unresolved",
+    "WaiveFollowup": "false_positive",
+    "TaxInterest": "unresolved",
+    "BatchJournal": "unresolved",
+    "BatchCumulative": "unresolved",
+    "ReverseFee": "unresolved",
+    "BatchEmptyWindow": "unresolved"
+  }
+}

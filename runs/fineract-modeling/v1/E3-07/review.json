@@ -1,0 +1,35 @@
+{
+  "scope": "revise",
+  "checks": {
+    "TypeOK": {"support": "conditional", "reason": "有限状态域自洽，预置种子及作业成功约束依赖显式前提。"},
+    "FullDepositOK": {"support": "supported", "reason": "全量存款调用原记录冲销，事务内保存且可按原 ID 读回。"},
+    "FullWithdrawalOK": {"support": "supported", "reason": "全量取款调用相同冲销逻辑，余额通过后同步记账。"},
+    "LimitedDepositOK": {"support": "supported", "reason": "反例受支持，受限存款仅添加交易，截点当天可入账。"},
+    "LimitedWithdrawalOK": {"support": "supported", "reason": "反例受支持，受限取款余额足够时入账且跳过冲销。"},
+    "EarlierOK": {"support": "supported", "reason": "同账户冲销守卫仅包括当天及以后，判据未直接观察早期镜像。"},
+    "PeerOK": {"support": "supported", "reason": "普通单账户交易不向其他账户导出会计数据，作业不在此断言内。"},
+    "NoDueOK": {"support": "supported", "reason": "无匹配有效应计时没有新增冲销分录。"},
+    "AlreadyOK": {"support": "supported", "reason": "桥接使用写前已冲销 ID 排除重复派送。"},
+    "MirrorOK": {"support": "supported", "reason": "按历史分录 ID 查原凭证并交换借贷，保留科目及金额。"},
+    "MovedOK": {"support": "supported", "reason": "反向分录从历史凭证取科目，无需使用新映射。"},
+    "BalanceOK": {"support": "conditional", "reason": "应计不进客户余额，现金分录在模型内直接赋值且省略付息修正。"},
+    "EarlyPivotOK": {"support": "supported", "reason": "既有验证严格拒绝早于截点，外层事务覆盖先保存的付款详情。"},
+    "UnrelaxedOK": {"support": "conditional", "reason": "截点当天通过日期检查，当天成功依赖存款其他守卫和配置。"},
+    "RelaxedOK": {"support": "conditional", "reason": "启用一日放宽后调整截点当天通过，探针只覆盖存款。"},
+    "FundsOK": {"support": "supported", "reason": "足额检查在保存交易与派送分录前；失败在事务内退出。"},
+    "ClosureOK": {"support": "supported", "reason": "保存后同步会计可因关账抛异常，由外层事务回滚。"},
+    "ReplacementOK": {"support": "conditional", "reason": "同日全部旧记录冲销后可重建，金额仍受余额区间裁剪影响。"},
+    "ZeroCloseOK": {"support": "supported", "reason": "月型见证有实际非零期间收益，生成守卫不取期末余额。"},
+    "ZeroOK": {"support": "supported", "reason": "反例受支持，重算为零时受限模式旧应计和分录仍有效。"},
+    "UniqueOK": {"support": "conditional", "reason": "串行作业已有同日有效记录时跳过，并发没有建模。"},
+    "FullDailyOK": {"support": "contradicted", "reason": "作业裁剪跨日存款时未将该存款计入期初余额，冻结模型漏此路径。"},
+    "LimitedDailyOK": {"support": "supported", "reason": "反例受支持，受限补录后作业因同日未冲销记录而不替换。"},
+    "RepeatOK": {"support": "supported", "reason": "反例受支持，受限补录和后续重跑均留下仍有效的过时应计。"}
+  },
+  "limits": [
+    "源码复核未运行服务、数据库事务或调度验证。",
+    "冻结范围是五天、两笔普通现金交易、五个后续事件，省略并发、作业故障、付息及税费变化和其他计息配置。",
+    "批量可逐账户部分提交，COB 声明了账户参数但查询未过滤，运行时行为未验证。",
+    "金额断言按科目类型求和，不能独立发现历史科目之间的抵销残留。"
+  ]
+}

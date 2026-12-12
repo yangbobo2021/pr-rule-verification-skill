@@ -1,0 +1,32 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "PriorityOrder": {"support": "supported", "reason": "来源键分区及 SQL 优先级、ID 升序，单线程按序执行；模型仅检查初次写入顺序。"},
+    "PageCoverage": {"support": "supported", "reason": "页尾键集游标独立于成功后缩减的候选集，覆盖见证横跨已提交批次；集合验收对重复读不敏感。"},
+    "ChunkReplay": {"support": "conditional", "reason": "转账、认领和成功历史共用批事务，见证有先前暂存项；逐项回滚与重放时序依赖框架合同。"},
+    "PrepareFailure": {"support": "conditional", "reason": "准备无资金写，监听器按原输入及原因独立保存失败；前提为真实准备异常可跳过且框架发出回调。"},
+    "ReplayFailure": {"support": "conditional", "reason": "贷方拒绝可发生在提款后，认领与转账共事务，失败历史外置；回调、去重和重放时序依赖框架。"},
+    "HistoryUnavailable": {"support": "supported", "reason": "失败历史独立保存，监听器捕获写失败后继续；见证只覆盖单条历史不可写。"},
+    "TenantTimestamp": {"support": "supported", "reason": "生产三个状态共用租户时区工厂；TLC 直接赋租户钟，探针没有独立检查存取或跨日。"},
+    "HistoryReadback": {"support": "supported", "reason": "查询按历史外键联接并映射 ID、日期、状态、原因及零额到空值；部分模型比较同源字段。"},
+    "ContinueAfterSkips": {"support": "supported", "reason": "skip policy 不依赖次数且单条历史写错仅记录日志；有四次准备失败后继续的模型见证。"},
+    "SharedCreditRC": {"support": "conditional", "reason": "储蓄对行锁串行写入；汇总相加前提为锁后加载最新实体交易集合。"},
+    "SharedCreditRR": {"support": "conditional", "reason": "版本行锁与惰性交易集合重算分离，支持假设下的 7 对 10 反例；待验证实际连接共享、隔离及行版本。"},
+    "SharedCreditOptimistic": {"support": "conditional", "reason": "贷款版本与刷新提供冲突路径；模型单一摘要省略贷款计划分摊及重新确定应还款。"},
+    "SharedCreditMixed": {"support": "conditional", "reason": "退款到储蓄的第一笔无同一对预锁，第二笔储蓄路径可锁新版；8 对 12 仍依赖旧快照及两笔提交。"},
+    "ConflictReplay": {"support": "conditional", "reason": "贷款刷新可能触发乐观冲突，可跳过时进入框架回放；探针只检查存在机会，未独立判断恰好一次。"},
+    "ConflictLockReplay": {"support": "conditional", "reason": "锁争用真实存在，模型把持锁直接映成可选择失败；需验证超时或死锁异常及 skip 分类。"},
+    "ConflictSkip": {"support": "conditional", "reason": "监听器支持重放失败独立记历史；原始见证是同一对手连续锁失败，未独立验证连续版本冲突。"},
+    "FatalRead": {"support": "supported", "reason": "页查询异常有专门包装并被明确禁止跳过；先前批次具有独立事务。"},
+    "FatalInfrastructure": {"support": "conditional", "reason": "列举的顶层资源异常导致失败；真实包装和提交阶段故障未按模型见证验证。"},
+    "FatalConnection": {"support": "conditional", "reason": "直接的事务开启异常属于排除类型；懒取连接实际发生阶段和异常包装需确认。"}
+  },
+  "limits": [
+    "模型只有分区大小 1–2、批大小 1–3及最多两个并发分区，按场景组合，未覆盖再次运行及完整初态历史。",
+    "Spring Batch 的事务内读取、逐项重放、监听器回调和重复计数，以及 JDBC/JPA 隔离、版本与集合可见性，需在部署环境核实。",
+    "两条储蓄并发反例是条件性的模型证据。生产确认需要核对页 JDBC、行锁查询和惰性集合读取各自的连接、时间及结果。",
+    "省略金额动态变化的贷款期款、转账费用、冻结与最低额、GSIM 父账户和贷方同时是另一分区借方的组合。",
+    "故障探针仅含单分区，省略分区器、提交阶段、成功历史刷新失败以及再次运行和失败历史去重观察。",
+    "部分性质和探针复用固定时钟、历史字段、提交状态或成功结果；探针可达只证明有限抽象允许这些结果。"
+  ]
+}

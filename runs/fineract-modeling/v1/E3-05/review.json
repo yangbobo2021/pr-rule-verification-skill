@@ -1,0 +1,138 @@
+{
+  "scope": "revise",
+  "checks": {
+    "NewAccount": {
+      "support": "supported",
+      "reason": "无结息日读取全部账户交易，空列表余额默认零；样本是已激活的普通账户。"
+    },
+    "NoPivotAccount": {
+      "support": "supported",
+      "reason": "无结息日分支装载存量全部交易，样本无费用且两路径共享计息算法。"
+    },
+    "CutBalance": {
+      "support": "supported",
+      "reason": "普通截点分支没有填期初本金，空参数摘要重建只覆盖窗口。"
+    },
+    "CutRunning": {
+      "support": "supported",
+      "reason": "截点查询含本日，实体以错误期初重算并保存有限集合，后读运行余额漏窗外本金。"
+    },
+    "SilentInterest": {
+      "support": "conditional",
+      "reason": "首例实际窗内无存取，仅有减免和入账；探针没直接约束窗口，精确利息仍受期间近似影响。"
+    },
+    "EmptyWindow": {
+      "support": "conditional",
+      "reason": "真空窗口可清零摘要，但该初始截点未由模型按实际多账户批次重放。"
+    },
+    "GraceInterest": {
+      "support": "conditional",
+      "reason": "只查宽限起始前一日导致漏本金，重结与税轨迹金额和冲正标志需产品配置支持。"
+    },
+    "ExactAnchor": {
+      "support": "supported",
+      "reason": "命中前一日运行余额仍会把持久累计存款覆盖为窗口存款，利息金额属简化。"
+    },
+    "TooOld": {
+      "support": "supported",
+      "reason": "早于截点减宽限的交易被拒并回滚；首探针只覆盖零宽限。"
+    },
+    "RegularFee": {
+      "support": "supported",
+      "reason": "普通费用进窗口并单次计费，但摘要重算余额漏扣该费用；模型的实收费字段比较另有分类差异。"
+    },
+    "ExhaustedFreeFee": {
+      "support": "supported",
+      "reason": "耗尽额度后以固定 false 调用付费，全量级联集合的费用被有限摘要和会计遗漏。"
+    },
+    "FeeFollowup": {
+      "support": "supported",
+      "reason": "随后全读可读到级联费行，但有限摘要不重建费用且已有行不会补出分录。"
+    },
+    "WaiveNow": {
+      "support": "conditional",
+      "reason": "有效未付非提款费用可按余额无变化的方式减免；模型没有实际费用关联、罚金及到期日。"
+    },
+    "WaiveFollowup": {
+      "support": "contradicted",
+      "reason": "模型把瞬态账户累计强制覆盖为本操作金额，实际费对象的持久减免额和明细不因独立重算清零。"
+    },
+    "ReverseOnce": {
+      "support": "supported",
+      "reason": "无费单笔提款冲正使原行失效，持久标记保留原 ID，现金会计对原行反转。"
+    },
+    "TaxInterest": {
+      "support": "conditional",
+      "reason": "截点漏本金及窗口内旧税重算有依据，具体零息置换及分录和窗外旧税未验证。"
+    },
+    "OverdraftInterest": {
+      "support": "conditional",
+      "reason": "无截点首次负息分支成立，摘要和入账比较共享利息实现，省略旧透支交易替换和其他阈值。"
+    },
+    "OverdraftLimit": {
+      "support": "supported",
+      "reason": "无费用无截点样本保存前按终值和已启用的透支限额验证。"
+    },
+    "MinimumBalance": {
+      "support": "supported",
+      "reason": "无费用无截点样本按最低余额逐个校验借记，覆盖高低两个金额范围。"
+    },
+    "HeldBalance": {
+      "support": "conditional",
+      "reason": "一项固定冻结值能触发末值校验，但未重放冻结及释放行，也未涉及另一类冻结资金。"
+    },
+    "BlockedWithdrawal": {
+      "support": "supported",
+      "reason": "领域服务入口显式验证禁止借记，早期元数据写入随事务回滚。"
+    },
+    "RaceBoth": {
+      "support": "conditional",
+      "reason": "普通账户写锁支持串行装载，模型强制最新读取，且样本无结息截点。"
+    },
+    "RaceFunds": {
+      "support": "conditional",
+      "reason": "锁后读到最新提交时可触发第二次取款资金拒绝，样本无截点、最低余额或冻结。"
+    },
+    "BatchVersion": {
+      "support": "supported",
+      "reason": "版本匹配更新失败的账户被剔除，已推进版本的摘要和关联交易不被此 JDBC 批次覆盖。"
+    },
+    "BatchNew": {
+      "support": "conditional",
+      "reason": "无账期正息无现金会计样本可以写入；谓词未强制每个样本生成实际入账。"
+    },
+    "BatchJournal": {
+      "support": "supported",
+      "reason": "有限 DTO 没有填科目，有效现金会计插入空的必填科目，引发 JDBC 事务回滚。"
+    },
+    "BatchCumulative": {
+      "support": "conditional",
+      "reason": "窗口重建漏累计存款，但首例余额差由全量 DTO 错扣减免引起，利息累计数值相同。"
+    },
+    "ReverseFee": {
+      "support": "supported",
+      "reason": "费对象撤销付款，原扣费行被反转，但有限空参数摘要不撤下累计提款费。"
+    },
+    "NewTax": {
+      "support": "supported",
+      "reason": "启用税且正息正税时初次同时保存利息和税，模型未覆盖组件金额和科目。"
+    },
+    "WaiveVersion": {
+      "support": "conditional",
+      "reason": "账户版本可以拒绝过期更新，关联实际装载时点和锁升级失败方式依赖运行环境。"
+    },
+    "BatchEmptyWindow": {
+      "support": "conditional",
+      "reason": "空窗口确使批读遗漏整户，但固定初态回退截点未按实际批次生成。"
+    }
+  },
+  "limits": [
+    "TLC 有界搜索与首条探针只证明模型可达性；静默窗口、非零宽限拒绝、同日计次和两成功重叠的探针仍可收紧。",
+    "独立重算的减免可观察状态需区分账户瞬态摘要、持久费用金额与交易明细。批量全量 DTO 的错误余额不能充当业务真值。",
+    "只测给定利率、日数、金额与普通账户，利息舍入、产品阈值、税关联、付费关联、回溯和持久化时间戳未经实际数据库回放。",
+    "现金会计模型检验行级事件，不覆盖借贷科目与税费拆分、关账失败、批量反转会计及重试。",
+    "有截点的并发、前置快照和实际数据库隔离、普通 JPA 窗口和 JDBC 批次之间的锁语义未经验证。",
+    "此前结息后的空窗种子需要新增一个同批其他账户的合法入账历史；未检查替换旧透支行后再次访问其费用及转账关联。",
+    "模型未持久化宽限装载修改的计息起始日，也未执行切换模式后的读取。"
+  ]
+}

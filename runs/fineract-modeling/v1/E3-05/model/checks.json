@@ -1,0 +1,188 @@
+[
+  {
+    "invariant": "NewAccount",
+    "unreached": "NewUnreached",
+    "claim": "完全无交易无结息日的新账户可从零开始",
+    "option": 0
+  },
+  {
+    "invariant": "NoPivotAccount",
+    "unreached": "NoPivotUnreached",
+    "claim": "无结息日的存量账户从全部历史形成初始资金与应计利息",
+    "option": 0
+  },
+  {
+    "invariant": "CutBalance",
+    "unreached": "CutUnreached",
+    "claim": "出现结息截点后获准存取款的处理结果、期末余额、可用余额及摘要与全量一致",
+    "option": 0
+  },
+  {
+    "invariant": "CutRunning",
+    "unreached": "CutRunningUnreached",
+    "claim": "截点当天及以后的有效行各记一次且持久运行余额承接截点前本金",
+    "option": 0
+  },
+  {
+    "invariant": "SilentInterest",
+    "unreached": "SilentUnreached",
+    "claim": "窗口只有非资金交易和入账行时仍承接历史本金和累计并计算静默期利息",
+    "option": 0
+  },
+  {
+    "invariant": "EmptyWindow",
+    "unreached": "EmptyWindowUnreached",
+    "claim": "已有结息日但本次区间真正为空时仍正常承接既有本金和累计",
+    "option": 0
+  },
+  {
+    "invariant": "GraceInterest",
+    "unreached": "GraceUnreached",
+    "claim": "宽限期当日的存取款按全量历史重结受影响期间并更新余额、运行余额及分录",
+    "option": 0
+  },
+  {
+    "invariant": "ExactAnchor",
+    "unreached": "ExactAnchorUnreached",
+    "claim": "宽限起始日前恰有可用交易行时承接本金且摘要和计息与全量一致",
+    "option": 0
+  },
+  {
+    "invariant": "TooOld",
+    "unreached": "TooOldUnreached",
+    "claim": "早于宽限截点的请求拒绝且没有持久影响",
+    "option": 0
+  },
+  {
+    "invariant": "RegularFee",
+    "unreached": "RegularFeeUnreached",
+    "claim": "普通提款手续费正确扣减并影响相应累计及分录一次",
+    "option": 0
+  },
+  {
+    "invariant": "ExhaustedFreeFee",
+    "unreached": "ExhaustedFreeFeeUnreached",
+    "claim": "免费提款额度用尽后的提款准确扣除应收手续费并记入摘要和适用分录一次",
+    "option": 0
+  },
+  {
+    "invariant": "FeeFollowup",
+    "unreached": "FeeFollowupUnreached",
+    "claim": "免费额度耗尽后的手续费在随后重算仍正确反映且不重复计入",
+    "option": 0
+  },
+  {
+    "invariant": "WaiveNow",
+    "unreached": "WaiveUnreached",
+    "claim": "费用减免保存减免状态及正确摘要且不改变现金余额",
+    "option": 0
+  },
+  {
+    "invariant": "WaiveFollowup",
+    "unreached": "WaiveFollowupUnreached",
+    "claim": "减免后的独立重算保留既成减免累计",
+    "option": 0
+  },
+  {
+    "invariant": "ReverseOnce",
+    "unreached": "ReverseUnreached",
+    "claim": "冲正新提款时原行从有效本金排除且记一条冲正记录和适用冲正分录",
+    "option": 0
+  },
+  {
+    "invariant": "TaxInterest",
+    "unreached": "TaxInterestUnreached",
+    "claim": "有既有预扣税的账户再次结息时税与利息的累计和分录准确保留",
+    "option": 0
+  },
+  {
+    "invariant": "OverdraftInterest",
+    "unreached": "OverdraftInterestUnreached",
+    "claim": "透支本金结息时透支利息、余额与分录与全量历史吻合",
+    "option": 0
+  },
+  {
+    "invariant": "OverdraftLimit",
+    "unreached": "OverdraftLimitUnreached",
+    "claim": "启用透支时取款的接纳及拒绝遵守透支限额",
+    "option": 0
+  },
+  {
+    "invariant": "MinimumBalance",
+    "unreached": "MinimumUnreached",
+    "claim": "启用最低余额时取款的接纳及拒绝遵守最低余额",
+    "option": 0
+  },
+  {
+    "invariant": "HeldBalance",
+    "unreached": "HeldUnreached",
+    "claim": "有冻结金额时取款的接纳及拒绝遵守冻结约束",
+    "option": 0
+  },
+  {
+    "invariant": "BlockedWithdrawal",
+    "unreached": "BlockedUnreached",
+    "claim": "禁止借记的账户拒绝提款且保持持久状态",
+    "option": 0
+  },
+  {
+    "invariant": "RaceBoth",
+    "unreached": "RaceBothUnreached",
+    "claim": "有重叠的两笔资金充足操作均提交且共同余额、运行余额、分录反映各笔一次",
+    "option": 0
+  },
+  {
+    "invariant": "RaceFunds",
+    "unreached": "RaceFundsUnreached",
+    "claim": "两笔本可独立获准的提款重叠时第二笔感知可用资金不足",
+    "option": 0
+  },
+  {
+    "invariant": "BatchVersion",
+    "unreached": "BatchVersionUnreached",
+    "claim": "定时任务使用过期版本时保留此前已提交操作的摘要及交易",
+    "option": 0
+  },
+  {
+    "invariant": "BatchNew",
+    "unreached": "BatchNewUnreached",
+    "claim": "无结息日的存量账户可经定时任务按全部交易入账",
+    "option": 0
+  },
+  {
+    "invariant": "BatchJournal",
+    "unreached": "BatchJournalUnreached",
+    "claim": "配置现金会计时定时结息正常提交且生成适用分录",
+    "option": 0
+  },
+  {
+    "invariant": "BatchCumulative",
+    "unreached": "BatchCumulativeUnreached",
+    "claim": "已有结息日的定时结息保留本金和历史利息累计",
+    "option": 0
+  },
+  {
+    "invariant": "ReverseFee",
+    "unreached": "ReverseFeeUnreached",
+    "claim": "新手续费冲正须撤销资金和费用累计并写入适用冲正分录",
+    "option": 0
+  },
+  {
+    "invariant": "NewTax",
+    "unreached": "NewTaxUnreached",
+    "claim": "首次结息的正利息和预扣税分别准确入账并生成适用分录",
+    "option": 0
+  },
+  {
+    "invariant": "WaiveVersion",
+    "unreached": "WaiveVersionUnreached",
+    "claim": "减免先读取关联账户而后观察到并发入账时不能覆盖并发提交",
+    "option": 0
+  },
+  {
+    "invariant": "BatchEmptyWindow",
+    "unreached": "BatchEmptyUnreached",
+    "claim": "定时结息按截点查询为空时仍处理具有历史本金的账户",
+    "option": 0
+  }
+]

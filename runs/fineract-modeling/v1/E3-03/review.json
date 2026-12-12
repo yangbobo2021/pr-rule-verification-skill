@@ -1,0 +1,63 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "BackAgeRule": {
+      "support": "conditional",
+      "reason": "原参数、重排本金和分期金额路径有依据，最终分期级分配未独立验证。"
+    },
+    "BackAmortRule": {
+      "support": "conditional",
+      "reason": "无息分支按剩余逾期本金均分并补尾差，断言覆盖分配合计。"
+    },
+    "BackZeroRule": {
+      "support": "conditional",
+      "reason": "计算副本归零并冲正，零额替代不保存，历史交易 ID 的持久金额保留原值。"
+    },
+    "ReverseRule": {
+      "support": "conditional",
+      "reason": "零额调整冲正原付款，重放过滤它并保留仍有效的重排，最终映射未验证。"
+    },
+    "RestoreZeroRule": {
+      "support": "supported",
+      "reason": "TLC 反例有源码依据，归零后没有有效重排可供后续冲正重放。"
+    },
+    "ReplayRule": {
+      "support": "conditional",
+      "reason": "连续重放值相同的见证成立，源码示例只读且不验证持久化后重复读回。"
+    },
+    "FeeMergeRule": {
+      "support": "conditional",
+      "reason": "固定早提交平费的同编号合并与期日下限有源码依据，未验证持久化费用关联。"
+    },
+    "FeeSplitRule": {
+      "support": "conditional",
+      "reason": "较早重排期触发插入和移号，探针限定三期重排和既有早提交附加费。"
+    },
+    "FeeRestoredRule": {
+      "support": "conditional",
+      "reason": "日 2 补记实际支付费用 1，回放重建可恢复未收 2，费用关联未读回。"
+    },
+    "UndoAgeLatestRule": {
+      "support": "conditional",
+      "reason": "单条最新 Re-Age 的撤销、重建与重放受支持，分期级映射未验证。"
+    },
+    "UndoAmortLatestRule": {
+      "support": "conditional",
+      "reason": "单条最新 Re-Amortize 的撤销、重建与重放受支持，多候选选取未验证。"
+    },
+    "UndoAgeLaterRule": {
+      "support": "supported",
+      "reason": "TLC 反例有源码依据，撤销只在 Re-Age 中选最新，未拒绝更晚的普通还款。"
+    },
+    "UndoAmortLaterRule": {
+      "support": "supported",
+      "reason": "TLC 反例有源码依据，撤销挑选任一有效重摊，未拒绝更晚的普通还款。"
+    }
+  },
+  "limits": [
+    "支持等级针对检查与其 TLC 结果的源码支撑，supported 可用于已获源码支持的反例。",
+    "范围为单次放款、无息、指定纵向分配、零位小数 HALF_UP、单个重排及固定早提交费用。",
+    "未运行服务与数据库，最终分期及费用映射的实体身份、读取结果及换代未验证。",
+    "未覆盖同日排序、多次重排、费用退款、其他费用和计息分配、并发及事务失败。"
+  ]
+}

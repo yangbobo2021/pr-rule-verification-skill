@@ -1,0 +1,14 @@
+{
+  "status": "settled",
+  "invariant": "LimitedDepositOK",
+  "option": 0,
+  "trace": "evidence/LimitedDepositOK/trace.json",
+  "observation": "原 TLC 反例的受限截点为第 3 日，当日补存 100 分成功，余额从 200 分变为 300 分，第 3、4 日各 2 分的原应计仍有效。初态预置有效应计及分录，实际业务需全局补录许可、活跃账户、适用的付息截点及成功的种子作业。本次对照为静态源码判断。",
+  "reason": "原断言的触发与即时结果均符合 E3-07。受限入账加载含截点当日及以后的交易，日期校验允许当天，修复前该分支跳过应计冲销。实际修复移动存取款的冲销调用至分支之前，使受限集合中同日及以后应计进入原冲销路径。三条作业违例有同一上游原因，重算与重跑结果在历史判据中另列，缺少独立历史验证。",
+  "other": {
+    "LimitedWithdrawalOK": "same_case",
+    "LimitedDailyOK": "unresolved",
+    "ZeroOK": "unresolved",
+    "RepeatOK": "unresolved"
+  }
+}

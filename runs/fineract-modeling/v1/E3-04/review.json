@@ -1,0 +1,39 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "ContinueAfterError": {
+      "support": "supported",
+      "reason": "逐户捕获 Exception 并在循环结束后抛出，支持继续进入后续候选账户。"
+    },
+    "ReportMixedFailure": {
+      "support": "conditional",
+      "reason": "tasklet 转抛并由 JobStarter 和 Quartz 监听器报告失败，历史写入依赖失败处理完成，空 cause 可能破坏异常格式化。"
+    },
+    "FailedAccountAtomic": {
+      "support": "conditional",
+      "reason": "储蓄交易、进度和双腿使用同一工作事务，须由 tasklet 对外抛受检异常回滚。"
+    },
+    "RetryCompletesOnce": {
+      "support": "conditional",
+      "reason": "独立重跑重新查询已提交历史，固定单期与故障修复后可补齐并以同 ID 入账，总账仅覆盖提交分录净贡献。"
+    },
+    "RepeatDoesNotRebook": {
+      "support": "supported",
+      "reason": "同日有效应计过滤和桥接的旧 ID 排除保护原交易与分录，零额无新增。"
+    },
+    "WholeRoundRollback": {
+      "support": "conditional",
+      "reason": "单个 tasklet 共享事务加上批尾异常支持整轮回滚与重跑，受检异常回滚规则未经运行验证。"
+    },
+    "OnlyFailedAccountRollback": {
+      "support": "conditional",
+      "reason": "检查的否定方向有共享事务和进度写回起日的源码支持，首反例的后户保存再失败仍依赖实际资源状态。"
+    }
+  },
+  "limits": [
+    "两户进入处理以同一候选查询可初始化和执行为前提，声明的 savingsId 参数没有对应 JPQL 占位。",
+    "只核对固定营业日串行独立作业的单期模型，未核对 COB、重叠写入、多个应计日期或不同数据库隔离行为。",
+    "总账为提交分录净贡献，历史冲销物理行、累计余额列和独立汇总读回未建模。",
+    "包内缺少分故障位置、末户故障、旧冲销及截止日进度诊断的独立 TLC 原始证据。"
+  ]
+}

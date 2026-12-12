@@ -1,0 +1,41 @@
+{
+  "scope": "revise",
+  "checks": {
+    "SingleKind": {"support": "supported", "reason": "延迟首次作业时同月异年行进入旧期，透支流无相交段仍可用正开余额回填并产生第二笔普通利息。"},
+    "MixedPositive": {"support": "supported", "reason": "同日多笔使普通金额算错，类数仍为各一笔，断言以合并金额判据失败。"},
+    "MixedNegative": {"support": "supported", "reason": "样本的正段与负段均入流并各形成非零付息，判据仅核第一期。"},
+    "MixedZero": {"support": "supported", "reason": "样本归零前的正负段均计息，未覆盖同流开闭俱零等情况。"},
+    "NoEarlyPayment": {"support": "supported", "reason": "生产服务按计算截止日挡住未来付息日期，单账户未达期样本可达。"},
+    "NetEffect": {"support": "supported", "reason": "同日轨迹金额偏差令净额为负九分而非负十五分，汇总加减方向有源码支持。"},
+    "UsesEndOfDay": {"support": "supported", "reason": "同日零天段推进开余额，裁剪后的末笔重加交易额，普通算九分而非三分。"},
+    "ZeroBalanceNothing": {"support": "supported", "reason": "同日冲抵样本无过往复利，零金额草稿不触发单账户批次。"},
+    "CarryAcrossQuietPeriod": {"support": "supported", "reason": "按月号筛行令次月两流均空，提前返回阻止使用非零期初余额。"},
+    "PivotCarriesBalance": {"support": "conditional", "reason": "已有付息锚点时空后缀漏计有依据，配置分录时枢轴首笔计划付息的模拟提交会受空借贷科目阻断。"},
+    "CalendarYears": {"support": "supported", "reason": "月号归类漏掉年末负余额延续，隔年同月流水也会误入旧期。"},
+    "CalendarMonths": {"support": "supported", "reason": "空月首反例证明漏计，未独立检验同一贡献日重复。"},
+    "QuarterDates": {"support": "supported", "reason": "季度开端月筛选漏掉二月流水，样本是跨两个月的初始不完整季度。"},
+    "ConfiguredThreshold": {"support": "supported", "reason": "比较符号正确，串行分流和裁剪改变日终本金，复利也可改变用于门槛比较的余额。"},
+    "ConfiguredDaily": {"support": "supported", "reason": "日复利流程跨流共享历史，样本首先含裁剪造成的本金偏差，未单独隔离复利问题。"},
+    "ConfiguredYear365": {"support": "supported", "reason": "源码传递年天数和利率，普通金额样本的 360 与 365 会舍入到同一分值。"},
+    "NoRateNoPosting": {"support": "supported", "reason": "两类均无正利率未进入 DTO 付息流程。"},
+    "NoOverdraftControl": {"support": "supported", "reason": "未启用透支时走统一流，正余额对照的普通交易和净额有源码支持。"},
+    "SeparateRounding": {"support": "supported", "reason": "样本逐流舍入有效，不能证明复利累计相互独立。"},
+    "LegacySame": {"support": "conditional", "reason": "统一流的代表性金额有依据，普通现金制配置会因缺应付或应收科目使总账外键失败。"},
+    "ReplaySame": {"support": "conditional", "reason": "非枢轴的无会计映射透支案例可因标签不匹配重复入账，正常现金制不能直接提交该轨迹。"},
+    "CreditCorrection": {"support": "supported", "reason": "同日普通更正样本按类型找到旧交易，实际余额重算另有按透支占额换行的分支。"},
+    "DebitCorrection": {"support": "supported", "reason": "同日无税透支更正样本支持旧普通交易保留，未测旧税或占额变化。"},
+    "TaxInitially": {"support": "supported", "reason": "计划读映射只载入税组标识，税关联为空时正利息也不创建税交易。"},
+    "TaxReplaced": {"support": "supported", "reason": "先有配置有效税组的实体付息，随后同日追加存款，则计划作业次日可撤旧税且不补新税。"},
+    "ZeroCorrection": {"support": "conditional", "reason": "通过依赖非零取款复制品触发写入，单账户只有零草稿和撤销时直接返回。"},
+    "OnlyDueDates": {"support": "conditional", "reason": "日期选择实现有依据，谓词允许无交易时空真，探针未分别见证两模式各有有效交易。"},
+    "StaleWriteSkipped": {"support": "supported", "reason": "并发存款刷新账户版本时，版本条件更新为零行并跳过该账户交易。"}
+  },
+  "limits": [
+    "单账户和已提交存取款历史，排除跨账户批次、数据库异常和重试、真实总账映射与同事务回滚。",
+    "枢轴首笔作业提交与缺应收的现金制提交均需要修正模型的会计故障分支。",
+    "仅有一个并发存款插入点，未覆盖相关数据变动、多个工作批次和隔离差异。",
+    "日均余额、其它复利频率、完整三个月季度、转账、完整币种与精度、透支归零、只有零草稿以及税与透支更正组合未覆盖。",
+    "日期及舍入辅助函数与预期共享，探针只证明至少一个触发，不保证每个配置分支被见证。",
+    "仅核对包内冻结版本、TLC 完成搜索记录及轨迹，未运行实际服务。"
+  ]
+}

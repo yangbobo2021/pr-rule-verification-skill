@@ -1,0 +1,20 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "ModifyKeepsData": {"support": "conditional", "reason": "满足写入校验时同一主键原地更新，数据表行保留；回读要求表权限和当前客户端办公室范围。"},
+    "DeleteSingle": {"support": "supported", "reason": "真实反例，内置单行表非级联 FK 使父表删除失败并回滚。"},
+    "DeleteMany": {"support": "supported", "reason": "真实反例，内置多行表的任一目标关联行均能以非级联 FK 阻断父表删除。"},
+    "DeleteBoth": {"support": "supported", "reason": "真实反例，两张内置表各有非级联 FK，任一关联行即可阻断删除。"},
+    "DeleteClearsRegisteredRows": {"support": "conditional", "reason": "预建且登记兼容无 FK 表时，贷款删除提交可留下定义级查询仍能读到的物理孤儿。"},
+    "DeleteCascade": {"support": "conditional", "reason": "登记保留既有 DDL；仅当所有含目标行的外键均已级联且无其他阻断时成立。"},
+    "DeleteIsolation": {"support": "conditional", "reason": "普通 FK 与独立授权回读支持隔离，任意外部 DDL 和并发变更未建模。"},
+    "ModifyRejected": {"support": "supported", "reason": "已批准可达；修改在组装前以共同的非待审批守卫拒绝。"},
+    "DeleteRejected": {"support": "supported", "reason": "已批准可达；删除在备注、预测及申请写入前以共同的非待审批守卫拒绝。"}
+  },
+  "limits": [
+    "串行且已获执行资格，授权回读取决于数据表权限及当前办公室层级。",
+    "外部表需预建且列及主键兼容，外部触发器、跨表级联链、SET NULL 和其他阻断依赖未验证。",
+    "业务探针首条均走外部 ID，数值路由及扩展分支无独立轨迹；两个额外对照无原始 TLC 运行证据。",
+    "固定源码及有界 TLC 结果，未进行实际数据库或服务运行验证。"
+  ]
+}

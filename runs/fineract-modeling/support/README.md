@@ -12,6 +12,8 @@ MySQL 的 InnoDB 在 REPEATABLE READ 下，普通查询会复用第一次一致�
 
 [独立的 Spring Batch 小实验](tasklet/README.md)核对任务步骤在正常结束和抛出受检异常时分别调用提交和回滚。该实验只执行框架，不含 Fineract 的账户处理逻辑。
 
+针对第二轮复核提出的查询问题，另用 [Spring Data JPA 和内存表](binding/README.md)确认，查询正文中未使用的账户编号参数在该环境下不会阻止读出两条候选记录。
+
 ## E3-06 · 两笔历史金额
 
 [原记录](../../../benchmark/fineract/frozen-v0/review/CASE_DETAILS.md)中，1 月 1 日和 2 月 15 日分别存入 10,000。90 天中，第一笔持续 90 天，第二笔持续 45 天。以年利率 10%、每年 365 天、按日复利计算，计满前 45 天的利息是 124.03，完整 90 天是 373.64。用[逐日累计和分笔公式](interest_days.py)交叉核算，最后才保留两位小数。[实际输出](interest_days.log)可用 `python3 interest_days.py` 复算。这项核算不证明模型计算出了相同金额。若模型只比较计息天数，评估就只认定是否检出了漏计的原因。

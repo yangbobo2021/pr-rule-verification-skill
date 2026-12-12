@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "Model.tla": "306f00b8272a3377c6fcab7d06838c973828d44b4e29a6e38a1ee01d4f3d34f3",
+    "checks.json": "c7e19ec8202879ab337adb2293baa35ee6ef6185da3da6109cbff08498bf8bed",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 677,
+    "distinct": 677,
+    "queue": 67,
+    "depth": 13,
+    "failed": [
+      "BeforeDebitUnreached"
+    ],
+    "seconds": 0.878,
+    "predicate": "BeforeDebitUnreached",
+    "trace_states": 13
+  }
+}

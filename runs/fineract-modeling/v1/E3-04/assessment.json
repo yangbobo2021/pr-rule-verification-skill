@@ -1,0 +1,9 @@
+{
+  "status": "conditional",
+  "invariant": "OnlyFailedAccountRollback",
+  "option": 2,
+  "trace": "observer/trace.json",
+  "observation": "原反例中两户均保存失败。补充的 16 状态轨迹要求原断言为假，显示首户应计与同 ID 借贷双腿已刷写，末户是唯一失败账户且在首条分录前异常，批尾失败后首户已刷写结果一并消失。",
+  "reason": "历史要求保留混合结果中的成功账户。旧单 tasklet 事务可因末户网点关账异常回滚首户写入。修复为独立作业逐户 REQUIRES_NEW，批尾仍抛出汇总异常。核对限于候选可正常查询及默认事务传播下的源码路径。候选查询未引用声明的 savingsId，运行绑定、失败历史和真实库读回未验证。补丁仍写回起始日，命中限于历史关注的应计及分录保留。",
+  "other": {}
+}

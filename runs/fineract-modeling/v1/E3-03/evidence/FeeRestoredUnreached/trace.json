@@ -1,0 +1,2236 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "open",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 4,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 4,
+                  "due": 6,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "total": 12
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 4,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 4,
+                "due": 6,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "archived": []
+          }
+        ],
+        {
+          "name": "PostRecast",
+          "location": {
+            "beginLine": 187,
+            "beginColumn": 5,
+            "endLine": 192,
+            "endColumn": 43,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "recast",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 12,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 4,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 4,
+                  "due": 6,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "total": 12
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "archived": []
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "recast",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 12,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 4,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 4,
+                  "due": 6,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "total": 12
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "archived": []
+          }
+        ],
+        {
+          "name": "PostBack",
+          "location": {
+            "beginLine": 195,
+            "beginColumn": 5,
+            "endLine": 198,
+            "endColumn": 43,
+            "module": "Model"
+          },
+          "context": {
+            "amount": 5
+          },
+          "parameters": [
+            "amount"
+          ]
+        },
+        [
+          3,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "back",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 2,
+                "money": {
+                  "p": 8,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 5,
+                "live": true,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 4,
+                  "f": 1,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 4,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 4,
+                  "due": 6,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "total": 12
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 4,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 1
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [
+                {
+                  "n": 1,
+                  "due": 2,
+                  "key": "p",
+                  "amount": 4
+                },
+                {
+                  "n": 4,
+                  "due": 8,
+                  "key": "f",
+                  "amount": 1
+                }
+              ],
+              []
+            ],
+            "archived": [
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "back",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 2,
+                "money": {
+                  "p": 8,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 5,
+                "live": true,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 4,
+                  "f": 1,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 4,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 4,
+                  "due": 6,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "total": 12
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 4,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 1
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [
+                {
+                  "n": 1,
+                  "due": 2,
+                  "key": "p",
+                  "amount": 4
+                },
+                {
+                  "n": 4,
+                  "due": 8,
+                  "key": "f",
+                  "amount": 1
+                }
+              ],
+              []
+            ],
+            "archived": [
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        ],
+        {
+          "name": "ReverseBack",
+          "location": {
+            "beginLine": 207,
+            "beginColumn": 5,
+            "endLine": 211,
+            "endColumn": 33,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "setup": {
+              "mode": "age",
+              "start": 4,
+              "step": 1,
+              "count": 2,
+              "fee": 2,
+              "pre": 0
+            },
+            "event": "reverse",
+            "book": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 3,
+                "money": {
+                  "p": 12,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 5,
+                "live": false,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 4,
+                  "f": 1,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "previous": {
+              "rows": [
+                {
+                  "n": 1,
+                  "from": 0,
+                  "due": 2,
+                  "kind": "base",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 4,
+                  "paidF": 0
+                },
+                {
+                  "n": 2,
+                  "from": 2,
+                  "due": 3,
+                  "kind": "stub",
+                  "p": 0,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 3,
+                  "from": 3,
+                  "due": 4,
+                  "kind": "age",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 4,
+                  "from": 4,
+                  "due": 5,
+                  "kind": "age",
+                  "p": 4,
+                  "f": 0,
+                  "paidP": 0,
+                  "paidF": 0
+                },
+                {
+                  "n": 5,
+                  "from": 5,
+                  "due": 8,
+                  "kind": "fee",
+                  "p": 0,
+                  "f": 2,
+                  "paidP": 0,
+                  "paidF": 1
+                }
+              ],
+              "tx": [
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": true,
+                  "auto": false,
+                  "rev": 2,
+                  "money": {
+                    "p": 8,
+                    "f": 0,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 5,
+                  "live": true,
+                  "auto": false,
+                  "rev": 1,
+                  "money": {
+                    "p": 4,
+                    "f": 1,
+                    "left": 0
+                  }
+                },
+                {
+                  "input": 0,
+                  "live": false,
+                  "auto": false,
+                  "rev": 0,
+                  "money": {
+                    "p": 0,
+                    "f": 0,
+                    "left": 0
+                  }
+                }
+              ],
+              "maps": [
+                [],
+                [],
+                [
+                  {
+                    "n": 1,
+                    "due": 2,
+                    "key": "p",
+                    "amount": 4
+                  },
+                  {
+                    "n": 4,
+                    "due": 8,
+                    "key": "f",
+                    "amount": 1
+                  }
+                ],
+                []
+              ],
+              "total": 9
+            },
+            "periods": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 6,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tries": 0,
+            "seen": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "archived": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "setup": {
+            "mode": "age",
+            "start": 4,
+            "step": 1,
+            "count": 2,
+            "fee": 2,
+            "pre": 0
+          },
+          "event": "open",
+          "book": [
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            }
+          ],
+          "previous": {
+            "rows": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 4,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 4,
+                "due": 6,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tx": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "maps": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "total": 12
+          },
+          "periods": [
+            {
+              "n": 1,
+              "from": 0,
+              "due": 2,
+              "kind": "base",
+              "p": 4,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 2,
+              "from": 2,
+              "due": 4,
+              "kind": "base",
+              "p": 4,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 3,
+              "from": 4,
+              "due": 6,
+              "kind": "base",
+              "p": 4,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            }
+          ],
+          "tries": 0,
+          "seen": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "archived": []
+        }
+      ],
+      [
+        2,
+        {
+          "setup": {
+            "mode": "age",
+            "start": 4,
+            "step": 1,
+            "count": 2,
+            "fee": 2,
+            "pre": 0
+          },
+          "event": "recast",
+          "book": [
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": true,
+              "auto": false,
+              "rev": 1,
+              "money": {
+                "p": 12,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            }
+          ],
+          "previous": {
+            "rows": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 4,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 4,
+                "due": 6,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tx": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "maps": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "total": 12
+          },
+          "periods": [
+            {
+              "n": 1,
+              "from": 0,
+              "due": 2,
+              "kind": "base",
+              "p": 0,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 2,
+              "from": 2,
+              "due": 3,
+              "kind": "stub",
+              "p": 0,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 3,
+              "from": 3,
+              "due": 4,
+              "kind": "age",
+              "p": 6,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 4,
+              "from": 4,
+              "due": 5,
+              "kind": "age",
+              "p": 6,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 5,
+              "from": 5,
+              "due": 8,
+              "kind": "fee",
+              "p": 0,
+              "f": 2,
+              "paidP": 0,
+              "paidF": 0
+            }
+          ],
+          "tries": 0,
+          "seen": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "archived": []
+        }
+      ],
+      [
+        3,
+        {
+          "setup": {
+            "mode": "age",
+            "start": 4,
+            "step": 1,
+            "count": 2,
+            "fee": 2,
+            "pre": 0
+          },
+          "event": "back",
+          "book": [
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": true,
+              "auto": false,
+              "rev": 2,
+              "money": {
+                "p": 8,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 5,
+              "live": true,
+              "auto": false,
+              "rev": 1,
+              "money": {
+                "p": 4,
+                "f": 1,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            }
+          ],
+          "previous": {
+            "rows": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 4,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 4,
+                "due": 6,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              }
+            ],
+            "tx": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "maps": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "total": 12
+          },
+          "periods": [
+            {
+              "n": 1,
+              "from": 0,
+              "due": 2,
+              "kind": "base",
+              "p": 4,
+              "f": 0,
+              "paidP": 4,
+              "paidF": 0
+            },
+            {
+              "n": 2,
+              "from": 2,
+              "due": 3,
+              "kind": "stub",
+              "p": 0,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 3,
+              "from": 3,
+              "due": 4,
+              "kind": "age",
+              "p": 4,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 4,
+              "from": 4,
+              "due": 5,
+              "kind": "age",
+              "p": 4,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 5,
+              "from": 5,
+              "due": 8,
+              "kind": "fee",
+              "p": 0,
+              "f": 2,
+              "paidP": 0,
+              "paidF": 1
+            }
+          ],
+          "tries": 0,
+          "seen": [
+            [],
+            [],
+            [
+              {
+                "n": 1,
+                "due": 2,
+                "key": "p",
+                "amount": 4
+              },
+              {
+                "n": 4,
+                "due": 8,
+                "key": "f",
+                "amount": 1
+              }
+            ],
+            []
+          ],
+          "archived": [
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "setup": {
+            "mode": "age",
+            "start": 4,
+            "step": 1,
+            "count": 2,
+            "fee": 2,
+            "pre": 0
+          },
+          "event": "reverse",
+          "book": [
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": true,
+              "auto": false,
+              "rev": 3,
+              "money": {
+                "p": 12,
+                "f": 0,
+                "left": 0
+              }
+            },
+            {
+              "input": 5,
+              "live": false,
+              "auto": false,
+              "rev": 1,
+              "money": {
+                "p": 4,
+                "f": 1,
+                "left": 0
+              }
+            },
+            {
+              "input": 0,
+              "live": false,
+              "auto": false,
+              "rev": 0,
+              "money": {
+                "p": 0,
+                "f": 0,
+                "left": 0
+              }
+            }
+          ],
+          "previous": {
+            "rows": [
+              {
+                "n": 1,
+                "from": 0,
+                "due": 2,
+                "kind": "base",
+                "p": 4,
+                "f": 0,
+                "paidP": 4,
+                "paidF": 0
+              },
+              {
+                "n": 2,
+                "from": 2,
+                "due": 3,
+                "kind": "stub",
+                "p": 0,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 3,
+                "from": 3,
+                "due": 4,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 4,
+                "from": 4,
+                "due": 5,
+                "kind": "age",
+                "p": 4,
+                "f": 0,
+                "paidP": 0,
+                "paidF": 0
+              },
+              {
+                "n": 5,
+                "from": 5,
+                "due": 8,
+                "kind": "fee",
+                "p": 0,
+                "f": 2,
+                "paidP": 0,
+                "paidF": 1
+              }
+            ],
+            "tx": [
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": true,
+                "auto": false,
+                "rev": 2,
+                "money": {
+                  "p": 8,
+                  "f": 0,
+                  "left": 0
+                }
+              },
+              {
+                "input": 5,
+                "live": true,
+                "auto": false,
+                "rev": 1,
+                "money": {
+                  "p": 4,
+                  "f": 1,
+                  "left": 0
+                }
+              },
+              {
+                "input": 0,
+                "live": false,
+                "auto": false,
+                "rev": 0,
+                "money": {
+                  "p": 0,
+                  "f": 0,
+                  "left": 0
+                }
+              }
+            ],
+            "maps": [
+              [],
+              [],
+              [
+                {
+                  "n": 1,
+                  "due": 2,
+                  "key": "p",
+                  "amount": 4
+                },
+                {
+                  "n": 4,
+                  "due": 8,
+                  "key": "f",
+                  "amount": 1
+                }
+              ],
+              []
+            ],
+            "total": 9
+          },
+          "periods": [
+            {
+              "n": 1,
+              "from": 0,
+              "due": 2,
+              "kind": "base",
+              "p": 0,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 2,
+              "from": 2,
+              "due": 3,
+              "kind": "stub",
+              "p": 0,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 3,
+              "from": 3,
+              "due": 4,
+              "kind": "age",
+              "p": 6,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 4,
+              "from": 4,
+              "due": 5,
+              "kind": "age",
+              "p": 6,
+              "f": 0,
+              "paidP": 0,
+              "paidF": 0
+            },
+            {
+              "n": 5,
+              "from": 5,
+              "due": 8,
+              "kind": "fee",
+              "p": 0,
+              "f": 2,
+              "paidP": 0,
+              "paidF": 0
+            }
+          ],
+          "tries": 0,
+          "seen": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "archived": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "setup",
+    "book",
+    "archived",
+    "periods",
+    "seen",
+    "event",
+    "previous",
+    "tries"
+  ]
+}

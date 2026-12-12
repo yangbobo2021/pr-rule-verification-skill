@@ -1,0 +1,15 @@
+[
+  {"invariant":"BackAgeRule","unreached":"BackAgeUnreached","claim":"允许的回溯还款用原 Re-Age 参数重算分期、分配、主费用余额与重排金额","option":0},
+  {"invariant":"BackAmortRule","unreached":"BackAmortUnreached","claim":"允许的回溯还款在仍有逾期本金时重算 Re-Amortize 金额、余额与分期","option":0},
+  {"invariant":"BackZeroRule","unreached":"BackZeroUnreached","claim":"回溯还款填平逾期本金时，余额及分配服从有效历史，重摊金额为零","option":0},
+  {"invariant":"ReverseRule","unreached":"ReverseUnreached","claim":"冲正补记款后，按仍有效的重排参数和交易重算，不重复使用已冲正的付款","option":0},
+  {"invariant":"RestoreZeroRule","unreached":"RestoreZeroUnreached","claim":"冲正使重排金额暂时归零的回溯还款后，用原 Re-Amortize 参数恢复重排金额与分期","option":0},
+  {"invariant":"ReplayRule","unreached":"ReplayUnreached","claim":"相同有效历史重复重放得到相同分期和未付总额","option":0},
+  {"invariant":"FeeMergeRule","unreached":"FeeMergeUnreached","claim":"N+1 与 Re-Age 分期合并时，费用只记入一次，随有效收款调整且期日不早于原到期日","option":0},
+  {"invariant":"FeeSplitRule","unreached":"FeeSplitUnreached","claim":"N+1 与较早的 Re-Age 分期拆开时，附加费用仍只记入一次且不提前到期","option":0},
+  {"invariant":"FeeRestoredRule","unreached":"FeeRestoredUnreached","claim":"冲正实际付过附加期费用的回溯还款时，按有效历史恢复附加期未付费用","option":0},
+  {"invariant":"UndoAgeLatestRule","unreached":"UndoAgeLatestUnreached","claim":"Re-Age 为最新交易时，撤销后从剩余有效历史恢复原计划、分配与未付余额","option":0},
+  {"invariant":"UndoAmortLatestRule","unreached":"UndoAmortLatestUnreached","claim":"Re-Amortize 为最新交易时，撤销后从剩余有效历史恢复原计划、分配与未付余额","option":0},
+  {"invariant":"UndoAgeLaterRule","unreached":"UndoAgeLaterUnreached","claim":"存在比 Re-Age 更晚的普通还款时，撤销应拒绝并保持当前账本、分期与余额","option":0},
+  {"invariant":"UndoAmortLaterRule","unreached":"UndoAmortLaterUnreached","claim":"存在比 Re-Amortize 更晚的普通还款时，撤销应拒绝并保持当前账本、分期与余额","option":0}
+]

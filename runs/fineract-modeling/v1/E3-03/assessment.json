@@ -1,0 +1,13 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "三个原反例分别涉及零额 Re-Amortize 恢复与存在更晚还款时显式撤销重排。最接近的 evidence/FeeRestoredUnreached/trace.json 是触发见证，重排后补记的还款冲正成功，单个 N+1 的未付费用从 1 恢复至 2。未增加观察器。",
+  "reason": "历史回归在带未付费用分摊的渐进式等额 Re-Age 后，冲正较早还款时因替换分期遗留费用关联，可能失败或留下重复期号。修复后的实际源码在分期移除、替换和重建时同步清理两侧关联。冻结模型仅冲正重排后补记款，未体现分期费用关联、失败或持久化重复期号，三个原违例没有历史对应。静态对照未执行真实服务。",
+  "other": {
+    "RestoreZeroRule": "unresolved",
+    "UndoAgeLaterRule": "unresolved",
+    "UndoAmortLaterRule": "unresolved"
+  }
+}

@@ -1,0 +1,7027 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 0,
+                "phase": "between",
+                "last": false,
+                "raw": [],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": false,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              []
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [
+                  1,
+                  2
+                ],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [
+                  1,
+                  2
+                ],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [
+                  2
+                ],
+                "batch": [
+                  1
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [
+                  2
+                ],
+                "batch": [
+                  1
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "prepare",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          5,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              []
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          6,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "load",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          6,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "load",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          7,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "debit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          7,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "debit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          8,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "credit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          8,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "credit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  1,
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          9,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          9,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          10,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "load",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          10,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "load",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          11,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "debit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          11,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "debit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          12,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "credit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          12,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "credit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [
+                  2
+                ],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 6
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          13,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [
+                    {
+                      "id": 2,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 7
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          13,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "write",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [
+                    {
+                      "id": 2,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 7
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          14,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "commit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [
+                    {
+                      "id": 2,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 7
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ]
+      ],
+      [
+        [
+          14,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 5,
+            "replayed": [],
+            "version": 0,
+            "debits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 1,
+                "cursor": 2,
+                "phase": "commit",
+                "last": false,
+                "raw": [],
+                "batch": [
+                  1,
+                  2
+                ],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [
+                  1,
+                  2
+                ],
+                "stagedHist": [
+                  [
+                    {
+                      "id": 1,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [
+                    {
+                      "id": 2,
+                      "status": "success",
+                      "amount": 1,
+                      "time": 25,
+                      "error": ""
+                    }
+                  ],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 6,
+                "rowVersion": 0,
+                "held": true,
+                "target": 7
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": []
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          15,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 7,
+            "replayed": [],
+            "version": 1,
+            "debits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [
+                {
+                  "id": 1,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [
+                {
+                  "id": 2,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "between",
+                "last": false,
+                "raw": [],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": [
+              1,
+              2
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          15,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [],
+              "cause": "",
+              "debit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 5,
+              "hist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 7,
+            "replayed": [],
+            "version": 1,
+            "debits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [
+                {
+                  "id": 1,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [
+                {
+                  "id": 2,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "between",
+                "last": false,
+                "raw": [],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": [
+              1,
+              2
+            ]
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 303,
+            "beginColumn": 9,
+            "endLine": 308,
+            "endColumn": 40,
+            "module": "Model"
+          }
+        },
+        [
+          16,
+          {
+            "overlap": false,
+            "skips": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "attempts": [
+              [
+                1,
+                2
+              ]
+            ],
+            "historyDown": false,
+            "fatalBefore": {
+              "claims": [
+                1,
+                2
+              ],
+              "cause": "read-down",
+              "debit": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "credit": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "balance": 7,
+              "hist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [
+                  {
+                    "id": 2,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "firstConflict": [],
+            "partitionSize": 1,
+            "scenario": "read-down",
+            "replayConflict": [],
+            "chunkSize": 2,
+            "summary": 7,
+            "replayed": [],
+            "version": 1,
+            "debits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "history": [
+              [
+                {
+                  "id": 1,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [
+                {
+                  "id": 2,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "credits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "isolation": "RC",
+            "worker": [
+              {
+                "amt": 0,
+                "cursor": 2,
+                "phase": "fatal",
+                "last": false,
+                "raw": [],
+                "batch": [],
+                "queue": [],
+                "todo": [],
+                "pending": [],
+                "single": false,
+                "withdrawn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "staged": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "reserved": [],
+                "stagedHist": [
+                  [],
+                  [],
+                  [],
+                  [],
+                  [],
+                  []
+                ],
+                "dbSnapshot": 5,
+                "snapVersion": 0,
+                "snapped": true,
+                "base": 5,
+                "rowVersion": 0,
+                "held": false,
+                "target": 5
+              }
+            ],
+            "fetched": [
+              [
+                1,
+                2
+              ]
+            ],
+            "rolled": [],
+            "claimed": [
+              1,
+              2
+            ]
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            []
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 0,
+              "phase": "between",
+              "last": false,
+              "raw": [],
+              "batch": [],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": false,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            []
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        2,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            []
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "prepare",
+              "last": false,
+              "raw": [
+                1,
+                2
+              ],
+              "batch": [],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        3,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            []
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "prepare",
+              "last": false,
+              "raw": [
+                2
+              ],
+              "batch": [
+                1
+              ],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        4,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            []
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "prepare",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        5,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            []
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "write",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                1,
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        6,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "load",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                1,
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1
+              ],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        7,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "debit",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                1,
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1
+              ],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": true,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        8,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "credit",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                1,
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1
+              ],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": true,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        9,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "write",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": true,
+              "target": 6
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        10,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "load",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1,
+                2
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": true,
+              "target": 6
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        11,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "debit",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1,
+                2
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 6,
+              "rowVersion": 0,
+              "held": true,
+              "target": 6
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        12,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "credit",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [
+                2
+              ],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1,
+                2
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 6,
+              "rowVersion": 0,
+              "held": true,
+              "target": 6
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        13,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "write",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1,
+                2
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [
+                  {
+                    "id": 2,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 6,
+              "rowVersion": 0,
+              "held": true,
+              "target": 7
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        14,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 5,
+          "replayed": [],
+          "version": 0,
+          "debits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 1,
+              "cursor": 2,
+              "phase": "commit",
+              "last": false,
+              "raw": [],
+              "batch": [
+                1,
+                2
+              ],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [
+                1,
+                2
+              ],
+              "stagedHist": [
+                [
+                  {
+                    "id": 1,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [
+                  {
+                    "id": 2,
+                    "status": "success",
+                    "amount": 1,
+                    "time": 25,
+                    "error": ""
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 6,
+              "rowVersion": 0,
+              "held": true,
+              "target": 7
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": []
+        }
+      ],
+      [
+        15,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [],
+            "cause": "",
+            "debit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 5,
+            "hist": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 7,
+          "replayed": [],
+          "version": 1,
+          "debits": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [
+              {
+                "id": 1,
+                "status": "success",
+                "amount": 1,
+                "time": 25,
+                "error": ""
+              }
+            ],
+            [
+              {
+                "id": 2,
+                "status": "success",
+                "amount": 1,
+                "time": 25,
+                "error": ""
+              }
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "between",
+              "last": false,
+              "raw": [],
+              "batch": [],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": [
+            1,
+            2
+          ]
+        }
+      ],
+      [
+        16,
+        {
+          "overlap": false,
+          "skips": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "attempts": [
+            [
+              1,
+              2
+            ]
+          ],
+          "historyDown": false,
+          "fatalBefore": {
+            "claims": [
+              1,
+              2
+            ],
+            "cause": "read-down",
+            "debit": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "credit": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "balance": 7,
+            "hist": [
+              [
+                {
+                  "id": 1,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [
+                {
+                  "id": 2,
+                  "status": "success",
+                  "amount": 1,
+                  "time": 25,
+                  "error": ""
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          "firstConflict": [],
+          "partitionSize": 1,
+          "scenario": "read-down",
+          "replayConflict": [],
+          "chunkSize": 2,
+          "summary": 7,
+          "replayed": [],
+          "version": 1,
+          "debits": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history": [
+            [
+              {
+                "id": 1,
+                "status": "success",
+                "amount": 1,
+                "time": 25,
+                "error": ""
+              }
+            ],
+            [
+              {
+                "id": 2,
+                "status": "success",
+                "amount": 1,
+                "time": 25,
+                "error": ""
+              }
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "credits": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "isolation": "RC",
+          "worker": [
+            {
+              "amt": 0,
+              "cursor": 2,
+              "phase": "fatal",
+              "last": false,
+              "raw": [],
+              "batch": [],
+              "queue": [],
+              "todo": [],
+              "pending": [],
+              "single": false,
+              "withdrawn": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "staged": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "reserved": [],
+              "stagedHist": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "dbSnapshot": 5,
+              "snapVersion": 0,
+              "snapped": true,
+              "base": 5,
+              "rowVersion": 0,
+              "held": false,
+              "target": 5
+            }
+          ],
+          "fetched": [
+            [
+              1,
+              2
+            ]
+          ],
+          "rolled": [],
+          "claimed": [
+            1,
+            2
+          ]
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "partitionSize",
+    "chunkSize",
+    "isolation",
+    "historyDown",
+    "worker",
+    "claimed",
+    "debits",
+    "credits",
+    "summary",
+    "version",
+    "history",
+    "fetched",
+    "attempts",
+    "skips",
+    "replayed",
+    "firstConflict",
+    "replayConflict",
+    "rolled",
+    "overlap",
+    "fatalBefore"
+  ]
+}
