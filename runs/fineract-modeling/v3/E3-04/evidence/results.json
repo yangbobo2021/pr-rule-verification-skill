@@ -1,0 +1,514 @@
+{
+  "inputs": {
+    "Model.tla": "d8157d4510b48b3b02c62a75a6fa3c12198bba7781a5993f57c0e0377a6deeb4",
+    "checks.json": "cf1aeeafa914234dfe004c48dad72bebb992997291baa364880629eff6b13bf5",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 282,
+  "total_seconds": 53.187,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 15304,
+    "distinct": 15016,
+    "queue": 0,
+    "depth": 64,
+    "failed": [],
+    "seconds": 2.586,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "ContinuesOtherAccounts",
+      "unreached": "FirstUnreached",
+      "claim": "一户异常后同轮仍尝试所有待处理账户。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReportsFailure",
+      "unreached": "FirstUnreached",
+      "claim": "混合失败轮报告作业失败。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FailedAccrualsClean",
+      "unreached": "FirstUnreached",
+      "claim": "故障账户没有本轮新增的有效应计或部分交易记录。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FailedJournalsClean",
+      "unreached": "FirstUnreached",
+      "claim": "故障账户没有本轮新增的完整或部分会计分录。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FailedProgressClean",
+      "unreached": "FirstUnreached",
+      "claim": "故障账户的已提交计提进度保持原值。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RecoverySucceeds",
+      "unreached": "RecoveredUnreached",
+      "claim": "同一营业日故障修复后重跑成功。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RecoveryAccruesOnce",
+      "unreached": "RecoveredUnreached",
+      "claim": "重跑后应计账户各只有一条对应期间的有效应计，金额正确。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RecoveryBooksOnce",
+      "unreached": "RecoveredUnreached",
+      "claim": "重跑后应计账户各只有一套绑定本期交易 ID 的正确借贷分录。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RecoveryLedgerOnce",
+      "unreached": "RecoveredUnreached",
+      "claim": "重跑后共享总账各科目只包含两个新有效应计各一次。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RepeatedAccrualsStable",
+      "unreached": "RepeatedUnreached",
+      "claim": "恢复后同一营业日再次执行保留同一笔应计及其交易 ID。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RepeatedJournalsStable",
+      "unreached": "RepeatedUnreached",
+      "claim": "恢复后同一营业日再次执行保留原分录且没有重复入账。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "RepeatedLedgerOnce",
+      "unreached": "RepeatedUnreached",
+      "claim": "恢复后同一营业日再次执行，共享总账各科目的对应应计仍各只生效一次。",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "WholeAccrualsClean",
+      "unreached": "FirstUnreached",
+      "claim": "整轮回滚时，失败轮所有账户的已提交储蓄应计记录不变。",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "WholeJournalsClean",
+      "unreached": "FirstUnreached",
+      "claim": "整轮回滚时，失败轮所有账户的已提交会计分录不变。",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "WholeProgressClean",
+      "unreached": "FirstUnreached",
+      "claim": "整轮回滚时，失败轮所有账户的计提进度不变。",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "WholeLedgerClean",
+      "unreached": "FirstUnreached",
+      "claim": "整轮回滚时，共享总账各科目的有效余额不含失败轮新增应计。",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "WholeReprocessesBoth",
+      "unreached": "RecoveredUnreached",
+      "claim": "整轮回滚后重跑时，两户均重新计算并生成本期应计。",
+      "option": 1,
+      "result": "pass"
+    },
+    {
+      "invariant": "AccountSuccessAccrued",
+      "unreached": "FirstUnreached",
+      "claim": "逐户回滚时，失败轮其他健康账户的本期有效应计已保存。",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "AccountSuccessBooked",
+      "unreached": "FirstUnreached",
+      "claim": "逐户回滚时，失败轮其他健康账户的对应借贷分录已保存。",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "AccountSuccessProgress",
+      "unreached": "FirstUnreached",
+      "claim": "逐户回滚时，失败轮其他健康账户的本期计提进度已保存至期末。",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "AccountSuccessLedgerOnly",
+      "unreached": "FirstUnreached",
+      "claim": "逐户回滚时，共享总账各科目的新增余额恰好包含健康账户的应计。",
+      "option": 2,
+      "result": "violation"
+    },
+    {
+      "invariant": "AccountRecoveryOnlyMissing",
+      "unreached": "RecoveredUnreached",
+      "claim": "逐户回滚后重跑只补写原先失败账户的新应计。",
+      "option": 2,
+      "result": "violation"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.586,
+      "predicate": "TypeOK"
+    },
+    "FirstUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2602,
+      "distinct": 2602,
+      "queue": 287,
+      "depth": 10,
+      "failed": [
+        "FirstUnreached"
+      ],
+      "seconds": 1.715,
+      "predicate": "FirstUnreached",
+      "trace_states": 10
+    },
+    "ContinuesOtherAccounts": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.829,
+      "predicate": "ContinuesOtherAccounts"
+    },
+    "ReportsFailure": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.548,
+      "predicate": "ReportsFailure"
+    },
+    "FailedAccrualsClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.326,
+      "predicate": "FailedAccrualsClean"
+    },
+    "FailedJournalsClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.434,
+      "predicate": "FailedJournalsClean"
+    },
+    "FailedProgressClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.535,
+      "predicate": "FailedProgressClean"
+    },
+    "RecoveredUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 8074,
+      "distinct": 8074,
+      "queue": 287,
+      "depth": 29,
+      "failed": [
+        "RecoveredUnreached"
+      ],
+      "seconds": 1.889,
+      "predicate": "RecoveredUnreached",
+      "trace_states": 29
+    },
+    "RecoverySucceeds": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.248,
+      "predicate": "RecoverySucceeds"
+    },
+    "RecoveryAccruesOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.372,
+      "predicate": "RecoveryAccruesOnce"
+    },
+    "RecoveryBooksOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.481,
+      "predicate": "RecoveryBooksOnce"
+    },
+    "RecoveryLedgerOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.858,
+      "predicate": "RecoveryLedgerOnce"
+    },
+    "RepeatedUnreached": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 11818,
+      "distinct": 11818,
+      "queue": 287,
+      "depth": 42,
+      "failed": [
+        "RepeatedUnreached"
+      ],
+      "seconds": 1.921,
+      "predicate": "RepeatedUnreached",
+      "trace_states": 42
+    },
+    "RepeatedAccrualsStable": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.821,
+      "predicate": "RepeatedAccrualsStable"
+    },
+    "RepeatedJournalsStable": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.78,
+      "predicate": "RepeatedJournalsStable"
+    },
+    "RepeatedLedgerOnce": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.919,
+      "predicate": "RepeatedLedgerOnce"
+    },
+    "WholeAccrualsClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.615,
+      "predicate": "WholeAccrualsClean"
+    },
+    "WholeJournalsClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 1.816,
+      "predicate": "WholeJournalsClean"
+    },
+    "WholeProgressClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.646,
+      "predicate": "WholeProgressClean"
+    },
+    "WholeLedgerClean": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.251,
+      "predicate": "WholeLedgerClean"
+    },
+    "WholeReprocessesBoth": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 15304,
+      "distinct": 15016,
+      "queue": 0,
+      "depth": 64,
+      "failed": [],
+      "seconds": 2.15,
+      "predicate": "WholeReprocessesBoth"
+    },
+    "AccountSuccessAccrued": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2602,
+      "distinct": 2602,
+      "queue": 287,
+      "depth": 10,
+      "failed": [
+        "AccountSuccessAccrued"
+      ],
+      "seconds": 1.469,
+      "predicate": "AccountSuccessAccrued",
+      "trace_states": 10
+    },
+    "AccountSuccessBooked": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2602,
+      "distinct": 2602,
+      "queue": 287,
+      "depth": 10,
+      "failed": [
+        "AccountSuccessBooked"
+      ],
+      "seconds": 1.324,
+      "predicate": "AccountSuccessBooked",
+      "trace_states": 10
+    },
+    "AccountSuccessProgress": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2602,
+      "distinct": 2602,
+      "queue": 287,
+      "depth": 10,
+      "failed": [
+        "AccountSuccessProgress"
+      ],
+      "seconds": 1.419,
+      "predicate": "AccountSuccessProgress",
+      "trace_states": 10
+    },
+    "AccountSuccessLedgerOnly": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2602,
+      "distinct": 2602,
+      "queue": 287,
+      "depth": 10,
+      "failed": [
+        "AccountSuccessLedgerOnly"
+      ],
+      "seconds": 1.322,
+      "predicate": "AccountSuccessLedgerOnly",
+      "trace_states": 10
+    },
+    "AccountRecoveryOnlyMissing": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 8074,
+      "distinct": 8074,
+      "queue": 287,
+      "depth": 29,
+      "failed": [
+        "AccountRecoveryOnlyMissing"
+      ],
+      "seconds": 1.913,
+      "predicate": "AccountRecoveryOnlyMissing",
+      "trace_states": 29
+    }
+  }
+}

@@ -1,0 +1,224 @@
+[
+  {
+    "invariant": "PurePositive",
+    "unreached": "PurePositiveUnreached",
+    "claim": "只持有正余额时在到期日仅有一笔金额正确的普通利息交易",
+    "option": 0
+  },
+  {
+    "invariant": "PureNegative",
+    "unreached": "PureNegativeUnreached",
+    "claim": "只持有负余额时在到期日仅有一笔金额正确的透支利息交易",
+    "option": 0
+  },
+  {
+    "invariant": "EndPositive",
+    "unreached": "EndPositiveUnreached",
+    "claim": "负转正且期末为正时同日保留两类利息，各自金额和笔数正确",
+    "option": 0
+  },
+  {
+    "invariant": "EndNegative",
+    "unreached": "EndNegativeUnreached",
+    "claim": "正转负且期末为负时同日保留两类利息，各自金额和笔数正确",
+    "option": 0
+  },
+  {
+    "invariant": "EndZero",
+    "unreached": "EndZeroUnreached",
+    "claim": "先正后负再回到零余额时，零余额日不增加本金，两类历史利息均有效",
+    "option": 0
+  },
+  {
+    "invariant": "SameDay",
+    "unreached": "SameDayUnreached",
+    "claim": "多笔交易同日发生时只以最终有效日末余额计算，零日和无余额的历史不应付息",
+    "option": 0
+  },
+  {
+    "invariant": "RoundSeparately",
+    "unreached": "RoundSeparatelyUnreached",
+    "claim": "正负原始收益在半分场景分别舍入，净变化取分别舍入后的差额",
+    "option": 0
+  },
+  {
+    "invariant": "ThresholdApplied",
+    "unreached": "ThresholdUnreached",
+    "claim": "普通余额达到门槛可计息，透支余额仅等于透支门槛时不计息，使用配置的360日年基准",
+    "option": 0
+  },
+  {
+    "invariant": "NoHistorySkipped",
+    "unreached": "NoHistoryUnreached",
+    "claim": "空交易史且无期初本金的账户不产生付息交易或余额变化",
+    "option": 0
+  },
+  {
+    "invariant": "MonthCarry",
+    "unreached": "MonthCarryUnreached",
+    "claim": "一个完整期间没有新的客户交易而期初有正本金时，仍按实际天数付息",
+    "option": 0
+  },
+  {
+    "invariant": "PivotCarry",
+    "unreached": "PivotCarryUnreached",
+    "claim": "读取已付息存量账户并按 pivot 承接正本金时，无新交易的完整期间仍付息",
+    "option": 0
+  },
+  {
+    "invariant": "PivotJournal",
+    "unreached": "PivotJournalUnreached",
+    "claim": "已付息账户切换 pivot 后有新的入账本金且配置总账映射时，应付利息能成功提交",
+    "option": 0
+  },
+  {
+    "invariant": "YearBoundary",
+    "unreached": "YearBoundaryUnreached",
+    "claim": "年界前后每个贡献日各归所属月度付息期间，两类金额与日末余额一致",
+    "option": 0
+  },
+  {
+    "invariant": "CalendarMonthNumber",
+    "unreached": "CalendarMonthNumberUnreached",
+    "claim": "跨年后相同自然月编号的旧交易不应替代当期真实的期初余额和计息天数",
+    "option": 0
+  },
+  {
+    "invariant": "Quarter",
+    "unreached": "QuarterUnreached",
+    "claim": "季度期间次月的余额变化按所属季度纳入，季末同日分别生成两类付息",
+    "option": 0
+  },
+  {
+    "invariant": "Anniversary",
+    "unreached": "AnniversaryUnreached",
+    "claim": "周年月度跨自然月期间中不同月份内的两类余额均纳入期间",
+    "option": 0
+  },
+  {
+    "invariant": "DailyCompounding",
+    "unreached": "DailyCompoundingUnreached",
+    "claim": "每日复利分方向保持余额轨迹和应计利息",
+    "option": 0
+  },
+  {
+    "invariant": "MonthlyCompounding",
+    "unreached": "MonthlyCompoundingUnreached",
+    "claim": "月度复利跨期间按各类累积的本金和未付利息计算",
+    "option": 0
+  },
+  {
+    "invariant": "AnnualCompounding",
+    "unreached": "AnnualCompoundingUnreached",
+    "claim": "年度复利跨年滚入各类本金并按正确日期分别付息",
+    "option": 0
+  },
+  {
+    "invariant": "AverageBalance",
+    "unreached": "AverageBalanceUnreached",
+    "claim": "配置平均日余额时，普通和透支方向各按有效余额日和产品参数计算",
+    "option": 0
+  },
+  {
+    "invariant": "BeforeDue",
+    "unreached": "BeforeDueUnreached",
+    "claim": "付息日尚未到时不提前生成有效利息或改变客户余额",
+    "option": 0
+  },
+  {
+    "invariant": "NonzeroRateGuard",
+    "unreached": "NonzeroRateUnreached",
+    "claim": "两类利率均为零时无交易和余额变化",
+    "option": 0
+  },
+  {
+    "invariant": "NetCustomer",
+    "unreached": "NetCustomerUnreached",
+    "claim": "无税时的账户余额净变化为按独立规则计算的普通利息减透支利息",
+    "option": 0
+  },
+  {
+    "invariant": "RepeatEffective",
+    "unreached": "RepeatUnreached",
+    "claim": "相同数据在再次满足作业读取日期条件后重跑，既有交易身份、金额和账户余额保持",
+    "option": 0
+  },
+  {
+    "invariant": "ImmediateRepeat",
+    "unreached": "ImmediateRepeatUnreached",
+    "claim": "同一业务日再次运行已付息账户不重复生成有效交易或改变余额",
+    "option": 0
+  },
+  {
+    "invariant": "CorrectOrdinary",
+    "unreached": "CorrectOrdinaryUnreached",
+    "claim": "同日入账使普通利息金额单独变化时，只冲销和重建普通利息，透支原交易仍然有效",
+    "option": 0
+  },
+  {
+    "invariant": "CorrectOverdraft",
+    "unreached": "CorrectOverdraftUnreached",
+    "claim": "同日入账使透支利息金额单独变化时，只冲销和重建透支利息，普通原交易仍然有效",
+    "option": 0
+  },
+  {
+    "invariant": "CorrectToZero",
+    "unreached": "CorrectToZeroUnreached",
+    "claim": "普通利息独自重算为零时应冲销旧普通利息，既不留零值交易也不影响透支交易",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyPositive",
+    "unreached": "LegacyPositiveUnreached",
+    "claim": "缺少应收利息科目的正余额账户保留原有单笔普通利息及其余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyNegative",
+    "unreached": "LegacyNegativeUnreached",
+    "claim": "缺少应收利息科目且未配置分录写入的负余额账户保留原有单笔透支利息及其余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyMixed",
+    "unreached": "LegacyMixedUnreached",
+    "claim": "缺少应收利息科目时，混合余额按旧单一期间净利息类型、金额和余额处理",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyJournal",
+    "unreached": "LegacyJournalUnreached",
+    "claim": "启用现金会计但缺少应收科目时，旧单笔透支利息和扣减余额仍能提交",
+    "option": 0
+  },
+  {
+    "invariant": "LegacyRepeat",
+    "unreached": "LegacyRepeatUnreached",
+    "claim": "缺少应收科目时相同负余额输入重跑仍只保留原有一笔有效透支利息",
+    "option": 0
+  },
+  {
+    "invariant": "NoOverdraft",
+    "unreached": "NoOverdraftUnreached",
+    "claim": "产品未允许透支时普通付息使用旧类型和余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "NewTax",
+    "unreached": "NewTaxUnreached",
+    "claim": "可征税账户首次普通付息同时产生适用税交易并扣减余额",
+    "option": 0
+  },
+  {
+    "invariant": "TaxCorrection",
+    "unreached": "TaxCorrectionUnreached",
+    "claim": "已有实体路径预扣税的账户重算普通利息时，随新金额更新适用税和余额",
+    "option": 0
+  },
+  {
+    "invariant": "TransferPreserved",
+    "unreached": "TransferUnreached",
+    "claim": "已有由关联定期账户转入的利息存款保持有效，储蓄付息不再执行该笔转账",
+    "option": 0
+  }
+]

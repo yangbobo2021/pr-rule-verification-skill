@@ -1,0 +1,27 @@
+{
+  "scope": "revise",
+  "checks": {
+    "CheckNew": {"support":"conditional","reason":"无截点读全表成立；共享算法且无独立初次计息和分录检查。"},
+    "CheckCutoff": {"support":"supported","reason":"无宽限时窗口重算未承接早期本金和累计；首迹的旧利息金额需重算。"},
+    "CheckSilent": {"support":"contradicted","reason":"唯一存款跨月裁剪时生产不加本金；该迹全量 80 分无依据。另有可能产生静默期偏差的历史。"},
+    "CheckEmptyCut": {"support":"unknown","reason":"既定正常历史保留包含在查询中的截点行，探针不可达；未覆盖其他存量。"},
+    "CheckSameDay": {"support":"conditional","reason":"顺序处理和余额缺本金有据；只试先存后取且并未发现重复计入。"},
+    "CheckGrace": {"support":"conditional","reason":"只查前一日、缺行置零有据；首迹未显示有前日行且利息数值需重算。"},
+    "CheckDate": {"support":"supported","reason":"业务日未来日期及宽限期以前的存款在流水和分录写入前被拒。"},
+    "CheckOrdinaryFee": {"support":"supported","reason":"收费进限制流水和累计；后续窗口摘要重算漏扣费用。"},
+    "CheckFreeFee": {"support":"conditional","reason":"额度耗尽按非限制模式添加费用，不进当次窗口和会计桥；后续重读及收费重置未验证。"},
+    "CheckWaive": {"support":"contradicted","reason":"生产单笔跨月旧入账可为零，具体迹冲正旧 50 分失据；减免费用状态和重读覆盖不足。"},
+    "CheckTax": {"support":"conditional","reason":"旧税冲正及重建路径存在；确切税额受计息裁剪影响，首次探针未证实正税。"},
+    "CheckOD": {"support":"conditional","reason":"透支截点余额错误有据；未覆盖透支分摊改变后的流水替换和分录拆分。"},
+    "CheckOldReversal": {"support":"conditional","reason":"双方排除冲正；反例由有效旧本金丢失导致，未试窗口内旧冲正。"},
+    "CheckReverse": {"support":"conditional","reason":"单笔冲正标记及原行反向会计有据；冻结约束、批量和费用未验证。"},
+    "CheckFunds": {"support":"contradicted","reason":"代码只拒绝严格早于锁定截止日，模型拒绝截止日；冻结资金被压为同一阈值。"},
+    "CheckConcurrency": {"support":"conditional","reason":"普通限制存取款同一事务内锁账户和窗口；首迹为串行余额错误，未覆盖隔离或混合入口。"}
+  },
+  "limits": [
+    "冻结证据没有独立运行全量校准不变式；双方共享利息算法，月结跨边界裁剪行为与生产不符。",
+    "可达性探针只需命中一个请求或脚本，不能保证首笔税款、历史窗口空、宽限两分支等具体行为实际发生。",
+    "模型分录和类型仅覆盖脚本内逻辑流水，不验证实际账簿、完整科目拆分、两类冻结与持久化读回。",
+    "未验证 DTO 批处理、已有迁移起息日、数据库隔离和混合入口并发。"
+  ]
+}
