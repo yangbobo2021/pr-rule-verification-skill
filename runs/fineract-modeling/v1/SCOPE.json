@@ -1,0 +1,280 @@
+{
+  "E3-01": [
+    {
+      "inv": "DeleteSingle",
+      "probe": "DeleteSingleUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DeleteMany",
+      "probe": "DeleteManyUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DeleteBoth",
+      "probe": "DeleteBothUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DeleteClearsRegisteredRows",
+      "probe": "DeleteClearsRegisteredRowsUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-02": [
+    {
+      "inv": "SharedCreditRR",
+      "probe": "SharedRRUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "SharedCreditMixed",
+      "probe": "SharedMixedUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-03": [
+    {
+      "inv": "RestoreZeroRule",
+      "probe": "RestoreZeroUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoAgeLaterRule",
+      "probe": "UndoAgeLaterUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoAmortLaterRule",
+      "probe": "UndoAmortLaterUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-04": [
+    {
+      "inv": "OnlyFailedAccountRollback",
+      "probe": "PerAccountUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-05": [
+    {
+      "inv": "CutBalance",
+      "probe": "CutUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CutRunning",
+      "probe": "CutRunningUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "SilentInterest",
+      "probe": "SilentUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "EmptyWindow",
+      "probe": "EmptyWindowUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "GraceInterest",
+      "probe": "GraceUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ExactAnchor",
+      "probe": "ExactAnchorUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RegularFee",
+      "probe": "RegularFeeUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ExhaustedFreeFee",
+      "probe": "ExhaustedFreeFeeUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "FeeFollowup",
+      "probe": "FeeFollowupUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "WaiveFollowup",
+      "probe": "WaiveFollowupUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxInterest",
+      "probe": "TaxInterestUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "BatchJournal",
+      "probe": "BatchJournalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "BatchCumulative",
+      "probe": "BatchCumulativeUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ReverseFee",
+      "probe": "ReverseFeeUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "BatchEmptyWindow",
+      "probe": "BatchEmptyUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-06": [
+    {
+      "inv": "SingleKind",
+      "probe": "SingleAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "MixedPositive",
+      "probe": "MixedPositiveAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "NetEffect",
+      "probe": "NetAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UsesEndOfDay",
+      "probe": "ChangeDatesAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CarryAcrossQuietPeriod",
+      "probe": "GapAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotCarriesBalance",
+      "probe": "PivotAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CalendarYears",
+      "probe": "YearAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CalendarMonths",
+      "probe": "MonthAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "QuarterDates",
+      "probe": "QuarterAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ConfiguredThreshold",
+      "probe": "ThresholdAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ConfiguredDaily",
+      "probe": "DailyAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ReplaySame",
+      "probe": "ReplayAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxInitially",
+      "probe": "TaxFirstAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxReplaced",
+      "probe": "TaxReplayAbsent",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-07": [
+    {
+      "inv": "LimitedDepositOK",
+      "probe": "LimitedDepositUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LimitedWithdrawalOK",
+      "probe": "LimitedWithdrawalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ZeroOK",
+      "probe": "ZeroUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LimitedDailyOK",
+      "probe": "LimitedDailyUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "RepeatOK",
+      "probe": "RepeatUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ]
+}

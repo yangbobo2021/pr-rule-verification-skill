@@ -25,6 +25,15 @@ python3 rule-to-tla/scripts/check.py runs/fineract-modeling/v0/E3-01/model /tmp/
 
 同一业务断言可以在多个场景下生效。例如两种失败都要求保存相同的失败记录，两个场景分别检查是否能触发，断言在完整状态图上只运行一次。一条记录对应一个场景与断言的组合。统计里 `checks` 是组合数，`unique_invariants` 是不同业务断言数。共享断言若被违反，需读实际轨迹确认由哪一种场景触发。不同待确认选项必须分别写断言。
 
+### 失败是否出现在对应的条件下
+
+对每项失败再检查 `Separate == Unreached \/ OriginalInvariant`。只有当检查条件和违例出现在同一状态，该式才会为假。输出中 `status` 为 `violation` 表示找到这样的状态，`same_first_trace` 表示找到的轨迹与原断言首条轨迹完全相同。这项补查可以发现条件和断言配错的问题。条件本身是否符合业务仍需读源码和规则。参见[第一轮](../../../runs/fineract-modeling/v0/SCOPE.json)和[第二轮](../../../runs/fineract-modeling/v1/SCOPE.json)的补查结果。
+
+```sh
+python3 -B benchmark/fineract/modeling/scope.py v1 --output /tmp/paired
+python3 -B benchmark/fineract/modeling/scope.py v1 --inspect /tmp/paired
+```
+
 ## 重建一条原始检查
 
 将对应 model 下全部 .tla 和一份 evidence 下的 run.cfg 复制到一个干净目录。进入该目录后运行以下命令。若只运行 Model.cfg，得到的是类型和可达状态统计，业务断言须使用对应的 run.cfg。
