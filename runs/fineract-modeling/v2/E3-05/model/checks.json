@@ -1,0 +1,200 @@
+[
+  {
+    "invariant": "Allowed",
+    "unreached": "UnreachedAllowed",
+    "claim": "限制模式接受同样满足日期和资金规则的请求",
+    "option": 0
+  },
+  {
+    "invariant": "Rejected",
+    "unreached": "UnreachedRejected",
+    "claim": "拒绝触发后账户、交易和分录保持已提交状态",
+    "option": 0
+  },
+  {
+    "invariant": "DateFloor",
+    "unreached": "UnreachedDateFloor",
+    "claim": "宽限下界含当日且严格拒绝下界之前的请求",
+    "option": 0
+  },
+  {
+    "invariant": "EndBalance",
+    "unreached": "UnreachedEndBalance",
+    "claim": "已保存期末余额与同历史全量路径相同",
+    "option": 0
+  },
+  {
+    "invariant": "AvailableBalance",
+    "unreached": "UnreachedAvailableBalance",
+    "claim": "读回可用余额扣除冻结后与全量路径相同",
+    "option": 0
+  },
+  {
+    "invariant": "RunningBalance",
+    "unreached": "UnreachedRunningBalance",
+    "claim": "共同的有效交易运行余额按业务顺序与全量路径相同",
+    "option": 0
+  },
+  {
+    "invariant": "Totals",
+    "unreached": "UnreachedTotals",
+    "claim": "存取、费用、入息、透支利息及税款累计与全量相同",
+    "option": 0
+  },
+  {
+    "invariant": "HistoryCarry",
+    "unreached": "UnreachedHistoryCarry",
+    "claim": "窗口外已形成的各项累计仍在完整历史中各计一次",
+    "option": 0
+  },
+  {
+    "invariant": "NoPivot",
+    "unreached": "UnreachedNoPivot",
+    "claim": "无已结息日的空账户和有交易账户从现有全部历史初始化",
+    "option": 0
+  },
+  {
+    "invariant": "QuietEntity",
+    "unreached": "UnreachedQuietEntity",
+    "claim": "交易窗口为空或只含不可计息记录时保留原本金并计算静默期利息",
+    "option": 0
+  },
+  {
+    "invariant": "Accrued",
+    "unreached": "UnreachedAccrued",
+    "claim": "同一历史实体计算的已赚或应计利息与全量相同",
+    "option": 0
+  },
+  {
+    "invariant": "RetroPost",
+    "unreached": "UnreachedRepost",
+    "claim": "宽限回算后旧税息的有效状态和值与全量一致",
+    "option": 0
+  },
+  {
+    "invariant": "Entry",
+    "unreached": "UnreachedEntry",
+    "claim": "已提交现金分录按交易 ID 与金额和全量一致",
+    "option": 0
+  },
+  {
+    "invariant": "WithdrawalFee",
+    "unreached": "UnreachedFee",
+    "claim": "适用提款费出现一次且金额体现在余额、费用累计、关联及分录",
+    "option": 0
+  },
+  {
+    "invariant": "Waiver",
+    "unreached": "UnreachedWaiver",
+    "claim": "有效普通费或罚金减免只产生一次业务日减免关系",
+    "option": 0
+  },
+  {
+    "invariant": "ExplicitReverse",
+    "unreached": "UnreachedExplicitReverse",
+    "claim": "新冲正产生旧 ID 冲正分录及持久凭证且只扣回原本金一次",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroReversal",
+    "unreached": "UnreachedZeroReversal",
+    "claim": "已存在冲正凭证保持标志且不计入有效运行余额",
+    "option": 0
+  },
+  {
+    "invariant": "ReplacementLinks",
+    "unreached": "UnreachedReplacement",
+    "claim": "透支额变化替代交易时旧 ID 冲正且收费与双向转账引用落到替代记录",
+    "option": 0
+  },
+  {
+    "invariant": "FundingLimits",
+    "unreached": "UnreachedFunding",
+    "claim": "冻结、最低余额、账户限制和透支限额在边界正确拒绝或提交",
+    "option": 0
+  },
+  {
+    "invariant": "JointCommits",
+    "unreached": "UnreachedPair",
+    "claim": "同账户等待锁的两笔取款在共同余额和分录中各反映成功影响一次",
+    "option": 0
+  },
+  {
+    "invariant": "JobBalance",
+    "unreached": "UnreachedJobOpen",
+    "claim": "定时入账提交后的余额、已赚累计及已入息累计与全量相同",
+    "option": 0
+  },
+  {
+    "invariant": "SilentJob",
+    "unreached": "UnreachedSilentJob",
+    "claim": "定时入账遇空窗口或过滤后的空输入仍建立应有的静默期间并持久入账",
+    "option": 0
+  },
+  {
+    "invariant": "JobTaxOnce",
+    "unreached": "UnreachedJobTax",
+    "claim": "定时入账两次摘要重建也只按有效交易现存税息各累计一次",
+    "option": 0
+  },
+  {
+    "invariant": "JobGL",
+    "unreached": "UnreachedJobGL",
+    "claim": "定时入账启用会计映射时能成功写入应入利息及对应分录",
+    "option": 0
+  },
+  {
+    "invariant": "StaleCommit",
+    "unreached": "UnreachedStale",
+    "claim": "定时入账过时快照的 CAS 失败不覆盖另一笔已成功存款",
+    "option": 0
+  },
+  {
+    "invariant": "NoHistoryJob",
+    "unreached": "UnreachedNoHistoryJob",
+    "claim": "调度处理无历史零本金账户时原账本与零余额保持有效",
+    "option": 0
+  },
+  {
+    "invariant": "NegativeInterest",
+    "unreached": "UnreachedNegative",
+    "claim": "透支利息累计等于有效利息行且与全量计算一致",
+    "option": 0
+  },
+  {
+    "invariant": "FeeTier",
+    "unreached": "UnreachedFeeTier",
+    "claim": "免费提款额度已用尽后通过余额、累计及分录反映所收费用",
+    "option": 0
+  },
+  {
+    "invariant": "FeeFunding",
+    "unreached": "UnreachedFeeFunding",
+    "claim": "免费额度用尽后验资须扣除资金账户应付提款费",
+    "option": 0
+  },
+  {
+    "invariant": "JobFirst",
+    "unreached": "UnreachedJobFirst",
+    "claim": "定时入账先提交且普通存款随后提交时两者的金额全体保留",
+    "option": 0
+  },
+  {
+    "invariant": "CarryOrder",
+    "unreached": "UnreachedCarryOrder",
+    "claim": "宽限下界前一日多笔交易按业务顺序完成后的实际日终余额用于承接",
+    "option": 0
+  },
+  {
+    "invariant": "StablePost",
+    "unreached": "UnreachedStablePost",
+    "claim": "回算金额未变化时保留既有税息交易 ID 和原分录",
+    "option": 0
+  },
+  {
+    "invariant": "JobTaxDetails",
+    "unreached": "UnreachedJobTaxDetails",
+    "claim": "定时入账新增预扣税时写入关联的税组件金额",
+    "option": 0
+  }
+]

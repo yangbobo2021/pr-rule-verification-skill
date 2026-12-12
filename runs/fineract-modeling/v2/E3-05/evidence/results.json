@@ -1,0 +1,1189 @@
+{
+  "inputs": {
+    "Model.tla": "2cd0b4eb441871a9a1222e5d1d815b793c2e516ee11a02e16cae29fba90bf954",
+    "checks.json": "ffa0c0597ff90a688b85f0cedee912d26d7598e9a702b281e6f95c365360dfa8",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 702,
+  "total_seconds": 66.623,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 209,
+    "distinct": 146,
+    "queue": 0,
+    "depth": 4,
+    "failed": [],
+    "seconds": 0.977,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "Allowed",
+      "unreached": "UnreachedAllowed",
+      "claim": "限制模式接受同样满足日期和资金规则的请求",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "Rejected",
+      "unreached": "UnreachedRejected",
+      "claim": "拒绝触发后账户、交易和分录保持已提交状态",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "DateFloor",
+      "unreached": "UnreachedDateFloor",
+      "claim": "宽限下界含当日且严格拒绝下界之前的请求",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "EndBalance",
+      "unreached": "UnreachedEndBalance",
+      "claim": "已保存期末余额与同历史全量路径相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "AvailableBalance",
+      "unreached": "UnreachedAvailableBalance",
+      "claim": "读回可用余额扣除冻结后与全量路径相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "RunningBalance",
+      "unreached": "UnreachedRunningBalance",
+      "claim": "共同的有效交易运行余额按业务顺序与全量路径相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "Totals",
+      "unreached": "UnreachedTotals",
+      "claim": "存取、费用、入息、透支利息及税款累计与全量相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "HistoryCarry",
+      "unreached": "UnreachedHistoryCarry",
+      "claim": "窗口外已形成的各项累计仍在完整历史中各计一次",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "NoPivot",
+      "unreached": "UnreachedNoPivot",
+      "claim": "无已结息日的空账户和有交易账户从现有全部历史初始化",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "QuietEntity",
+      "unreached": "UnreachedQuietEntity",
+      "claim": "交易窗口为空或只含不可计息记录时保留原本金并计算静默期利息",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "Accrued",
+      "unreached": "UnreachedAccrued",
+      "claim": "同一历史实体计算的已赚或应计利息与全量相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "RetroPost",
+      "unreached": "UnreachedRepost",
+      "claim": "宽限回算后旧税息的有效状态和值与全量一致",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "Entry",
+      "unreached": "UnreachedEntry",
+      "claim": "已提交现金分录按交易 ID 与金额和全量一致",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "WithdrawalFee",
+      "unreached": "UnreachedFee",
+      "claim": "适用提款费出现一次且金额体现在余额、费用累计、关联及分录",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "Waiver",
+      "unreached": "UnreachedWaiver",
+      "claim": "有效普通费或罚金减免只产生一次业务日减免关系",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExplicitReverse",
+      "unreached": "UnreachedExplicitReverse",
+      "claim": "新冲正产生旧 ID 冲正分录及持久凭证且只扣回原本金一次",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "ZeroReversal",
+      "unreached": "UnreachedZeroReversal",
+      "claim": "已存在冲正凭证保持标志且不计入有效运行余额",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "ReplacementLinks",
+      "unreached": "UnreachedReplacement",
+      "claim": "透支额变化替代交易时旧 ID 冲正且收费与双向转账引用落到替代记录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FundingLimits",
+      "unreached": "UnreachedFunding",
+      "claim": "冻结、最低余额、账户限制和透支限额在边界正确拒绝或提交",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "JointCommits",
+      "unreached": "UnreachedPair",
+      "claim": "同账户等待锁的两笔取款在共同余额和分录中各反映成功影响一次",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "JobBalance",
+      "unreached": "UnreachedJobOpen",
+      "claim": "定时入账提交后的余额、已赚累计及已入息累计与全量相同",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "SilentJob",
+      "unreached": "UnreachedSilentJob",
+      "claim": "定时入账遇空窗口或过滤后的空输入仍建立应有的静默期间并持久入账",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "JobTaxOnce",
+      "unreached": "UnreachedJobTax",
+      "claim": "定时入账两次摘要重建也只按有效交易现存税息各累计一次",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "JobGL",
+      "unreached": "UnreachedJobGL",
+      "claim": "定时入账启用会计映射时能成功写入应入利息及对应分录",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "StaleCommit",
+      "unreached": "UnreachedStale",
+      "claim": "定时入账过时快照的 CAS 失败不覆盖另一笔已成功存款",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "NoHistoryJob",
+      "unreached": "UnreachedNoHistoryJob",
+      "claim": "调度处理无历史零本金账户时原账本与零余额保持有效",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "NegativeInterest",
+      "unreached": "UnreachedNegative",
+      "claim": "透支利息累计等于有效利息行且与全量计算一致",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "FeeTier",
+      "unreached": "UnreachedFeeTier",
+      "claim": "免费提款额度已用尽后通过余额、累计及分录反映所收费用",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "FeeFunding",
+      "unreached": "UnreachedFeeFunding",
+      "claim": "免费额度用尽后验资须扣除资金账户应付提款费",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "JobFirst",
+      "unreached": "UnreachedJobFirst",
+      "claim": "定时入账先提交且普通存款随后提交时两者的金额全体保留",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CarryOrder",
+      "unreached": "UnreachedCarryOrder",
+      "claim": "宽限下界前一日多笔交易按业务顺序完成后的实际日终余额用于承接",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "StablePost",
+      "unreached": "UnreachedStablePost",
+      "claim": "回算金额未变化时保留既有税息交易 ID 和原分录",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "JobTaxDetails",
+      "unreached": "UnreachedJobTaxDetails",
+      "claim": "定时入账新增预扣税时写入关联的税组件金额",
+      "option": 0,
+      "result": "violation"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 0.977,
+      "predicate": "TypeOK"
+    },
+    "UnreachedAllowed": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedAllowed"
+      ],
+      "seconds": 0.828,
+      "predicate": "UnreachedAllowed",
+      "trace_states": 2
+    },
+    "Allowed": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 64,
+      "distinct": 64,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "Allowed"
+      ],
+      "seconds": 1.026,
+      "predicate": "Allowed",
+      "trace_states": 2
+    },
+    "UnreachedRejected": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 86,
+      "distinct": 86,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedRejected"
+      ],
+      "seconds": 0.906,
+      "predicate": "UnreachedRejected",
+      "trace_states": 2
+    },
+    "Rejected": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 86,
+      "distinct": 86,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "Rejected"
+      ],
+      "seconds": 1.034,
+      "predicate": "Rejected",
+      "trace_states": 2
+    },
+    "UnreachedDateFloor": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 68,
+      "distinct": 68,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedDateFloor"
+      ],
+      "seconds": 0.814,
+      "predicate": "UnreachedDateFloor",
+      "trace_states": 2
+    },
+    "DateFloor": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 0.879,
+      "predicate": "DateFloor"
+    },
+    "UnreachedEndBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedEndBalance"
+      ],
+      "seconds": 1.009,
+      "predicate": "UnreachedEndBalance",
+      "trace_states": 2
+    },
+    "EndBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "EndBalance"
+      ],
+      "seconds": 0.802,
+      "predicate": "EndBalance",
+      "trace_states": 2
+    },
+    "UnreachedAvailableBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedAvailableBalance"
+      ],
+      "seconds": 0.801,
+      "predicate": "UnreachedAvailableBalance",
+      "trace_states": 2
+    },
+    "AvailableBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "AvailableBalance"
+      ],
+      "seconds": 0.792,
+      "predicate": "AvailableBalance",
+      "trace_states": 2
+    },
+    "UnreachedRunningBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedRunningBalance"
+      ],
+      "seconds": 0.876,
+      "predicate": "UnreachedRunningBalance",
+      "trace_states": 2
+    },
+    "RunningBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "RunningBalance"
+      ],
+      "seconds": 0.764,
+      "predicate": "RunningBalance",
+      "trace_states": 2
+    },
+    "UnreachedTotals": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedTotals"
+      ],
+      "seconds": 0.731,
+      "predicate": "UnreachedTotals",
+      "trace_states": 2
+    },
+    "Totals": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "Totals"
+      ],
+      "seconds": 0.839,
+      "predicate": "Totals",
+      "trace_states": 2
+    },
+    "UnreachedHistoryCarry": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedHistoryCarry"
+      ],
+      "seconds": 1.185,
+      "predicate": "UnreachedHistoryCarry",
+      "trace_states": 2
+    },
+    "HistoryCarry": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 63,
+      "distinct": 63,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "HistoryCarry"
+      ],
+      "seconds": 1.141,
+      "predicate": "HistoryCarry",
+      "trace_states": 2
+    },
+    "UnreachedNoPivot": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedNoPivot"
+      ],
+      "seconds": 1.052,
+      "predicate": "UnreachedNoPivot",
+      "trace_states": 2
+    },
+    "NoPivot": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.189,
+      "predicate": "NoPivot"
+    },
+    "UnreachedQuietEntity": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 71,
+      "distinct": 71,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedQuietEntity"
+      ],
+      "seconds": 0.878,
+      "predicate": "UnreachedQuietEntity",
+      "trace_states": 2
+    },
+    "QuietEntity": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 71,
+      "distinct": 71,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "QuietEntity"
+      ],
+      "seconds": 0.872,
+      "predicate": "QuietEntity",
+      "trace_states": 2
+    },
+    "UnreachedAccrued": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 70,
+      "distinct": 70,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedAccrued"
+      ],
+      "seconds": 0.812,
+      "predicate": "UnreachedAccrued",
+      "trace_states": 2
+    },
+    "Accrued": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 70,
+      "distinct": 70,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "Accrued"
+      ],
+      "seconds": 0.889,
+      "predicate": "Accrued",
+      "trace_states": 2
+    },
+    "UnreachedRepost": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 78,
+      "distinct": 78,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedRepost"
+      ],
+      "seconds": 0.903,
+      "predicate": "UnreachedRepost",
+      "trace_states": 2
+    },
+    "RetroPost": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 78,
+      "distinct": 78,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "RetroPost"
+      ],
+      "seconds": 0.939,
+      "predicate": "RetroPost",
+      "trace_states": 2
+    },
+    "UnreachedEntry": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 61,
+      "distinct": 61,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedEntry"
+      ],
+      "seconds": 0.912,
+      "predicate": "UnreachedEntry",
+      "trace_states": 2
+    },
+    "Entry": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 78,
+      "distinct": 78,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "Entry"
+      ],
+      "seconds": 0.969,
+      "predicate": "Entry",
+      "trace_states": 2
+    },
+    "UnreachedFee": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 83,
+      "distinct": 83,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedFee"
+      ],
+      "seconds": 0.857,
+      "predicate": "UnreachedFee",
+      "trace_states": 2
+    },
+    "WithdrawalFee": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 83,
+      "distinct": 83,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "WithdrawalFee"
+      ],
+      "seconds": 0.838,
+      "predicate": "WithdrawalFee",
+      "trace_states": 2
+    },
+    "UnreachedWaiver": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 88,
+      "distinct": 88,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedWaiver"
+      ],
+      "seconds": 0.834,
+      "predicate": "UnreachedWaiver",
+      "trace_states": 2
+    },
+    "Waiver": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 0.87,
+      "predicate": "Waiver"
+    },
+    "UnreachedExplicitReverse": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 92,
+      "distinct": 92,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedExplicitReverse"
+      ],
+      "seconds": 0.839,
+      "predicate": "UnreachedExplicitReverse",
+      "trace_states": 2
+    },
+    "ExplicitReverse": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 93,
+      "distinct": 93,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "ExplicitReverse"
+      ],
+      "seconds": 0.863,
+      "predicate": "ExplicitReverse",
+      "trace_states": 2
+    },
+    "UnreachedZeroReversal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 75,
+      "distinct": 75,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedZeroReversal"
+      ],
+      "seconds": 0.932,
+      "predicate": "UnreachedZeroReversal",
+      "trace_states": 2
+    },
+    "ZeroReversal": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 185,
+      "distinct": 143,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "ZeroReversal"
+      ],
+      "seconds": 0.953,
+      "predicate": "ZeroReversal",
+      "trace_states": 3
+    },
+    "UnreachedReplacement": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 94,
+      "distinct": 94,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedReplacement"
+      ],
+      "seconds": 0.888,
+      "predicate": "UnreachedReplacement",
+      "trace_states": 2
+    },
+    "ReplacementLinks": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.033,
+      "predicate": "ReplacementLinks"
+    },
+    "UnreachedFunding": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 96,
+      "distinct": 96,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedFunding"
+      ],
+      "seconds": 0.914,
+      "predicate": "UnreachedFunding",
+      "trace_states": 2
+    },
+    "FundingLimits": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 0.893,
+      "predicate": "FundingLimits"
+    },
+    "UnreachedPair": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 166,
+      "distinct": 124,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedPair"
+      ],
+      "seconds": 0.864,
+      "predicate": "UnreachedPair",
+      "trace_states": 3
+    },
+    "JointCommits": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 170,
+      "distinct": 128,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "JointCommits"
+      ],
+      "seconds": 1.024,
+      "predicate": "JointCommits",
+      "trace_states": 3
+    },
+    "UnreachedJobOpen": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 173,
+      "distinct": 131,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedJobOpen"
+      ],
+      "seconds": 0.929,
+      "predicate": "UnreachedJobOpen",
+      "trace_states": 3
+    },
+    "JobBalance": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 173,
+      "distinct": 131,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "JobBalance"
+      ],
+      "seconds": 1.022,
+      "predicate": "JobBalance",
+      "trace_states": 3
+    },
+    "UnreachedSilentJob": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 173,
+      "distinct": 131,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedSilentJob"
+      ],
+      "seconds": 1.154,
+      "predicate": "UnreachedSilentJob",
+      "trace_states": 3
+    },
+    "SilentJob": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 173,
+      "distinct": 131,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "SilentJob"
+      ],
+      "seconds": 1.289,
+      "predicate": "SilentJob",
+      "trace_states": 3
+    },
+    "UnreachedJobTax": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 179,
+      "distinct": 137,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedJobTax"
+      ],
+      "seconds": 1.281,
+      "predicate": "UnreachedJobTax",
+      "trace_states": 3
+    },
+    "JobTaxOnce": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 179,
+      "distinct": 137,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "JobTaxOnce"
+      ],
+      "seconds": 1.226,
+      "predicate": "JobTaxOnce",
+      "trace_states": 3
+    },
+    "UnreachedJobGL": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 182,
+      "distinct": 140,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedJobGL"
+      ],
+      "seconds": 1.174,
+      "predicate": "UnreachedJobGL",
+      "trace_states": 3
+    },
+    "JobGL": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 182,
+      "distinct": 140,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "JobGL"
+      ],
+      "seconds": 1.55,
+      "predicate": "JobGL",
+      "trace_states": 3
+    },
+    "UnreachedStale": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 204,
+      "distinct": 145,
+      "queue": 3,
+      "depth": 4,
+      "failed": [
+        "UnreachedStale"
+      ],
+      "seconds": 1.522,
+      "predicate": "UnreachedStale",
+      "trace_states": 4
+    },
+    "StaleCommit": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.168,
+      "predicate": "StaleCommit"
+    },
+    "UnreachedNoHistoryJob": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 172,
+      "distinct": 130,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedNoHistoryJob"
+      ],
+      "seconds": 1.064,
+      "predicate": "UnreachedNoHistoryJob",
+      "trace_states": 3
+    },
+    "NoHistoryJob": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.039,
+      "predicate": "NoHistoryJob"
+    },
+    "UnreachedNegative": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 82,
+      "distinct": 82,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedNegative"
+      ],
+      "seconds": 1.098,
+      "predicate": "UnreachedNegative",
+      "trace_states": 2
+    },
+    "NegativeInterest": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.059,
+      "predicate": "NegativeInterest"
+    },
+    "UnreachedFeeTier": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 85,
+      "distinct": 85,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedFeeTier"
+      ],
+      "seconds": 1.147,
+      "predicate": "UnreachedFeeTier",
+      "trace_states": 2
+    },
+    "FeeTier": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 85,
+      "distinct": 85,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "FeeTier"
+      ],
+      "seconds": 1.01,
+      "predicate": "FeeTier",
+      "trace_states": 2
+    },
+    "UnreachedFeeFunding": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 86,
+      "distinct": 86,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedFeeFunding"
+      ],
+      "seconds": 0.966,
+      "predicate": "UnreachedFeeFunding",
+      "trace_states": 2
+    },
+    "FeeFunding": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 86,
+      "distinct": 86,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "FeeFunding"
+      ],
+      "seconds": 0.995,
+      "predicate": "FeeFunding",
+      "trace_states": 2
+    },
+    "UnreachedJobFirst": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 205,
+      "distinct": 146,
+      "queue": 3,
+      "depth": 4,
+      "failed": [
+        "UnreachedJobFirst"
+      ],
+      "seconds": 1.078,
+      "predicate": "UnreachedJobFirst",
+      "trace_states": 4
+    },
+    "JobFirst": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 205,
+      "distinct": 146,
+      "queue": 3,
+      "depth": 4,
+      "failed": [
+        "JobFirst"
+      ],
+      "seconds": 1.118,
+      "predicate": "JobFirst",
+      "trace_states": 4
+    },
+    "UnreachedCarryOrder": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 66,
+      "distinct": 66,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedCarryOrder"
+      ],
+      "seconds": 0.942,
+      "predicate": "UnreachedCarryOrder",
+      "trace_states": 2
+    },
+    "CarryOrder": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 66,
+      "distinct": 66,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "CarryOrder"
+      ],
+      "seconds": 1.008,
+      "predicate": "CarryOrder",
+      "trace_states": 2
+    },
+    "UnreachedStablePost": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 77,
+      "distinct": 77,
+      "queue": 59,
+      "depth": 2,
+      "failed": [
+        "UnreachedStablePost"
+      ],
+      "seconds": 1.094,
+      "predicate": "UnreachedStablePost",
+      "trace_states": 2
+    },
+    "StablePost": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 209,
+      "distinct": 146,
+      "queue": 0,
+      "depth": 4,
+      "failed": [],
+      "seconds": 1.064,
+      "predicate": "StablePost"
+    },
+    "UnreachedJobTaxDetails": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 179,
+      "distinct": 137,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "UnreachedJobTaxDetails"
+      ],
+      "seconds": 1.097,
+      "predicate": "UnreachedJobTaxDetails",
+      "trace_states": 3
+    },
+    "JobTaxDetails": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 179,
+      "distinct": 137,
+      "queue": 20,
+      "depth": 3,
+      "failed": [
+        "JobTaxDetails"
+      ],
+      "seconds": 1.108,
+      "predicate": "JobTaxDetails",
+      "trace_states": 3
+    }
+  }
+}

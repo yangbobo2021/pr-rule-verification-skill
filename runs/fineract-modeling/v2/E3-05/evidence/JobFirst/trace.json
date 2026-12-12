@@ -1,0 +1,2734 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "start",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "c": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ],
+        {
+          "name": "ReadJob",
+          "location": {
+            "beginLine": 471,
+            "beginColumn": 5,
+            "endLine": 474,
+            "endColumn": 47,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "phase": "read",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "c": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "phase": "read",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "c": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ],
+        {
+          "name": "FinishJob",
+          "location": {
+            "beginLine": 488,
+            "beginColumn": 8,
+            "endLine": 492,
+            "endColumn": 51,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "phase": "jobSaved",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1050,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 50,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 60,
+                "bal": 1050
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 30
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 20
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 10
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 1
+              },
+              "c": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 30
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 20
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 10
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 1
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1050,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 50,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 60,
+                "bal": 1050
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "phase": "jobSaved",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1050,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 50,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 60,
+                "bal": 1050
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 30
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 20
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 10
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 1
+              },
+              "c": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 30
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 20
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 10
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 1
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1050,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 50,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 60,
+                "bal": 1050
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ],
+        {
+          "name": "FinishAfterJob",
+          "location": {
+            "beginLine": 498,
+            "beginColumn": 8,
+            "endLine": 502,
+            "endColumn": 51,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "phase": "done",
+            "name": "jobFirstThenDeposit",
+            "readCut": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "full": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1050,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 40,
+                  "day": 7,
+                  "created": 1002,
+                  "submitted": 7,
+                  "kind": "dep",
+                  "amt": 50,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1100,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1050,
+                "wd": 0,
+                "ip": 50,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 61,
+                "bal": 1100
+              },
+              "last": 7,
+              "ver": 3,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 30
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 20
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 11
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 3
+              },
+              "c": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 0
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": 0
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": 1
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 1
+              },
+              "fprev": true,
+              "cprev": true
+            },
+            "cut": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 250,
+                  "day": 5,
+                  "created": 250,
+                  "submitted": 250,
+                  "kind": "int",
+                  "amt": 30,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1030,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 253,
+                  "day": 7,
+                  "created": 253,
+                  "submitted": 253,
+                  "kind": "int",
+                  "amt": 20,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 20,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 40,
+                  "day": 7,
+                  "created": 1002,
+                  "submitted": 7,
+                  "kind": "dep",
+                  "amt": 50,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 70,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 50,
+                "wd": 0,
+                "ip": 20,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 1,
+                "bal": 70
+              },
+              "last": 7,
+              "ver": 3,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "readFull": {
+              "p": 0,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 0,
+                "ip": 0,
+                "oi": 0,
+                "tax": 0,
+                "wf": 0,
+                "fee": 0,
+                "pen": 0,
+                "annual": 0,
+                "earned": 0,
+                "bal": 1000
+              },
+              "last": 0,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ]
+              ],
+              "toRef": 0,
+              "fromRef": 0
+            },
+            "first": 0
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "start",
+          "name": "jobFirstThenDeposit",
+          "readCut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "full": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "c": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "fprev": false,
+            "cprev": false
+          },
+          "cut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "readFull": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "first": 0
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "read",
+          "name": "jobFirstThenDeposit",
+          "readCut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "full": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "c": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "fprev": false,
+            "cprev": false
+          },
+          "cut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "readFull": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "first": 0
+        }
+      ],
+      [
+        3,
+        {
+          "phase": "jobSaved",
+          "name": "jobFirstThenDeposit",
+          "readCut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "full": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 250,
+                "day": 5,
+                "created": 250,
+                "submitted": 250,
+                "kind": "int",
+                "amt": 30,
+                "revoked": false,
+                "voucher": false,
+                "run": 1030,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 253,
+                "day": 7,
+                "created": 253,
+                "submitted": 253,
+                "kind": "int",
+                "amt": 20,
+                "revoked": false,
+                "voucher": false,
+                "run": 1050,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 50,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 60,
+              "bal": 1050
+            },
+            "last": 7,
+            "ver": 2,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 30
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": 20
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": 10
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 0,
+              "selected": 1
+            },
+            "c": {
+              "opening": 0,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 30
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": 20
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": 10
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 0,
+              "selected": 1
+            },
+            "fprev": false,
+            "cprev": false
+          },
+          "cut": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 250,
+                "day": 5,
+                "created": 250,
+                "submitted": 250,
+                "kind": "int",
+                "amt": 30,
+                "revoked": false,
+                "voucher": false,
+                "run": 1030,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 253,
+                "day": 7,
+                "created": 253,
+                "submitted": 253,
+                "kind": "int",
+                "amt": 20,
+                "revoked": false,
+                "voucher": false,
+                "run": 1050,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 50,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 60,
+              "bal": 1050
+            },
+            "last": 7,
+            "ver": 2,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "readFull": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "first": 0
+        }
+      ],
+      [
+        4,
+        {
+          "phase": "done",
+          "name": "jobFirstThenDeposit",
+          "readCut": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "full": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 250,
+                "day": 5,
+                "created": 250,
+                "submitted": 250,
+                "kind": "int",
+                "amt": 30,
+                "revoked": false,
+                "voucher": false,
+                "run": 1030,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 253,
+                "day": 7,
+                "created": 253,
+                "submitted": 253,
+                "kind": "int",
+                "amt": 20,
+                "revoked": false,
+                "voucher": false,
+                "run": 1050,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 40,
+                "day": 7,
+                "created": 1002,
+                "submitted": 7,
+                "kind": "dep",
+                "amt": 50,
+                "revoked": false,
+                "voucher": false,
+                "run": 1100,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1050,
+              "wd": 0,
+              "ip": 50,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 61,
+              "bal": 1100
+            },
+            "last": 7,
+            "ver": 3,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 30
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": 20
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": 11
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 0,
+              "selected": 3
+            },
+            "c": {
+              "opening": 0,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 0
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": 0
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": 1
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 0,
+              "selected": 1
+            },
+            "fprev": true,
+            "cprev": true
+          },
+          "cut": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 250,
+                "day": 5,
+                "created": 250,
+                "submitted": 250,
+                "kind": "int",
+                "amt": 30,
+                "revoked": false,
+                "voucher": false,
+                "run": 1030,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 253,
+                "day": 7,
+                "created": 253,
+                "submitted": 253,
+                "kind": "int",
+                "amt": 20,
+                "revoked": false,
+                "voucher": false,
+                "run": 20,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 40,
+                "day": 7,
+                "created": 1002,
+                "submitted": 7,
+                "kind": "dep",
+                "amt": 50,
+                "revoked": false,
+                "voucher": false,
+                "run": 70,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 50,
+              "wd": 0,
+              "ip": 20,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 1,
+              "bal": 70
+            },
+            "last": 7,
+            "ver": 3,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "readFull": {
+            "p": 0,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 0,
+              "ip": 0,
+              "oi": 0,
+              "tax": 0,
+              "wf": 0,
+              "fee": 0,
+              "pen": 0,
+              "annual": 0,
+              "earned": 0,
+              "bal": 1000
+            },
+            "last": 0,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ]
+            ],
+            "toRef": 0,
+            "fromRef": 0
+          },
+          "first": 0
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "name",
+    "phase",
+    "full",
+    "cut",
+    "first",
+    "readFull",
+    "readCut",
+    "report"
+  ]
+}

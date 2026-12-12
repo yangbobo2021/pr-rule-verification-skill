@@ -1,0 +1,1378 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "st": {
+              "rows": [
+                {
+                  "p": 50,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 0,
+                  "due": 10
+                },
+                {
+                  "p": 50,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 10,
+                  "due": 20
+                },
+                {
+                  "p": 50,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 20,
+                  "due": 30
+                }
+              ],
+              "hist": {
+                "age": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "anchor": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "back": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "late": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb1": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb2": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                }
+              },
+              "before": {
+                "plan": [],
+                "total": 0
+              },
+              "tick": 0,
+              "versions": [],
+              "event": "initial",
+              "clock": 1,
+              "result": "none",
+              "seenLater": false,
+              "profile": "plain",
+              "mode": "horizontal",
+              "params": {
+                "start": 0,
+                "gap": 0,
+                "count": 0,
+                "interest": "default"
+              },
+              "original": {
+                "start": 0,
+                "gap": 0,
+                "count": 0,
+                "interest": "default"
+              },
+              "repeats": 0,
+              "local": "none",
+              "detail": []
+            }
+          }
+        ],
+        {
+          "name": "Age",
+          "location": {
+            "beginLine": 201,
+            "beginColumn": 3,
+            "endLine": 211,
+            "endColumn": 86,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "st": {
+              "rows": [
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 0,
+                  "due": 10
+                },
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 10,
+                  "due": 20
+                },
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 20,
+                  "due": 30
+                },
+                {
+                  "p": 75,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 30,
+                  "due": 40
+                },
+                {
+                  "p": 75,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 40,
+                  "due": 50
+                }
+              ],
+              "hist": {
+                "age": {
+                  "submit": 42,
+                  "seen": true,
+                  "on": true,
+                  "input": 150,
+                  "date": 40,
+                  "serial": 2,
+                  "part": [
+                    150,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "anchor": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "back": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "late": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb1": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb2": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                }
+              },
+              "before": {
+                "plan": [
+                  [
+                    "base",
+                    0,
+                    10,
+                    50,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    10,
+                    20,
+                    50,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    20,
+                    30,
+                    50,
+                    0,
+                    0
+                  ]
+                ],
+                "total": 150
+              },
+              "tick": 1,
+              "versions": [],
+              "event": "age",
+              "clock": 42,
+              "result": "ok",
+              "seenLater": false,
+              "profile": "plain",
+              "mode": "horizontal",
+              "params": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "original": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "repeats": 0,
+              "local": "none",
+              "detail": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "st": {
+              "rows": [
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 0,
+                  "due": 10
+                },
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 10,
+                  "due": 20
+                },
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 20,
+                  "due": 30
+                },
+                {
+                  "p": 75,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 30,
+                  "due": 40
+                },
+                {
+                  "p": 75,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 40,
+                  "due": 50
+                }
+              ],
+              "hist": {
+                "age": {
+                  "submit": 42,
+                  "seen": true,
+                  "on": true,
+                  "input": 150,
+                  "date": 40,
+                  "serial": 2,
+                  "part": [
+                    150,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "anchor": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "back": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "late": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb1": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb2": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                }
+              },
+              "before": {
+                "plan": [
+                  [
+                    "base",
+                    0,
+                    10,
+                    50,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    10,
+                    20,
+                    50,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    20,
+                    30,
+                    50,
+                    0,
+                    0
+                  ]
+                ],
+                "total": 150
+              },
+              "tick": 1,
+              "versions": [],
+              "event": "age",
+              "clock": 42,
+              "result": "ok",
+              "seenLater": false,
+              "profile": "plain",
+              "mode": "horizontal",
+              "params": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "original": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "repeats": 0,
+              "local": "none",
+              "detail": []
+            }
+          }
+        ],
+        {
+          "name": "Back",
+          "location": {
+            "beginLine": 214,
+            "beginColumn": 3,
+            "endLine": 220,
+            "endColumn": 67,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "st": {
+              "rows": [
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 0,
+                  "due": 10
+                },
+                {
+                  "p": 30,
+                  "paid": 30,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 10,
+                  "due": 20
+                },
+                {
+                  "p": 0,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "base",
+                  "from": 20,
+                  "due": 30
+                },
+                {
+                  "p": 60,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 30,
+                  "due": 40
+                },
+                {
+                  "p": 60,
+                  "paid": 0,
+                  "credit": 0,
+                  "kind": "age",
+                  "from": 40,
+                  "due": 50
+                }
+              ],
+              "hist": {
+                "age": {
+                  "submit": 45,
+                  "seen": true,
+                  "on": true,
+                  "input": 150,
+                  "date": 40,
+                  "serial": 4,
+                  "part": [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "anchor": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "back": {
+                  "submit": 45,
+                  "seen": true,
+                  "on": true,
+                  "input": 30,
+                  "date": 20,
+                  "serial": 4,
+                  "part": [
+                    30,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": [
+                    [
+                      20,
+                      30
+                    ]
+                  ]
+                },
+                "late": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb1": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                },
+                "cb2": {
+                  "submit": 0,
+                  "seen": false,
+                  "on": false,
+                  "input": 0,
+                  "date": 0,
+                  "serial": 0,
+                  "part": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                }
+              },
+              "before": {
+                "plan": [
+                  [
+                    "base",
+                    0,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    10,
+                    20,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    "base",
+                    20,
+                    30,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    "age",
+                    30,
+                    40,
+                    75,
+                    0,
+                    0
+                  ],
+                  [
+                    "age",
+                    40,
+                    50,
+                    75,
+                    0,
+                    0
+                  ]
+                ],
+                "total": 150
+              },
+              "tick": 2,
+              "versions": [
+                {
+                  "submit": 42,
+                  "seen": true,
+                  "on": false,
+                  "input": 150,
+                  "date": 40,
+                  "serial": 2,
+                  "part": [
+                    150,
+                    0,
+                    0,
+                    0
+                  ],
+                  "mapping": []
+                }
+              ],
+              "event": "back",
+              "clock": 45,
+              "result": "ok",
+              "seenLater": false,
+              "profile": "plain",
+              "mode": "horizontal",
+              "params": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "original": {
+                "start": 40,
+                "gap": 10,
+                "count": 2,
+                "interest": "default"
+              },
+              "repeats": 0,
+              "local": "none",
+              "detail": []
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "st": {
+            "rows": [
+              {
+                "p": 50,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 0,
+                "due": 10
+              },
+              {
+                "p": 50,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 10,
+                "due": 20
+              },
+              {
+                "p": 50,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 20,
+                "due": 30
+              }
+            ],
+            "hist": {
+              "age": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "anchor": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "back": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "late": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb1": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb2": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              }
+            },
+            "before": {
+              "plan": [],
+              "total": 0
+            },
+            "tick": 0,
+            "versions": [],
+            "event": "initial",
+            "clock": 1,
+            "result": "none",
+            "seenLater": false,
+            "profile": "plain",
+            "mode": "horizontal",
+            "params": {
+              "start": 0,
+              "gap": 0,
+              "count": 0,
+              "interest": "default"
+            },
+            "original": {
+              "start": 0,
+              "gap": 0,
+              "count": 0,
+              "interest": "default"
+            },
+            "repeats": 0,
+            "local": "none",
+            "detail": []
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "st": {
+            "rows": [
+              {
+                "p": 0,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 0,
+                "due": 10
+              },
+              {
+                "p": 0,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 10,
+                "due": 20
+              },
+              {
+                "p": 0,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 20,
+                "due": 30
+              },
+              {
+                "p": 75,
+                "paid": 0,
+                "credit": 0,
+                "kind": "age",
+                "from": 30,
+                "due": 40
+              },
+              {
+                "p": 75,
+                "paid": 0,
+                "credit": 0,
+                "kind": "age",
+                "from": 40,
+                "due": 50
+              }
+            ],
+            "hist": {
+              "age": {
+                "submit": 42,
+                "seen": true,
+                "on": true,
+                "input": 150,
+                "date": 40,
+                "serial": 2,
+                "part": [
+                  150,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "anchor": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "back": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "late": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb1": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb2": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              }
+            },
+            "before": {
+              "plan": [
+                [
+                  "base",
+                  0,
+                  10,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  "base",
+                  10,
+                  20,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  "base",
+                  20,
+                  30,
+                  50,
+                  0,
+                  0
+                ]
+              ],
+              "total": 150
+            },
+            "tick": 1,
+            "versions": [],
+            "event": "age",
+            "clock": 42,
+            "result": "ok",
+            "seenLater": false,
+            "profile": "plain",
+            "mode": "horizontal",
+            "params": {
+              "start": 40,
+              "gap": 10,
+              "count": 2,
+              "interest": "default"
+            },
+            "original": {
+              "start": 40,
+              "gap": 10,
+              "count": 2,
+              "interest": "default"
+            },
+            "repeats": 0,
+            "local": "none",
+            "detail": []
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "st": {
+            "rows": [
+              {
+                "p": 0,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 0,
+                "due": 10
+              },
+              {
+                "p": 30,
+                "paid": 30,
+                "credit": 0,
+                "kind": "base",
+                "from": 10,
+                "due": 20
+              },
+              {
+                "p": 0,
+                "paid": 0,
+                "credit": 0,
+                "kind": "base",
+                "from": 20,
+                "due": 30
+              },
+              {
+                "p": 60,
+                "paid": 0,
+                "credit": 0,
+                "kind": "age",
+                "from": 30,
+                "due": 40
+              },
+              {
+                "p": 60,
+                "paid": 0,
+                "credit": 0,
+                "kind": "age",
+                "from": 40,
+                "due": 50
+              }
+            ],
+            "hist": {
+              "age": {
+                "submit": 45,
+                "seen": true,
+                "on": true,
+                "input": 150,
+                "date": 40,
+                "serial": 4,
+                "part": [
+                  120,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "anchor": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "back": {
+                "submit": 45,
+                "seen": true,
+                "on": true,
+                "input": 30,
+                "date": 20,
+                "serial": 4,
+                "part": [
+                  30,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": [
+                  [
+                    20,
+                    30
+                  ]
+                ]
+              },
+              "late": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb1": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              },
+              "cb2": {
+                "submit": 0,
+                "seen": false,
+                "on": false,
+                "input": 0,
+                "date": 0,
+                "serial": 0,
+                "part": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              }
+            },
+            "before": {
+              "plan": [
+                [
+                  "base",
+                  0,
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "base",
+                  10,
+                  20,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "base",
+                  20,
+                  30,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "age",
+                  30,
+                  40,
+                  75,
+                  0,
+                  0
+                ],
+                [
+                  "age",
+                  40,
+                  50,
+                  75,
+                  0,
+                  0
+                ]
+              ],
+              "total": 150
+            },
+            "tick": 2,
+            "versions": [
+              {
+                "submit": 42,
+                "seen": true,
+                "on": false,
+                "input": 150,
+                "date": 40,
+                "serial": 2,
+                "part": [
+                  150,
+                  0,
+                  0,
+                  0
+                ],
+                "mapping": []
+              }
+            ],
+            "event": "back",
+            "clock": 45,
+            "result": "ok",
+            "seenLater": false,
+            "profile": "plain",
+            "mode": "horizontal",
+            "params": {
+              "start": 40,
+              "gap": 10,
+              "count": 2,
+              "interest": "default"
+            },
+            "original": {
+              "start": 40,
+              "gap": 10,
+              "count": 2,
+              "interest": "default"
+            },
+            "repeats": 0,
+            "local": "none",
+            "detail": []
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "st"
+  ]
+}

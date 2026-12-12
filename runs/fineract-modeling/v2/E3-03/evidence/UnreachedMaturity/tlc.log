@@ -1,0 +1,316 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 28188] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 01:48:18)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Finished computing initial states: 11 distinct states generated at 2026-12-13 01:48:18.
+Error: Invariant UnreachedMaturity is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+st = [ rows |->
+      << [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 0,
+           due |-> 10 ],
+         [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 10,
+           due |-> 20 ],
+         [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 20,
+           due |-> 30 ] >>,
+  hist |->
+      [ age |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        anchor |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        back |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        late |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb1 |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb2 |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ] ],
+  before |-> [plan |-> <<>>, total |-> 0],
+  tick |-> 0,
+  versions |-> <<>>,
+  event |-> "initial",
+  clock |-> 1,
+  result |-> "none",
+  seenLater |-> FALSE,
+  profile |-> "maturity",
+  mode |-> "horizontal",
+  params |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  original |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  repeats |-> 0,
+  local |-> "none",
+  detail |-> <<>> ]
+
+State 2: <Anchor line 178, col 3 to line 181, col 86 of module Model>
+st = [ rows |->
+      << [ p |-> 50,
+           paid |-> 40,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 0,
+           due |-> 10 ],
+         [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 10,
+           due |-> 20 ],
+         [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 20,
+           due |-> 30 ] >>,
+  hist |->
+      [ age |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        anchor |->
+            [ submit |-> 10,
+              seen |-> TRUE,
+              on |-> TRUE,
+              input |-> 40,
+              date |-> 10,
+              serial |-> 2,
+              part |-> <<40, 0, 0, 0>>,
+              mapping |-> <<<<10, 40>>>> ],
+        back |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        late |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb1 |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb2 |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ] ],
+  before |->
+      [ plan |->
+            << <<"base", 0, 10, 50, 0, 0>>,
+               <<"base", 10, 20, 50, 0, 0>>,
+               <<"base", 20, 30, 50, 0, 0>> >>,
+        total |-> 150 ],
+  tick |-> 1,
+  versions |-> <<>>,
+  event |-> "initial",
+  clock |-> 10,
+  result |-> "ok",
+  seenLater |-> FALSE,
+  profile |-> "maturity",
+  mode |-> "horizontal",
+  params |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  original |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  repeats |-> 0,
+  local |-> "none",
+  detail |-> <<>> ]
+
+State 3: <Credit line 184, col 3 to line 198, col 75 of module Model>
+st = [ rows |->
+      << [ p |-> 50,
+           paid |-> 40,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 0,
+           due |-> 10 ],
+         [ p |-> 50,
+           paid |-> 0,
+           credit |-> 0,
+           kind |-> "base",
+           from |-> 10,
+           due |-> 20 ],
+         [ p |-> 60,
+           paid |-> 0,
+           credit |-> 10,
+           kind |-> "base",
+           from |-> 20,
+           due |-> 30 ] >>,
+  hist |->
+      [ age |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        anchor |->
+            [ submit |-> 10,
+              seen |-> TRUE,
+              on |-> TRUE,
+              input |-> 40,
+              date |-> 10,
+              serial |-> 2,
+              part |-> <<40, 0, 0, 0>>,
+              mapping |-> <<<<10, 40>>>> ],
+        back |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        late |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb1 |->
+            [ submit |-> 30,
+              seen |-> TRUE,
+              on |-> TRUE,
+              input |-> 10,
+              date |-> 30,
+              serial |-> 4,
+              part |-> <<10, 0, 0, 0>>,
+              mapping |-> <<>> ],
+        cb2 |->
+            [ submit |-> 0,
+              seen |-> FALSE,
+              on |-> FALSE,
+              input |-> 0,
+              date |-> 0,
+              serial |-> 0,
+              part |-> <<0, 0, 0, 0>>,
+              mapping |-> <<>> ] ],
+  before |->
+      [ plan |->
+            << <<"base", 0, 10, 50, 40, 0>>,
+               <<"base", 10, 20, 50, 0, 0>>,
+               <<"base", 20, 30, 50, 0, 0>> >>,
+        total |-> 110 ],
+  tick |-> 2,
+  versions |-> <<>>,
+  event |-> "credit",
+  clock |-> 30,
+  result |-> "ok",
+  seenLater |-> FALSE,
+  profile |-> "maturity",
+  mode |-> "horizontal",
+  params |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  original |-> [start |-> 0, gap |-> 0, count |-> 0, interest |-> "default"],
+  repeats |-> 0,
+  local |-> "none",
+  detail |-> <<>> ]
+
+"CounterExample written: trace.json"
+72 states generated, 55 distinct states found, 36 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-13 01:48:18)
