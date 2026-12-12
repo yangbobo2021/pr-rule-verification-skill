@@ -1,0 +1,14 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -229,8 +229,10 @@
+ Debit(p) ==
+     LET w == worker[p]
+         i == Head(w.todo)
++        plainVersion == IF isolation = "RR" THEN w.snapVersion ELSE version
+     IN /\ w.phase = "debit"
+-       /\ IF w.amt > Funds(w,i) THEN WriteFailure(p,"balance")
++       /\ IF Prelock(i) /\ plainVersion # w.rowVersion THEN WriteFailure(p,"conflict")
++          ELSE IF w.amt > Funds(w,i) THEN WriteFailure(p,"balance")
+           ELSE /\ worker' = [worker EXCEPT ![p].phase = "credit", ![p].withdrawn[i] = w.amt]
+                /\ UNCHANGED <<claimed,debits,credits,summary,version,history,fetched,attempts,skips,
+                                replayed,firstConflict,replayConflict,rolled,overlap,fatalBefore>>

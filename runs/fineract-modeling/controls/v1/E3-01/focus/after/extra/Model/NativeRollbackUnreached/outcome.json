@@ -1,0 +1,43 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 2526,
+    "distinct": 2526,
+    "queue": 575,
+    "depth": 7,
+    "failed": [
+      "NativeRollbackUnreached"
+    ],
+    "seconds": 1.671,
+    "predicate": "NativeRollbackUnreached",
+    "trace_states": 7
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "de69cb7c3b1aff115a4f9898fdbe01f31b5921f2a1518027923209f90d338785"
+  }
+}

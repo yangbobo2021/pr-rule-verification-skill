@@ -1,0 +1,1071 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 3000,
+              "till": 0,
+              "draft": [],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "cut": 5,
+              "stage": "ready",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [],
+              "oldBalance": 0,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 0,
+              "calcTill": 0,
+              "outcome": "pending",
+              "version": 0,
+              "readVersion": 0
+            }
+          }
+        ],
+        {
+          "name": "Read",
+          "location": {
+            "beginLine": 357,
+            "beginColumn": 5,
+            "endLine": 359,
+            "endColumn": 108,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 3000,
+              "till": 0,
+              "draft": [],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "cut": 5,
+              "stage": "read",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "oldBalance": 3000,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 0,
+              "calcTill": 0,
+              "outcome": "pending",
+              "version": 0,
+              "readVersion": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 3000,
+              "till": 0,
+              "draft": [],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "cut": 5,
+              "stage": "read",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "oldBalance": 3000,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 0,
+              "calcTill": 0,
+              "outcome": "pending",
+              "version": 0,
+              "readVersion": 0
+            }
+          }
+        ],
+        {
+          "name": "Compute",
+          "location": {
+            "beginLine": 362,
+            "beginColumn": 5,
+            "endLine": 370,
+            "endColumn": 77,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 3000,
+              "till": 0,
+              "draft": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                },
+                {
+                  "id": 3,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "overdraft",
+                  "amount": 8,
+                  "rev": false,
+                  "running": 2992,
+                  "od": 0
+                },
+                {
+                  "id": 4,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "regular",
+                  "amount": 6,
+                  "rev": false,
+                  "running": 2998,
+                  "od": 0
+                }
+              ],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "cut": 5,
+              "stage": "publish",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "oldBalance": 3000,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 2998,
+              "calcTill": 5,
+              "outcome": "pending",
+              "version": 0,
+              "readVersion": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 3000,
+              "till": 0,
+              "draft": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                },
+                {
+                  "id": 3,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "overdraft",
+                  "amount": 8,
+                  "rev": false,
+                  "running": 2992,
+                  "od": 0
+                },
+                {
+                  "id": 4,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "regular",
+                  "amount": 6,
+                  "rev": false,
+                  "running": 2998,
+                  "od": 0
+                }
+              ],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "cut": 5,
+              "stage": "publish",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "oldBalance": 3000,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 2998,
+              "calcTill": 5,
+              "outcome": "pending",
+              "version": 0,
+              "readVersion": 0
+            }
+          }
+        ],
+        {
+          "name": "Publish",
+          "location": {
+            "beginLine": 373,
+            "beginColumn": 5,
+            "endLine": 383,
+            "endColumn": 78,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "c": "mixedPositive",
+            "s": {
+              "balance": 2998,
+              "till": 5,
+              "draft": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                },
+                {
+                  "id": 3,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "overdraft",
+                  "amount": 8,
+                  "rev": false,
+                  "running": 2992,
+                  "od": 0
+                },
+                {
+                  "id": 4,
+                  "submitted": 5,
+                  "fresh": true,
+                  "day": 5,
+                  "kind": "regular",
+                  "amount": 6,
+                  "rev": false,
+                  "running": 2998,
+                  "od": 0
+                }
+              ],
+              "ledger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                },
+                {
+                  "id": 3,
+                  "submitted": 5,
+                  "fresh": false,
+                  "day": 5,
+                  "kind": "overdraft",
+                  "amount": 8,
+                  "rev": false,
+                  "running": 2992,
+                  "od": 0
+                },
+                {
+                  "id": 4,
+                  "submitted": 5,
+                  "fresh": false,
+                  "day": 5,
+                  "kind": "regular",
+                  "amount": 6,
+                  "rev": false,
+                  "running": 2998,
+                  "od": 0
+                }
+              ],
+              "cut": 5,
+              "stage": "observed",
+              "run": 1,
+              "history": [
+                [
+                  1,
+                  -2000
+                ],
+                [
+                  3,
+                  5000
+                ]
+              ],
+              "oldLedger": [
+                {
+                  "id": 1,
+                  "submitted": 1,
+                  "fresh": false,
+                  "day": 1,
+                  "kind": "withdrawal",
+                  "amount": 2000,
+                  "rev": false,
+                  "running": -2000,
+                  "od": 2000
+                },
+                {
+                  "id": 2,
+                  "submitted": 3,
+                  "fresh": false,
+                  "day": 3,
+                  "kind": "deposit",
+                  "amount": 5000,
+                  "rev": false,
+                  "running": 3000,
+                  "od": 2000
+                }
+              ],
+              "oldBalance": 3000,
+              "firstLedger": [],
+              "firstBalance": 0,
+              "calcBalance": 2998,
+              "calcTill": 5,
+              "outcome": "written",
+              "version": 1,
+              "readVersion": 0
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "c": "mixedPositive",
+          "s": {
+            "balance": 3000,
+            "till": 0,
+            "draft": [],
+            "ledger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "cut": 5,
+            "stage": "ready",
+            "run": 1,
+            "history": [
+              [
+                1,
+                -2000
+              ],
+              [
+                3,
+                5000
+              ]
+            ],
+            "oldLedger": [],
+            "oldBalance": 0,
+            "firstLedger": [],
+            "firstBalance": 0,
+            "calcBalance": 0,
+            "calcTill": 0,
+            "outcome": "pending",
+            "version": 0,
+            "readVersion": 0
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "c": "mixedPositive",
+          "s": {
+            "balance": 3000,
+            "till": 0,
+            "draft": [],
+            "ledger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "cut": 5,
+            "stage": "read",
+            "run": 1,
+            "history": [
+              [
+                1,
+                -2000
+              ],
+              [
+                3,
+                5000
+              ]
+            ],
+            "oldLedger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "oldBalance": 3000,
+            "firstLedger": [],
+            "firstBalance": 0,
+            "calcBalance": 0,
+            "calcTill": 0,
+            "outcome": "pending",
+            "version": 0,
+            "readVersion": 0
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "c": "mixedPositive",
+          "s": {
+            "balance": 3000,
+            "till": 0,
+            "draft": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              },
+              {
+                "id": 3,
+                "submitted": 5,
+                "fresh": true,
+                "day": 5,
+                "kind": "overdraft",
+                "amount": 8,
+                "rev": false,
+                "running": 2992,
+                "od": 0
+              },
+              {
+                "id": 4,
+                "submitted": 5,
+                "fresh": true,
+                "day": 5,
+                "kind": "regular",
+                "amount": 6,
+                "rev": false,
+                "running": 2998,
+                "od": 0
+              }
+            ],
+            "ledger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "cut": 5,
+            "stage": "publish",
+            "run": 1,
+            "history": [
+              [
+                1,
+                -2000
+              ],
+              [
+                3,
+                5000
+              ]
+            ],
+            "oldLedger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "oldBalance": 3000,
+            "firstLedger": [],
+            "firstBalance": 0,
+            "calcBalance": 2998,
+            "calcTill": 5,
+            "outcome": "pending",
+            "version": 0,
+            "readVersion": 0
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "c": "mixedPositive",
+          "s": {
+            "balance": 2998,
+            "till": 5,
+            "draft": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              },
+              {
+                "id": 3,
+                "submitted": 5,
+                "fresh": true,
+                "day": 5,
+                "kind": "overdraft",
+                "amount": 8,
+                "rev": false,
+                "running": 2992,
+                "od": 0
+              },
+              {
+                "id": 4,
+                "submitted": 5,
+                "fresh": true,
+                "day": 5,
+                "kind": "regular",
+                "amount": 6,
+                "rev": false,
+                "running": 2998,
+                "od": 0
+              }
+            ],
+            "ledger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              },
+              {
+                "id": 3,
+                "submitted": 5,
+                "fresh": false,
+                "day": 5,
+                "kind": "overdraft",
+                "amount": 8,
+                "rev": false,
+                "running": 2992,
+                "od": 0
+              },
+              {
+                "id": 4,
+                "submitted": 5,
+                "fresh": false,
+                "day": 5,
+                "kind": "regular",
+                "amount": 6,
+                "rev": false,
+                "running": 2998,
+                "od": 0
+              }
+            ],
+            "cut": 5,
+            "stage": "observed",
+            "run": 1,
+            "history": [
+              [
+                1,
+                -2000
+              ],
+              [
+                3,
+                5000
+              ]
+            ],
+            "oldLedger": [
+              {
+                "id": 1,
+                "submitted": 1,
+                "fresh": false,
+                "day": 1,
+                "kind": "withdrawal",
+                "amount": 2000,
+                "rev": false,
+                "running": -2000,
+                "od": 2000
+              },
+              {
+                "id": 2,
+                "submitted": 3,
+                "fresh": false,
+                "day": 3,
+                "kind": "deposit",
+                "amount": 5000,
+                "rev": false,
+                "running": 3000,
+                "od": 2000
+              }
+            ],
+            "oldBalance": 3000,
+            "firstLedger": [],
+            "firstBalance": 0,
+            "calcBalance": 2998,
+            "calcTill": 5,
+            "outcome": "written",
+            "version": 1,
+            "readVersion": 0
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "c",
+    "s"
+  ]
+}

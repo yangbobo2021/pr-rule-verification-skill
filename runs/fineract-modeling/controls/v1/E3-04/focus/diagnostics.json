@@ -1,0 +1,14 @@
+[
+  {
+    "module": "Diagnostics",
+    "uses": [
+      "Trigger"
+    ],
+    "predicates": [
+      "GoodAccountSaved",
+      "GoodAccountThroughDate",
+      "HistoricalRetryUnreached",
+      "GoodAccountOriginalIdOnRetry"
+    ]
+  }
+]

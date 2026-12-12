@@ -1,0 +1,21 @@
+[
+  {"invariant":"PriorityOrder","unreached":"PriorityUnreached","claim":"同一来源按紧急到低及同级 ID 升序争用现有余额","option":0},
+  {"invariant":"PageCoverage","unreached":"PageUnreached","claim":"已执行退出候选集后，键集页仍覆盖原始候选并执行所有应付指令","option":0},
+  {"invariant":"ChunkReplay","unreached":"ChunkUnreached","claim":"批写异常回滚临时认领和借贷后逐笔重放，成功或部分成功各保留唯一历史","option":0},
+  {"invariant":"PrepareFailure","unreached":"PrepareUnreached","claim":"准备失败款额为零、仍可执行，历史可写时记录实际指令和原因","option":0},
+  {"invariant":"ReplayFailure","unreached":"ReplayUnreached","claim":"重放仍失败的指令资金无变化、保留资格并写零额失败历史","option":0},
+  {"invariant":"HistoryUnavailable","unreached":"HistoryUnavailableUnreached","claim":"单笔失败历史不可写时保留执行资格，后续指令仍能成功","option":0},
+  {"invariant":"TenantTimestamp","unreached":"TenantUnreached","claim":"所有状态的历史执行时间均使用租户当地时间","option":0},
+  {"invariant":"HistoryReadback","unreached":"ReadbackUnreached","claim":"公开历史按指令 ID 读取租户当地日、状态和原因，并按接口现行格式呈现零额","option":0},
+  {"invariant":"ContinueAfterSkips","unreached":"ContinueUnreached","claim":"多条指令发生可跳过异常后任务仍报告成功并继续处理","option":0},
+  {"invariant":"SharedCreditRC","unreached":"SharedRCUnreached","claim":"读已提交下两储蓄来源向同一储蓄目标并发入账，目标增额等于实际入账之和","option":0},
+  {"invariant":"SharedCreditRR","unreached":"SharedRRUnreached","claim":"可重复读下两储蓄来源向同一储蓄目标并发入账，目标增额等于实际入账之和","option":0},
+  {"invariant":"SharedCreditOptimistic","unreached":"SharedOptimisticUnreached","claim":"不同来源向同一贷款入账时，目标增额等于实际成功入账之和","option":0},
+  {"invariant":"SharedCreditMixed","unreached":"SharedMixedUnreached","claim":"储蓄与贷款来源共用储蓄目标时，目标增额等于实际成功入账之和","option":0},
+  {"invariant":"ConflictReplay","unreached":"ConflictReplayUnreached","claim":"并发写冲突发生后，受影响的指令获得单项重放机会","option":0},
+  {"invariant":"ConflictLockReplay","unreached":"ConflictLockUnreached","claim":"储蓄账户锁争用被分类为可跳过冲突时，受影响指令获得单项重放机会","option":0},
+  {"invariant":"ConflictSkip","unreached":"ConflictSkipUnreached","claim":"重放仍遇冲突按单笔失败处理，后续保持可执行资格","option":0},
+  {"invariant":"FatalRead","unreached":"FatalReadUnreached","claim":"候选页无法读取时任务失败，保留已提交的转账和历史及未完成资格","option":0},
+  {"invariant":"FatalInfrastructure","unreached":"FatalInfrastructureUnreached","claim":"数据库写入资源故障时任务失败，保留已提交的转账和历史及未完成资格","option":0},
+  {"invariant":"FatalConnection","unreached":"FatalConnectionUnreached","claim":"无法开启事务时任务失败，保留已提交的转账和历史及未完成资格","option":0}
+]

@@ -1,0 +1,43 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 2382,
+    "distinct": 2382,
+    "queue": 575,
+    "depth": 7,
+    "failed": [
+      "DeleteWithoutRowsUnreached"
+    ],
+    "seconds": 1.472,
+    "predicate": "DeleteWithoutRowsUnreached",
+    "trace_states": 7
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "d96873bd9ce81abb74bbe3f595465be5fb17641bebd9a8d0594f59ca4e324094"
+  }
+}

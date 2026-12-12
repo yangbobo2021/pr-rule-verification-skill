@@ -1,0 +1,50 @@
+{
+  "E3-01": {
+    "extra/Model/DeleteWithoutRows": [
+      "complete",
+      "complete"
+    ],
+    "extra/Model/DeleteWithoutRowsUnreached": [
+      "violation",
+      "violation"
+    ],
+    "extra/Model/NativeRollback": [
+      "complete",
+      "violation"
+    ],
+    "extra/Model/NativeRollbackUnreached": [
+      "violation",
+      "violation"
+    ]
+  },
+  "E3-02": {
+    "extra/Earlier/TriggerAbsent": [
+      "violation",
+      "violation"
+    ]
+  },
+  "E3-04": {
+    "extra/Diagnostics/GoodAccountSaved": [
+      "violation",
+      "complete"
+    ],
+    "extra/Diagnostics/GoodAccountThroughDate": [
+      "violation",
+      "violation"
+    ],
+    "extra/Diagnostics/HistoricalRetryUnreached": [
+      "violation",
+      "violation"
+    ],
+    "extra/Diagnostics/GoodAccountOriginalIdOnRetry": [
+      "violation",
+      "complete"
+    ]
+  },
+  "E3-06": {
+    "extra/DistributionCheck/CrossMonthDepositSelected": [
+      "violation",
+      "complete"
+    ]
+  }
+}

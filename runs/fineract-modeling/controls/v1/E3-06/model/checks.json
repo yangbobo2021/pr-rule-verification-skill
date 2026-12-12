@@ -1,0 +1,170 @@
+[
+  {
+    "invariant": "SingleKind",
+    "unreached": "SingleAbsent",
+    "claim": "只有一类金额非零时，仅该类别在应付日有一笔有效交易，金额正确",
+    "option": 0
+  },
+  {
+    "invariant": "MixedPositive",
+    "unreached": "MixedPositiveAbsent",
+    "claim": "期末正余额时，该期普通和透支各一笔有效交易",
+    "option": 0
+  },
+  {
+    "invariant": "MixedNegative",
+    "unreached": "MixedNegativeAbsent",
+    "claim": "期末负余额时，该期普通和透支各一笔有效交易",
+    "option": 0
+  },
+  {
+    "invariant": "MixedZero",
+    "unreached": "MixedZeroAbsent",
+    "claim": "期末零余额时，该期普通和透支各一笔有效交易",
+    "option": 0
+  },
+  {
+    "invariant": "NoEarlyPayment",
+    "unreached": "NoEarlyAbsent",
+    "claim": "付息日未到不生效",
+    "option": 0
+  },
+  {
+    "invariant": "NetEffect",
+    "unreached": "NetAbsent",
+    "claim": "客户净余额变化为普通利息减去透支利息和适用税费",
+    "option": 0
+  },
+  {
+    "invariant": "UsesEndOfDay",
+    "unreached": "ChangeDatesAbsent",
+    "claim": "交易日使用变化后的实际日终余额，包含同日多笔流水",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroBalanceNothing",
+    "unreached": "ZeroControlAbsent",
+    "claim": "全天仅有零日终余额时无有效付息交易",
+    "option": 0
+  },
+  {
+    "invariant": "CarryAcrossQuietPeriod",
+    "unreached": "GapAbsent",
+    "claim": "整个期间没有交易时依然按期初余额计息",
+    "option": 0
+  },
+  {
+    "invariant": "PivotCarriesBalance",
+    "unreached": "PivotAbsent",
+    "claim": "枢轴模式从已有生效交易读取期初余额后按日计息",
+    "option": 0
+  },
+  {
+    "invariant": "CalendarYears",
+    "unreached": "YearAbsent",
+    "claim": "跨年及隔年同月份的贡献日归属正确",
+    "option": 0
+  },
+  {
+    "invariant": "CalendarMonths",
+    "unreached": "MonthAbsent",
+    "claim": "跨月的每一天只归入对应的月度期次",
+    "option": 0
+  },
+  {
+    "invariant": "QuarterDates",
+    "unreached": "QuarterAbsent",
+    "claim": "跨月季度按完整的季度余额轨迹付息",
+    "option": 0
+  },
+  {
+    "invariant": "ConfiguredThreshold",
+    "unreached": "ThresholdAbsent",
+    "claim": "普通门槛含等值、透支门槛排除等值，贡献日按实际余额计息",
+    "option": 0
+  },
+  {
+    "invariant": "ConfiguredDaily",
+    "unreached": "DailyAbsent",
+    "claim": "按所设每日复利机制分别计算两种利息",
+    "option": 0
+  },
+  {
+    "invariant": "ConfiguredYear365",
+    "unreached": "Year365Absent",
+    "claim": "按所设 365 年天数和普通及透支利率付息",
+    "option": 0
+  },
+  {
+    "invariant": "NoRateNoPosting",
+    "unreached": "NoRateAbsent",
+    "claim": "两类利率均为零时无需付息",
+    "option": 0
+  },
+  {
+    "invariant": "NoOverdraftControl",
+    "unreached": "NoOdAbsent",
+    "claim": "配置应收而未启用透支的账户保留普通付息交易及余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "SeparateRounding",
+    "unreached": "SeparateAbsent",
+    "claim": "两类利息分别计算和舍入",
+    "option": 0
+  },
+  {
+    "invariant": "LegacySame",
+    "unreached": "LegacyAbsent",
+    "claim": "无应收映射的单类代表性案例保留原交易类型、金额和余额效果",
+    "option": 0
+  },
+  {
+    "invariant": "ReplaySame",
+    "unreached": "ReplayAbsent",
+    "claim": "相同数据重跑保留有效交易身份和余额",
+    "option": 0
+  },
+  {
+    "invariant": "CreditCorrection",
+    "unreached": "CreditCorrectionAbsent",
+    "claim": "仅普通金额变化时更正普通交易，旧透支交易保持有效",
+    "option": 0
+  },
+  {
+    "invariant": "DebitCorrection",
+    "unreached": "DebitCorrectionAbsent",
+    "claim": "仅透支金额变化时更正透支交易，旧普通交易保持有效",
+    "option": 0
+  },
+  {
+    "invariant": "TaxInitially",
+    "unreached": "TaxFirstAbsent",
+    "claim": "首次生效的预扣税基于普通利息",
+    "option": 0
+  },
+  {
+    "invariant": "TaxReplaced",
+    "unreached": "TaxReplayAbsent",
+    "claim": "作业更正普通利息时按更正后普通利息更新先前手工付息产生的预扣税",
+    "option": 0
+  },
+  {
+    "invariant": "ZeroCorrection",
+    "unreached": "ZeroCorrectionAbsent",
+    "claim": "普通利息重算后舍入为零时使原普通交易失效并保留旧透支交易",
+    "option": 0
+  },
+  {
+    "invariant": "OnlyDueDates",
+    "unreached": "DueDatesAbsent",
+    "claim": "期末及次日付息采用配置对应的交易日期",
+    "option": 0
+  },
+  {
+    "invariant": "StaleWriteSkipped",
+    "unreached": "VersionAbsent",
+    "claim": "读取后有存款提交导致版本变化时，作业跳过陈旧写入并保留新余额",
+    "option": 0
+  }
+]

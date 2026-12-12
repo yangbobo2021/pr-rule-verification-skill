@@ -1,0 +1,1037 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 9794] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 01:33:22)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Finished computing initial states: 16 distinct states generated at 2026-12-13 01:33:22.
+Error: Invariant NativeRollbackUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "idle"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "id",
+  key |-> 1,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 0
+/\ result = "undecided"
+
+State 2: <StartRequest line 142, col 5 to line 153, col 51 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "route"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 0
+/\ result = "undecided"
+
+State 3: <Resolve line 156, col 5 to line 161, col 71 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "guard"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 1
+/\ result = "undecided"
+
+State 4: <LoadAndCheckStatus line 164, col 5 to line 172, col 81 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "clean"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 1
+/\ result = "undecided"
+
+State 5: <CleanInternal line 201, col 5 to line 204, col 82 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "delete"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 1
+/\ result = "undecided"
+
+State 6: <DeleteAtDatabase line 210, col 5 to line 218, col 70 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "read"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 0
+/\ resolved = 1
+/\ result = "fkRejected"
+
+State 7: <Observe line 221, col 5 to line 225, col 76 of module Model>
+/\ before = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ stage = "report"
+/\ db = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ view = [ loans |->
+      << { [ status |-> "pending",
+             external |-> 101,
+             account |-> "a1",
+             office |-> "A" ] },
+         { [ status |-> "pending",
+             external |-> 102,
+             account |-> "a2",
+             office |-> "A" ] } >>,
+  rows |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  definitions |->
+      [ one |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> FALSE ] },
+        many |->
+            { [ entity |-> "m_wc_loan",
+                foreignColumn |-> "wc_loan_id",
+                hasOwnId |-> TRUE ] } ],
+  query |->
+      << [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 1,
+                         id |-> 1,
+                         value |-> "x" ] } ],
+           many |-> [found |-> TRUE, entries |-> {}] ],
+         [ one |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "one",
+                         owner |-> 2,
+                         id |-> 2,
+                         value |-> "x" ] } ],
+           many |->
+               [ found |-> TRUE,
+                 entries |->
+                     { [ table |-> "many",
+                         owner |-> 2,
+                         id |-> 5,
+                         value |-> "x" ] } ] ] >>,
+  individual |->
+      ( 3 :> [found |-> TRUE, entries |-> {}] @@
+        4 :> [found |-> TRUE, entries |-> {}] @@
+        5 :>
+            [ found |-> TRUE,
+              entries |->
+                  { [ table |-> "many",
+                      owner |-> 2,
+                      id |-> 5,
+                      value |-> "x" ] } ] ),
+  originalOffice |->
+      [ one |->
+            [ found |-> TRUE,
+              entries |->
+                  {[table |-> "one", owner |-> 1, id |-> 1, value |-> "x"]} ],
+        many |-> [found |-> TRUE, entries |-> {}] ] ]
+/\ draft = [ loans |->
+      << [ status |-> "pending",
+           external |-> 101,
+           account |-> "a1",
+           office |-> "A" ],
+         [ status |-> "pending",
+           external |-> 102,
+           account |-> "a2",
+           office |-> "A" ] >>,
+  rows |->
+      { [table |-> "one", owner |-> 1, id |-> 1, value |-> "x"],
+        [table |-> "one", owner |-> 2, id |-> 2, value |-> "x"],
+        [table |-> "many", owner |-> 2, id |-> 5, value |-> "x"] },
+  definitions |-> {"one", "many"},
+  notes |-> {1, 2},
+  models |-> {} ]
+/\ req = [ external |-> 101,
+  account |-> "a1",
+  office |-> "A",
+  verb |-> "delete",
+  via |-> "external",
+  key |-> 101,
+  patch |-> "none" ]
+/\ fk = [one |-> "restrict", many |-> "restrict"]
+/\ lifecycle = "initial"
+/\ count = 1
+/\ resolved = 1
+/\ result = "fkRejected"
+
+"CounterExample written: trace.json"
+2526 states generated, 2526 distinct states found, 575 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 01s at (2026-12-13 01:33:23)

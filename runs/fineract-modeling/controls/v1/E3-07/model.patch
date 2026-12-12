@@ -1,0 +1,11 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -74,7 +74,7 @@
+ CashAfter(s, d, x) == Append(s.flows, Flow(d, x))
+ SnapshotReversed(s) == Keys(Loaded(s)) \cap s.reversed
+ Marked(s, d) ==
+-    IF Limited THEN s.reversed ELSE s.reversed \cup Keys({r \in Loaded(s) : r.day >= d})
++    s.reversed \cup Keys({r \in Loaded(s) : r.day >= d})
+ NewReversed(s, d) == (Marked(s, d) \cap Keys(Loaded(s))) \ SnapshotReversed(s)
+ Amounts(d) ==
+     IF LastPaid > 0 /\ d < LastPaid THEN {-1, 1}

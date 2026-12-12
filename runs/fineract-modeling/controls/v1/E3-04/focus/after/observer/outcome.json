@@ -1,0 +1,41 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 2564,
+    "distinct": 2512,
+    "queue": 0,
+    "depth": 54,
+    "failed": [],
+    "seconds": 3.318,
+    "predicate": "MixedGoodAccountLost"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "Model.tla": "f51d90df3aea4eb0000290d8c189ecf8fdc228cbae68808e78241835ddbe7b5f",
+    "Observer.tla": "233b8f7ad1d613880b6ddd90a2da70cec97b03552bd54d0e01787400be863308"
+  }
+}

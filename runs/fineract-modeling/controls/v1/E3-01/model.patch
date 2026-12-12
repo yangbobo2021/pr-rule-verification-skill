@@ -1,0 +1,12 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -199,7 +199,8 @@
+ 
+ CleanInternal ==
+     /\ stage = "clean"
+-    /\ draft' = [draft EXCEPT !.notes = @ \ {resolved}, !.models = @ \ {resolved}]
++    /\ draft' = [draft EXCEPT !.notes = @ \ {resolved}, !.models = @ \ {resolved},
++                  !.rows = {row \in @ : row.owner # resolved \/ row.table \notin draft.definitions}]
+     /\ stage' = "delete"
+     /\ UNCHANGED <<db, fk, before, req, resolved, result, count, lifecycle, view>>
+ 

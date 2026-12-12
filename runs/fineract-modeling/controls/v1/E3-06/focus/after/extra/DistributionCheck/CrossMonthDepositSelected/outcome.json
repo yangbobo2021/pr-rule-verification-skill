@@ -1,0 +1,42 @@
+{
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "DistributionCheck.tla"
+  ],
+  "outcome": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 236,
+    "distinct": 198,
+    "queue": 0,
+    "depth": 9,
+    "failed": [],
+    "seconds": 1.349,
+    "predicate": "CrossMonthDepositSelected"
+  },
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "modules": {
+    "DistributionCheck.tla": "09cfb61bc05757335096217672462555d3609e11202249f512b550ab9992300a",
+    "Model.tla": "f51a5ae7ef9b8fbef9daa7e01084d70cd6bbdb83a2225882fbd11f8abb2cefa6",
+    "Trigger.tla": "d8b129039791943504b1d3c7d13f762b11b301293f38e6b888e1bb646be63ec0"
+  }
+}

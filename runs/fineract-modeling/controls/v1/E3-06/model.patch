@@ -1,0 +1,14 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -186,9 +186,10 @@
+         IN [tx |-> r, last |-> Max(r.day,until), days |-> until-r.day+1]]
+ 
+ Sign(x) == IF x < 0 THEN "overdraft" ELSE "regular"
++HasBalanceWithin(a,p) == a.tx.day <= p.hi /\ p.lo <= a.last
+ Distribution(spans,p) ==
+     IF ~Split THEN <<[tag |-> "regular", rows |-> spans]>>
+-    ELSE LET nonzero == SelectSeq(spans,LAMBDA a: a.tx.running # 0 /\ Month(a.tx.day)=Month(p.lo))
++    ELSE LET nonzero == SelectSeq(spans,LAMBDA a: a.tx.running # 0 /\ HasBalanceWithin(a,p))
+              first == IF Len(nonzero)=0 THEN "regular" ELSE Sign(Head(nonzero).tx.running)
+              second == IF first="regular" THEN "overdraft" ELSE "regular"
+              Balances(k) == SelectSeq(nonzero,LAMBDA a: Sign(a.tx.running)=k)

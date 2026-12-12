@@ -1,0 +1,63 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -96,20 +96,12 @@
+   /\ run.account = inputs.faultOwner
+   /\ run.phase = inputs.faultSite
+ 
+-CaughtError(primary) ==
+-  [run EXCEPT !.phase = "advance", !.errors = @ \cup {run.account},
+-      !.rollbackOnly = @ \/ run.phase # "calculate", !.hit = @ \/ primary]
+-
+ CatchPrimary ==
+   /\ run.phase \in FaultSites
+   /\ PrimaryFailureHere
+-  /\ run' = CaughtError(TRUE)
+-
+-CatchSaveAfterPoison ==
+-  /\ run.phase = "save"
+-  /\ run.rollbackOnly
+-  /\ ~PrimaryFailureHere
+-  /\ run' = CaughtError(FALSE)
++  /\ run' = [run EXCEPT !.phase = "advance",
++                        !.errors = @ \cup {run.account}, !.hit = TRUE,
++                        !.working = run.committed]
+ 
+ Calculate ==
+   /\ run.phase = "calculate"
+@@ -143,7 +135,7 @@
+ FlushJournal ==
+   /\ run.phase = "journalFlush"
+   /\ ~PrimaryFailureHere
+-  /\ run' = [run EXCEPT !.phase = "advance"]
++  /\ run' = [run EXCEPT !.phase = "advance", !.committed = run.working]
+ 
+ Advance ==
+   /\ run.phase = "advance"
+@@ -157,14 +149,11 @@
+ 
+ FinishBatch ==
+   /\ run.phase = "finish"
+-  /\ LET rollback == run.escaped \/ run.rollbackOnly
+-         final == IF rollback THEN run.committed ELSE run.working
+-         status == IF run.escaped \/ rollback THEN "failed" ELSE "succeeded"
+-     IN /\ run' = [run EXCEPT !.phase = "reported", !.committed = final,
+-                               !.working = final, !.result = status]
+-        /\ first' = IF run.epoch = 1
+-                    THEN [hit |-> run.hit, data |-> final]
+-                    ELSE first
++  /\ run' = [run EXCEPT !.phase = "reported",
++                        !.result = IF run.escaped THEN "failed" ELSE "succeeded"]
++  /\ first' = IF run.epoch = 1
++               THEN [hit |-> run.hit, data |-> run.committed]
++               ELSE first
+ 
+ LastRound == IF first.hit THEN 3 ELSE 2
+ 
+@@ -179,7 +168,6 @@
+         /\ \/ OpenStep
+            \/ EnterAccount
+            \/ CatchPrimary
+-           \/ CatchSaveAfterPoison
+            \/ Calculate
+            \/ FlushSavings
+            \/ WriteDebit

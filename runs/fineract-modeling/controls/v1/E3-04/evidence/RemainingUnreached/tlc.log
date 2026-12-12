@@ -1,0 +1,640 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 3906] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 01:28:39)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 52 distinct states generated at 2026-12-13 01:28:39.
+Error: Invariant RemainingUnreached is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 1,
+  epoch |-> 1,
+  phase |-> "ready",
+  from |-> 0,
+  existing |-> {},
+  errors |-> {},
+  attempted |-> {},
+  rollbackOnly |-> FALSE,
+  hit |-> FALSE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 2: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 1,
+  epoch |-> 1,
+  phase |-> "enter",
+  from |-> 0,
+  existing |-> {},
+  errors |-> {},
+  attempted |-> {},
+  rollbackOnly |-> FALSE,
+  hit |-> FALSE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 3: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 1,
+  epoch |-> 1,
+  phase |-> "calculate",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {},
+  attempted |-> {1},
+  rollbackOnly |-> FALSE,
+  hit |-> FALSE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 4: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 1,
+  epoch |-> 1,
+  phase |-> "advance",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 5: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "enter",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 6: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "calculate",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 7: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "save",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 8: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "debit",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 9: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "credit",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 10: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "journalFlush",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 11: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "advance",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 12: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "return",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> FALSE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 13: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> FALSE,
+  data |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "finish",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> TRUE,
+  result |-> "unreported",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+State 14: <Next line 166, col 3 to line 182, col 35 of module Model>
+/\ first = [ hit |-> TRUE,
+  data |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ run = [ account |-> 2,
+  epoch |-> 1,
+  phase |-> "reported",
+  from |-> 1,
+  existing |-> {},
+  errors |-> {1},
+  attempted |-> {1, 2},
+  rollbackOnly |-> FALSE,
+  hit |-> TRUE,
+  escaped |-> TRUE,
+  result |-> "failed",
+  before |->
+      [ accrual |-> {},
+        reversed |-> {},
+        debit |-> {},
+        credit |-> {},
+        progress |-> <<1, 1>> ],
+  committed |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ],
+  working |->
+      [ accrual |-> {[account |-> 2, epoch |-> 1]},
+        reversed |-> {},
+        debit |-> {[account |-> 2, epoch |-> 1]},
+        credit |-> {[account |-> 2, epoch |-> 1]},
+        progress |-> <<1, 1>> ] ]
+/\ inputs = [ faultOwner |-> 1,
+  faultSite |-> "calculate",
+  priorReversed |-> {},
+  datesMissing |-> {},
+  earns |-> 1..2 ]
+
+"CounterExample written: trace.json"
+697 states generated, 697 distinct states found, 51 states left on queue.
+The depth of the complete state graph search is 14.
+Finished in 01s at (2026-12-13 01:28:40)

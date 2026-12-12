@@ -1,0 +1,1225 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "db": {
+              "accrual": [
+                {
+                  "day": 1,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 2,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                }
+              ],
+              "reversed": [],
+              "mapping": 1,
+              "entries": [
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    2,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                }
+              ],
+              "flows": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "balance": 200,
+              "customerGL": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "writes": 0,
+              "cashTimes": [],
+              "jobs": []
+            },
+            "scenario": "pivot",
+            "last": {
+              "amount": 0,
+              "day": 0,
+              "kind": "init",
+              "before": {
+                "accrual": [
+                  {
+                    "day": 1,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 2,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 3,
+                    "account": 1,
+                    "value": 2,
+                    "generation": 0
+                  },
+                  {
+                    "day": 3,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 4,
+                    "account": 1,
+                    "value": 2,
+                    "generation": 0
+                  },
+                  {
+                    "day": 4,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  }
+                ],
+                "reversed": [],
+                "mapping": 1,
+                "entries": [
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      1,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      2,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      3,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      4,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 2,
+                    "key": [
+                      1,
+                      3,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 2,
+                    "key": [
+                      1,
+                      4,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  }
+                ],
+                "flows": [
+                  {
+                    "cents": 200,
+                    "day": 3
+                  }
+                ],
+                "balance": 200,
+                "customerGL": [
+                  {
+                    "cents": 200,
+                    "day": 3
+                  }
+                ],
+                "writes": 0,
+                "cashTimes": [],
+                "jobs": []
+              }
+            },
+            "step": 0,
+            "closed": 0
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 114,
+            "beginColumn": 8,
+            "endLine": 117,
+            "endColumn": 86,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "db": {
+              "accrual": [
+                {
+                  "day": 1,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 2,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                }
+              ],
+              "reversed": [
+                [
+                  1,
+                  3,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0
+                ]
+              ],
+              "mapping": 1,
+              "entries": [
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    2,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    3,
+                    0
+                  ],
+                  "debit": 3,
+                  "credit": 1,
+                  "stamp": 1,
+                  "mirror": true
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    4,
+                    0
+                  ],
+                  "debit": 3,
+                  "credit": 1,
+                  "stamp": 1,
+                  "mirror": true
+                }
+              ],
+              "flows": [
+                {
+                  "cents": 200,
+                  "day": 3
+                },
+                {
+                  "cents": 100,
+                  "day": 3
+                }
+              ],
+              "balance": 300,
+              "customerGL": [
+                {
+                  "cents": 200,
+                  "day": 3
+                },
+                {
+                  "cents": 100,
+                  "day": 3
+                }
+              ],
+              "writes": 1,
+              "cashTimes": [
+                1
+              ],
+              "jobs": []
+            },
+            "scenario": "pivot",
+            "last": {
+              "amount": 100,
+              "day": 3,
+              "kind": "success",
+              "before": {
+                "accrual": [
+                  {
+                    "day": 1,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 2,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 3,
+                    "account": 1,
+                    "value": 2,
+                    "generation": 0
+                  },
+                  {
+                    "day": 3,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  },
+                  {
+                    "day": 4,
+                    "account": 1,
+                    "value": 2,
+                    "generation": 0
+                  },
+                  {
+                    "day": 4,
+                    "account": 2,
+                    "value": 1,
+                    "generation": 0
+                  }
+                ],
+                "reversed": [],
+                "mapping": 1,
+                "entries": [
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      1,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      2,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      3,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 1,
+                    "key": [
+                      2,
+                      4,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 2,
+                    "key": [
+                      1,
+                      3,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  },
+                  {
+                    "value": 2,
+                    "key": [
+                      1,
+                      4,
+                      0
+                    ],
+                    "debit": 1,
+                    "credit": 3,
+                    "stamp": 0,
+                    "mirror": false
+                  }
+                ],
+                "flows": [
+                  {
+                    "cents": 200,
+                    "day": 3
+                  }
+                ],
+                "balance": 200,
+                "customerGL": [
+                  {
+                    "cents": 200,
+                    "day": 3
+                  }
+                ],
+                "writes": 0,
+                "cashTimes": [],
+                "jobs": []
+              }
+            },
+            "step": 1,
+            "closed": 0
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "db": {
+            "accrual": [
+              {
+                "day": 1,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 2,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 3,
+                "account": 1,
+                "value": 2,
+                "generation": 0
+              },
+              {
+                "day": 3,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 4,
+                "account": 1,
+                "value": 2,
+                "generation": 0
+              },
+              {
+                "day": 4,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              }
+            ],
+            "reversed": [],
+            "mapping": 1,
+            "entries": [
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  1,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  2,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  3,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  4,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  3,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  4,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              }
+            ],
+            "flows": [
+              {
+                "cents": 200,
+                "day": 3
+              }
+            ],
+            "balance": 200,
+            "customerGL": [
+              {
+                "cents": 200,
+                "day": 3
+              }
+            ],
+            "writes": 0,
+            "cashTimes": [],
+            "jobs": []
+          },
+          "scenario": "pivot",
+          "last": {
+            "amount": 0,
+            "day": 0,
+            "kind": "init",
+            "before": {
+              "accrual": [
+                {
+                  "day": 1,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 2,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                }
+              ],
+              "reversed": [],
+              "mapping": 1,
+              "entries": [
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    2,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                }
+              ],
+              "flows": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "balance": 200,
+              "customerGL": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "writes": 0,
+              "cashTimes": [],
+              "jobs": []
+            }
+          },
+          "step": 0,
+          "closed": 0
+        }
+      ],
+      [
+        2,
+        {
+          "db": {
+            "accrual": [
+              {
+                "day": 1,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 2,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 3,
+                "account": 1,
+                "value": 2,
+                "generation": 0
+              },
+              {
+                "day": 3,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              },
+              {
+                "day": 4,
+                "account": 1,
+                "value": 2,
+                "generation": 0
+              },
+              {
+                "day": 4,
+                "account": 2,
+                "value": 1,
+                "generation": 0
+              }
+            ],
+            "reversed": [
+              [
+                1,
+                3,
+                0
+              ],
+              [
+                1,
+                4,
+                0
+              ]
+            ],
+            "mapping": 1,
+            "entries": [
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  1,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  2,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  3,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 1,
+                "key": [
+                  2,
+                  4,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  3,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  3,
+                  0
+                ],
+                "debit": 3,
+                "credit": 1,
+                "stamp": 1,
+                "mirror": true
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  4,
+                  0
+                ],
+                "debit": 1,
+                "credit": 3,
+                "stamp": 0,
+                "mirror": false
+              },
+              {
+                "value": 2,
+                "key": [
+                  1,
+                  4,
+                  0
+                ],
+                "debit": 3,
+                "credit": 1,
+                "stamp": 1,
+                "mirror": true
+              }
+            ],
+            "flows": [
+              {
+                "cents": 200,
+                "day": 3
+              },
+              {
+                "cents": 100,
+                "day": 3
+              }
+            ],
+            "balance": 300,
+            "customerGL": [
+              {
+                "cents": 200,
+                "day": 3
+              },
+              {
+                "cents": 100,
+                "day": 3
+              }
+            ],
+            "writes": 1,
+            "cashTimes": [
+              1
+            ],
+            "jobs": []
+          },
+          "scenario": "pivot",
+          "last": {
+            "amount": 100,
+            "day": 3,
+            "kind": "success",
+            "before": {
+              "accrual": [
+                {
+                  "day": 1,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 2,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 3,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 1,
+                  "value": 2,
+                  "generation": 0
+                },
+                {
+                  "day": 4,
+                  "account": 2,
+                  "value": 1,
+                  "generation": 0
+                }
+              ],
+              "reversed": [],
+              "mapping": 1,
+              "entries": [
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    2,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 1,
+                  "key": [
+                    2,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    3,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                },
+                {
+                  "value": 2,
+                  "key": [
+                    1,
+                    4,
+                    0
+                  ],
+                  "debit": 1,
+                  "credit": 3,
+                  "stamp": 0,
+                  "mirror": false
+                }
+              ],
+              "flows": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "balance": 200,
+              "customerGL": [
+                {
+                  "cents": 200,
+                  "day": 3
+                }
+              ],
+              "writes": 0,
+              "cashTimes": [],
+              "jobs": []
+            }
+          },
+          "step": 1,
+          "closed": 0
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "closed",
+    "db",
+    "last",
+    "step"
+  ]
+}
