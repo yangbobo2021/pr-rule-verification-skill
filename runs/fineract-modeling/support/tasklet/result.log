@@ -1,0 +1,41 @@
+1ff956ee90cae2ff29268b4ec8cb259493089dfd31281a7f87ed915fc4107fbf spring-batch-core-6.0.5.jar
+eef13a52f1ef36465415bbc6666ef6f8bb36a97f8288f2d38f2e05eb045f7913 spring-batch-infrastructure-6.0.5.jar
+bfb15da6e096e2c0752e9db9987d2415bf0da1d744efc988535c10c6b6c2eedd spring-tx-7.0.9.jar
+5195f4722699b39878d99a832549fe65df2890b159d063b88fff31b1ca65ae36 spring-core-7.0.9.jar
+7552a2fcfa30cea53eb14d7a65a7a8e1b1dd82e832a7164fb7e6fb105f438858 spring-context-7.0.9.jar
+b8c5d6bfcb1f4993f2cc124f7ab7fac40edf5256b9e43c2f7250a733cb5510e9 spring-aop-7.0.9.jar
+ff218b827a25c9e8929b0cd56dfb56916cea9d5b669ed97dc7cb262508ff548b spring-beans-7.0.9.jar
+046434c40f43819729b9b1db0e6c659dfa68184c1c2c2efa5f7b3a5b27c4e2e2 spring-expression-7.0.9.jar
+ca0d9af1c5721eef8cac1f94c8b9d27a753248bc33c86e3472bd3d1dbd78f450 spring-jdbc-7.0.9.jar
+eb34f0cd84a879393ae5c21160fc06385ccdc74f36a4d1e31b199f59acfdaf71 micrometer-observation-1.17.1.jar
+f2cee6ef046e72eec8128474c7f58c6217173b45ae373c30de0289f2a56ab0fd micrometer-commons-1.17.1.jar
+9ca47dfa831409b40253c8dc98c17b9d3e050ebbde4d1543c5521dca2b95ad56 micrometer-core-1.17.1.jar
+070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66 jspecify-1.0.1.jar
+6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4 commons-logging-1.3.5.jar
+Dec 12, 2026 11:57:52 PM org.springframework.batch.core.step.AbstractStep execute
+INFO: Executing step: [probe]
+Dec 12, 2026 11:57:52 PM org.springframework.batch.core.step.AbstractStep execute
+INFO: Step: [probe] executed in 25ms
+checked_exception=false status=COMPLETED starts=1 commits=1 rollbacks=0
+Dec 12, 2026 11:57:52 PM org.springframework.batch.core.step.AbstractStep execute
+INFO: Executing step: [probe]
+Dec 12, 2026 11:57:52 PM org.springframework.batch.core.step.AbstractStep execute
+SEVERE: Encountered an error executing step probe in job probe
+java.lang.Exception: deliberate checked exception
+	at StepProbe.lambda$execute$0(StepProbe.java:28)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:412)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:336)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:137)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:277)
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:366)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:208)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:142)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:262)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:251)
+	at StepProbe.execute(StepProbe.java:32)
+	at StepProbe.main(StepProbe.java:43)
+
+Dec 12, 2026 11:57:52 PM org.springframework.batch.core.step.AbstractStep execute
+INFO: Step: [probe] executed in 1ms
+checked_exception=true status=FAILED starts=1 commits=0 rollbacks=1

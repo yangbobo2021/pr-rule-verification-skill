@@ -32,18 +32,20 @@ def read_checks(model):
     rows = json.loads((model / 'checks.json').read_text(encoding='utf-8'))
     if not isinstance(rows, list) or not rows:
         raise ValueError('Supply a nonempty checks.json array')
-    invs, probes = set(), set()
+    invs, probes, pairs = {}, set(), set()
     for row in rows:
         inv, probe = row['invariant'], row['unreached']
         if not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', s) for s in (inv, probe)):
             raise ValueError('Invalid operator name')
-        if inv in invs or not row['claim'].strip() or type(row['option']) is not int or row['option'] < 0:
+        if (inv, probe) in pairs or not row['claim'].strip() or type(row['option']) is not int or row['option'] < 0:
             raise ValueError(f'Invalid or duplicate claim {inv}')
-        invs.add(inv)
+        if invs.setdefault(inv, row['option']) != row['option']:
+            raise ValueError(f'Cannot reuse {inv} across alternatives')
+        pairs.add((inv, probe))
         probes.add(probe)
-    if invs & probes or 'TypeOK' in invs | probes:
+    if invs.keys() & probes or 'TypeOK' in invs.keys() | probes:
         raise ValueError('Use distinct business, type and reachability predicates')
-    names = invs | probes | {'TypeOK'}
+    names = invs.keys() | probes | {'TypeOK'}
     if len({s.casefold() for s in names}) != len(names):
         raise ValueError('Use operator names that also differ on case-insensitive filesystems')
     return rows
@@ -64,7 +66,7 @@ def parse(log, rc, predicate):
                 depth=int(depth[1].replace(',', '')) if depth else None, failed=failed)
 
 
-def run_one(args, dest, predicate):
+def run_one(args, dest, predicate, module='Model.tla'):
     dest.mkdir()
     with tempfile.TemporaryDirectory(prefix='tlc-check-') as scratch:
         work = Path(scratch)
@@ -77,7 +79,7 @@ def run_one(args, dest, predicate):
         shutil.copyfile(work / 'run.cfg', dest / 'run.cfg')
         cmd = [args.java, '-Xmx768m', '-XX:+UseParallelGC', '-cp', str(args.jar), 'tlc2.TLC',
                '-workers', '1', '-seed', '0', '-fp', '0', '-noGenerateSpecTE',
-               '-metadir', 'states', '-config', 'run.cfg', '-dumpTrace', 'json', 'trace.json', 'Model.tla']
+               '-metadir', 'states', '-config', 'run.cfg', '-dumpTrace', 'json', 'trace.json', module]
         start = time.monotonic()
         try:
             result = subprocess.run(cmd, cwd=work, timeout=args.timeout, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

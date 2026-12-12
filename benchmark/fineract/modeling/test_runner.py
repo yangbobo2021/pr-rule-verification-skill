@@ -46,6 +46,21 @@ def main():
         assert check('bad', 1)['checks'][1]['result'] == 'violation'
         (root / 'checks.json').write_text(json.dumps(rows[:1]))
         assert check('good', 0)['checks'][0]['result'] == 'pass'
+        # Multiple scenarios can exercise one property. Each probe must run, the property runs once.
+        (root / 'checks.json').write_text(json.dumps(rows[:1] + [dict(rows[0], unreached='NotZero')]))
+        combined = check('shared', 0)
+        assert len(combined['checks']) == 2 and set(combined['runs']) == {'TypeOK', 'NotDone', 'NotZero', 'InRange'}
+        sys.path.insert(0, str(CHECK.parent))
+        from check import read_checks
+        for extra in [rows[0], dict(rows[0], unreached='NotZero', option=1)]:
+            (root / 'checks.json').write_text(json.dumps(rows[:1] + [extra]))
+            try:
+                read_checks(root)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('Expected duplicate or cross-option reuse to be rejected')
+        (root / 'checks.json').write_text(json.dumps(rows[:1]))
         (root / 'Model.tla').write_text(SPEC.replace('x \\in 0..3', 'x \\in 0..2'))
         assert check('type', 2)['checks'][0]['result'] == 'error'
         print('TLC adapter checks passed')

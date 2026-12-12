@@ -1,0 +1,78 @@
+# 如何执行和复核
+
+## 运行一份模型
+
+准备 Java 和 tla2tools.jar。本次环境使用 Temurin 21.0.5 和 TLC2 2026.12.06.053005，JAR 的 SHA-256 为 `28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b`。仓库不分发 JAR。以下命令均从 Skill 仓库根目录执行。
+
+```sh
+export TLC_JAVA=/path/to/java
+export TLA2TOOLS_JAR=/path/to/tla2tools.jar
+python3 benchmark/fineract/modeling/test_runner.py
+python3 rule-to-tla/scripts/check.py runs/fineract-modeling/v0/E3-01/model /tmp/fineract-E3-01-v0
+```
+
+选择一个还不存在的输出目录。程序逐次从模型文件复制到临时目录运行。先用 Model.cfg 检查类型并走完有界状态图，再对 checks.json 的每个探针和业务断言单独启动 TLC，保留首个反例。这样某条失败不会挡住其余检查。每次调用保留 run.cfg、tlc.log 和存在时的 trace.json。results.json 保存命令、各文件摘要、状态数、队列、运行时间和逐项结论。日志中只把本机工作目录、个人主目录、临时目录和 JAR 路径换为占位符。
+
+| 业务结论 | 解释 |
+| --- | --- |
+| pass | 反向探针找到了触发状态，业务断言遍历完成且未违反 |
+| violation | 触发可达，业务断言有一条失败轨迹 |
+| unreached | 反向探针和业务断言都通过，声明的检查点没有出现 |
+| inconsistent | 反向探针没找到触发状态，但业务断言却失败，需要检查配对或谓词 |
+| error | 类型、语法、执行、超时或证据问题使检查无法成立 |
+
+命令退出码 0 表示全部通过，1 表示有业务违例，2 表示至少一项不可达、配对不一致或执行问题。请先阅读逐项状态。**探针日志出现违反是触发可达的证据，不属于业务违例。** 类型检查完成只说明走完当前有界模型。独立复核还需要检查探针是否真的指向承诺的情形，断言是否可能绕开失败路径。多个违例状态可能来自同一现象。
+
+同一业务断言可以在多个场景下生效。例如两种失败都要求保存相同的失败记录，两个场景分别检查是否能触发，断言在完整状态图上只运行一次。一条记录对应一个场景与断言的组合。统计里 `checks` 是组合数，`unique_invariants` 是不同业务断言数。共享断言若被违反，需读实际轨迹确认由哪一种场景触发。不同待确认选项必须分别写断言。
+
+## 重建一条原始检查
+
+将对应 model 下全部 .tla 和一份 evidence 下的 run.cfg 复制到一个干净目录。进入该目录后运行以下命令。若只运行 Model.cfg，得到的是类型和可达状态统计，业务断言须使用对应的 run.cfg。
+
+```sh
+"$TLC_JAVA" -Xmx768m -XX:+UseParallelGC -cp "$TLA2TOOLS_JAR" tlc2.TLC \
+  -workers 1 -seed 0 -fp 0 -noGenerateSpecTE -metadir states \
+  -config run.cfg -dumpTrace json trace.json Model.tla
+```
+
+TLC 首次遇到不变式违反时返回 12。首反例运行的状态数仅表示找到它之前的搜索工作量。报告中每个模型的总状态数只取 TypeOK 完整运行的一次去重计数。时间统计包括检查点和业务断言的多次 Java 启动，不包括阅读源码、建模或人工判断。
+
+## 重新准备盲测
+
+使用 [prepare.py](prepare.py) 和[实验方案](PROTOCOL.md)导出每个版本。建模者只接收一个新导出的文件夹，配上与本地环境一致的 `tlc` 命令和 JAR。评估材料、其他模型、旧版结果和修复提交均放在外面。若已在本地设置上面的两个环境变量，可在导出的文件夹创建下列启动脚本并赋予执行权限。
+
+```sh
+#!/bin/sh
+exec "$TLC_JAVA" -Xmx768m -XX:+UseParallelGC -cp "$TLA2TOOLS_JAR" tlc2.TLC \
+  -workers 1 -seed 0 -fp 0 -noGenerateSpecTE "$@"
+```
+
+[TASK.txt](TASK.txt)、[REVIEW.txt](REVIEW.txt) 和 [ASSESS.txt](ASSESS.txt) 是三个阶段各自使用的任务说明。复核包只增加冻结模型和证据。进入历史对照后才提供独立复核意见、样本现象和源码改动。
+
+以下命令从公开归档重建建模、盲审和历史对照人员分别看到的材料。每次提供独立目录。只有第三条命令会写入后续修复材料。
+
+```sh
+python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/author --skill v0
+python3 -B benchmark/fineract/modeling/review_packet.py review /path/to/fineract E3-04 /tmp/review --skill v0
+python3 -B benchmark/fineract/modeling/review_packet.py assess /path/to/fineract E3-04 /tmp/assessment --skill v0
+```
+
+## 核对归档或重新执行
+
+```sh
+python3 -B benchmark/fineract/modeling/verify.py v0
+python3 -B benchmark/fineract/modeling/verify.py v1
+python3 -B benchmark/fineract/modeling/verify.py v0 --case E3-04 --replay /tmp/replay
+```
+
+默认核对规则与版本摘要、原模型、运行配置、日志、状态数、触发证据、业务判定及评分，输出 JSON。加 `--evidence-only` 只核对 TLC 证据。加 `--replay` 选择新目录，使用环境变量指定的 Java 和 TLC 重新运行，并比较逐项结论和完整状态数。省略 `--case` 就会逐例执行整轮。反例成立时校验脚本仍能成功返回。脚本能核对归档内部一致性，是否与业务含义相符由独立复核和历史对照判断。
+
+## 更具体的轨迹
+
+一条业务断言可能有多种失败。历史对照者可以在 `observer/Observer.tla` 中引用 `EXTENDS Model`，把已有失败限定到更小的场景。例如查询 `OriginalCheck` 失败且处于 `Selected` 场景的状态，可检查 `Observe == Selected => OriginalCheck`。初态、转移、原始检查和输入边界必须保持原样。Observer.cfg 仅在原配置末尾增加 `INVARIANT Observe`。复核者仍需读谓词，确认观察没有增添行为。按下面的方式重跑。
+
+```sh
+python3 -B benchmark/fineract/modeling/observe.py "$CASE_DIR" "$ORIGINAL_INVARIANT" /tmp/observer-evidence
+```
+
+上述命令只接受已有业务违例，退出码与单模型检查相同。每次运行在新目录保留配置、日志、输出摘要以及存在时的轨迹。只为完成后续对照新加的观察不会增加原模型检查项数。
