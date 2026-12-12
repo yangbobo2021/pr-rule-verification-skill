@@ -1,0 +1,544 @@
+{
+  "inputs": {
+    "Model.tla": "da4539862b7c04e050147bb5faf968d11c107d2edd58a9cbe5c4223f947fc475",
+    "checks.json": "d948a0d1c35bed68523ab771d5e91174a3f24329bcf8391dc4d8f52a4b9e24d9",
+    "Model.cfg": "62931ab6c572101e5007d30fc53a810141265bb2dd0d269499e39771efd020dc"
+  },
+  "java": "openjdk version \"21.0.5\" 2024-10-15 LTS",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Model.tla"
+  ],
+  "timeout": 120,
+  "tla_lines": 515,
+  "total_seconds": 140.519,
+  "graph": {
+    "status": "complete",
+    "exit_code": 0,
+    "generated": 38228,
+    "distinct": 34140,
+    "queue": 0,
+    "depth": 77,
+    "failed": [],
+    "seconds": 8.291,
+    "predicate": "TypeOK"
+  },
+  "checks": [
+    {
+      "invariant": "BackPaymentAccepted",
+      "unreached": "NoBookPoint",
+      "claim": "允许的补记回溯还款成功并进入有效历史",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ReversalAccepted",
+      "unreached": "NoReversePoint",
+      "claim": "零金额冲正成功并将原回溯还款移出有效历史",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ChronologicalReprocessing",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正均按交易生效日和同日有效次序重放历史",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CorrectionAllocations",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正后还款分量、交易到分期映射以及已付总额守恒",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CorrectionAmount",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正后按有效历史重算重排交易金额的各分量",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "CorrectionParameter",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正后按旧参数替换分量有变化的重排交易",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CorrectionPlanDates",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正后按原起始日、频率和期数重建连续分期",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "CorrectionBalances",
+      "unreached": "NoCorrectionPoint",
+      "claim": "补记及冲正后未付金额反映原条款与修正后的付款和退单",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "ReversalDropsPayment",
+      "unreached": "NoReversePoint",
+      "claim": "被冲正的回溯还款不再计入有效已付金额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "SameHistoryReplay",
+      "unreached": "NoRepeatPoint",
+      "claim": "同一有效历史连续两次重放后，分期、未付总额和分配一致",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExtraDueIsSafe",
+      "unreached": "NoExtraPoint",
+      "claim": "回溯补记或冲正重放后的 N+1 不重复建设，存在时到期不提前",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExtraCreditAllocation",
+      "unreached": "NoExtraPoint",
+      "claim": "N+1 未付分量等于重放后的相关退单分量",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExtraChangesWithAllocation",
+      "unreached": "NoExtraAdjustmentPoint",
+      "claim": "回溯付款改变原还款分配时，已存在的 N+1 随关联退单重新分配",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExtraSettlementPreserved",
+      "unreached": "NoExtraSettledPoint",
+      "claim": "先前部分已结算的 N+1 保留结算分量、到期日及其原付款映射",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "ExtraBalanceOnce",
+      "unreached": "NoExtraPoint",
+      "claim": "回溯补记或冲正后 N+1 金额重新归集，贷款不重复应收",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "UndoLatestSucceeds",
+      "unreached": "NoUndoLatestPoint",
+      "claim": "重排是最新交易时，显式撤销成功且标记该重排为无效",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "UndoRestores",
+      "unreached": "NoUndoLatestPoint",
+      "claim": "显式撤销成功后由剩余有效历史恢复原分期计划、已付款与未付余额",
+      "option": 0,
+      "result": "pass"
+    },
+    {
+      "invariant": "UndoLaterRejected",
+      "unreached": "NoUndoLaterPoint",
+      "claim": "已有更晚的普通还款时拒绝显式撤销重排",
+      "option": 0,
+      "result": "violation"
+    },
+    {
+      "invariant": "UndoLaterPreserves",
+      "unreached": "NoUndoLaterPoint",
+      "claim": "已有更晚交易的撤销请求保留现行计划、余额与有效历史",
+      "option": 0,
+      "result": "violation"
+    }
+  ],
+  "runs": {
+    "TypeOK": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 8.291,
+      "predicate": "TypeOK"
+    },
+    "NoBookPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3817,
+      "distinct": 3561,
+      "queue": 459,
+      "depth": 15,
+      "failed": [
+        "NoBookPoint"
+      ],
+      "seconds": 2.096,
+      "predicate": "NoBookPoint",
+      "trace_states": 15
+    },
+    "BackPaymentAccepted": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.47,
+      "predicate": "BackPaymentAccepted"
+    },
+    "NoReversePoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 8225,
+      "distinct": 7613,
+      "queue": 675,
+      "depth": 22,
+      "failed": [
+        "NoReversePoint"
+      ],
+      "seconds": 2.555,
+      "predicate": "NoReversePoint",
+      "trace_states": 22
+    },
+    "ReversalAccepted": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.035,
+      "predicate": "ReversalAccepted"
+    },
+    "NoCorrectionPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 3817,
+      "distinct": 3561,
+      "queue": 459,
+      "depth": 15,
+      "failed": [
+        "NoCorrectionPoint"
+      ],
+      "seconds": 1.573,
+      "predicate": "NoCorrectionPoint",
+      "trace_states": 15
+    },
+    "ChronologicalReprocessing": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 5.937,
+      "predicate": "ChronologicalReprocessing"
+    },
+    "CorrectionAllocations": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 7.151,
+      "predicate": "CorrectionAllocations"
+    },
+    "CorrectionAmount": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4027,
+      "distinct": 3767,
+      "queue": 463,
+      "depth": 15,
+      "failed": [
+        "CorrectionAmount"
+      ],
+      "seconds": 2.117,
+      "predicate": "CorrectionAmount",
+      "trace_states": 15
+    },
+    "CorrectionParameter": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 7.819,
+      "predicate": "CorrectionParameter"
+    },
+    "CorrectionPlanDates": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.978,
+      "predicate": "CorrectionPlanDates"
+    },
+    "CorrectionBalances": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4027,
+      "distinct": 3767,
+      "queue": 463,
+      "depth": 15,
+      "failed": [
+        "CorrectionBalances"
+      ],
+      "seconds": 2.091,
+      "predicate": "CorrectionBalances",
+      "trace_states": 15
+    },
+    "ReversalDropsPayment": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 7.311,
+      "predicate": "ReversalDropsPayment"
+    },
+    "NoRepeatPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 16635,
+      "distinct": 15283,
+      "queue": 991,
+      "depth": 31,
+      "failed": [
+        "NoRepeatPoint"
+      ],
+      "seconds": 3.907,
+      "predicate": "NoRepeatPoint",
+      "trace_states": 31
+    },
+    "SameHistoryReplay": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.63,
+      "predicate": "SameHistoryReplay"
+    },
+    "NoExtraPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 4935,
+      "distinct": 4555,
+      "queue": 507,
+      "depth": 17,
+      "failed": [
+        "NoExtraPoint"
+      ],
+      "seconds": 2.163,
+      "predicate": "NoExtraPoint",
+      "trace_states": 17
+    },
+    "ExtraDueIsSafe": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.751,
+      "predicate": "ExtraDueIsSafe"
+    },
+    "ExtraCreditAllocation": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 5.771,
+      "predicate": "ExtraCreditAllocation"
+    },
+    "NoExtraAdjustmentPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 9392,
+      "distinct": 8660,
+      "queue": 711,
+      "depth": 23,
+      "failed": [
+        "NoExtraAdjustmentPoint"
+      ],
+      "seconds": 3.074,
+      "predicate": "NoExtraAdjustmentPoint",
+      "trace_states": 23
+    },
+    "ExtraChangesWithAllocation": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 7.123,
+      "predicate": "ExtraChangesWithAllocation"
+    },
+    "NoExtraSettledPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 6265,
+      "distinct": 5753,
+      "queue": 603,
+      "depth": 19,
+      "failed": [
+        "NoExtraSettledPoint"
+      ],
+      "seconds": 3.123,
+      "predicate": "NoExtraSettledPoint",
+      "trace_states": 19
+    },
+    "ExtraSettlementPreserved": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 8.737,
+      "predicate": "ExtraSettlementPreserved"
+    },
+    "ExtraBalanceOnce": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5167,
+      "distinct": 4787,
+      "queue": 507,
+      "depth": 17,
+      "failed": [
+        "ExtraBalanceOnce"
+      ],
+      "seconds": 3.425,
+      "predicate": "ExtraBalanceOnce",
+      "trace_states": 17
+    },
+    "NoUndoLatestPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 2811,
+      "distinct": 2623,
+      "queue": 463,
+      "depth": 13,
+      "failed": [
+        "NoUndoLatestPoint"
+      ],
+      "seconds": 1.678,
+      "predicate": "NoUndoLatestPoint",
+      "trace_states": 13
+    },
+    "UndoLatestSucceeds": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 6.966,
+      "predicate": "UndoLatestSucceeds"
+    },
+    "UndoRestores": {
+      "status": "complete",
+      "exit_code": 0,
+      "generated": 38228,
+      "distinct": 34140,
+      "queue": 0,
+      "depth": 77,
+      "failed": [],
+      "seconds": 7.705,
+      "predicate": "UndoRestores"
+    },
+    "NoUndoLaterPoint": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5069,
+      "distinct": 4689,
+      "queue": 507,
+      "depth": 17,
+      "failed": [
+        "NoUndoLaterPoint"
+      ],
+      "seconds": 2.308,
+      "predicate": "NoUndoLaterPoint",
+      "trace_states": 17
+    },
+    "UndoLaterRejected": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5069,
+      "distinct": 4689,
+      "queue": 507,
+      "depth": 17,
+      "failed": [
+        "UndoLaterRejected"
+      ],
+      "seconds": 2.353,
+      "predicate": "UndoLaterRejected",
+      "trace_states": 17
+    },
+    "UndoLaterPreserves": {
+      "status": "violation",
+      "exit_code": 12,
+      "generated": 5069,
+      "distinct": 4689,
+      "queue": 507,
+      "depth": 17,
+      "failed": [
+        "UndoLaterPreserves"
+      ],
+      "seconds": 2.381,
+      "predicate": "UndoLaterPreserves",
+      "trace_states": 17
+    }
+  }
+}

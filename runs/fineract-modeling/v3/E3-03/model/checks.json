@@ -1,0 +1,21 @@
+[
+  {"invariant":"BackPaymentAccepted","unreached":"NoBookPoint","claim":"允许的补记回溯还款成功并进入有效历史","option":0},
+  {"invariant":"ReversalAccepted","unreached":"NoReversePoint","claim":"零金额冲正成功并将原回溯还款移出有效历史","option":0},
+  {"invariant":"ChronologicalReprocessing","unreached":"NoCorrectionPoint","claim":"补记及冲正均按交易生效日和同日有效次序重放历史","option":0},
+  {"invariant":"CorrectionAllocations","unreached":"NoCorrectionPoint","claim":"补记及冲正后还款分量、交易到分期映射以及已付总额守恒","option":0},
+  {"invariant":"CorrectionAmount","unreached":"NoCorrectionPoint","claim":"补记及冲正后按有效历史重算重排交易金额的各分量","option":0},
+  {"invariant":"CorrectionParameter","unreached":"NoCorrectionPoint","claim":"补记及冲正后按旧参数替换分量有变化的重排交易","option":0},
+  {"invariant":"CorrectionPlanDates","unreached":"NoCorrectionPoint","claim":"补记及冲正后按原起始日、频率和期数重建连续分期","option":0},
+  {"invariant":"CorrectionBalances","unreached":"NoCorrectionPoint","claim":"补记及冲正后未付金额反映原条款与修正后的付款和退单","option":0},
+  {"invariant":"ReversalDropsPayment","unreached":"NoReversePoint","claim":"被冲正的回溯还款不再计入有效已付金额","option":0},
+  {"invariant":"SameHistoryReplay","unreached":"NoRepeatPoint","claim":"同一有效历史连续两次重放后，分期、未付总额和分配一致","option":0},
+  {"invariant":"ExtraDueIsSafe","unreached":"NoExtraPoint","claim":"回溯补记或冲正重放后的 N+1 不重复建设，存在时到期不提前","option":0},
+  {"invariant":"ExtraCreditAllocation","unreached":"NoExtraPoint","claim":"N+1 未付分量等于重放后的相关退单分量","option":0},
+  {"invariant":"ExtraChangesWithAllocation","unreached":"NoExtraAdjustmentPoint","claim":"回溯付款改变原还款分配时，已存在的 N+1 随关联退单重新分配","option":0},
+  {"invariant":"ExtraSettlementPreserved","unreached":"NoExtraSettledPoint","claim":"先前部分已结算的 N+1 保留结算分量、到期日及其原付款映射","option":0},
+  {"invariant":"ExtraBalanceOnce","unreached":"NoExtraPoint","claim":"回溯补记或冲正后 N+1 金额重新归集，贷款不重复应收","option":0},
+  {"invariant":"UndoLatestSucceeds","unreached":"NoUndoLatestPoint","claim":"重排是最新交易时，显式撤销成功且标记该重排为无效","option":0},
+  {"invariant":"UndoRestores","unreached":"NoUndoLatestPoint","claim":"显式撤销成功后由剩余有效历史恢复原分期计划、已付款与未付余额","option":0},
+  {"invariant":"UndoLaterRejected","unreached":"NoUndoLaterPoint","claim":"已有更晚的普通还款时拒绝显式撤销重排","option":0},
+  {"invariant":"UndoLaterPreserves","unreached":"NoUndoLaterPoint","claim":"已有更晚交易的撤销请求保留现行计划、余额与有效历史","option":0}
+]
