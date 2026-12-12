@@ -30,3 +30,7 @@ cmp "$src/statements.txt" daily-statements.txt
 ```
 
 [提取结果](daily-statements.txt) 来自 `JavacTask.parse()` 和编译器给出的源码位置。`block [statements=1]` 是第 109 行存款分支的 `BlockTree.getStatements().size()`，其唯一子语句在第 112 行。命令仅解析两份业务源码的语法树，无需项目依赖或运行服务。
+
+## 其他版本
+
+七例里的 E3-04、05、06、07 使用了相同的交易明细文件，SHA-256 均为 `1da7b59e72e0826658318a34cb953754c329858a9bd7886477a0de416eb4ef61`。调用它的文件有两个版本。对 [E3-05 固定源码](https://github.com/apache/fineract/blob/f738441da8360ccc2508694f661fdbc9482431ed/fineract-core/src/main/java/org/apache/fineract/portfolio/savings/domain/interest/SavingsAccountTransactionDetailsForPostingPeriod.java#L104-L114)也运行相同脚本，得到[第二份输出](daily-statements-e3-05.txt)。复跑时将上述提交换为 `f738441da8360ccc2508694f661fdbc9482431ed`，末行的比较文件换为 `daily-statements-e3-05.txt`。两个版本的存款分支都有第 112 行加法。此处核对的是交易明细对象，批量作业还可能走另一种数据对象，须另行跟踪。

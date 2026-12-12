@@ -1,0 +1,65 @@
+PostingPeriod.java | L96 | createFrom (parameters=17)
+L105    final List<EndOfDayBalance> accountEndOfDayBalances = new ArrayList<>()
+L106    boolean interestTransfered = false
+L107    Money openingDayBalance = periodStartingBalance
+L108    Money closeOfDayBalance = openingDayBalance
+L110    for (final SavingsAccountTransactionDetailsForPostingPeriod transaction : orderedListOfTransactions)
+L112      if (transaction.fallsWithin(periodInterval))
+L112        block [statements=3]
+L115          final EndOfDayBalance endOfDayBalance = transaction.toEndOfDayBalance(openingDayBalance)
+L116          accountEndOfDayBalances.add(endOfDayBalance);
+L118          openingDayBalance = endOfDayBalance.closingBalance();
+          else
+L120        if (transaction.spansAnyPortionOf(periodInterval))
+L120          block [statements=4]
+L121            final EndOfDayBalance endOfDayBalance = transaction.toEndOfDayBalanceBoundedBy(openingDayBalance, periodInterval)
+L122            accountEndOfDayBalances.add(endOfDayBalance);
+L124            closeOfDayBalance = endOfDayBalance.closingBalance();
+L125            openingDayBalance = closeOfDayBalance;
+
+SavingsAccountTransactionDetailsForPostingPeriod.java | L47 | fallsWithin (parameters=1)
+L047    block [statements=2]
+L048      final LocalDateInterval balanceInterval = LocalDateInterval.create(getTransactionDate(), getEndOfBalanceDate())
+L049      return periodInterval.contains(balanceInterval);
+
+SavingsAccountTransactionDetailsForPostingPeriod.java | L52 | spansAnyPortionOf (parameters=1)
+L052    block [statements=2]
+L053      final LocalDateInterval balanceInterval = LocalDateInterval.create(getTransactionDate(), getEndOfBalanceDate())
+L054      return balanceInterval.containsPortionOf(periodInterval);
+
+SavingsAccountTransactionDetailsForPostingPeriod.java | L95 | toEndOfDayBalanceBoundedBy (parameters=2)
+L095    block [statements=8]
+L096      final MonetaryCurrency currency = openingBalance.getCurrency()
+L097      Money endOfDayBalance = openingBalance.copy()
+L099      int numberOfDaysOfBalance = this.balanceNumberOfDays
+L101      LocalDate balanceStartDate = getTransactionDate()
+L102      LocalDate balanceEndDate = getEndOfBalanceDate()
+L104      if (DateUtils.isAfter(boundedBy.startDate(), balanceStartDate))
+L104        block [statements=3]
+L105          balanceStartDate = boundedBy.startDate();
+L106          final LocalDateInterval spanOfBalance = LocalDateInterval.create(balanceStartDate, balanceEndDate)
+L107          numberOfDaysOfBalance = spanOfBalance.daysInPeriodInclusiveOfEndDate();
+          else
+L108        block [statements=1]
+L109          if (isDeposit() || isDividendPayoutAndNotReversed())
+L109            block [statements=1]
+L112              endOfDayBalance = endOfDayBalance.plus(getAmount(currency));
+              else
+L114            if (isWithdrawal() || isChargeTransactionAndNotReversed())
+L114              block [statements=1]
+L116                if (endOfDayBalance.isGreaterThanZero() || isAllowOverdraft())
+L116                  block [statements=1]
+L117                    endOfDayBalance = endOfDayBalance.minus(getAmount(currency));
+                    else
+L118                  block [statements=1]
+L119                    endOfDayBalance = Money.of(currency, this.runningBalance);
+L124      if (DateUtils.isAfter(balanceEndDate, boundedBy.endDate()))
+L124        block [statements=3]
+L125          balanceEndDate = boundedBy.endDate();
+L126          final LocalDateInterval spanOfBalance = LocalDateInterval.create(balanceStartDate, balanceEndDate)
+L127          numberOfDaysOfBalance = spanOfBalance.daysInPeriodInclusiveOfEndDate();
+L130      return EndOfDayBalance.from(balanceStartDate, openingBalance, endOfDayBalance, numberOfDaysOfBalance);
+
+SavingsAccountTransactionDetailsForPostingPeriod.java | L133 | getAmount (parameters=1)
+L133    block [statements=1]
+L134      return Money.of(currency, getAmount());
