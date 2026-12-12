@@ -1,0 +1,15 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "冻结首例为补记时的利息差或显式撤销重排。补观察在冲正之前有重排及两笔各欠费用 1 的分期，冲正日 2 的回溯还款成功。原 ExtraBalanceOnce 为假只因两单位利息差，收费合计始终为 2，附加期欠款为零。模型无持久化分期编号、旧费用实体关联或失败提交。",
+  "reason": "历史修补清理分期与贷款费用两端的旧关联。原模型未出现付款冲正失败或保存后重复的分期编号。相关金额反例的机制为利息覆盖，另两项违例触发的是显式撤销重排。",
+  "other": {
+    "CorrectionAmount": "unresolved",
+    "CorrectionBalances": "unresolved",
+    "ExtraBalanceOnce": "false_positive",
+    "UndoLaterRejected": "unresolved",
+    "UndoLaterPreserves": "unresolved"
+  }
+}

@@ -1,0 +1,2638 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "start",
+            "name": "replaceOD",
+            "readCut": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "full": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "c": {
+                "opening": 0,
+                "periods": [],
+                "ok": false,
+                "status": "pending",
+                "interestOpen": 0,
+                "selected": 0
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "readFull": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "first": 0
+          }
+        ],
+        {
+          "name": "RunSingle",
+          "location": {
+            "beginLine": 445,
+            "beginColumn": 8,
+            "endLine": 449,
+            "endColumn": 51,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "phase": "done",
+            "name": "replaceOD",
+            "readCut": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "full": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 10,
+                  "day": 3,
+                  "created": 502,
+                  "submitted": 7,
+                  "kind": "dep",
+                  "amt": 350,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1350,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 121,
+                  "day": 4,
+                  "created": 121,
+                  "submitted": 121,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 2,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 122,
+                  "day": 4,
+                  "created": 122,
+                  "submitted": 122,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 3,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 111,
+                  "day": 4,
+                  "created": 611,
+                  "submitted": 611,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 50,
+                  "od": 0,
+                  "parent": 2,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 112,
+                  "day": 4,
+                  "created": 612,
+                  "submitted": 612,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -50,
+                  "od": 50,
+                  "parent": 3,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 12,
+                  "day": 5,
+                  "created": 560,
+                  "submitted": 7,
+                  "kind": "int",
+                  "amt": 23,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -27,
+                  "od": 23,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 13,
+                  "day": 5,
+                  "created": 561,
+                  "submitted": 7,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 4,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 15,
+                  "day": 7,
+                  "created": 562,
+                  "submitted": 7,
+                  "kind": "odint",
+                  "amt": 1,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -28,
+                  "od": 1,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1350,
+                "wd": 1300,
+                "ip": 23,
+                "oi": 1,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": 21,
+                "bal": -28
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  2,
+                  true,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  3,
+                  true,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ],
+                [
+                  4,
+                  true,
+                  "odint",
+                  7
+                ],
+                [
+                  10,
+                  false,
+                  "dep",
+                  350
+                ],
+                [
+                  12,
+                  false,
+                  "int",
+                  23
+                ],
+                [
+                  15,
+                  false,
+                  "odint",
+                  1
+                ],
+                [
+                  111,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  112,
+                  false,
+                  "fee",
+                  100
+                ]
+              ],
+              "toRef": 111,
+              "fromRef": 111
+            },
+            "report": {
+              "f": {
+                "opening": 0,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 23
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": -1
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": -1
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 0,
+                "selected": 4
+              },
+              "c": {
+                "opening": 1000,
+                "periods": [
+                  {
+                    "day": 5,
+                    "od": false,
+                    "value": 13
+                  },
+                  {
+                    "day": 7,
+                    "od": false,
+                    "value": -1
+                  },
+                  {
+                    "day": 8,
+                    "od": false,
+                    "value": -1
+                  }
+                ],
+                "ok": true,
+                "status": "saved",
+                "interestOpen": 1000,
+                "selected": 3
+              },
+              "fprev": false,
+              "cprev": false
+            },
+            "cut": {
+              "p": 7,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 10,
+                  "day": 3,
+                  "created": 502,
+                  "submitted": 7,
+                  "kind": "dep",
+                  "amt": 350,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1350,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 121,
+                  "day": 4,
+                  "created": 121,
+                  "submitted": 121,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 2,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 122,
+                  "day": 4,
+                  "created": 122,
+                  "submitted": 122,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 3,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 111,
+                  "day": 4,
+                  "created": 611,
+                  "submitted": 611,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 50,
+                  "od": 0,
+                  "parent": 2,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 112,
+                  "day": 4,
+                  "created": 612,
+                  "submitted": 612,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -50,
+                  "od": 50,
+                  "parent": 3,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": true,
+                  "voucher": false,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 12,
+                  "day": 5,
+                  "created": 559,
+                  "submitted": 7,
+                  "kind": "int",
+                  "amt": 13,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -37,
+                  "od": 13,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 13,
+                  "day": 5,
+                  "created": 560,
+                  "submitted": 7,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": true,
+                  "run": 0,
+                  "od": 0,
+                  "parent": 4,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 15,
+                  "day": 7,
+                  "created": 561,
+                  "submitted": 7,
+                  "kind": "odint",
+                  "amt": 1,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -38,
+                  "od": 1,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 350,
+                "wd": 1300,
+                "ip": 13,
+                "oi": 1,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": 11,
+                "bal": 62
+              },
+              "last": 7,
+              "ver": 2,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  2,
+                  true,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  3,
+                  true,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ],
+                [
+                  4,
+                  true,
+                  "odint",
+                  7
+                ],
+                [
+                  10,
+                  false,
+                  "dep",
+                  350
+                ],
+                [
+                  12,
+                  false,
+                  "int",
+                  13
+                ],
+                [
+                  15,
+                  false,
+                  "odint",
+                  1
+                ],
+                [
+                  111,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  112,
+                  false,
+                  "fee",
+                  100
+                ]
+              ],
+              "toRef": 111,
+              "fromRef": 111
+            },
+            "readFull": {
+              "p": 5,
+              "count": 0,
+              "waived": false,
+              "rows": [
+                {
+                  "id": 1,
+                  "day": 2,
+                  "created": 1,
+                  "submitted": 1,
+                  "kind": "dep",
+                  "amt": 1000,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": 1000,
+                  "od": 0,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 2,
+                  "day": 4,
+                  "created": 2,
+                  "submitted": 2,
+                  "kind": "wd",
+                  "amt": 1300,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -300,
+                  "od": 300,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                },
+                {
+                  "id": 3,
+                  "day": 4,
+                  "created": 3,
+                  "submitted": 3,
+                  "kind": "fee",
+                  "amt": 100,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -400,
+                  "od": 100,
+                  "parent": 0,
+                  "link": 1,
+                  "taxParts": 0
+                },
+                {
+                  "id": 4,
+                  "day": 5,
+                  "created": 4,
+                  "submitted": 4,
+                  "kind": "odint",
+                  "amt": 7,
+                  "revoked": false,
+                  "voucher": false,
+                  "run": -407,
+                  "od": 7,
+                  "parent": 0,
+                  "link": 0,
+                  "taxParts": 0
+                }
+              ],
+              "s": {
+                "dep": 1000,
+                "wd": 1300,
+                "ip": 0,
+                "oi": 7,
+                "tax": 0,
+                "wf": 0,
+                "fee": 100,
+                "pen": 0,
+                "annual": 0,
+                "earned": -7,
+                "bal": -407
+              },
+              "last": 5,
+              "ver": 1,
+              "gl": [
+                [
+                  1,
+                  false,
+                  "dep",
+                  1000
+                ],
+                [
+                  2,
+                  false,
+                  "wd",
+                  1300
+                ],
+                [
+                  3,
+                  false,
+                  "fee",
+                  100
+                ],
+                [
+                  4,
+                  false,
+                  "odint",
+                  7
+                ]
+              ],
+              "toRef": 2,
+              "fromRef": 2
+            },
+            "first": 0
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "start",
+          "name": "replaceOD",
+          "readCut": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "full": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "c": {
+              "opening": 0,
+              "periods": [],
+              "ok": false,
+              "status": "pending",
+              "interestOpen": 0,
+              "selected": 0
+            },
+            "fprev": false,
+            "cprev": false
+          },
+          "cut": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "readFull": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "first": 0
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "done",
+          "name": "replaceOD",
+          "readCut": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "full": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 10,
+                "day": 3,
+                "created": 502,
+                "submitted": 7,
+                "kind": "dep",
+                "amt": 350,
+                "revoked": false,
+                "voucher": false,
+                "run": 1350,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 121,
+                "day": 4,
+                "created": 121,
+                "submitted": 121,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 2,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 122,
+                "day": 4,
+                "created": 122,
+                "submitted": 122,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 3,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 111,
+                "day": 4,
+                "created": 611,
+                "submitted": 611,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": 50,
+                "od": 0,
+                "parent": 2,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 112,
+                "day": 4,
+                "created": 612,
+                "submitted": 612,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -50,
+                "od": 50,
+                "parent": 3,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 12,
+                "day": 5,
+                "created": 560,
+                "submitted": 7,
+                "kind": "int",
+                "amt": 23,
+                "revoked": false,
+                "voucher": false,
+                "run": -27,
+                "od": 23,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 13,
+                "day": 5,
+                "created": 561,
+                "submitted": 7,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 4,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 15,
+                "day": 7,
+                "created": 562,
+                "submitted": 7,
+                "kind": "odint",
+                "amt": 1,
+                "revoked": false,
+                "voucher": false,
+                "run": -28,
+                "od": 1,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1350,
+              "wd": 1300,
+              "ip": 23,
+              "oi": 1,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": 21,
+              "bal": -28
+            },
+            "last": 7,
+            "ver": 2,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                2,
+                true,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                3,
+                true,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ],
+              [
+                4,
+                true,
+                "odint",
+                7
+              ],
+              [
+                10,
+                false,
+                "dep",
+                350
+              ],
+              [
+                12,
+                false,
+                "int",
+                23
+              ],
+              [
+                15,
+                false,
+                "odint",
+                1
+              ],
+              [
+                111,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                112,
+                false,
+                "fee",
+                100
+              ]
+            ],
+            "toRef": 111,
+            "fromRef": 111
+          },
+          "report": {
+            "f": {
+              "opening": 0,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 23
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": -1
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": -1
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 0,
+              "selected": 4
+            },
+            "c": {
+              "opening": 1000,
+              "periods": [
+                {
+                  "day": 5,
+                  "od": false,
+                  "value": 13
+                },
+                {
+                  "day": 7,
+                  "od": false,
+                  "value": -1
+                },
+                {
+                  "day": 8,
+                  "od": false,
+                  "value": -1
+                }
+              ],
+              "ok": true,
+              "status": "saved",
+              "interestOpen": 1000,
+              "selected": 3
+            },
+            "fprev": false,
+            "cprev": false
+          },
+          "cut": {
+            "p": 7,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 10,
+                "day": 3,
+                "created": 502,
+                "submitted": 7,
+                "kind": "dep",
+                "amt": 350,
+                "revoked": false,
+                "voucher": false,
+                "run": 1350,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 121,
+                "day": 4,
+                "created": 121,
+                "submitted": 121,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 2,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 122,
+                "day": 4,
+                "created": 122,
+                "submitted": 122,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 3,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 111,
+                "day": 4,
+                "created": 611,
+                "submitted": 611,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": 50,
+                "od": 0,
+                "parent": 2,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 112,
+                "day": 4,
+                "created": 612,
+                "submitted": 612,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -50,
+                "od": 50,
+                "parent": 3,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": true,
+                "voucher": false,
+                "run": 0,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 12,
+                "day": 5,
+                "created": 559,
+                "submitted": 7,
+                "kind": "int",
+                "amt": 13,
+                "revoked": false,
+                "voucher": false,
+                "run": -37,
+                "od": 13,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 13,
+                "day": 5,
+                "created": 560,
+                "submitted": 7,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": true,
+                "run": 0,
+                "od": 0,
+                "parent": 4,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 15,
+                "day": 7,
+                "created": 561,
+                "submitted": 7,
+                "kind": "odint",
+                "amt": 1,
+                "revoked": false,
+                "voucher": false,
+                "run": -38,
+                "od": 1,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 350,
+              "wd": 1300,
+              "ip": 13,
+              "oi": 1,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": 11,
+              "bal": 62
+            },
+            "last": 7,
+            "ver": 2,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                2,
+                true,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                3,
+                true,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ],
+              [
+                4,
+                true,
+                "odint",
+                7
+              ],
+              [
+                10,
+                false,
+                "dep",
+                350
+              ],
+              [
+                12,
+                false,
+                "int",
+                13
+              ],
+              [
+                15,
+                false,
+                "odint",
+                1
+              ],
+              [
+                111,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                112,
+                false,
+                "fee",
+                100
+              ]
+            ],
+            "toRef": 111,
+            "fromRef": 111
+          },
+          "readFull": {
+            "p": 5,
+            "count": 0,
+            "waived": false,
+            "rows": [
+              {
+                "id": 1,
+                "day": 2,
+                "created": 1,
+                "submitted": 1,
+                "kind": "dep",
+                "amt": 1000,
+                "revoked": false,
+                "voucher": false,
+                "run": 1000,
+                "od": 0,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 2,
+                "day": 4,
+                "created": 2,
+                "submitted": 2,
+                "kind": "wd",
+                "amt": 1300,
+                "revoked": false,
+                "voucher": false,
+                "run": -300,
+                "od": 300,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              },
+              {
+                "id": 3,
+                "day": 4,
+                "created": 3,
+                "submitted": 3,
+                "kind": "fee",
+                "amt": 100,
+                "revoked": false,
+                "voucher": false,
+                "run": -400,
+                "od": 100,
+                "parent": 0,
+                "link": 1,
+                "taxParts": 0
+              },
+              {
+                "id": 4,
+                "day": 5,
+                "created": 4,
+                "submitted": 4,
+                "kind": "odint",
+                "amt": 7,
+                "revoked": false,
+                "voucher": false,
+                "run": -407,
+                "od": 7,
+                "parent": 0,
+                "link": 0,
+                "taxParts": 0
+              }
+            ],
+            "s": {
+              "dep": 1000,
+              "wd": 1300,
+              "ip": 0,
+              "oi": 7,
+              "tax": 0,
+              "wf": 0,
+              "fee": 100,
+              "pen": 0,
+              "annual": 0,
+              "earned": -7,
+              "bal": -407
+            },
+            "last": 5,
+            "ver": 1,
+            "gl": [
+              [
+                1,
+                false,
+                "dep",
+                1000
+              ],
+              [
+                2,
+                false,
+                "wd",
+                1300
+              ],
+              [
+                3,
+                false,
+                "fee",
+                100
+              ],
+              [
+                4,
+                false,
+                "odint",
+                7
+              ]
+            ],
+            "toRef": 2,
+            "fromRef": 2
+          },
+          "first": 0
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "name",
+    "phase",
+    "full",
+    "cut",
+    "first",
+    "readFull",
+    "readCut",
+    "report"
+  ]
+}

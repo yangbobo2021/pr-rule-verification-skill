@@ -1,0 +1,36 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -237,24 +237,25 @@
+              tail == TraceSpan(all,Tail(eligible),lo,hi,b,q,dto,TRUE)
+              weight == IF b < 0 /\ q.limit = 0 THEN 0 ELSE b
+          IN [close |-> tail.close, weighted |-> weight * days + tail.weighted]
+-OnePeriod(all, sel, lo, hi, opening, q, dto, isOD) ==
++OnePeriod(all, sel, lo, hi, opening, q, dto, isOD, carryEmpty) ==
+     LET hits == SelectSeq(sel,LAMBDA t: t.day <= hi /\ EndDate(all,t,dto) >= lo)
+         span == TraceSpan(all,hits,lo,hi,opening,q,dto,FALSE)
+-        keep == ~dto \/ (Len(sel) > 0 /\ (opening # 0 \/ span.close # 0))
+-    IN [close |-> IF dto /\ Len(sel) = 0 THEN opening ELSE span.close,
++        skip == dto /\ Len(sel) = 0 /\ (~carryEmpty \/ opening = 0)
++        keep == ~dto \/ (~skip /\ (opening # 0 \/ span.close # 0))
++    IN [close |-> IF skip THEN opening ELSE span.close,
+         posts |-> IF keep THEN <<[day |-> hi + 1, value |-> MoneyRound(span.weighted,100), od |-> isOD]>> ELSE <<>>]
+ Period(all, lo, hi, opening, q, dto) ==
+-    IF ~(dto /\ q.split /\ q.limit > 0) THEN OnePeriod(all,all,lo,hi,opening,q,dto,FALSE)
++    IF ~(dto /\ q.split /\ q.limit > 0) THEN OnePeriod(all,all,lo,hi,opening,q,dto,FALSE,TRUE)
+     ELSE
+         LET hasSpan(t) == t.day <= hi /\ EndDate(all,t,dto) >= lo
+             pos == SelectSeq(all,LAMBDA t: t.run > 0 /\ hasSpan(t))
+             neg == SelectSeq(all,LAMBDA t: t.run < 0 /\ hasSpan(t))
+             both == DtoSorted(Rows(pos \o neg))
+             negativeFirst == Len(both) > 0 /\ Head(both).run < 0
+-            firstPart == IF negativeFirst THEN OnePeriod(all,neg,lo,hi,opening,q,dto,TRUE)
+-                         ELSE OnePeriod(all,pos,lo,hi,opening,q,dto,FALSE)
+-            secondPart == IF negativeFirst THEN OnePeriod(all,pos,lo,hi,firstPart.close,q,dto,FALSE)
+-                          ELSE OnePeriod(all,neg,lo,hi,firstPart.close,q,dto,TRUE)
++            firstPart == IF negativeFirst THEN OnePeriod(all,neg,lo,hi,opening,q,dto,TRUE,FALSE)
++                         ELSE OnePeriod(all,pos,lo,hi,opening,q,dto,FALSE,FALSE)
++            secondPart == IF negativeFirst THEN OnePeriod(all,pos,lo,hi,firstPart.close,q,dto,FALSE,FALSE)
++                          ELSE OnePeriod(all,neg,lo,hi,firstPart.close,q,dto,TRUE,FALSE)
+         IN [close |-> secondPart.close, posts |-> firstPart.posts \o secondPart.posts]
+ RECURSIVE Periods(_,_,_,_,_,_)
+ Periods(w, start, opening, q, dto, breaks) ==
