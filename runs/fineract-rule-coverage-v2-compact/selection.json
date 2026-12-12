@@ -1,0 +1,107 @@
+[
+  {
+    "id": "E3-01-R02",
+    "pr": 5776,
+    "reason": "The four end-to-end cases pin the generated parent column and its key, uniqueness and index flags for each WC entity and table strategy. The association and cardinality checks can fail even when table creation succeeds."
+  },
+  {
+    "id": "E3-01-R10",
+    "pr": 5776,
+    "reason": "The schema-change cases independently exercise adding, renaming to and dropping reserved columns on both WC entities. They protect the parent association after creation and capture the tested PUT responses while leaving the intended parent-column status open."
+  },
+  {
+    "id": "E3-01-R17",
+    "pr": 5776,
+    "reason": "Updating by returned entry ID tests a stored-data write through the WC entity and parent association. Both WC fixtures verify the replacement value on reread. Sibling preservation follows from the by-entry contract."
+  },
+  {
+    "id": "E3-02-R08",
+    "pr": 6078,
+    "reason": "Executing a transfer removes it from the due set, so paging errors can omit otherwise payable mandates. The scheduler test checks that all three same-source transfers and their history rows survive a two-page run."
+  },
+  {
+    "id": "E3-02-R10",
+    "pr": 6078,
+    "reason": "Isolating a failed instruction is central to the PR. The scheduler tests check the committed debit for a funded sibling, the unchanged effect of the failed transfer and the exact aggregate credit to the shared destination."
+  },
+  {
+    "id": "E3-02-R15",
+    "pr": 6078,
+    "reason": "A second same-date run can duplicate a completed transfer even when chunk replay behaves correctly. The conditional claim and tests for a declined claim cover absence of a second debit, credit or history row and continuation to the next instruction."
+  },
+  {
+    "id": "E3-03-R02",
+    "pr": 5102,
+    "reason": "The payable mode must carry unpaid interest through the transaction date. The API fixture and calculator tests separately establish conservation of principal and payable interest, including histories with advances or chargebacks."
+  },
+  {
+    "id": "E3-03-R03",
+    "pr": 5102,
+    "reason": "The full mode must carry unpaid interest through original maturity. Its independent API and calculator expectations distinguish this cutoff from the payable mode and catch a swapped or ignored mode."
+  },
+  {
+    "id": "E3-03-R04",
+    "pr": 5102,
+    "reason": "Correct carried amounts can still produce incorrect borrower dues. The posted schedules directly check the requested count and dates, equal non-final dues and the final currency residual."
+  },
+  {
+    "id": "E3-04-R06",
+    "pr": 4885,
+    "reason": "The positive-balance accrual must recognize an expense and payable. The integration test verifies both account IDs and journal directions on the same accrual, independently of whether the history row exists."
+  },
+  {
+    "id": "E3-04-R07",
+    "pr": 4885,
+    "reason": "An overdrawn account creates a receivable and income accrual with different accounts and directions. The mapped overdraft fixture independently verifies both journal legs linked to its accrual."
+  },
+  {
+    "id": "E3-04-R11",
+    "pr": 4885,
+    "reason": "A periodic job must recognize newly eligible dates without recognizing prior interest again. The date and history checks support a sequential rerun check of both accrual transactions and journals."
+  },
+  {
+    "id": "E3-05-R01",
+    "pr": 1933,
+    "reason": "The feature explicitly preserves permitted backdating through a global option. The seed and configuration fixture support its default polarity, and the full-history branch supports checking what the enabled option does for an otherwise valid old write."
+  },
+  {
+    "id": "E3-05-R02",
+    "pr": 1933,
+    "reason": "The direct deposit fixture verifies HTTP 403 and the domain code for an attempted write one day before the posted-through date. The shared validator also establishes withdrawal coverage and the inclusive boundary."
+  },
+  {
+    "id": "E3-07-R16",
+    "pr": 1933,
+    "reason": "The shortened history must preserve actual balances and posted interest. Comparing the two modes on identical eligible history checks the financial purpose of using the saved summary and catches omitted or duplicate cutoff-day effects."
+  },
+  {
+    "id": "E3-06-R01",
+    "pr": 4886,
+    "reason": "The four monthly fixtures independently assert the date, types and counts due for positive-only, negative-only and both sign-change histories. This checks the stated promise to retain overdraft interest when the account ends the month positive."
+  },
+  {
+    "id": "E3-06-R02",
+    "pr": 4886,
+    "reason": "Correct posting types and counts do not establish correct amounts. The four fixtures distinguish calculation on each sign's principal, days and configured rate, with currency rounding."
+  },
+  {
+    "id": "E3-06-R04",
+    "pr": 4886,
+    "reason": "The description explicitly requires Interest Receivable treatment for an overdraft posting. The journal routing supplies a distinct accounting observation for postings with positive and nonpositive running balances."
+  },
+  {
+    "id": "E3-07-R01",
+    "pr": 4904,
+    "reason": "Immediate reversal of affected accruals is the feature's explicit promise. The late-withdrawal test requires a reversed accrual in the affected set before another job run, and the deposit and withdrawal changes establish the inclusive date comparison."
+  },
+  {
+    "id": "E3-07-R02",
+    "pr": 4904,
+    "reason": "Earlier accruals must remain active. The companion assertion tests the other side of the dated boundary and catches an overbroad reversal that would still satisfy the affected-row check."
+  },
+  {
+    "id": "E3-07-R03",
+    "pr": 4904,
+    "reason": "The follow-up run is where a reversal becomes a corrected accrual. The period calculation and existing-date guard support checking the replacement amount and one active accrual per period end. The packet's integration test ends before this step."
+  }
+]

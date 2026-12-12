@@ -1,0 +1,37 @@
+{
+  "E3-01": {
+    "blind": "none",
+    "blind_rules": [],
+    "diagnosis": "The submitted application delete returns 403 with linked Data Table rows. #5776 covers schema and Data Table CRUD. Its delete evidence calls the row endpoint, and the application-delete lifecycle is unasserted."
+  },
+  "E3-02": {
+    "blind": "direct",
+    "blind_rules": ["E3-02-R10"],
+    "diagnosis": "The shared destination must receive the sum of completed credits. FINERACT-3196 reports 1,550 against 1,850 in the original #6078 multi-partition fixture, which includes a skippable sibling failure, after the source debit assertions passed."
+  },
+  "E3-03": {
+    "blind": "partial",
+    "blind_rules": ["E3-03-R04"],
+    "diagnosis": "The initial re-age count addresses the same replacement installments that duplicate after reversal, but its trigger omits the later repayment reversal. The #5102 feature requires accepting reversal and replaying re-age, as captured by unselected R19."
+  },
+  "E3-04": {
+    "blind": "none",
+    "blind_rules": [],
+    "diagnosis": "The selected journal routing and sequential rerun rules omit persistence for successful accounts after another account fails. #4885 shows loop continuation and a batch exception, with persistence after that exception left open by unselected R13."
+  },
+  "E3-05": {
+    "blind": "direct",
+    "blind_rules": ["E3-07-R16"],
+    "diagnosis": "The #1933 rule requires interest and postings to agree across modes on the same eligible history. The idle cutoff run omitted August and September interest. The full-history reference is inferred from the retained June deposit bypassing the pre-fix empty-input guard."
+  },
+  "E3-06": {
+    "blind": "partial",
+    "blind_rules": ["E3-06-R02"],
+    "diagnosis": "The same positive interest amount depends on balance and elapsed days, but R02 uses monthly posting and annual compounding. The quarterly, daily-compounding case posts 124.03 instead of 373.64 after omitting the second month's increase."
+  },
+  "E3-07": {
+    "blind": "direct",
+    "blind_rules": ["E3-07-R01"],
+    "diagnosis": "A deposit inside the cutoff window succeeds, but original accruals dated on or after it remain active. #4904's unqualified balance-change promise and date predicate support immediate reversal after that accepted write."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "E3-01": {
+    "candidate": "none",
+    "candidate_rules": [],
+    "candidate_diagnosis": "The contemporary rules cover Data Table entry and definition deletion. No lifecycle rule requires an otherwise valid working-capital application DELETE to succeed and remove its owned entries."
+  },
+  "E3-02": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-02-R10"],
+    "candidate_diagnosis": "The original mixed-outcome partitioned job fixture has one skippable failure. Its shared destination must include every completed credit. FINERACT-3196 records 1550 or 1300 against 1850 despite saved deposits."
+  },
+  "E3-03": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-03-R19"],
+    "candidate_diagnosis": "The original feature requires accepting a permitted reversal of a repayment preceding re-age and replaying the re-age. The charged equal-amortization case returned HTTP 500 on that reversal."
+  },
+  "E3-04": {
+    "candidate": "partial",
+    "candidate_rules": ["E3-04-R13"],
+    "candidate_diagnosis": "The rule matches the per-account write failure and continued attempts. The required survival of healthy accounts' accruals after the failed run is open in both the rule and contemporary evidence."
+  },
+  "E3-05": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-05-R15"],
+    "candidate_diagnosis": "#1933 mode-aware scheduled posting requires effective postings for qualifying due periods. The second cutoff-mode job on the positive carried balance omitted both due postings and left the posting date unchanged."
+  },
+  "E3-06": {
+    "candidate": "partial",
+    "candidate_rules": ["E3-06-R02"],
+    "candidate_diagnosis": "The amount rule covers positive savings interest with monthly posting and annual compounding. The documented quarterly, daily-compounding case requires 373.64 and records 124.03."
+  },
+  "E3-07": {
+    "candidate": "direct",
+    "candidate_rules": ["E3-07-R01"],
+    "candidate_diagnosis": "#4904 supplies immediate reversal on or after the accepted balance-change date and #1933 supports cutoff eligibility. The documented accepted cutoff-mode deposit left affected accruals active."
+  }
+}
