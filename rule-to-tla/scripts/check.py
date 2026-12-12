@@ -80,6 +80,8 @@ def run_one(args, dest, predicate, module='Model.tla'):
         cmd = [args.java, '-Xmx768m', '-XX:+UseParallelGC', '-cp', str(args.jar), 'tlc2.TLC',
                '-workers', '1', '-seed', '0', '-fp', '0', '-noGenerateSpecTE',
                '-metadir', 'states', '-config', 'run.cfg', '-dumpTrace', 'json', 'trace.json', module]
+        if getattr(args, 'stack_mb', None) is not None:
+            cmd.insert(5, f'-Xss{args.stack_mb}m')
         start = time.monotonic()
         try:
             result = subprocess.run(cmd, cwd=work, timeout=args.timeout, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -113,7 +115,10 @@ def main():
     parser.add_argument('--java', default=os.environ.get('TLC_JAVA', 'java'))
     parser.add_argument('--jar', type=Path, default=os.environ.get('TLA2TOOLS_JAR'))
     parser.add_argument('--timeout', type=int, default=120)
+    parser.add_argument('--stack-mb', type=int, help='Explicit JVM stack in MiB for deep, bounded recursion')
     args = parser.parse_args()
+    if args.stack_mb is not None and args.stack_mb < 1:
+        parser.error('--stack-mb must be positive')
     if not args.jar or not args.jar.is_file() or not shutil.which(args.java) or args.timeout < 1:
         parser.error('Specify a valid Java command, tla2tools.jar and positive timeout')
     args.java = str(Path(shutil.which(args.java)).absolute())

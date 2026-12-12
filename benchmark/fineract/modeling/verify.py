@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -18,6 +19,12 @@ META = read(HERE / 'inputs.json')
 def require(ok, problem):
     if not ok:
         raise ValueError(problem)
+
+
+def stack_setting(command):
+    if len(command) > 5 and re.fullmatch(r'-Xss[1-9][0-9]*m', command[5]):
+        return int(command[5][4:-1])
+    return None
 
 
 def verify_manifest(path, root):
@@ -38,8 +45,11 @@ def verify_evidence(model, evidence):
         required = {'TypeOK'} | {r[k] for r in checks for k in ['invariant', 'unreached']}
         require(set(runs) == required, f'Incomplete run set: {evidence}')
     require(round(sum(v['seconds'] for v in runs.values()), 3) == obj['total_seconds'], 'Unexpected timing total')
-    require(obj['command'][5:11] == ['tlc2.TLC', '-workers', '1', '-seed', '0', '-fp']
-            and obj['command'][11] == '0', 'Unexpected execution parameters')
+    command = obj['command']
+    offset = 6 if stack_setting(command) else 5
+    require(command[:5] == ['$JAVA','-Xmx768m','-XX:+UseParallelGC','-cp','$TLA2TOOLS_JAR']
+            and command[offset:offset+7] == ['tlc2.TLC', '-workers', '1', '-seed', '0', '-fp', '0'],
+            'Unexpected execution parameters')
     require(obj['tla_lines'] == sum(len(p.read_text().splitlines()) for p in model.glob('*.tla')), 'Unexpected size')
     for pred, outcome in runs.items():
         d = evidence / pred
@@ -67,6 +77,9 @@ def verify_evidence(model, evidence):
 
 def replay(model, output, baseline, args):
     cmd = [sys.executable, '-B', str(ROOT / 'rule-to-tla/scripts/check.py'), str(model), str(output)]
+    stack = stack_setting(baseline['command'])
+    if stack:
+        cmd.extend(['--stack-mb', str(stack)])
     for arg in ('java','jar'):
         if getattr(args,arg):
             cmd.extend(['--'+arg,str(getattr(args,arg))])

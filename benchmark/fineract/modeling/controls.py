@@ -11,7 +11,7 @@ import shutil
 import tempfile
 
 from prepare import RUN, digest, read, registry
-from verify import require, verify_manifest, verify_evidence, replay, META
+from verify import require, verify_manifest, verify_evidence, replay, stack_setting, META
 from observe import observer_predicate
 from check import run_one, write, parse
 
@@ -62,7 +62,7 @@ def run_focus(root, folder, module, predicate, additions, args):
             (work/name).write_text(body)
         folder.parent.mkdir(parents=True,exist_ok=True)
         execution=argparse.Namespace(model=work, java=str(Path(shutil.which(args.java)).absolute()),
-                                     jar=args.jar.resolve(),timeout=120)
+                                     jar=args.jar.resolve(),timeout=120,stack_mb=getattr(args, 'stack_mb', None))
         outcome,cmd=run_one(execution,folder,predicate,module)
         write(folder/'outcome.json',dict(command=cmd, outcome=outcome, tlc_sha256=digest(execution.jar),
                                         modules={p.name:digest(p) for p in sorted(work.glob('*.tla'))}))
@@ -103,6 +103,9 @@ def diagnostics(after):
 def check_case(version,case,args):
     before,after,a=inputs(version,case)
     first,second=[verify_evidence(p/'model',p/'evidence') for p in (before,after)]
+    args.stack_mb = stack_setting(second['command'])
+    require(all(r['status'] in ('complete', 'violation') for r in second['runs'].values()),
+            f'Incomplete control execution in {case}')
     inv=a['invariant']
     require(first['runs'][inv]['status']=='violation', 'No original violation')
     if args.replay:

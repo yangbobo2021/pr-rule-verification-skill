@@ -33,8 +33,8 @@ def main():
                 for k, v in [('InRange', 'NotDone'), ('TooSmall', 'NotDone'),
                              ('BadInitial', 'NotZero'), ('Vacuous', 'NotFour')]]
         (root / 'checks.json').write_text(json.dumps(rows))
-        def check(folder, code):
-            rc = subprocess.call([sys.executable, str(CHECK), str(root), str(root / folder), *sys.argv[1:]])
+        def check(folder, code, *extra):
+            rc = subprocess.call([sys.executable, str(CHECK), str(root), str(root / folder), *sys.argv[1:], *extra])
             assert rc == code, rc
             return json.loads((root / folder / 'results.json').read_text())
         result = check('all', 2)
@@ -46,6 +46,9 @@ def main():
         assert check('bad', 1)['checks'][1]['result'] == 'violation'
         (root / 'checks.json').write_text(json.dumps(rows[:1]))
         assert check('good', 0)['checks'][0]['result'] == 'pass'
+        stack = check('expanded-stack', 0, '--stack-mb', '16')
+        assert stack['command'][5:7] == ['-Xss16m', 'tlc2.TLC']
+        assert stack['graph']['distinct'] == 4 and stack['checks'][0]['result'] == 'pass'
         # Multiple scenarios can exercise one property. Each probe must run, the property runs once.
         (root / 'checks.json').write_text(json.dumps(rows[:1] + [dict(rows[0], unreached='NotZero')]))
         combined = check('shared', 0)

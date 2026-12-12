@@ -49,6 +49,8 @@ python3 -B benchmark/fineract/modeling/scope.py v1 --inspect runs/fineract-model
 
 TLC 首次遇到不变式违反时返回 12。首反例运行的状态数仅表示找到它之前的搜索工作量。报告中每个模型的总状态数只取 TypeOK 完整运行的一次去重计数。时间统计包括检查点和业务断言的多次 Java 启动，不包括阅读源码、建模或人工判断。
 
+第三轮 E3-06 的修复后模型在检查全年逐日递归时遇到 [Java 栈溢出](../../../runs/fineract-modeling/controls/v2/E3-06/attempts/default-stack/CalendarInterest/tlc.log)。该次属于执行错误。重新运行时仅将此对照的 JVM 线程栈设为 16 MiB。直接重跑该修复模型时给 `check.py` 添加 `--stack-mb 16`，手动调用 Java 则在 `tlc2.TLC` 前加 `-Xss16m`。归档复跑从原命令读取这个参数，场景检查的前后两版使用相同的栈设置。模型、检查、输入、堆大小和超时都未调整。
+
 ## 重新准备盲测
 
 使用 [prepare.py](prepare.py) 和[实验方案](PROTOCOL.md)导出每个版本。建模者只接收一个新导出的文件夹，配上与本地环境一致的 `tlc` 命令和 JAR。评估材料、其他模型、旧版结果和修复提交均放在外面。若已在本地设置上面的两个环境变量，可在导出的文件夹创建下列启动脚本并赋予执行权限。
