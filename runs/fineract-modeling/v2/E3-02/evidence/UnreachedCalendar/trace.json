@@ -1,0 +1,1351 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "partition",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [],
+              "replays": [],
+              "events": []
+            }
+          }
+        ],
+        {
+          "name": "Partition",
+          "location": {
+            "beginLine": 186,
+            "beginColumn": 3,
+            "endLine": 190,
+            "endColumn": 69,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "workers",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "read",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [],
+              "replays": [],
+              "events": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "workers",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "read",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [],
+              "replays": [],
+              "events": []
+            }
+          }
+        ],
+        {
+          "name": "Next",
+          "location": {
+            "beginLine": 460,
+            "beginColumn": 17,
+            "endLine": 460,
+            "endColumn": 65,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "workers",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "done",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [],
+              "replays": [],
+              "events": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "workers",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "done",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [],
+              "replays": [],
+              "events": []
+            }
+          }
+        ],
+        {
+          "name": "FinishRun",
+          "location": {
+            "beginLine": 446,
+            "beginColumn": 3,
+            "endLine": 450,
+            "endColumn": 74,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "s": {
+              "b": 2,
+              "run": 1,
+              "utc": 172319,
+              "stage": "done",
+              "k": 2,
+              "sc": "Empty",
+              "workers": [
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "done",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                },
+                {
+                  "lo": 0,
+                  "hi": 0,
+                  "stage": "unused",
+                  "cursor": 0,
+                  "short": false,
+                  "page": [],
+                  "prepPos": 1,
+                  "due": [],
+                  "ix": 1,
+                  "replay": false,
+                  "pending": [],
+                  "tx": {
+                    "held": [],
+                    "claimed": [],
+                    "flows": [],
+                    "histories": []
+                  },
+                  "item": {
+                    "amount": 0,
+                    "status": "success",
+                    "debit": 0,
+                    "credit": 0,
+                    "fee": 0,
+                    "version": 0,
+                    "sourceVersion": 0
+                  },
+                  "err": ""
+                }
+              ],
+              "db": {
+                "flows": [],
+                "histories": [],
+                "bal": [
+                  5000,
+                  5000,
+                  5000,
+                  0,
+                  0,
+                  0,
+                  -10000,
+                  -10000
+                ],
+                "last": [],
+                "ver": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "results": [
+                "complete"
+              ],
+              "replays": [],
+              "events": []
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "s": {
+            "b": 2,
+            "run": 1,
+            "utc": 172319,
+            "stage": "partition",
+            "k": 2,
+            "sc": "Empty",
+            "workers": [
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              }
+            ],
+            "db": {
+              "flows": [],
+              "histories": [],
+              "bal": [
+                5000,
+                5000,
+                5000,
+                0,
+                0,
+                0,
+                -10000,
+                -10000
+              ],
+              "last": [],
+              "ver": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "results": [],
+            "replays": [],
+            "events": []
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "s": {
+            "b": 2,
+            "run": 1,
+            "utc": 172319,
+            "stage": "workers",
+            "k": 2,
+            "sc": "Empty",
+            "workers": [
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "read",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              }
+            ],
+            "db": {
+              "flows": [],
+              "histories": [],
+              "bal": [
+                5000,
+                5000,
+                5000,
+                0,
+                0,
+                0,
+                -10000,
+                -10000
+              ],
+              "last": [],
+              "ver": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "results": [],
+            "replays": [],
+            "events": []
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "s": {
+            "b": 2,
+            "run": 1,
+            "utc": 172319,
+            "stage": "workers",
+            "k": 2,
+            "sc": "Empty",
+            "workers": [
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "done",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              }
+            ],
+            "db": {
+              "flows": [],
+              "histories": [],
+              "bal": [
+                5000,
+                5000,
+                5000,
+                0,
+                0,
+                0,
+                -10000,
+                -10000
+              ],
+              "last": [],
+              "ver": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "results": [],
+            "replays": [],
+            "events": []
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "s": {
+            "b": 2,
+            "run": 1,
+            "utc": 172319,
+            "stage": "done",
+            "k": 2,
+            "sc": "Empty",
+            "workers": [
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "done",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              },
+              {
+                "lo": 0,
+                "hi": 0,
+                "stage": "unused",
+                "cursor": 0,
+                "short": false,
+                "page": [],
+                "prepPos": 1,
+                "due": [],
+                "ix": 1,
+                "replay": false,
+                "pending": [],
+                "tx": {
+                  "held": [],
+                  "claimed": [],
+                  "flows": [],
+                  "histories": []
+                },
+                "item": {
+                  "amount": 0,
+                  "status": "success",
+                  "debit": 0,
+                  "credit": 0,
+                  "fee": 0,
+                  "version": 0,
+                  "sourceVersion": 0
+                },
+                "err": ""
+              }
+            ],
+            "db": {
+              "flows": [],
+              "histories": [],
+              "bal": [
+                5000,
+                5000,
+                5000,
+                0,
+                0,
+                0,
+                -10000,
+                -10000
+              ],
+              "last": [],
+              "ver": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "results": [
+              "complete"
+            ],
+            "replays": [],
+            "events": []
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "s"
+  ]
+}

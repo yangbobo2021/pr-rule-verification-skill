@@ -75,6 +75,12 @@ python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/a
 
 省略 `--paths` 时使用第三轮归档的原始 PATHS.md。review_packet.py 的盲审包没有这份说明，仍由独立复核者根据源码判断。
 
+补充对照使用 `--skill v3`。建模者额外收到 `feature/` 下的同期功能 PR 材料。每项材料的文件名和摘要与原始盲测包逐一核对。修复提交只在历史对照时提供。模型复核者仍根据同一条规则和固定生产源码独立判断，不接收建模者的附加材料。每轮的任务差异见[第三轮方案](../../../runs/fineract-modeling/v2/PLAN.md)和[补充对照](../../../runs/fineract-modeling/v3/PLAN.md)。
+
+```sh
+python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-03 /tmp/author-with-pr --skill v3
+```
+
 ## 核对归档或重新执行
 
 从仓库根目录运行 `python3 -B benchmark/fineract/modeling/compare.py`，依次核对已归档的七例输入、盲测、计时、历史评估和修复对照，输出各轮新增、漏掉和仍有其他违例的案例。该命令只读取现有证据，无需 Java。也可以指定 `compare.py v0 v1` 比较前两轮。要让 TLC 重新计算，请用下面的 `--replay`。
@@ -83,6 +89,7 @@ python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/a
 python3 -B benchmark/fineract/modeling/verify.py v0
 python3 -B benchmark/fineract/modeling/verify.py v1
 python3 -B benchmark/fineract/modeling/verify.py v2
+python3 -B benchmark/fineract/modeling/verify.py v3
 python3 -B benchmark/fineract/modeling/verify.py v0 --case E3-04 --replay /tmp/replay
 ```
 
@@ -107,7 +114,7 @@ python3 -B benchmark/fineract/modeling/verify.py v0 --replay /tmp/serial-replay
 python3 -B benchmark/fineract/modeling/measure.py v0 /tmp/serial-replay
 ```
 
-将 v0 改为 v1 或 v2 即可复跑对应轮次。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
+将 v0 改为 v1、v2 或 v3 即可复跑对应轮次。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
 
 初版有三项诊断已写在模型中，建模者没有把它们列入统一执行清单。复核后单独补跑，保存在 [E3-01](../../../runs/fineract-modeling/v0/E3-01/diagnostics) 和 [E3-04](../../../runs/fineract-modeling/v0/E3-04/diagnostics)。按上文的原始检查命令使用各自 run.cfg 即可复现。这些诊断不提高历史得分。
 
