@@ -1,0 +1,276 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "taxNew",
+            "st": {
+              "r": 1,
+              "balance": 20000,
+              "posted": 0,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20000,
+              "status": "initial"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "taxNew",
+            "st": {
+              "r": 1,
+              "balance": 20020,
+              "posted": 121,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 121,
+                  "submitted": 121,
+                  "amount": 20,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20020,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 118,
+                  "submitted": 118,
+                  "amount": 20000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 20000,
+                  "od": 0,
+                  "linked": false
+                }
+              ],
+              "priorBalance": 20000,
+              "status": "committed"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "taxNew",
+          "st": {
+            "r": 1,
+            "balance": 20000,
+            "posted": 0,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "ready",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 20000,
+            "status": "initial"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "taxNew",
+          "st": {
+            "r": 1,
+            "balance": 20020,
+            "posted": 121,
+            "rows": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 121,
+                "submitted": 121,
+                "amount": 20,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": 20020,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "phase": "observed",
+            "initial": [
+              {
+                "id": 1,
+                "date": 118,
+                "submitted": 118,
+                "amount": 20000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 20000,
+                "od": 0,
+                "linked": false
+              }
+            ],
+            "priorBalance": 20000,
+            "status": "committed"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "st"
+  ]
+}

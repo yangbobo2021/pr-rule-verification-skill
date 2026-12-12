@@ -1,0 +1,588 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "anniversary",
+            "st": {
+              "r": 1,
+              "balance": -10000,
+              "posted": 0,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                }
+              ],
+              "phase": "ready",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                }
+              ],
+              "priorBalance": -10000,
+              "status": "initial"
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 470,
+            "beginColumn": 5,
+            "endLine": 484,
+            "endColumn": 25,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "anniversary",
+            "st": {
+              "r": 1,
+              "balance": -10080,
+              "posted": 107,
+              "rows": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 7,
+                  "date": 107,
+                  "submitted": 107,
+                  "amount": 92,
+                  "kind": "overdraft",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10092,
+                  "od": 92,
+                  "linked": false
+                },
+                {
+                  "id": 8,
+                  "date": 107,
+                  "submitted": 107,
+                  "amount": 12,
+                  "kind": "regular",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10080,
+                  "od": 12,
+                  "linked": false
+                }
+              ],
+              "transfers": [],
+              "prior": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                }
+              ],
+              "phase": "observed",
+              "initial": [
+                {
+                  "id": 1,
+                  "date": 76,
+                  "submitted": 76,
+                  "amount": 10000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 2,
+                  "date": 92,
+                  "submitted": 92,
+                  "amount": 22000,
+                  "kind": "deposit",
+                  "source": "customer",
+                  "live": true,
+                  "running": 12000,
+                  "od": 10000,
+                  "linked": false
+                },
+                {
+                  "id": 3,
+                  "date": 95,
+                  "submitted": 95,
+                  "amount": 22000,
+                  "kind": "withdraw",
+                  "source": "customer",
+                  "live": true,
+                  "running": -10000,
+                  "od": 10000,
+                  "linked": false
+                }
+              ],
+              "priorBalance": -10000,
+              "status": "committed"
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "anniversary",
+          "st": {
+            "r": 1,
+            "balance": -10000,
+            "posted": 0,
+            "rows": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              }
+            ],
+            "phase": "ready",
+            "initial": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              }
+            ],
+            "priorBalance": -10000,
+            "status": "initial"
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "anniversary",
+          "st": {
+            "r": 1,
+            "balance": -10080,
+            "posted": 107,
+            "rows": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 7,
+                "date": 107,
+                "submitted": 107,
+                "amount": 92,
+                "kind": "overdraft",
+                "source": "customer",
+                "live": true,
+                "running": -10092,
+                "od": 92,
+                "linked": false
+              },
+              {
+                "id": 8,
+                "date": 107,
+                "submitted": 107,
+                "amount": 12,
+                "kind": "regular",
+                "source": "customer",
+                "live": true,
+                "running": -10080,
+                "od": 12,
+                "linked": false
+              }
+            ],
+            "transfers": [],
+            "prior": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              }
+            ],
+            "phase": "observed",
+            "initial": [
+              {
+                "id": 1,
+                "date": 76,
+                "submitted": 76,
+                "amount": 10000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 2,
+                "date": 92,
+                "submitted": 92,
+                "amount": 22000,
+                "kind": "deposit",
+                "source": "customer",
+                "live": true,
+                "running": 12000,
+                "od": 10000,
+                "linked": false
+              },
+              {
+                "id": 3,
+                "date": 95,
+                "submitted": 95,
+                "amount": 22000,
+                "kind": "withdraw",
+                "source": "customer",
+                "live": true,
+                "running": -10000,
+                "od": 10000,
+                "linked": false
+              }
+            ],
+            "priorBalance": -10000,
+            "status": "committed"
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "st"
+  ]
+}

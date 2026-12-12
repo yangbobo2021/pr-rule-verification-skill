@@ -1,0 +1,297 @@
+{
+  "E3-01": [
+    {
+      "inv": "DeleteCommits",
+      "probe": "UnreachedDelete",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DeletedRowsGone",
+      "probe": "UnreachedCommittedDelete",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-02": [],
+  "E3-03": [
+    {
+      "inv": "CorrectionAmount",
+      "probe": "NoCorrectionPoint",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CorrectionBalances",
+      "probe": "NoCorrectionPoint",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "ExtraBalanceOnce",
+      "probe": "NoExtraPoint",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoLaterRejected",
+      "probe": "NoUndoLaterPoint",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "UndoLaterPreserves",
+      "probe": "NoUndoLaterPoint",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-04": [
+    {
+      "inv": "AccountSuccessAccrued",
+      "probe": "FirstUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AccountSuccessBooked",
+      "probe": "FirstUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AccountSuccessProgress",
+      "probe": "FirstUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AccountSuccessLedgerOnly",
+      "probe": "FirstUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AccountRecoveryOnlyMissing",
+      "probe": "RecoveredUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-05": [
+    {
+      "inv": "CheckCutoff",
+      "probe": "UnreachedCutoff",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckSilent",
+      "probe": "UnreachedSilent",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckSameDay",
+      "probe": "UnreachedSameDay",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckGrace",
+      "probe": "UnreachedGrace",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckOrdinaryFee",
+      "probe": "UnreachedOrdinaryFee",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckFreeFee",
+      "probe": "UnreachedFreeFee",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckWaive",
+      "probe": "UnreachedWaive",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckTax",
+      "probe": "UnreachedTax",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckOD",
+      "probe": "UnreachedOD",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckOldReversal",
+      "probe": "UnreachedOldReversal",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckReverse",
+      "probe": "UnreachedReverse",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckConcurrency",
+      "probe": "UnreachedConcurrency",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-06": [
+    {
+      "inv": "SameDay",
+      "probe": "SameDayUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "MonthCarry",
+      "probe": "MonthCarryUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotCarry",
+      "probe": "PivotCarryUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "PivotJournal",
+      "probe": "PivotJournalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "YearBoundary",
+      "probe": "YearBoundaryUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Quarter",
+      "probe": "QuarterUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "Anniversary",
+      "probe": "AnniversaryUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "DailyCompounding",
+      "probe": "DailyCompoundingUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "MonthlyCompounding",
+      "probe": "MonthlyCompoundingUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "AnnualCompounding",
+      "probe": "AnnualCompoundingUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "NetCustomer",
+      "probe": "NetCustomerUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CorrectToZero",
+      "probe": "CorrectToZeroUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LegacyJournal",
+      "probe": "LegacyJournalUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "LegacyRepeat",
+      "probe": "LegacyRepeatUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "NewTax",
+      "probe": "NewTaxUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "TaxCorrection",
+      "probe": "TaxCorrectionUnreached",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ],
+  "E3-07": [
+    {
+      "inv": "CheckRestrictedDeposit",
+      "probe": "NoRestrictedDeposit",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckRestrictedWithdrawal",
+      "probe": "NoRestrictedWithdrawal",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckCustomer",
+      "probe": "NoCustomer",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckRecomputedDays",
+      "probe": "NoRecomputedDays",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckAccrualTotal",
+      "probe": "NoAccrualTotal",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckLedgerTotal",
+      "probe": "NoLedgerTotal",
+      "status": "violation",
+      "same_first_trace": true
+    },
+    {
+      "inv": "CheckAdvanceTotal",
+      "probe": "NoAdvanceTotal",
+      "status": "violation",
+      "same_first_trace": true
+    }
+  ]
+}
