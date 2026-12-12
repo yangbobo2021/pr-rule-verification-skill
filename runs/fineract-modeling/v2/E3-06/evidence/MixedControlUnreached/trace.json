@@ -1,0 +1,1847 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "ready",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [],
+              "opening": 0,
+              "start": 0,
+              "eligible": false,
+              "version": 0,
+              "before": [],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Load",
+          "location": {
+            "beginLine": 454,
+            "beginColumn": 5,
+            "endLine": 457,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          2,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 760,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "loaded",
+            "result": {
+              "rows": [],
+              "next": 0,
+              "valid": true,
+              "interest": [],
+              "computed": false
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 760,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Run",
+          "location": {
+            "beginLine": 459,
+            "beginColumn": 5,
+            "endLine": 462,
+            "endColumn": 52,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "id": 4,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360200,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "negative",
+                  "amount": 100,
+                  "id": 5,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 6,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "entries": [
+                    {
+                      "day": 760,
+                      "count": 1,
+                      "base": 360000
+                    },
+                    {
+                      "day": 762,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                },
+                {
+                  "kind": "negative",
+                  "amount": -100,
+                  "entries": [
+                    {
+                      "day": 761,
+                      "count": 1,
+                      "base": -360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 760,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360000,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "next": 4,
+              "gl": [],
+              "version": 0,
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0,
+              "posted": 0
+            },
+            "outcome": "pending",
+            "pass": 1,
+            "pc": "calculated",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "id": 4,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360200,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "negative",
+                  "amount": 100,
+                  "id": 5,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 6,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "entries": [
+                    {
+                      "day": 760,
+                      "count": 1,
+                      "base": 360000
+                    },
+                    {
+                      "day": 762,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                },
+                {
+                  "kind": "negative",
+                  "amount": -100,
+                  "entries": [
+                    {
+                      "day": 761,
+                      "count": 1,
+                      "base": -360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 760,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ],
+        {
+          "name": "Write",
+          "location": {
+            "beginLine": 469,
+            "beginColumn": 5,
+            "endLine": 474,
+            "endColumn": 48,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "scenario": "bothPositive",
+            "db": {
+              "balance": 360100,
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "id": 4,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360200,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "negative",
+                  "amount": 100,
+                  "id": 5,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": false
+                }
+              ],
+              "next": 6,
+              "gl": [
+                4,
+                5
+              ],
+              "version": 1,
+              "totalP": 200,
+              "totalN": 100,
+              "totalTax": 0,
+              "posted": 762
+            },
+            "outcome": "committed",
+            "pass": 1,
+            "pc": "readback",
+            "result": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "id": 4,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360200,
+                  "od": 0,
+                  "fresh": true
+                },
+                {
+                  "kind": "negative",
+                  "amount": 100,
+                  "id": 5,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360100,
+                  "od": 0,
+                  "fresh": true
+                }
+              ],
+              "next": 6,
+              "valid": true,
+              "interest": [
+                {
+                  "kind": "positive",
+                  "amount": 200,
+                  "entries": [
+                    {
+                      "day": 760,
+                      "count": 1,
+                      "base": 360000
+                    },
+                    {
+                      "day": 762,
+                      "count": 1,
+                      "base": 360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                },
+                {
+                  "kind": "negative",
+                  "amount": -100,
+                  "entries": [
+                    {
+                      "day": 761,
+                      "count": 1,
+                      "base": -360000
+                    }
+                  ],
+                  "span": {
+                    "lo": 760,
+                    "hi": 762
+                  },
+                  "transferred": false,
+                  "date": 762
+                }
+              ],
+              "computed": true
+            },
+            "loaded": {
+              "rows": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "opening": 0,
+              "start": 760,
+              "eligible": true,
+              "version": 0,
+              "before": [
+                {
+                  "kind": "deposit",
+                  "amount": 360000,
+                  "id": 1,
+                  "day": 760,
+                  "submitted": 760,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 0,
+                  "fresh": false
+                },
+                {
+                  "kind": "withdrawal",
+                  "amount": 720000,
+                  "id": 2,
+                  "day": 761,
+                  "submitted": 761,
+                  "revoked": false,
+                  "balance": -360000,
+                  "od": 360000,
+                  "fresh": false
+                },
+                {
+                  "kind": "deposit",
+                  "amount": 720000,
+                  "id": 3,
+                  "day": 762,
+                  "submitted": 762,
+                  "revoked": false,
+                  "balance": 360000,
+                  "od": 360000,
+                  "fresh": false
+                }
+              ],
+              "totalP": 0,
+              "totalN": 0,
+              "totalTax": 0
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "scenario": "bothPositive",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "next": 4,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "ready",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [],
+            "opening": 0,
+            "start": 0,
+            "eligible": false,
+            "version": 0,
+            "before": [],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "scenario": "bothPositive",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "next": 4,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "loaded",
+          "result": {
+            "rows": [],
+            "next": 0,
+            "valid": true,
+            "interest": [],
+            "computed": false
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 760,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "scenario": "bothPositive",
+          "db": {
+            "balance": 360000,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "next": 4,
+            "gl": [],
+            "version": 0,
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0,
+            "posted": 0
+          },
+          "outcome": "pending",
+          "pass": 1,
+          "pc": "calculated",
+          "result": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 200,
+                "id": 4,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360200,
+                "od": 0,
+                "fresh": true
+              },
+              {
+                "kind": "negative",
+                "amount": 100,
+                "id": 5,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": true
+              }
+            ],
+            "next": 6,
+            "valid": true,
+            "interest": [
+              {
+                "kind": "positive",
+                "amount": 200,
+                "entries": [
+                  {
+                    "day": 760,
+                    "count": 1,
+                    "base": 360000
+                  },
+                  {
+                    "day": 762,
+                    "count": 1,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 760,
+                  "hi": 762
+                },
+                "transferred": false,
+                "date": 762
+              },
+              {
+                "kind": "negative",
+                "amount": -100,
+                "entries": [
+                  {
+                    "day": 761,
+                    "count": 1,
+                    "base": -360000
+                  }
+                ],
+                "span": {
+                  "lo": 760,
+                  "hi": 762
+                },
+                "transferred": false,
+                "date": 762
+              }
+            ],
+            "computed": true
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 760,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "scenario": "bothPositive",
+          "db": {
+            "balance": 360100,
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 200,
+                "id": 4,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360200,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "negative",
+                "amount": 100,
+                "id": 5,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": false
+              }
+            ],
+            "next": 6,
+            "gl": [
+              4,
+              5
+            ],
+            "version": 1,
+            "totalP": 200,
+            "totalN": 100,
+            "totalTax": 0,
+            "posted": 762
+          },
+          "outcome": "committed",
+          "pass": 1,
+          "pc": "readback",
+          "result": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "positive",
+                "amount": 200,
+                "id": 4,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360200,
+                "od": 0,
+                "fresh": true
+              },
+              {
+                "kind": "negative",
+                "amount": 100,
+                "id": 5,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360100,
+                "od": 0,
+                "fresh": true
+              }
+            ],
+            "next": 6,
+            "valid": true,
+            "interest": [
+              {
+                "kind": "positive",
+                "amount": 200,
+                "entries": [
+                  {
+                    "day": 760,
+                    "count": 1,
+                    "base": 360000
+                  },
+                  {
+                    "day": 762,
+                    "count": 1,
+                    "base": 360000
+                  }
+                ],
+                "span": {
+                  "lo": 760,
+                  "hi": 762
+                },
+                "transferred": false,
+                "date": 762
+              },
+              {
+                "kind": "negative",
+                "amount": -100,
+                "entries": [
+                  {
+                    "day": 761,
+                    "count": 1,
+                    "base": -360000
+                  }
+                ],
+                "span": {
+                  "lo": 760,
+                  "hi": 762
+                },
+                "transferred": false,
+                "date": 762
+              }
+            ],
+            "computed": true
+          },
+          "loaded": {
+            "rows": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "opening": 0,
+            "start": 760,
+            "eligible": true,
+            "version": 0,
+            "before": [
+              {
+                "kind": "deposit",
+                "amount": 360000,
+                "id": 1,
+                "day": 760,
+                "submitted": 760,
+                "revoked": false,
+                "balance": 360000,
+                "od": 0,
+                "fresh": false
+              },
+              {
+                "kind": "withdrawal",
+                "amount": 720000,
+                "id": 2,
+                "day": 761,
+                "submitted": 761,
+                "revoked": false,
+                "balance": -360000,
+                "od": 360000,
+                "fresh": false
+              },
+              {
+                "kind": "deposit",
+                "amount": 720000,
+                "id": 3,
+                "day": 762,
+                "submitted": 762,
+                "revoked": false,
+                "balance": 360000,
+                "od": 360000,
+                "fresh": false
+              }
+            ],
+            "totalP": 0,
+            "totalN": 0,
+            "totalTax": 0
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "scenario",
+    "pc",
+    "pass",
+    "db",
+    "loaded",
+    "result",
+    "outcome"
+  ]
+}

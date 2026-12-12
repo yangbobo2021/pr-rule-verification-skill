@@ -1,0 +1,292 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 57819] (Mac OS X 15.3.1 aarch64, Eclipse Adoptium 21.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <WORK>/Model.tla
+Parsing file <TLC_TMP>/Integers.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <TLC_TMP>/Sequences.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <TLC_TMP>/FiniteSets.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <TLC_TMP>/TLC.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <TLC_TMP>/_JsonTrace.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file <TLC_TMP>/Naturals.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <TLC_TMP>/TLCExt.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <TLC_TMP>/Json.tla (jar:file:<TLA2TOOLS>!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Model
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Model
+Starting... (2026-12-13 02:14:52)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 47 distinct states generated at 2026-12-13 02:14:53.
+Error: Invariant LegacyWithAccounting is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ scenario = "receivableFk"
+/\ db = [ balance |-> -360000,
+  rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  next |-> 2,
+  gl |-> {},
+  version |-> 0,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0,
+  posted |-> 0 ]
+/\ outcome = "pending"
+/\ pass = 1
+/\ pc = "ready"
+/\ result = [ rows |-> <<>>,
+  next |-> 0,
+  valid |-> TRUE,
+  interest |-> <<>>,
+  computed |-> FALSE ]
+/\ loaded = [ rows |-> <<>>,
+  opening |-> 0,
+  start |-> 0,
+  eligible |-> FALSE,
+  version |-> 0,
+  before |-> <<>>,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0 ]
+
+State 2: <Load line 454, col 5 to line 457, col 52 of module Model>
+/\ scenario = "receivableFk"
+/\ db = [ balance |-> -360000,
+  rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  next |-> 2,
+  gl |-> {},
+  version |-> 0,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0,
+  posted |-> 0 ]
+/\ outcome = "pending"
+/\ pass = 1
+/\ pc = "loaded"
+/\ result = [ rows |-> <<>>,
+  next |-> 0,
+  valid |-> TRUE,
+  interest |-> <<>>,
+  computed |-> FALSE ]
+/\ loaded = [ rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  opening |-> 0,
+  start |-> 762,
+  eligible |-> TRUE,
+  version |-> 0,
+  before |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0 ]
+
+State 3: <Run line 459, col 5 to line 462, col 52 of module Model>
+/\ scenario = "receivableFk"
+/\ db = [ balance |-> -360000,
+  rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  next |-> 2,
+  gl |-> {},
+  version |-> 0,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0,
+  posted |-> 0 ]
+/\ outcome = "pending"
+/\ pass = 1
+/\ pc = "calculated"
+/\ result = [ rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ],
+         [ kind |-> "negative",
+           amount |-> 100,
+           id |-> 2,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360100,
+           od |-> 100,
+           fresh |-> TRUE ] >>,
+  next |-> 3,
+  valid |-> TRUE,
+  interest |->
+      << [ kind |-> "positive",
+           amount |-> -100,
+           entries |-> <<[day |-> 762, count |-> 1, base |-> -360000]>>,
+           span |-> [lo |-> 762, hi |-> 762],
+           transferred |-> FALSE,
+           date |-> 762 ] >>,
+  computed |-> TRUE ]
+/\ loaded = [ rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  opening |-> 0,
+  start |-> 762,
+  eligible |-> TRUE,
+  version |-> 0,
+  before |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0 ]
+
+State 4: <Write line 469, col 5 to line 474, col 48 of module Model>
+/\ scenario = "receivableFk"
+/\ db = [ balance |-> -360000,
+  rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  next |-> 2,
+  gl |-> {},
+  version |-> 0,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0,
+  posted |-> 0 ]
+/\ outcome = "journal"
+/\ pass = 1
+/\ pc = "readback"
+/\ result = [ rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ],
+         [ kind |-> "negative",
+           amount |-> 100,
+           id |-> 2,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360100,
+           od |-> 100,
+           fresh |-> TRUE ] >>,
+  next |-> 3,
+  valid |-> TRUE,
+  interest |->
+      << [ kind |-> "positive",
+           amount |-> -100,
+           entries |-> <<[day |-> 762, count |-> 1, base |-> -360000]>>,
+           span |-> [lo |-> 762, hi |-> 762],
+           transferred |-> FALSE,
+           date |-> 762 ] >>,
+  computed |-> TRUE ]
+/\ loaded = [ rows |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  opening |-> 0,
+  start |-> 762,
+  eligible |-> TRUE,
+  version |-> 0,
+  before |->
+      << [ kind |-> "withdrawal",
+           amount |-> 360000,
+           id |-> 1,
+           day |-> 762,
+           submitted |-> 762,
+           revoked |-> FALSE,
+           balance |-> -360000,
+           od |-> 360000,
+           fresh |-> FALSE ] >>,
+  totalP |-> 0,
+  totalN |-> 0,
+  totalTax |-> 0 ]
+
+"CounterExample written: trace.json"
+178 states generated, 178 distinct states found, 46 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 01s at (2026-12-13 02:14:54)
