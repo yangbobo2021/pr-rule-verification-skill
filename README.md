@@ -4,13 +4,21 @@
 
 ## 使用
 
-在能读取项目文件的 Agent 中指定功能 PR、固定提交和验收材料，并让它使用 [Skill](pr-rule-verification/SKILL.md)。例如：
+**从功能 PR 提取规则。** 指定功能 PR、固定提交和验收材料，请能读取项目文件的 Agent 使用 [pr-rule-verification](pr-rule-verification/SKILL.md)。
 
 > 使用 PR rule verification 分析当前功能 PR。根据需求、代码差异和测试，直接交付与改动紧密相关、值得做形式化验证的业务规则，并写清适用条件和依据。预期明确时写成规则，有实质分歧时把需决定的问题和可观察的选项写在同一清单里。
 
-规则确定后，可以继续调用同一 Skill 进行源码建模、独立复核和有界检查。建模工具随项目和规则选择。
+**用规则检查一个版本。** 把规则原文和要检查的源码提交交给 [rule-to-tla](rule-to-tla/SKILL.md)。它将代码的处理步骤写成有限的 TLA+ 模型，把业务要求写成单独的检查，交给 TLC 搜索反例。待确认规则的各个选项分别运行。
+
+> 使用 rule-to-tla 检查这条规则和这个提交。先说明需要保留哪些状态、初始值和事件，再按源码建模并执行 TLC。请独立复核每条检查是否真正触发、失败路径是否与源码一致，交付原始输入、模型、命令、结论和复现轨迹。
+
+两份 Skill 可以单独使用。将所需的整个目录（含脚本和参考资料）放在 Agent 能发现 Skill 的位置。建模阶段需要 Python 3.10 或更新版本、Java 和支持 JSON 反例的 TLC。[本机运行说明](rule-to-tla/references/running.md)列出了配置和命令。其他项目无需复制 Fineract 的样本或历史答案。
 
 ## 基准
+
+原规则提取 Skill 保持不变。七个历史案例都有一条提取出的规则能判断其对错。把这七条规则交给独立建模者后，四轮分别命中 **4/7、5/7、5/7、3/7**。当前发布的建模 Skill 采用[第二轮 v1](runs/fineract-modeling/v1/README.md)，其中四例能直接从原断言的首条反例识别。结果来自有限模型，未运行真实 Fineract 服务。
+
+[七个历史样本的建模与 TLC 实验](runs/fineract-modeling/README.md)固定已提取的规则，比较四轮独立建模。可以从[一条规则](runs/fineract-modeling/v0/E3-01/rule.json)跟到[状态和事件](runs/fineract-modeling/v0/E3-01/model/MODEL.md)、[TLA+ 模型](runs/fineract-modeling/v0/E3-01/model/Model.tla)、[反例](runs/fineract-modeling/v0/E3-01/evidence/DeleteById/tlc.log)、[历史对照](runs/fineract-modeling/v0/E3-01/ASSESS.md)和[修复后的同场景检查](runs/fineract-modeling/controls/v0/E3-01/CONTROL.md)。
 
 [Fineract 七例 v0](benchmark/fineract/frozen-v0/PROTOCOL.md) 固定了同期开发材料、独立的缺陷评估材料和判定标准。首次评估聚焦规则提取。运行者按照协议只分发对应阶段的材料。 [首次规则提取结果](runs/fineract-v0-rules-2026-12-12/README.md)。 [两项单阶段改动的盲测](runs/fineract-v0-stage-variants-2026-12-12/README.md)。 [v2 规则覆盖回归](runs/fineract-rule-coverage-v2/README.md)。 [V2 精简版盲测](runs/fineract-rule-coverage-v2-compact/README.md)。
 

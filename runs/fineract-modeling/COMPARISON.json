@@ -1,0 +1,286 @@
+{
+  "v0": {
+    "cases": {
+      "E3-01": "settled",
+      "E3-02": "missed",
+      "E3-03": "missed",
+      "E3-04": "conditional",
+      "E3-05": "missed",
+      "E3-06": "settled",
+      "E3-07": "settled"
+    },
+    "status": {
+      "settled": 3,
+      "missed": 3,
+      "conditional": 1
+    },
+    "hits": [
+      "E3-01",
+      "E3-04",
+      "E3-06",
+      "E3-07"
+    ],
+    "first_trace": [
+      "E3-01",
+      "E3-07"
+    ],
+    "filtered_trace": [
+      "E3-04",
+      "E3-06"
+    ],
+    "new_hits": null,
+    "lost_hits": null,
+    "matched_change": [
+      "E3-01",
+      "E3-04",
+      "E3-06",
+      "E3-07"
+    ],
+    "full_property_cleared": [
+      "E3-01",
+      "E3-04",
+      "E3-07"
+    ],
+    "control_replay_calls": {
+      "model_calls": 117,
+      "scenario_calls": 20,
+      "diagnostic_calls": 10
+    },
+    "checks": {
+      "pass": 72,
+      "violation": 44
+    },
+    "unique_invariants": 111,
+    "trigger_and_violation": 44,
+    "same_first_trace": 44,
+    "other": {
+      "false_positive": 4,
+      "same_case": 4,
+      "unresolved": 32
+    },
+    "tlc": {
+      "calls": 224,
+      "lines": 2401,
+      "states": 431763,
+      "first_seconds": 921.611,
+      "serial_seconds": 606.107,
+      "serial_graph_seconds": 25.383
+    }
+  },
+  "v1": {
+    "cases": {
+      "E3-01": "settled",
+      "E3-02": "settled",
+      "E3-03": "missed",
+      "E3-04": "conditional",
+      "E3-05": "missed",
+      "E3-06": "settled",
+      "E3-07": "settled"
+    },
+    "status": {
+      "settled": 4,
+      "missed": 2,
+      "conditional": 1
+    },
+    "hits": [
+      "E3-01",
+      "E3-02",
+      "E3-04",
+      "E3-06",
+      "E3-07"
+    ],
+    "first_trace": [
+      "E3-01",
+      "E3-02",
+      "E3-06",
+      "E3-07"
+    ],
+    "filtered_trace": [
+      "E3-04"
+    ],
+    "new_hits": [
+      "E3-02"
+    ],
+    "lost_hits": [],
+    "matched_change": [
+      "E3-01",
+      "E3-02",
+      "E3-07"
+    ],
+    "full_property_cleared": [
+      "E3-01",
+      "E3-02",
+      "E3-07"
+    ],
+    "control_replay_calls": {
+      "model_calls": 177,
+      "scenario_calls": 22,
+      "diagnostic_calls": 20
+    },
+    "checks": {
+      "pass": 86,
+      "violation": 44
+    },
+    "unique_invariants": 130,
+    "trigger_and_violation": 44,
+    "same_first_trace": 44,
+    "other": {
+      "false_positive": 2,
+      "same_case": 4,
+      "unresolved": 33
+    },
+    "tlc": {
+      "calls": 267,
+      "lines": 3022,
+      "states": 168544,
+      "first_seconds": 1003.522,
+      "serial_seconds": 856.866,
+      "serial_graph_seconds": 34.675
+    }
+  },
+  "v2": {
+    "cases": {
+      "E3-01": "settled",
+      "E3-02": "missed",
+      "E3-03": "missed",
+      "E3-04": "conditional",
+      "E3-05": "settled",
+      "E3-06": "settled",
+      "E3-07": "settled"
+    },
+    "status": {
+      "settled": 4,
+      "missed": 2,
+      "conditional": 1
+    },
+    "hits": [
+      "E3-01",
+      "E3-04",
+      "E3-05",
+      "E3-06",
+      "E3-07"
+    ],
+    "first_trace": [
+      "E3-01"
+    ],
+    "filtered_trace": [
+      "E3-04",
+      "E3-05",
+      "E3-06",
+      "E3-07"
+    ],
+    "new_hits": [
+      "E3-05"
+    ],
+    "lost_hits": [
+      "E3-02"
+    ],
+    "matched_change": [
+      "E3-01",
+      "E3-04",
+      "E3-06",
+      "E3-07"
+    ],
+    "full_property_cleared": [
+      "E3-01",
+      "E3-04",
+      "E3-06",
+      "E3-07"
+    ],
+    "control_replay_calls": {
+      "model_calls": 227,
+      "scenario_calls": 28,
+      "diagnostic_calls": 10
+    },
+    "checks": {
+      "pass": 104,
+      "violation": 61
+    },
+    "unique_invariants": 165,
+    "trigger_and_violation": 61,
+    "same_first_trace": 61,
+    "other": {
+      "false_positive": 3,
+      "same_case": 6,
+      "unresolved": 47
+    },
+    "tlc": {
+      "calls": 317,
+      "lines": 3901,
+      "states": 116806,
+      "first_seconds": 638.198,
+      "serial_seconds": 799.018,
+      "serial_graph_seconds": 18.354
+    }
+  },
+  "v3": {
+    "cases": {
+      "E3-01": "settled",
+      "E3-02": "missed",
+      "E3-03": "missed",
+      "E3-04": "conditional",
+      "E3-05": "insufficient",
+      "E3-06": "missed",
+      "E3-07": "settled"
+    },
+    "status": {
+      "settled": 2,
+      "missed": 3,
+      "conditional": 1,
+      "insufficient": 1
+    },
+    "hits": [
+      "E3-01",
+      "E3-04",
+      "E3-07"
+    ],
+    "first_trace": [
+      "E3-01"
+    ],
+    "filtered_trace": [
+      "E3-04",
+      "E3-07"
+    ],
+    "new_hits": [],
+    "lost_hits": [
+      "E3-05",
+      "E3-06"
+    ],
+    "matched_change": [
+      "E3-01",
+      "E3-04",
+      "E3-07"
+    ],
+    "full_property_cleared": [
+      "E3-01",
+      "E3-04",
+      "E3-07"
+    ],
+    "control_replay_calls": {
+      "model_calls": 111,
+      "scenario_calls": 16,
+      "diagnostic_calls": 0
+    },
+    "checks": {
+      "pass": 123,
+      "violation": 47,
+      "unreached": 1
+    },
+    "unique_invariants": 163,
+    "trigger_and_violation": 47,
+    "same_first_trace": 47,
+    "other": {
+      "false_positive": 1,
+      "same_case": 4,
+      "unresolved": 39
+    },
+    "tlc": {
+      "calls": 305,
+      "lines": 3667,
+      "states": 155283,
+      "first_seconds": 2102.364,
+      "serial_seconds": 1806.348,
+      "serial_graph_seconds": 40.078
+    }
+  }
+}
