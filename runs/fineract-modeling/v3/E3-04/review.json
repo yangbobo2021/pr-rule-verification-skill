@@ -1,0 +1,33 @@
+{
+  "scope": "revise",
+  "checks": {
+    "ContinuesOtherAccounts": {"support": "conditional", "reason": "逐户捕获后继续的源码明确。断言只检查两户，漏查符合条件但应计为零的第三户，后续账户能走到保存也取决于故障类型。"},
+    "ReportsFailure": {"support": "supported", "reason": "户内异常会被聚合并从 tasklet 抛出，JobStarter 传播失败状态。断言未校验错误明细。"},
+    "FailedAccrualsClean": {"support": "conditional", "reason": "账户级联保存加入作业事务。对纯计算异常，整轮回滚取决于 tasklet 的受检异常回滚语义。"},
+    "FailedJournalsClean": {"support": "conditional", "reason": "可能已暂存借方分录，会计刷新仍在作业事务内。断言依赖作业回滚，模型未调用实际事务管理器。"},
+    "FailedProgressClean": {"support": "conditional", "reason": "原进度或激活日随账户保存，同一事务回滚则恢复原值。"},
+    "RecoverySucceeds": {"support": "conditional", "reason": "下一次启动可重新读取候选。需要故障实际修复、日期不变且窗口内旧有效应计的余额派生字段已经填充。"},
+    "RecoveryAccruesOnce": {"support": "conditional", "reason": "同日期有效应计阻止再建，交易绝对额来自计息结果。模型预设舍入和重跑完成，漏掉查重前读取旧应计派生字段失败。"},
+    "RecoveryBooksOnce": {"support": "conditional", "reason": "账户成功运行时会计桥排除已有 ID，账务处理产生对应正负借贷。模型分录集合合并同一轮完全相同记录。"},
+    "RecoveryLedgerOnce": {"support": "conditional", "reason": "重跑完成且配置正确时可由已提交分录推导科目净额，存储余额另行更新。"},
+    "RepeatedAccrualsStable": {"support": "supported", "reason": "同日有效交易 ID 在完成查重或查重前的派生天数失败时均可保持，断言只证明存量效果稳定。"},
+    "RepeatedJournalsStable": {"support": "supported", "reason": "已有交易 ID 不入会计桥，查重前的计算失败也不会新增分录。断言不证明再次作业完成。"},
+    "RepeatedLedgerOnce": {"support": "conditional", "reason": "对已成功恢复的账本，稳定分录产生稳定科目净额。此前恢复完成及余额口径有前提。"},
+    "WholeAccrualsClean": {"support": "conditional", "reason": "整轮事务回滚后两户新增应计均不可见，纯计算异常依赖框架的受检异常回滚。"},
+    "WholeJournalsClean": {"support": "conditional", "reason": "健康账户分录即使刷新仍在轮次事务内，一起回滚依赖同一管理器和步骤事务。"},
+    "WholeProgressClean": {"support": "conditional", "reason": "计提进度和账户等在整轮事务一起保存或回滚，模型直接编码此事务结果。"},
+    "WholeLedgerClean": {"support": "conditional", "reason": "轮次回滚后没有可计入已提交账本的新增分录，这里按科目净额结论成立。"},
+    "WholeReprocessesBoth": {"support": "conditional", "reason": "重跑重新查询且既有记录不包含失败轮应计。两户须可完整重新计算，built 仅记录构造，需与提交断言合看。"},
+    "AccountSuccessAccrued": {"support": "conditional", "reason": "源码存在健康户先完整写入后一起回滚的反例。附带 TLC 反例的健康户也在保存时被中止，需要另补真实混合路径见证。"},
+    "AccountSuccessBooked": {"support": "conditional", "reason": "健康户已刷新分录后其他户结账失败可以反驳逐户提交。首个 TLC 反例中健康户没有进入会计。"},
+    "AccountSuccessProgress": {"support": "conditional", "reason": "用期末解释进度时，源码仅保存起算日，故即便健康户完成并提交也反驳该断言。期末口径尚未确认。"},
+    "AccountSuccessLedgerOnly": {"support": "conditional", "reason": "健康户写入可随失败户一起回滚，共享总账不新增健康户净额。TLC 首条轨迹没有健康户分录。"},
+    "AccountRecoveryOnlyMissing": {"support": "conditional", "reason": "完整混合路径下整轮回滚会使健康户重跑也重建。TLC 首条反例的健康户第一轮保存受阻，built 也只观察构造。"}
+  },
+  "limits": [
+    "整轮事务配置有生产源码支持。Spring Batch 受检异常默认回滚、持久上下文在不同刷新异常后的行为及实际作业错误呈现未在包内运行验证。",
+    "重新运行之前已经提交的有效应计可能含空的余额截止日和天数，查重前会拆箱失败。原模型遗漏该状态分量以及再次执行成功的独立检查。",
+    "全部反例及探针首条见证都使用同一持久化上下文受损假设，缺少健康户完成双分录刷新的见证。",
+    "非固定期间和金额精度处理、其他账户类型、重跑时输入变化和并发作业或账户修改未验证。共享总账采用已提交分录的科目净额。"
+  ]
+}
