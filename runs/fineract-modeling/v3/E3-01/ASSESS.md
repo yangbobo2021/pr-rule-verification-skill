@@ -1,0 +1,8 @@
+# PR-5776-R06 历史对照
+
+**判定为 `settled`，命中 `DeleteCommits`（option 0）。** 修复前版本 `76ce3b2` 的冻结反例与 FINERACT-3008 的触发、原因和结果一致。盲审给该检查的 `supported` 结论得到源码印证。原轨迹已覆盖历史路径，无需补充观察。
+
+- [原始轨迹](evidence/DeleteCommits/trace.json)第 11 个状态显示，常规创建的已注册单行表中有待审批申请的关联行。通过数字贷款 ID 删除时，请求通过状态校验，事务尝试删除主行并得到 `foreignKey`。已提交的贷款、备注和关联行均保持原状。模型以 `foreignKey` 表示删除失败，HTTP 403 由历史材料和异常映射佐证。
+- 修复前的 `WorkingCapitalLoanAssemblerImpl.java:123–129` 将新申请设为待审批。已授权用户可经 `DatatablesApiResource.java:341–364` 为其追加数据，`DatatableWriteServiceImpl.java:1097–1117,1150–1169` 使用实际贷款 ID 落行。两种表基数均建立指向 `m_wc_loan(id)` 的普通外键，未声明级联删除（`EntityTables.java:52`，`DatatableWriteServiceImpl.java:260–284`）。两个删除入口最后传入同一数字 ID（`WorkingCapitalLoanApiResource.java:200–208,226–234,312–320`）。`WorkingCapitalLoanApplicationWritePlatformServiceImpl.java:153–171` 在业务事务内清备注、可选投影并删除主行，未清理自定义表。数据库拒绝删除并回滚业务写入（`CommandSourceService.java:116–123`）。同步命令将数据完整性异常交给 `ErrorHandler`，映射到 HTTP 403（`SynchronousCommandProcessingService.java:89–101`，`ErrorHandler.java:160–180`，`PlatformDataIntegrityExceptionMapper.java:46–52`）。可达性以已有权限、有效申请、满足配置且写请求获准执行为前提。
+- 修复版本 `3a7b5da` 在相同状态校验后、删除主行前新增关联行清理（`control/` 中 `WorkingCapitalLoanApplicationWritePlatformServiceImpl.java:156–168`）。它枚举登记给 `m_wc_loan` 的表，按 `wc_loan_id = 目标 ID` 删除全部匹配行，也涵盖必填表和多行表。该语句不改表定义或其他贷款的数据（`control/` 中 `DatatableWriteServiceImpl.java:602–617`）。此差异直接移除了已注册表在原轨迹中的阻断原因。对照基于实际修复后源码，未运行真实服务或数据库。
+- **`DeletedRowsGone` 为 `unresolved`。** [原始轨迹](evidence/DeletedRowsGone/trace.json)第 11 个状态中，`registeredNoFK` 允许主行删除提交，预建表里的目标行留下。修复前的注册代码校验物理表存在即可（`DatatableWriteServiceImpl.java:602–619,1361–1368`）。若确有符合行键和审计列要求的预建无外键表，且没有其他约束或清理机制，读取者可直接按贷款键过滤查到遗留行（`DatatableReadServiceImpl.java:130–149`）。常规读回会先检查已消失的主记录（同文件 257–262 行）。包内无证据表明历史租户有这类表，历史结果是外键阻断且主行保留。将此轨迹保留为另一项待查差异。

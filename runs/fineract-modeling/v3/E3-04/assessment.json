@@ -1,0 +1,14 @@
+{
+  "status": "conditional",
+  "invariant": "AccountSuccessBooked",
+  "option": 2,
+  "trace": "observer/trace.json",
+  "observation": "首条原反例中 accountFlush 令持久上下文不可用，两户均在保存阶段中止。补充 TLC 轨迹使用 poison=false，健康户 1 先完成应计及借贷分录刷新，户 2 在分支结账检查处失败，作业报告失败且健康户分录未提交。轨迹抽象了金额、结账配置和事务，未执行真实服务。",
+  "reason": "历史样本要求混合结果时保留健康户成果。修复前按账户 ID 处理，健康户可先刷新分录，另一分支的结账运行时异常穿过事务代理后使共同事务只能回滚。对照实现以 REQUIRES_NEW 隔离每户提交，仍聚合报告失败。本次匹配健康户结果丢失。真实重跑还依赖解除结账限制、日期和配置稳定以及旧有效应计的余额派生字段齐全。",
+  "other": {
+    "AccountSuccessAccrued": "same_case",
+    "AccountSuccessProgress": "unresolved",
+    "AccountSuccessLedgerOnly": "same_case",
+    "AccountRecoveryOnlyMissing": "same_case"
+  }
+}

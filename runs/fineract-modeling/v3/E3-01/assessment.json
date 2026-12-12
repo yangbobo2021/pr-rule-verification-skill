@@ -1,0 +1,11 @@
+{
+  "status": "settled",
+  "invariant": "DeleteCommits",
+  "option": 0,
+  "trace": "evidence/DeleteCommits/trace.json",
+  "observation": "原反例第 11 个状态。常规创建且已注册的单行表有待审批贷款的关联行。按数字 ID 删除到达主行写入，因受限外键回滚，贷款、备注和关联行保留。模型只记录 foreignKey，HTTP 403 由历史和源码映射佐证。未运行真实服务或数据库。",
+  "reason": "修复前的单行及多行建表 DDL 都包含引用 m_wc_loan(id) 的非级联外键。有效申请可先提交再插入关联行，删除路径未清理自定义行，直接尝试删除主行，与 FINERACT-3008 的原因和结果一致。修复后在同一删除路径中先遍历已注册表，按目标 wc_loan_id 清理再删主行。DeletedRowsGone 的成功删除后留行需要兼容的无外键预建表，历史材料未建立此前提。",
+  "other": {
+    "DeletedRowsGone": "unresolved"
+  }
+}

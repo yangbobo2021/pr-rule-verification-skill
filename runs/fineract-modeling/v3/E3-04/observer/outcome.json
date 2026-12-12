@@ -1,0 +1,42 @@
+{
+  "invariant": "AccountSuccessBooked",
+  "command": [
+    "$JAVA",
+    "-Xmx768m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "$TLA2TOOLS_JAR",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "0",
+    "-fp",
+    "0",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "states",
+    "-config",
+    "run.cfg",
+    "-dumpTrace",
+    "json",
+    "trace.json",
+    "Observer.tla"
+  ],
+  "observer_sha256": "57b3ec35e0b753d818de3edd49f2494abaf7726669f110d16b43cc47a8ee6d81",
+  "tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "outcome": {
+    "status": "violation",
+    "exit_code": 12,
+    "generated": 4787,
+    "distinct": 4787,
+    "queue": 287,
+    "depth": 17,
+    "failed": [
+      "ClosedAccountErasesHealthyJournals"
+    ],
+    "seconds": 1.654,
+    "predicate": "ClosedAccountErasesHealthyJournals",
+    "trace_states": 17
+  }
+}
