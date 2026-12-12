@@ -1,0 +1,19 @@
+{
+  "status": "settled",
+  "invariant": "RestrictedReversal",
+  "option": 0,
+  "trace": "observer/trace.json",
+  "observation": "原断言首例在业务当日且没有最近付息日。补充只读观察第 10 状态要求原断言已为假。在业务日及最近付息日 P 均为 3、放宽 N 为 1 时，生效日 D=2 的 50000 分存款在允许边界 P−N 成功入账。日期 2 与 3 的旧应计（ID 2 和 5，100 和 200 分）仍维持原记录且未冲销。证据为冻结模型，金额及 ID 是模型值。",
+  "reason": "源码的全局及截止日检查允许该日期，受限装载包含同账户的两条旧应计，修复前存款受限分支跳过已有冲销调用。对照源码在存取款选择交易集合前执行该调用，按已加载集合将日期不早于 D 的应计标记冲销。历史现象在存款完成时即成立，真实保存、运行时配置和作业环境未经实测。",
+  "other": {
+    "ExactMirror": "same_case",
+    "CustomerBalance": "unresolved",
+    "RestrictedRecomputed": "same_case",
+    "RestrictedRecomputedPivot": "same_case",
+    "TotalInterest": "unresolved",
+    "TotalGL": "unresolved",
+    "CropInterest": "unresolved",
+    "SpanInterest": "unresolved",
+    "EnumInterest": "false_positive"
+  }
+}
