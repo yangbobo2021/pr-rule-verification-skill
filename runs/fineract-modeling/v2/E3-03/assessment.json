@@ -1,0 +1,14 @@
+{
+  "status": "missed",
+  "invariant": "",
+  "option": 0,
+  "trace": "",
+  "observation": "最接近的原反例见 evidence/PayoffReverseReplaysAge/trace.json。日 40 生效的重排提交后，补记日 20 生效的全额纯本金还款，零额重排自动冲正。随后还款冲正提交成功、余额恢复为 150，但原重排未恢复。其余三条原反例是显式撤销重排成功。",
+  "reason": "E3-03 需要等额重排中未付费用与替代分期的关联，较早还款冲正后出现请求失败或重复期号。冻结模型只在孤立算术场景计算费罚，没有费用关系、分期实体号、可冲正的重排前已录还款或历史失败结果。修复前后源码支持清理旧分期双向费用关联的因果，且对照版仍保留零额重排冲正及显式撤销路径。四项业务违例均无历史匹配，无法用只读观察补齐。",
+  "other": {
+    "PayoffReverseReplaysAge": "unresolved",
+    "UndoLaterRejected": "unresolved",
+    "UndoSameDayRejected": "unresolved",
+    "UndoLaterPreserves": "unresolved"
+  }
+}
