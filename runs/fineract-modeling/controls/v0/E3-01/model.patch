@@ -1,0 +1,13 @@
+--- a/Model.tla
++++ b/Model.tla
+@@ -152,7 +152,9 @@
+ 
+ DeleteProjection ==
+     /\ phase = "deleteProjection"
+-    /\ Stage("deleteLoan", [staged EXCEPT !.projections = @ \ {resolved}])
++    (* Clear this loan's rows in registered tables after projection cleanup, before parent deletion. *)
++    /\ Stage("deleteLoan", [staged EXCEPT !.projections = @ \ {resolved},
++        !.rows = {r \in @ : r.loan # resolved \/ staged.definitions[r.table] = "absent"}])
+ 
+ DeleteLoan ==
+     /\ phase = "deleteLoan"

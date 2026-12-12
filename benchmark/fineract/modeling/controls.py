@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import tempfile
 
@@ -77,6 +78,7 @@ def check_focus(root, folder, module, pred, additions):
     outcome=raw['outcome']
     require(raw['tlc_sha256']==read(root/'evidence/results.json')['tlc_sha256'], 'Different TLC')
     require(outcome['predicate']==pred, f'Wrong probe in {folder}')
+    require(outcome['status'] in ('complete','violation'), f'Incomplete check in {folder}')
     parsed=parse((folder/'tlc.log').read_text(),outcome['exit_code'],pred)
     require(all(outcome[k]==v for k,v in parsed.items()), f'Log mismatch for {folder}')
     if outcome['status']=='violation':
@@ -86,6 +88,18 @@ def check_focus(root, folder, module, pred, additions):
     return outcome
 
 
+def diagnostics(after):
+    """Additional observations, kept independent of the matched-change test."""
+    focus = after / 'focus'
+    for row in read(focus / 'diagnostics.json'):
+        mod, deps = row['module'], row.get('uses', [])
+        require(all(re.fullmatch('[a-zA-Z][a-zA-Z0-9_]*', m) for m in [mod, *deps]), 'Invalid module')
+        modules = {m+'.tla':(focus/(m+'.tla')).read_text() for m in [mod, *deps] if m != 'Model'}
+        for pred in row['predicates']:
+            require(re.fullmatch('[a-zA-Z][a-zA-Z0-9_]*',pred), 'Invalid diagnostic')
+            yield 'extra/'+mod+'/'+pred, mod+'.tla', pred, modules
+
+
 def check_case(version,case,args):
     before,after,a=inputs(version,case)
     first,second=[verify_evidence(p/'model',p/'evidence') for p in (before,after)]
@@ -93,10 +107,12 @@ def check_case(version,case,args):
     require(first['runs'][inv]['status']=='violation', 'No original violation')
     if args.replay:
         base=args.replay/'controls'/version/case
-        replay(after/'model',base/'evidence',second,args)
+        if not args.extra:
+            replay(after/'model',base/'evidence',second,args)
     result=dict(invariant=inv, full_graph=second['graph']['distinct'],
                 full_property=[r['runs'][inv]['status'] for r in [first,second]])
-    for name,module,pred,additions in focus_predicates(before,after,a):
+    checks = diagnostics(after) if args.extra else focus_predicates(before,after,a)
+    for name,module,pred,additions in checks:
         statuses=[]
         for side,d in [('before',before),('after',after)]:
             folder=after/'focus'/side/name
@@ -108,6 +124,8 @@ def check_case(version,case,args):
                 require(new['status']==raw['status'], f'Changed result in {folder}')
             statuses.append(raw['status'])
         result[name]=statuses
+    if args.extra:
+        return {k:v for k,v in result.items() if k.startswith('extra/')}
     result['matched_change']=(result['trigger']==['violation','violation']
                               and result['property']==['violation','complete']
                               and result.get('observer',['violation','complete'])==['violation','complete'])
@@ -118,6 +136,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('version',choices=['v0','v1','v2'])
     parser.add_argument('--case',choices=registry(),action='append')
+    parser.add_argument('--extra',action='store_true',help='Only the separate observations in focus/diagnostics.json')
     modes=parser.add_mutually_exclusive_group()
     modes.add_argument('--capture',action='store_true',help='First capture of the probes in a new archive')
     modes.add_argument('--replay',type=Path)
@@ -127,6 +146,8 @@ def main():
     if (args.capture or args.replay) and (not args.jar or not args.jar.is_file() or not shutil.which(args.java)):
         parser.error('Choose Java and TLC')
     cases=args.case or read(RUN/args.version/'RESULTS.json')['hits']
+    if args.extra and not args.case:
+        cases=[c for c in cases if (RUN/'controls'/args.version/c/'focus/diagnostics.json').is_file()]
     rows={case:check_case(args.version,case,args) for case in cases}
     print(json.dumps(rows,indent=2))
 

@@ -57,11 +57,23 @@ python3 -B benchmark/fineract/modeling/review_packet.py review /path/to/fineract
 python3 -B benchmark/fineract/modeling/review_packet.py assess /path/to/fineract E3-04 /tmp/assessment --skill v0
 ```
 
+第三轮先让单独的读码者写一份路径说明，完成后将其交给另一个建模会话。两个会话都看不到历史对照。下列第一条命令仅准备阅读材料。等读码者交付 PATHS.md 后再运行第二条命令。
+
+```sh
+python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/reader --skill v2 --map-only
+python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/author --skill v2 --paths /tmp/reader/PATHS.md
+```
+
+省略 `--paths` 时使用第三轮归档的原始 PATHS.md。review_packet.py 的盲审包没有这份说明，仍由独立复核者根据源码判断。
+
 ## 核对归档或重新执行
+
+从仓库根目录运行 `python3 -B benchmark/fineract/modeling/compare.py`，依次核对已归档的七例输入、盲测、计时、历史评估和修复对照，输出各轮新增、漏掉和仍有其他违例的案例。该命令只读取现有证据，无需 Java。也可以指定 `compare.py v0 v1` 比较前两轮。要让 TLC 重新计算，请用下面的 `--replay`。
 
 ```sh
 python3 -B benchmark/fineract/modeling/verify.py v0
 python3 -B benchmark/fineract/modeling/verify.py v1
+python3 -B benchmark/fineract/modeling/verify.py v2
 python3 -B benchmark/fineract/modeling/verify.py v0 --case E3-04 --replay /tmp/replay
 ```
 
@@ -86,7 +98,7 @@ python3 -B benchmark/fineract/modeling/verify.py v0 --replay /tmp/serial-replay
 python3 -B benchmark/fineract/modeling/measure.py v0 /tmp/serial-replay
 ```
 
-将 v0 改为 v1 即可复跑下一轮。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
+将 v0 改为 v1 或 v2 即可复跑对应轮次。JAR、Java 版本、输入、命令参数和探针顺序均须与原记录一致。输出中的 `first_seconds` 与 `serial_seconds` 是所有原始检查分次启动 Java 的总秒数，`serial_graph_seconds` 单列第二次测量里完整走一遍类型状态图的耗时。每个 `MEASUREMENT.json` 给出这两次测量的汇总。运行时间随机器负载波动。
 
 初版有三项诊断已写在模型中，建模者没有把它们列入统一执行清单。复核后单独补跑，保存在 [E3-01](../../../runs/fineract-modeling/v0/E3-01/diagnostics) 和 [E3-04](../../../runs/fineract-modeling/v0/E3-04/diagnostics)。按上文的原始检查命令使用各自 run.cfg 即可复现。这些诊断不提高历史得分。
 
@@ -108,3 +120,12 @@ python3 -B benchmark/fineract/modeling/controls.py v0 --case E3-04 --replay /tmp
 - `trigger` 检查原场景仍可达。两边都需违反 TriggerAbsent。
 - `property` 检查 `WhenTriggered == TriggerAbsent \/ OriginalInvariant`，将原断言限制到该场景。若有原只读观察，`observer` 还会使用同一份观察文件复跑。
 - `matched_change` 要求同一场景两次均能触发，场景断言和已有的只读观察都从有反例变为穷尽通过。该结论只适用于所选场景，完整业务断言在其他输入下仍可能失败。
+
+触发条件需要在检查结果的同一个状态成立。若只在写入前检查触发，而断言只在提交后生效，两者可能从不相交。对照还要求修复前的组合检查确实给出原来的反例。第一轮的 [E3-01](../../../runs/fineract-modeling/controls/v0/E3-01/CONTROL.md) 记录了两个时点的区别。
+
+部分对照另有更细的检查，用来区分原问题与同一断言覆盖的其他问题。使用下面的命令核对或重跑 `focus/diagnostics.json` 中的检查。它们不改变盲测结果和 `matched_change` 的判定。
+
+```sh
+python3 -B benchmark/fineract/modeling/controls.py v1 --extra
+python3 -B benchmark/fineract/modeling/controls.py v1 --extra --replay /tmp/replay-details
+```

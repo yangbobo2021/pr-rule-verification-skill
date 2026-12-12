@@ -1,0 +1,2016 @@
+{
+  "counterexample": {
+    "action": [
+      [
+        [
+          1,
+          {
+            "phase": "ready",
+            "request": {
+              "operation": "none",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 0,
+            "resolved": 0,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ],
+        {
+          "name": "Start",
+          "location": {
+            "beginLine": 82,
+            "beginColumn": 5,
+            "endLine": 90,
+            "endColumn": 22,
+            "module": "Model"
+          },
+          "context": {
+            "r": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            }
+          },
+          "parameters": [
+            "r"
+          ]
+        },
+        [
+          2,
+          {
+            "phase": "validate",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          2,
+          {
+            "phase": "validate",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ],
+        {
+          "name": "Validate",
+          "location": {
+            "beginLine": 130,
+            "beginColumn": 5,
+            "endLine": 136,
+            "endColumn": 37,
+            "module": "Model"
+          }
+        },
+        [
+          3,
+          {
+            "phase": "deleteNotes",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          3,
+          {
+            "phase": "deleteNotes",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ],
+        {
+          "name": "DeleteNotes",
+          "location": {
+            "beginLine": 150,
+            "beginColumn": 5,
+            "endLine": 151,
+            "endColumn": 71,
+            "module": "Model"
+          }
+        },
+        [
+          4,
+          {
+            "phase": "deleteProjection",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ]
+      ],
+      [
+        [
+          4,
+          {
+            "phase": "deleteProjection",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ],
+        {
+          "name": "DeleteProjection",
+          "location": {
+            "beginLine": 154,
+            "beginColumn": 5,
+            "endLine": 155,
+            "endColumn": 74,
+            "module": "Model"
+          }
+        },
+        [
+          5,
+          {
+            "phase": "deleteLoan",
+            "request": {
+              "operation": "delete",
+              "route": "id",
+              "key": "1",
+              "validity": "ok",
+              "field": "none",
+              "note": false
+            },
+            "before": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "store": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                1,
+                1
+              ],
+              "projections": []
+            },
+            "response": {
+              "loan": 0,
+              "code": "none"
+            },
+            "count": 1,
+            "resolved": 1,
+            "staged": {
+              "loans": [
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "target-old"
+                },
+                {
+                  "status": "pending",
+                  "principal": 100,
+                  "external": "other"
+                }
+              ],
+              "definitions": {
+                "single": "restrict",
+                "multi": "restrict"
+              },
+              "rows": [
+                {
+                  "table": "single",
+                  "loan": 1,
+                  "id": 1,
+                  "value": 1
+                },
+                {
+                  "table": "single",
+                  "loan": 2,
+                  "id": 4,
+                  "value": 4
+                },
+                {
+                  "table": "multi",
+                  "loan": 2,
+                  "id": 5,
+                  "value": 5
+                }
+              ],
+              "notes": [
+                0,
+                1
+              ],
+              "projections": []
+            }
+          }
+        ]
+      ]
+    ],
+    "state": [
+      [
+        1,
+        {
+          "phase": "ready",
+          "request": {
+            "operation": "none",
+            "route": "id",
+            "key": "1",
+            "validity": "ok",
+            "field": "none",
+            "note": false
+          },
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "store": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "response": {
+            "loan": 0,
+            "code": "none"
+          },
+          "count": 0,
+          "resolved": 0,
+          "staged": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          }
+        }
+      ],
+      [
+        2,
+        {
+          "phase": "validate",
+          "request": {
+            "operation": "delete",
+            "route": "id",
+            "key": "1",
+            "validity": "ok",
+            "field": "none",
+            "note": false
+          },
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "store": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "response": {
+            "loan": 0,
+            "code": "none"
+          },
+          "count": 1,
+          "resolved": 1,
+          "staged": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          }
+        }
+      ],
+      [
+        3,
+        {
+          "phase": "deleteNotes",
+          "request": {
+            "operation": "delete",
+            "route": "id",
+            "key": "1",
+            "validity": "ok",
+            "field": "none",
+            "note": false
+          },
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "store": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "response": {
+            "loan": 0,
+            "code": "none"
+          },
+          "count": 1,
+          "resolved": 1,
+          "staged": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          }
+        }
+      ],
+      [
+        4,
+        {
+          "phase": "deleteProjection",
+          "request": {
+            "operation": "delete",
+            "route": "id",
+            "key": "1",
+            "validity": "ok",
+            "field": "none",
+            "note": false
+          },
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "store": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "response": {
+            "loan": 0,
+            "code": "none"
+          },
+          "count": 1,
+          "resolved": 1,
+          "staged": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          }
+        }
+      ],
+      [
+        5,
+        {
+          "phase": "deleteLoan",
+          "request": {
+            "operation": "delete",
+            "route": "id",
+            "key": "1",
+            "validity": "ok",
+            "field": "none",
+            "note": false
+          },
+          "before": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "store": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              1,
+              1
+            ],
+            "projections": []
+          },
+          "response": {
+            "loan": 0,
+            "code": "none"
+          },
+          "count": 1,
+          "resolved": 1,
+          "staged": {
+            "loans": [
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "target-old"
+              },
+              {
+                "status": "pending",
+                "principal": 100,
+                "external": "other"
+              }
+            ],
+            "definitions": {
+              "single": "restrict",
+              "multi": "restrict"
+            },
+            "rows": [
+              {
+                "table": "single",
+                "loan": 1,
+                "id": 1,
+                "value": 1
+              },
+              {
+                "table": "single",
+                "loan": 2,
+                "id": 4,
+                "value": 4
+              },
+              {
+                "table": "multi",
+                "loan": 2,
+                "id": 5,
+                "value": 5
+              }
+            ],
+            "notes": [
+              0,
+              1
+            ],
+            "projections": []
+          }
+        }
+      ]
+    ]
+  },
+  "vars": [
+    "phase",
+    "request",
+    "resolved",
+    "before",
+    "store",
+    "staged",
+    "response",
+    "count"
+  ]
+}
