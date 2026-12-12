@@ -8,3 +8,5 @@ runs/fineract-modeling/controls/**/model.patch whitespace=-blank-at-eol,-blank-a
 # Preserve original model submissions byte for byte for the blind input digests.
 runs/fineract-modeling/**/model/MODEL.md whitespace=-blank-at-eol
 runs/fineract-modeling/**/model/*.tla whitespace=-blank-at-eol
+# Packet copies retain the exact whitespace received before publication.
+runs/fineract-modeling/handoff/**/*.txt -text whitespace=-blank-at-eol

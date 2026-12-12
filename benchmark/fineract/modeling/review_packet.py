@@ -13,6 +13,24 @@ from verify import verify_manifest, verify_evidence
 HERE = Path(__file__).resolve().parent
 
 
+def documents(base, stage):
+    """Use the exact files received by the historical assessor or repair modeler."""
+    key = f'{base.parent.name}/{base.name}/{stage}'
+    receipts = read(RUN / 'handoff/RECEIPTS.json')
+    names = {'assess': {'REVIEW.md', 'review.json'},
+             'control': {'REVIEW.md', 'ASSESS.md', 'assessment.json'}}[stage]
+    if set(receipts.get(key, {})) != names:
+        raise ValueError(f'Incomplete document handoff: {key}')
+    sources = {}
+    for name, expected in receipts[key].items():
+        original = RUN / 'handoff' / key / (name + '.txt')
+        source = original if original.exists() else base / name
+        if digest(source) != expected:
+            raise ValueError(f'Handoff mismatch: {source}')
+        sources[name] = source
+    return sources
+
+
 def add_history(repo, case, target):
     before, after = registry()[case]
     if after != read(HERE / 'inputs.json')[case]['control_revision']:
@@ -57,14 +75,11 @@ def main():
     for name in ['model', 'evidence']:
         shutil.copytree(base / name, dest / name)
     if args.stage in ('assess','control'):
-        for name in ['REVIEW.md', 'review.json']:
-            shutil.copyfile(base / name, dest / name)
+        for name, source in documents(base, args.stage).items():
+            shutil.copyfile(source, dest / name)
         add_history(args.repo, args.case, dest)
     if args.stage == 'control':
         (dest / 'SKILL.md').unlink()
-        (dest / 'review.json').unlink()
-        for name in ['ASSESS.md','assessment.json']:
-            shutil.copyfile(base / name, dest / name)
         if (base / 'observer').exists():
             shutil.copytree(base / 'observer', dest / 'observer')
         (dest / 'out').mkdir()

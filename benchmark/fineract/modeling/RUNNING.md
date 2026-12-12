@@ -53,6 +53,23 @@ TLC 首次遇到不变式违反时返回 12。首反例运行的状态数仅表�
 
 ## 重新准备盲测
 
+如果工作目录只有近期历史，可以在独立临时目录下载这 14 个固定提交。下列命令已在空目录验证，七份源码索引均与[输入清单](inputs.json)相同，每份修复提交的第一个父提交也与清单一致。已具备这些对象的仓库可直接跳到导出步骤。
+
+```sh
+sources=$(mktemp -d)
+git init --bare --quiet "$sources"
+python3 -B - "$sources" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+cases = json.loads(Path('benchmark/fineract/modeling/inputs.json').read_text())
+commits = [row[key] for row in cases.values() for key in ('revision', 'control_revision')]
+subprocess.run(['git', '-C', sys.argv[1], 'fetch', '--no-tags', '--depth=1',
+                'https://github.com/apache/fineract.git', *commits], check=True)
+PY
+```
+
+以下命令中的 `/path/to/fineract` 也可以换成上一步的 `"$sources"`。这个目录仅用于读取源码对象，不会切换现有工作区的提交。
+
 使用 [prepare.py](prepare.py) 和[实验方案](PROTOCOL.md)导出每个版本。建模者只接收一个新导出的文件夹，配上与本地环境一致的 `tlc` 命令和 JAR。评估材料、其他模型、旧版结果和修复提交均放在外面。若已在本地设置上面的两个环境变量，可在导出的文件夹创建下列启动脚本并赋予执行权限。
 
 ```sh
@@ -85,6 +102,8 @@ python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-04 /tmp/a
 ```sh
 python3 -B benchmark/fineract/modeling/prepare.py /path/to/fineract E3-03 /tmp/author-with-pr --skill v3
 ```
+
+评估和修复对照会用到前一阶段的报告。重建工具根据[交付时的原文与摘要](../../../runs/fineract-modeling/handoff/README.md)恢复各自的报告文件。对外展示的链接有时已转为固定提交地址，重建时仍以原始材料包为准。
 
 ## 核对归档或重新执行
 

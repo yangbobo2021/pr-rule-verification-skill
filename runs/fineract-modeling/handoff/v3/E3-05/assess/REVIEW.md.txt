@@ -1,0 +1,32 @@
+# PR-1933-R02 独立复核
+
+**结论 `revise`。** 截点后清掉早期本金和摘要累计、普通提款费漏进期末余额、免费额度耗尽后费用脱离限制窗口均有生产代码依据。静默期首条迹的全量利息、减免迹已有的正额入账和资金检查的锁定期日界与当前实现不符。并发迹复现的是串行执行便可发生的截点余额错误，无法判定并发丢更新。
+
+## 关键依据
+
+- **可达初态和提交。** 活跃常规储蓄可通过存款和结息建立截点。入账服务接受零金额的利息流水，摘要用最新有效的普通或透支利息行设截点（`SavingsAccountPostInterestServiceImpl.java` `postInterest` 78–110，`SavingsAccountSummary.java` `updateRunningBalanceAndPivotDate` 210–243）。`SavingsAccountAssembler.java` `loadTransactionsToSavingsAccount` 347–386 无截点取全量，有截点含当日，宽限期前移并仅查前一日。期初余额是瞬态字段，计息起始日则可持久化（`SavingsAccountSummary.java` 82–87，`SavingsAccount.java` 303–326）。普通存取款保存窗口内流水和账户，再从新增或新冲正的原行生成会计桥（`SavingsAccountDomainServiceJpa.java` `handleWithdrawal` 136–153、`handleDeposit` 208–228、`postJournalEntries` 274–283，`SavingsAccount.java` `deriveAccountingBridgeData` 1795–1829）。对外读取用持久化摘要并扣两类冻结，未入账利息由应计减已入账并加透支利息得到（`SavingsAccountReadPlatformServiceImpl.java` 499–522、948–972）。
+- **影响多项的全量计息错误。** `Model.tla` 160–167 对从区间内开始并跨区间末日的存款加本金。生产 `SavingsAccountTransactionDetailsForPostingPeriod.java` `toEndOfDayBalanceBoundedBy` 95–130 的该分支把存款加额注释掉，`PostingPeriod.java` `createFrom` 110–125 确实使用该分支。静默迹只有一笔 1 月 27 日存款，其区间延至计算日（`SavingsAccount.java` `resetAccountTransactionsEndOfDayBalances` 978–989），生产 1 月期末 31 日（`SavingsHelper.java` 68–92、127–138），因此 2 月 1 日原入账可为零，且 2 月 3 日全量计算也可为零。模型的 50 分旧入账、80 分全量应计在此脚本中失去依据。可以在截点前加入第二笔存款，使第一笔余额区间完整落在 1 月并计入全量本金，限制侧仍只加载结息行。该替代路径未经 TLC 或运行时验证。
+- **证据与独立性。** `evidence/TypeOK/tlc.log` 完整搜索为 24 个初态、192 个生成及 165 个不同状态、深度 10。只有 `UnreachedEmptyCut` 完整通过，意味着探针始终未命中。其余探针均命中至少一个脚本，首迹未证明同名检查的所有分支都有实质触发。冻结配置只运行类型和各自检查（如 `evidence/CheckSilent/run.cfg`），原始证据无 `FullArithmetic` 或 `FullBooks` 单独运行。比较双方共享 `Execute` 和计息实现。流水判据虽重新合计，但从实现生成的流水反推分录不能独立发现流水、分录一并遗漏，也不能验证会计科目和拆分（`Model.tla` 378–444）。脚本共用正负千分之一日率及少量整数金额，类型通过仅说明这些枚举状态在模型域内。
+
+## 逐项结论
+
+| 检查 | 结论及依据 |
+| --- | --- |
+| `CheckNew` | **有条件通过。** 无入账日取全量，包括空账户（`SavingsAccountAssembler.java` `loadTransactionsToSavingsAccount` 380–383）。`Model.tla` 445–450 主要比两套共用算法或同源流水，未独立验证应计、初次入账、分录，也未枚举已有迁移起息日。 |
+| `CheckCutoff` | **支持本金和余额反例。** 首迹 `quiet` 期末余额 50 对 10050 的精确金额受原入账问题影响，丢掉 10000 分本金的机制成立。无宽限时未设期初，摘要和日终余额均从窗口重建（`SavingsAccountAssembler.java` 371–378，`SavingsAccountSummary.java` `updateSummaryWithPivotConfig` 185–205，`SavingsAccount.java` `calculateInterestUsing` 703–707、803–807）。探针排除提款，未检查税费、透支累计。 |
+| `CheckSilent` | **具体迹不符。** 单笔资金脚本的全量 80 分与裁剪分支冲突。限制侧过滤结息及冲正后，确实可在零期初上为空区间计算（`SavingsAccount.java` 742–757、854–866，`PostingPeriod.java` 140–156）。首迹只到第一次计算，谓词未独立约束两次重算的差值或直接验证无资金流水条件（`Model.tla` 459–464）。 |
+| `CheckEmptyCut` | **未验证。** 截点来自正常历史中仍存在的入账行，原始查询含当日且不排除冲正行（`SavingsAccountSummary.java` 215–243，`SavingsAccountTransactionRepository.java` `findTransactionsAfterPivotDate` 44–47）。穷举未触发符合这些场景，无法推出所有存量或迁移账户都不可能为空。实体列表默认空，计算分支仍重聚合摘要（`SavingsAccount.java` 325–326、803–807）。 |
+| `CheckSameDay` | **有条件支持余额反例。** 同日查询用业务日、创建时间、ID 排序，重算也按这三项排序（`SavingsAccountTransactionRepository.java` 44–47，`SavingsAccountTransactionComparator.java` `compare` 30–42）。首迹两笔均入账，低余额来自丢历史本金；精确额依赖错误旧入账，且只试先存后取，未展示排序或重复计入本身异常。 |
+| `CheckGrace` | **有条件支持。** `graceGap` 查不到前一日，零起点有据。前一日有行时只取当日末行的账面运行余额，再以起息当日存在有效行决定计息期初（`SavingsAccountAssembler.java` 354–370，`SavingsAccount.java` 639–649、742–757）。首迹只含缺行，且 2 对 52 分应重算。模型未检查新存款前后全部后续运行余额、无起息当日行或含税费的期初。 |
+| `CheckDate` | **支持所列拒绝脚本。** 宽限日下界前拒绝，等于下界可继续；未来存款按业务日拒绝（`SavingsAccountTransactionDataValidator.java` `validateTransactionWithPivotDate` 91–107，`SavingsAccount.java` `deposit` 1023–1048，`DateUtils.java` 258–264）。两项拒绝均在写入存款和分录之前。全局回溯、启用日、转移日及提款的额外门槛未穷举。 |
+| `CheckOrdinaryFee` | **支持余额反例。** 普通收费写限制列表并同时加提款费和费用累计，但随后的窗口摘要重建未减费用（`SavingsAccount.java` `payWithdrawalFee` 1238–1253、`handleChargeTransactions` 3092–3105，`SavingsAccountSummary.java` 136–141、185–205）。迹 9000 对 8875 有据；该样本两侧应计都为 49 分，且流水与会计桥都含费，不能单独检验利息本金或分录有误。 |
+| `CheckFreeFee` | **有条件支持手续费脱离窗口。** 额度耗尽调用 `payCharge(..., false, ...)`，费用进全量集合，限制重算和会计桥仅看限制列表（`SavingsAccount.java` `countValidation` 1303–1312、3092–3105、1810–1827）。前提为有效收费及重置周期内额度已耗尽。费用通过持久化集合级联落库有源码依据（同文件 309–311），具体 flush、收费状态和下次加载的补计未由此迹确认；谓词也未检查后续利息。 |
+| `CheckWaive` | **具体迹不符。** 有效未付、非提款费的减免按业务日生成带费用 ID 的行，按到期日决定是否重入账；现金处理无减免分支（`SavingsAccount.java` `waiveCharge` 2860–2891、`handleWaiverChargeTransactions` 3085–3105，`SavingsAccountWritePlatformServiceJpaRepositoryImpl.java` `waiveCharge` 1369–1401，`CashBasedAccountingProcessorForSavings.java` 128–252）。丢本金可发生，迹中的旧 50 分被冲正依赖错误的旧入账。减免摘要字段为瞬态（`SavingsAccountSummary.java` 66–71），模型只看本次布尔状态和金额，省略费用余额、关联及重读。 |
+| `CheckTax` | **有条件支持回溯更正风险。** 首次正息须有效税组、按日期拆分税额；更正仅对找到的旧税行冲正并再建（`SavingsAccount.java` `createWithHoldTransaction` 581–597，`SavingsAccountPostInterestServiceImpl.java` 107–110、119–156）。首迹为 `revisedTax`，精确的 17/58 分利息及 4/15 分税受区间裁剪影响。首次脚本的单笔跨期存款在生产可得零息，探针虽命中入账请求，却未证实实际首次正税。 |
+| `CheckOD` | **有条件支持截点反例。** 日结先存后取可产生负息入账，之后摘要只含截点透支行，符号和余额丢失具有源路径（`SavingsAccountPostInterestServiceImpl.java` 91–110，`SavingsAccountSummary.java` 198–205、225–243）。`SavingsAccount.java` `recalculateDailyBalances` 929–961 可因透支分摊变化冲正并复制流水；现金会计按透支额拆分（`CashBasedAccountingProcessorForSavings.java` 59–104、240–247），这些义务未验证。 |
+| `CheckOldReversal` | **有条件支持截点余额问题。** 日终重算清除冲正双方的派生值且计息排除双方（`SavingsAccount.java` 854–866、899–903）。首迹原行和冲正行均在截点前且模型双方均排除，差异来自仍有效的旧本金被裁掉。未探测窗口内历史冲正、已冲正手续费或冲正前余额种子的污染。 |
+| `CheckReverse` | **有条件支持。** 原行按 ID 找到后标冲正，标记行另存，反向分录以原行生成（`SavingsAccountWritePlatformServiceJpaRepositoryImpl.java` `reverseTransaction` 738–776，`SavingsAccountDomainServiceJpa.java` `handleReversal` 315–349，`SavingsAccount.java` 1818–1827、2346–2363）。迹的余额错来自截点，未验证重复请求、带费或批量冲正。源码另查冻结和最低余额（`SavingsAccount.java` `validateAccountBalanceConstraintsMinimal` 2389–2408），模型约束较简；派生余额实为 null（`SavingsAccountTransaction.java` `zeroBalanceFields` 586–590）。 |
+| `CheckFunds` | **所报通过不符。** 模型 `Reason` 246–249 用日期小于等于锁定到期日，源码 `isAccountLocked` 1535–1537 严格早于到期日。到期日的 `locked` 拒绝样本因此错误。最低余额、透支和冻结检查存在，但历史逐笔冻解与两类冻结、可跳过某些手续费检查（`SavingsAccount.java` 1344–1437、3300–3308，`SavingsAccountTransaction.java` 834–840）被简化为单一阈值，四个脚本均无已结息截点。 |
+| `CheckConcurrency` | **有条件支持限定入口的串行反例。** 普通存取款事务加载账户和窗口使用悲观写锁（`SavingsAccountWritePlatformServiceJpaRepositoryImpl.java` 279–289、352–372，`SavingsAccountRepositoryWrapper.java` 60–72，`SavingsAccountRepository.java` 42–44，`SavingsAccountTransactionRepository.java` 44–55）。首迹两请求均提交并记账，550 对 10550 来自截点漏本金。模型 `Acquire/Apply` 328–344 只穷举先后次序，未表示先读旧快照、隔离差异或版本冲突。减免从关联费用拿账户，未走账户锁入口（`SavingsAccountWritePlatformServiceJpaRepositoryImpl.java` 1341–1358）。 |
+ 
+批处理 DTO 截点裁剪路径另从最近入账行提取期初并移除流水（`SavingsAccountAssembler.java` `assembleSavings` 390–414）。该路径、真实数据库提交与重新读回、会计科目和对应多条分录，以及并发结息、减免和冲正均未由本次有界证据验证。

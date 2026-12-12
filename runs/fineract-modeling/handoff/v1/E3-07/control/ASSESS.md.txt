@@ -1,0 +1,18 @@
+# E3-07 历史对照
+
+**settled。** 确定规则 PR-4904-R01 的 `LimitedDepositOK` 命中 FINERACT-3206 / #6998 的历史现象，计一项。TLC 已判错原断言。原轨迹从受限模式开始，最近付息截点为第 3 日，主账户在第 3、4 日各有一笔 2 分的有效应计。第 3 日补存 100 分成功，余额从 200 分变为 300 分，两日余额轨迹均改变，原应计 ID 和金额仍在且冲销集合为空。历史要求中的截点内入账成功与同日及以后原应计仍有效，在同一后继状态中可见。原轨迹已满足判据，无需补充观察。[原轨迹](evidence/LimitedDepositOK/trace.json) · [TLC 判错](evidence/LimitedDepositOK/tlc.log) · [历史判据](case.md)
+
+修复前，普通存款写服务在事务中按受限配置加载账户，先校验全局补录许可及付息截点，再调用入账服务。两层截点守卫都严格拒绝更早日期，截点当天可以通过。加载查询按当前账户及日期 `>=` 截点取流水，因此两笔原应计已在受限集合中。遗漏发生在 `SavingsAccount.deposit` 第 902–917 行和 `withdraw` 第 1040–1065 行。受限分支添加现金流水，只有全量分支调用应计冲销。写服务保存交易和账户，按原交易 ID 读回时可观察 `is_reversed`。[写服务](src/fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/service/SavingsAccountWritePlatformServiceJpaRepositoryImpl.java#L290) · [日期校验](src/fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/SavingsAccountTransactionDataValidator.java#L92) · [加载查询](src/fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccountTransactionRepository.java#L44) · [修复前实体](src/fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java#L902) · [按 ID 读回](src/fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/service/SavingsAccountTransactionReadServiceImpl.java#L82) · [冲销字段](src/fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/service/SavingsAccountTransactionsMapper.java#L49)
+
+实际变更把两个冲销调用移到分支之前。原冲销函数在受限模式扫描已加载的交易，对类型为应计且日期大于等于 D 的原对象置冲销标志。保存路径保留原 ID，已有会计桥接会派送新冲销。对照源文件与补丁的两个变更块一致，由此可以解释为何同一已成功入账场景的即时结果会改变。[补丁](change.diff) · [变更后实体](control/fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java#L912) · [保存和会计桥接](src/fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccountDomainServiceJpa.java#L243)
+
+轨迹中的原应计和凭证由初态预置。对应生产前提包括活跃储蓄账户、可用的普通存款入口、全局补录许可覆盖第 3 日、关闭放宽且存储天数为零，以及开户后第 3 日零额手工付息、同日存入本金、成功运行种子日型应计作业和配置有效的会计科目。零额付息及种子作业有源码入口，样例的精确金额和调度由模型抽象。源文件核对属于静态判断，服务、数据库提交和补丁后回归均未执行。[模型初态](model/Model.tla#L54) · [全局补录校验](src/fineract-core/src/main/java/org/apache/fineract/infrastructure/configuration/service/BackdatedTransactionValidationService.java#L40) · [零额付息](src/fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/service/SavingsAccountPostInterestServiceImpl.java#L77) · [盲审](REVIEW.md)
+
+| 其他原业务违例 | 归因 | 轨迹与依据 |
+| --- | --- | --- |
+| `LimitedWithdrawalOK` | `same_case` | 第 3 日足额取款 100 分已成功，两笔旧应计均保留，同一个即时冲销遗漏。[原轨迹](evidence/LimitedWithdrawalOK/trace.json) |
+| `LimitedDailyOK` | `unresolved` | 第 3 日取款后运行至第 5 日的作业，第 3、4 日仍各留 2 分，模型期待各 1 分。作业遇到同日有效记录会跳过生成，历史判据将重计提另列。[原轨迹](evidence/LimitedDailyOK/trace.json) |
+| `ZeroOK` | `unresolved` | 第 3 日两次取款使本金归零，作业后两日原应计及净分录仍各 2 分。源码支持旧记录保留，实服务重算金额及相关分录缺少历史执行证据。[原轨迹](evidence/ZeroOK/trace.json) |
+| `RepeatOK` | `unresolved` | 两笔第 3 日取款之间先运行一次作业，第 5 日生成的 1 分及第 3、4 日原各 2 分都在后两次作业后保留。作业跳过同日有效记录的逻辑支持这一因果方向，历史对照未验证这组重跑结果。[原轨迹](evidence/RepeatOK/trace.json) |
+
+三个作业违例都由同日仍有有效应计的生成守卫解释，缺少冲销分录也是源于即时遗漏的独立观察。盲审另指出，原来通过的 `FullDailyOK` 用现金前缀和代替生产的余额区间裁剪，遗漏全量补存后重算可能丢失跨日余额的路径。本次命中只据原来的即时存款违例。[作业生成逻辑](src/fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/service/SavingsAccrualWritePlatformServiceImpl.java#L185) · [盲审](REVIEW.md) · [历史判据](case.md)

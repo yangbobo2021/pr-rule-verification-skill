@@ -8,6 +8,7 @@ import sys
 
 from prepare import RUN, read, registry
 from verify import require, verify_manifest
+from review_packet import documents
 
 HERE = Path(__file__).resolve().parent
 
@@ -48,6 +49,9 @@ def compare(version, previous):
     first, observations = [], []
     for case, row in result['cases'].items():
         folder = base/case
+        documents(folder, 'assess')
+        if case in hits:
+            documents(folder, 'control')
         if version == 'v2':
             verify_manifest(folder/'MAP_SHA256SUMS', folder)
         original = read(folder/'evidence/results.json')
