@@ -12,6 +12,15 @@
 
 ## 基准
 
-[Fineract 七例 v0](benchmark/fineract/frozen-v0/PROTOCOL.md) 固定了同期开发材料、独立的缺陷评估材料和判定标准。首次评估聚焦规则提取。运行者按照协议只分发对应阶段的材料。 [首次规则提取结果](runs/fineract-v0-rules-2026-12-12/README.md)。 [两项单阶段改动的盲测](runs/fineract-v0-stage-variants-2026-12-12/README.md)。 [v2 规则覆盖回归](runs/fineract-rule-coverage-v2/README.md)。 [V2 精简版盲测](runs/fineract-rule-coverage-v2-compact/README.md)。 [冻结参考规则集及候选对照](runs/fineract-reference-v1-comparison/README.md)。 [参考规则集 v1.1 修订](benchmark/fineract/reference-v1.1/README.md)。
+[Fineract 七例 v0](benchmark/fineract/frozen-v0/PROTOCOL.md) 固定了同期开发材料、独立的缺陷评估材料和判定标准。首次评估聚焦规则提取。运行者按照协议只分发对应阶段的材料。 [首次规则提取结果](runs/fineract-v0-rules-2026-12-12/README.md)。 [两项单阶段改动的盲测](runs/fineract-v0-stage-variants-2026-12-12/README.md)。 [v2 规则覆盖回归](runs/fineract-rule-coverage-v2/README.md)。 [V2 精简版盲测](runs/fineract-rule-coverage-v2-compact/README.md)。
+
+### 后续优化的验收标准
+
+让 Skill 根据功能实现 PR、同期需求、代码差异和测试，直接交付最终业务规则。重点是本次改动可能影响、出错后有明确业务后果、且值得投入形式化验证成本的行为。规则数量随 PR 的实际改动而定。每条规则写清适用条件、预期结果和依据。需要推断时，由 Skill 综合材料给出最有依据的预期并注明推断依据。
+
+冻结输出后，独立复核两项结果。
+
+1. **精简度**。逐条复核规则是否与 PR 紧密相关、是否有独立的验证价值、是否可以合并重复判据。记录每个 PR 的规则数和不必要的验证项。
+2. **缺陷覆盖**。用冻结的规则逐例判断历史错误行为是否违反规则。必须直接覆盖全部 7 个样本，并记录每例对应的规则、适用条件和判定依据。历史缺陷和修复材料在规则冻结后才用于覆盖复核。
 
 本仓库的 Skill 和评估工具使用 Apache-2.0。Fineract 差异和提交材料来自 Apache Fineract，源位置与许可见 [数据来源](benchmark/fineract/frozen-v0/SOURCES.md) 和 [NOTICE](NOTICE)。
