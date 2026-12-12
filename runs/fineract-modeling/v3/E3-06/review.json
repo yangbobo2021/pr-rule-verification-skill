@@ -1,0 +1,160 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "PurePositive": {
+      "support": "supported",
+      "reason": "单一正余额方向、金额和日期均由分片及批写路径支持。"
+    },
+    "PureNegative": {
+      "support": "supported",
+      "reason": "单一负余额方向成立，样本需要足够的透支限额和有效科目。"
+    },
+    "EndPositive": {
+      "support": "supported",
+      "reason": "首笔负余额先算，正负两种有效流水均按标签和日期处理。"
+    },
+    "EndNegative": {
+      "support": "supported",
+      "reason": "首笔正余额先算，期末负余额样本保留正负两种流水。"
+    },
+    "EndZero": {
+      "support": "supported",
+      "reason": "结零行不进入分片，样本仍保留两类此前的非零利息。"
+    },
+    "SameDay": {
+      "support": "supported",
+      "reason": "同日余额分片配合裁剪时用分片期初加入款会高估次日金额，原始反例可行。"
+    },
+    "RoundSeparately": {
+      "support": "conditional",
+      "reason": "每片单独转货币有依据，样本结果依赖两位币种与租户 HALF_EVEN。"
+    },
+    "ThresholdApplied": {
+      "support": "supported",
+      "reason": "普通用包含比较，透支用严格比较，样本使用 360 日基准。"
+    },
+    "NoHistorySkipped": {
+      "support": "supported",
+      "reason": "调度读取以内连接排除无流水账户。"
+    },
+    "MonthCarry": {
+      "support": "supported",
+      "reason": "已有本金而当月列表为空时直接返回，绕过余额回退。"
+    },
+    "PivotCarry": {
+      "support": "supported",
+      "reason": "切换 pivot 后裁掉付息行，承接余额但无交易片，原始反例可行。"
+    },
+    "PivotJournal": {
+      "support": "supported",
+      "reason": "启用会计映射时 pivot 不分派借贷 ID，单次批写触发科目非空约束。"
+    },
+    "YearBoundary": {
+      "support": "supported",
+      "reason": "一月初的前月正余额承接日被同月过滤漏掉。"
+    },
+    "CalendarMonthNumber": {
+      "support": "conditional",
+      "reason": "样本碰巧以正确余额回退，不能证明月份比较可区分不同年份。"
+    },
+    "Quarter": {
+      "support": "supported",
+      "reason": "跨月季度只选首月交易，次月转负遗漏。"
+    },
+    "Anniversary": {
+      "support": "supported",
+      "reason": "周年期正常跨月，首月过滤漏掉随后月份的负余额贡献。"
+    },
+    "DailyCompounding": {
+      "support": "conditional",
+      "reason": "共享复利值能改变方向金额，样本分位差依赖币种、舍入及 Java 幂精度。"
+    },
+    "MonthlyCompounding": {
+      "support": "supported",
+      "reason": "月末资本化共享普通利息并影响下一期负余额本金。"
+    },
+    "AnnualCompounding": {
+      "support": "supported",
+      "reason": "一月财年样本的年末资本化会共享普通利息并影响下一期透支。"
+    },
+    "AverageBalance": {
+      "support": "conditional",
+      "reason": "年度复利的固定片段支持样本，未覆盖平均余额与其他复利策略的组合。"
+    },
+    "BeforeDue": {
+      "support": "supported",
+      "reason": "日期大于作业业务日时不生成有效交易。"
+    },
+    "NonzeroRateGuard": {
+      "support": "supported",
+      "reason": "两率为零跳过源路径，一类零另一类非零需另测。"
+    },
+    "NetCustomer": {
+      "support": "supported",
+      "reason": "同日样本的实际汇总与错误计息产生的交易一致，但偏离规则正确净额。"
+    },
+    "RepeatEffective": {
+      "support": "conditional",
+      "reason": "四个固定同数据重读样本复用原笔，限稳定版本及同一到期区间。"
+    },
+    "ImmediateRepeat": {
+      "support": "supported",
+      "reason": "已付息账户的日期晚于昨日，被作业读查询过滤。"
+    },
+    "CorrectOrdinary": {
+      "support": "supported",
+      "reason": "原付息日追加后下一业务日按类型更正，另一类的原笔有效。"
+    },
+    "CorrectOverdraft": {
+      "support": "supported",
+      "reason": "相同日期机制按透支类型更正，样本保留普通原笔。"
+    },
+    "CorrectToZero": {
+      "support": "conditional",
+      "reason": "单账户批次无非零新笔，旧笔反转无法落库，同批其它非零新增可改变结果。"
+    },
+    "LegacyPositive": {
+      "support": "conditional",
+      "reason": "未写分录的正余额样本成立，不包含现金会计缺应付导致的回滚。"
+    },
+    "LegacyNegative": {
+      "support": "supported",
+      "reason": "无分录写入配置下，负净额能够按旧透支类型扣减余额。"
+    },
+    "LegacyMixed": {
+      "support": "conditional",
+      "reason": "年度复利且无历史累计样本的净额匹配，未验证旧算法在其他设置的等价。"
+    },
+    "LegacyJournal": {
+      "support": "supported",
+      "reason": "现金账户无应收时批写以科目 0 编制透支分录，外键使该次事务失败。"
+    },
+    "LegacyRepeat": {
+      "support": "supported",
+      "reason": "普通标签无法检索上一轮负净额产生的透支交易，次日重复扣减。"
+    },
+    "NoOverdraft": {
+      "support": "supported",
+      "reason": "不允许透支时走未分片分支，类型和余额符合该样本。"
+    },
+    "NewTax": {
+      "support": "supported",
+      "reason": "作业税 DTO 仅有税组 lookup，无法提供创建税交易所需的有效关联。"
+    },
+    "TaxCorrection": {
+      "support": "conditional",
+      "reason": "实体税可达且旧税被反转后未补，样本的前后适用税均为 2 分。"
+    },
+    "TransferPreserved": {
+      "support": "conditional",
+      "reason": "只比对入账 ID 和金额，真实转账关联没有状态，转账标识为空是模型构造所致。"
+    }
+  },
+  "limits": [
+    "仅 35 条固定历史与至多两轮作业，没有服务执行；金额比较限定所选币种、舍入、部分复利和日历组合。",
+    "未覆盖普通利率为零而透支利率为正时的 null 除法，以及缺应收应付的现金会计正余额落库。",
+    "同批其他账户、版本竞争、READ_UNCOMMITTED 数据来源和复用 DTO 的重试缺少探索。",
+    "相同月份跨年样本的回退掩盖筛选缺口，未覆半年或年度付息、异年同月符号冲突和负期初整期承接。",
+    "已有转账关联、按日税的唯一性、冲销分录和更正至零时的其他批处理历史未核实。"
+  ]
+}

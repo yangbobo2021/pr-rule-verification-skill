@@ -1,0 +1,85 @@
+{
+  "scope": "qualified",
+  "checks": {
+    "ModifyCommits": {
+      "support": "supported",
+      "reason": "有效账号、外部 ID 与客户修改装配到原贷款，校验后 flush，可另写备注。"
+    },
+    "ModifyRowsReadable": {
+      "support": "supported",
+      "reason": "贷款数字 ID 保持，未写数据表。获权限且处于当前客户机构范围的读者按旧贷款及行键读回。"
+    },
+    "ChangedOfficeReadScope": {
+      "support": "supported",
+      "reason": "普通端点按当前客户机构的层级前缀查主行，权限范围确实排除新机构时旧读者失败。"
+    },
+    "ModifiedAliasResolves": {
+      "support": "supported",
+      "reason": "更新原贷款外部 ID，后续查询使用当前存储映射。"
+    },
+    "OldAliasRejected": {
+      "support": "supported",
+      "reason": "串行且旧值未复用时，外部 ID 入口在发命令前拒绝缺失映射。"
+    },
+    "DuplicateRejected": {
+      "support": "supported",
+      "reason": "业务校验在装配前拒绝已被另一营运资金贷款占用的外部 ID。"
+    },
+    "DeleteCommits": {
+      "support": "supported",
+      "reason": "常规建表生成有限制的父键约束；删除路径未清自定义行，实际可达的目标行会阻断删除。"
+    },
+    "DeletedLoanGone": {
+      "support": "conditional",
+      "reason": "带行提交见证依赖预建无父键表。若确已提交，原数字 ID 和外部 ID 均找不到原贷款。"
+    },
+    "DeletedRowsGone": {
+      "support": "conditional",
+      "reason": "兼容无父键预建表可注册，父行若提交删除仍留物理关联行，直接按贷款键查询可观察。"
+    },
+    "DeletedLoanRowsScopedRead": {
+      "support": "conditional",
+      "reason": "带行提交见证依赖预建无父键表，提交后常规回读先因主行缺失而拒绝。"
+    },
+    "DeletePreservesOtherRows": {
+      "support": "supported",
+      "reason": "删除范围限于目标贷款及自有子记录，兄弟贷款和其自定义行无写入。"
+    },
+    "DeletePreservesDefinitions": {
+      "support": "supported",
+      "reason": "删除业务不改表结构、注册或读权限。"
+    },
+    "DeleteRollbackIntact": {
+      "support": "supported",
+      "reason": "备注与贷款删除都在业务事务。外键失败回滚，探针有备注但无投影。"
+    },
+    "NonPendingModifyRejected": {
+      "support": "supported",
+      "reason": "修改前的状态校验直接拒绝非待审批。"
+    },
+    "NonPendingModifyIntact": {
+      "support": "supported",
+      "reason": "状态拒绝发生在装配、持久化和备注写入之前。"
+    },
+    "NonPendingDeleteRejected": {
+      "support": "supported",
+      "reason": "删除前的状态校验直接拒绝非待审批。"
+    },
+    "NonPendingDeleteIntact": {
+      "support": "supported",
+      "reason": "状态拒绝发生在备注、投影和贷款删除之前。"
+    },
+    "ZeroRowDeleteCommits": {
+      "support": "supported",
+      "reason": "目标没有自定义行时无该类外键阻断，普通历史上的自有子记录由删除路径处理。"
+    }
+  },
+  "limits": [
+    "无外键轨迹要求兼容的预建物理表、权限和无额外清理或阻断。常规创建与注销后重注册保留父键约束。",
+    "有限模型仅用两笔贷款、两张表和两次串行请求。未执行实际服务或数据库。",
+    "成功修改限于已授权且实际通过日期、账号唯一性、折扣和计划校验的输入。未探索组装后的拒绝。",
+    "读回必须满足数据表权限和当前客户的机构范围。无外键的物理行通过直接按列查询观察。",
+    "可达性证据覆盖每个触发谓词至少一例，未分别见证入口、布局、来源和数据库前提的组合。",
+    "模型未覆盖并发请求、乐观锁、批次回滚、maker-checker 及预建表自行级联。阻断探针有备注但没有投影。"
+  ]
+}
