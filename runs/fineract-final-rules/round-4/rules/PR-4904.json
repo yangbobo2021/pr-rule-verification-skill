@@ -1,0 +1,140 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "applies": "Savings with effective accruals already recorded in a date range affected by a deposit or withdrawal that passes the existing date and balance rules.",
+      "trigger": "Commit a balance-changing deposit or withdrawal effective on date D. Exercise the full-history mode and the mode limited by the last interest posting date, including a permitted date on or after the cutoff when its configured grace days apply.",
+      "expected": "Immediately reverse every previously effective accrual on or after D in the affected range, including D itself, and post the matching ledger reversals once. Earlier effective accruals keep their original entries. This result is visible in the savings transaction history before the accrual job runs again. A transaction rejected by the existing cutoff or balance checks leaves the accruals and their journal entries effective as before.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1331,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1806,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1885,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3763,
+          "end": 3784,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The withdrawal test verifies immediate reversal at and after the transaction date and protection of earlier accruals. The new deposit hook uses the same date comparison. The earlier PR establishes the valid cutoff modes, the rejection contract and the shared accounting bridge. Applying the accrual rule to every accepted transaction in scope follows from the feature's balance-change requirement."
+    },
+    {
+      "id": "PR-4904-R02",
+      "applies": "Savings with one or more accrual dates invalidated by a historical balance change.",
+      "trigger": "Rerun Add Accrual Transactions For Savings through those dates, including a recalculated accrual interval whose closing balance is now zero.",
+      "expected": "Recalculate invalidated accrual dates from the corrected balance history and restore exactly one current accrual per affected date. A reversed accrual stays in history and cannot block its corrected replacement. A previously accrued date remains eligible for correction even if the corrected closing balance is zero. Keep any valid earlier accruals effective, recognize only the recalculated amount in the ledger after reversals and replacement, and produce no duplicates on another run with the same inputs.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 5,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 68,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The job change explicitly considers reversed dates and admits a replacement with zero closing balance. The existing-date guard and accounting bridge imply checking effective uniqueness, reversal history and the resulting net recognition."
+    },
+    {
+      "id": "PR-4904-R03",
+      "applies": "Savings with accruals whose underlying historical deposit or withdrawal can be corrected or undone.",
+      "trigger": "Adjust the amount or effective date of the original movement, or undo it under the existing validation rules.",
+      "expected": "Invalidate the accruals affected from the first date on which the effective balance history changes, including the earlier of the old and new dates when moving a transaction changes both date ranges. Apply the same reversal and subsequent recalculation rules as for a late deposit or withdrawal. A daily balance recalculation by itself, without invalidation of an accrual, keeps the effective accrual and ledger entry even if its derived overdraft balance differs.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 39,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3064,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3086,
+          "end": 3123,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The earlier PR shows that adjustment replaces the movement and recalculates interest using both effective dates, while undo also recalculates from the changed history. Extending invalidation to these balance changes is an inference from the feature goal. The new balance recalculation guard expressly excludes accruals from the existing copy path."
+    }
+  ]
+}

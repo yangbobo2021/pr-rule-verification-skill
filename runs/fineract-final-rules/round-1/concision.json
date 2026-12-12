@@ -1,0 +1,270 @@
+{
+  "PR-5776-R01": {
+    "status": "keep",
+    "reason": "The registration lifecycle can hide a configured table or publish it under the wrong loan family. Exact entity membership in both directions and the deregister, re-register and delete transitions are supported by the feature scenarios and form one observable registry invariant."
+  },
+  "PR-5776-R02": {
+    "status": "drop",
+    "reason": "The column flags are a schema introspection check with four direct PR tests. The meaningful storage guarantees are the single-row and multi-row behaviors in PR-5776-R03 and PR-5776-R04, and the reserved names appear in PR-5776-R07. Exercise the omitted or false default and explicit true mode in the cardinality scenarios. The remaining primary-key and index metadata does not warrant a separate formal rule."
+  },
+  "PR-5776-R03": {
+    "status": "keep",
+    "reason": "The duplicate create must preserve a previously saved row, which cannot be established by column flags or an error response alone. The fixtures support the one-row lifecycle and rejection for both parents. A before-and-after read establishes preservation after the rejected operation."
+  },
+  "PR-5776-R04": {
+    "status": "keep",
+    "reason": "Entry IDs, parent IDs and bulk deletion create separate paths for accidental data exposure or loss. The published selectors and targeted CRUD tests support a multi-parent fixture that verifies multiple entries under one parent, targeted changes and parent-wide deletion without altering sibling rows outside the requested target."
+  },
+  "PR-5776-R05": {
+    "status": "keep",
+    "reason": "The changed parent resolver controls permissions and office visibility as well as the entity used to resolve an ID. The API contract and the new resolver support this check. Existing administrator tests establish success but cannot establish denial outside the caller's scope or when only a term entity owns the numeric ID."
+  },
+  "PR-5776-R06": {
+    "status": "merge",
+    "with": "PR-5776-R07",
+    "reason": "Successful custom-column changes and reserved-column rejection exercise the same schema update contract and request shape. Use one schema lifecycle per entity. Preserve visible addition, rename with removal of the old name, and visible drop, as well as HTTP 400 and preservation of the schema and parent relationship for invalid create or update requests, including updates that omit apptableName."
+  },
+  "PR-5776-R07": {
+    "status": "keep",
+    "reason": "The changed validation must protect identity columns during the normal update route. Schema preservation and a consistent validation response are independently observable and matter to existing data. The fixture note explicitly identifies the intended HTTP 400 even though ordinary tests currently encode different responses for some columns."
+  },
+  "PR-6078-R01": {
+    "status": "keep",
+    "reason": "An off-by-one date between remote partitioning and execution can omit or misdate transfers. The worker context test and the selection predicate support a cross-stage date invariant, inclusive start and exclusive end checks, and normal completion with no eligible work."
+  },
+  "PR-6078-R02": {
+    "status": "keep",
+    "reason": "The processor now decides recurring eligibility. A wrong calendar boundary changes when money moves, and an invalid amount must never create a financial outcome. The mandate and recurrence fixtures give independent observations of timing, principal, source, destination and transfer type."
+  },
+  "PR-6078-R03": {
+    "status": "merge",
+    "with": "PR-6078-R02",
+    "reason": "Both rules determine whether a mandate produces a transfer and which amount and accounts it uses. A common mandate decision table should preserve the business-date periodic schedule and month-end handling, tenant-local eligibility for a past or current loan installment, no outcome for a future or missing due date or nonpositive due, the exact destination loan due amount for periodic or installment-driven dues transfers, and the instructed amount when a fixed transfer is installment-driven."
+  },
+  "PR-6078-R04": {
+    "status": "keep",
+    "reason": "Priority and stable order determine which destination receives scarce funds. Account grouping and the tie fixture support checking that debits against one source observe the prior committed debit across workers, pages and replay. Counting each instruction once cannot establish the ordering outcome."
+  },
+  "PR-6078-R05": {
+    "status": "keep",
+    "reason": "As transfers change eligibility, a traversal can silently skip payable instructions even when those reached run in the correct order. The page continuation fixture and the multi-page scheduler fixture establish complementary evidence for an exactly-once traversal of the shrinking due set."
+  },
+  "PR-6078-R06": {
+    "status": "keep",
+    "reason": "Chunk rollback and isolated replay are core changes with ledger consequences. A mixed chunk and another partition can verify that funded siblings persist once, failed instructions leave no debit, credit or claim, and later eligible work continues even after several skippable failures."
+  },
+  "PR-6078-R07": {
+    "status": "keep",
+    "reason": "A reader or infrastructure fault has a separate scheduler outcome and can permanently stall a run if treated as a mandate failure. The reader tests, skip-policy tests and commit description support testing termination, failed job status, retained prior commits and later eligibility."
+  },
+  "PR-6078-R08": {
+    "status": "keep",
+    "reason": "The audit record is a distinct observation of a completed, partial or skipped execution. Correct balances alone cannot establish status, amount, durable failure diagnostics, local execution time or progress when history writing fails. Both execution and listener fixtures support keeping the audit contract."
+  },
+  "PR-6078-R09": {
+    "status": "keep",
+    "reason": "Repeated and overlapping scheduler starts can double-debit even if normal chunk replay is correct. The conditional claim and refused-claim fixture support at-most-once commitment on one business date and a retry path after a rolled-back claim."
+  },
+  "PR-6078-R10": {
+    "status": "keep",
+    "reason": "A destination shared across source partitions can lose a credit or acquire a duplicate even with proper source ordering and mandate claims. The commit contract and reconciliation fixture support the exact final balance. Forcing an actual conflict independently checks the one isolated replay, terminal history and later eligibility."
+  },
+  "PR-6078-R11": {
+    "status": "keep",
+    "reason": "Holding back the fee changes principal credited and protects balance constraints. The flat and percentage fee cases, the no-funds fixture and the writer contract support coverage of full, reduced and zero-movement outcomes across fee, precision and savings availability boundaries."
+  },
+  "PR-5102-R01": {
+    "status": "keep",
+    "reason": "An erroneous date gate can block a valid restructuring or replace a schedule before an effective repayment. The ticket, same-day sequence and maturity fixtures support accepted dates and a rejected earlier request with no effective change."
+  },
+  "PR-5102-R02": {
+    "status": "merge",
+    "with": "PR-5102-R01",
+    "reason": "Charge-off is an independent eligibility dimension of the same re-age submission. Include an otherwise eligible charged-off progressive loan with outstanding components in the eligibility cases. Preserve acceptance and successful schedule replacement for that loan, together with the latest repayment boundary, the maturity cases and the state preservation on rejection."
+  },
+  "PR-5102-R03": {
+    "status": "keep",
+    "reason": "Selecting the wrong interest cutoff or counting a disbursement twice changes the borrower's debt. Paired option fixtures and multi-disbursement fixtures support comparing both modes against the same history, checking the posted components and excluding new contractual interest over the extended term."
+  },
+  "PR-5102-R04": {
+    "status": "keep",
+    "reason": "The new amount must become collectible on the requested cadence and sum exactly to the eligible balance. Count, due dates, rounding and removal of original unpaid obligations are independently visible even if the interest cutoff is correct. Schedule fixtures and the previous installment-multiple handling support these checks."
+  },
+  "PR-5102-R05": {
+    "status": "keep",
+    "reason": "Schedule replacement can erase a payment allocation or charge it again. The ticket and fixtures support separate checks for historical partial payments and advances allocated to a replaced installment, preserving paid component totals once and keeping the requested count of new collectible installments."
+  },
+  "PR-5102-R06": {
+    "status": "merge",
+    "with": "PR-5102-R05",
+    "reason": "The shared balance conservation check can cover settlement history and down-payment exclusion on the same loan. Preserve the unchanged down-payment amount and payment record and exclude it from re-aged principal. Also preserve historical paid components and the separate treatment of advances, including the non-interest-bearing variant."
+  },
+  "PR-5102-R07": {
+    "status": "keep",
+    "reason": "Rescheduling an eligible charge changes both what the installments collect and what the charge remains owed. The ticket and charge fixtures support checking separate fee and penalty allocation, final rounding, settled amounts and charge balances as each replacement installment is paid."
+  },
+  "PR-5102-R08": {
+    "status": "merge",
+    "with": "PR-5102-R07",
+    "reason": "The same charge-disposition scenario can include paid and outstanding charges on either side of the re-age date. Preserve the ticket's waiver of future unpaid fees and penalties and their zero contribution to the transaction, schedule, repayments and payoff, alongside collection of the older unpaid charges and their final rounding. Include a future charge due on the first new installment, as the PR fixtures record distribution in that case."
+  },
+  "PR-5102-R09": {
+    "status": "keep",
+    "reason": "Charging back before re-aging changes the balance and component mix fed to amortization. The ticket and default and custom-allocation fixtures support verifying restored principal, interest and charges exactly once. The later-chargeback scenario cannot establish what enters the original re-age calculation."
+  },
+  "PR-5102-R10": {
+    "status": "keep",
+    "reason": "Charging back after re-aging must increase debt once without rewriting an already posted re-age or its original repayment. Both options have fixtures supporting the later allocation and the installment selected for a chargeback on a due date."
+  },
+  "PR-5102-R11": {
+    "status": "keep",
+    "reason": "Chronological replay can silently double the re-aged debt or discard the original terms. The ticket supports comparing against a fresh application to the revised history and observing the revised N+1 amount, the original request terms and the number of effective re-age transactions."
+  },
+  "PR-5102-R12": {
+    "status": "keep",
+    "reason": "Standalone undo is a separate command with a latest-transaction gate. The ticket supports checking restoration on allowed undo and preservation of effective balances, installments and later transactions on a rejected undo."
+  },
+  "PR-5102-R13": {
+    "status": "merge",
+    "with": "PR-5102-R11",
+    "reason": "Use a revised history whose repayment exhausts eligible principal, interest, fees and penalties as the zero case of replay equivalence. The direct application to that same fully settled history supplies the reference case. Preserve zero effective re-ages, zero new collectible installments or amounts, and intact settlement history on both paths."
+  },
+  "PR-5102-R14": {
+    "status": "keep",
+    "reason": "A correctly displayed schedule may still allocate payments incorrectly or prevent loan closure. The installment and payoff fixtures support a downstream check of collectible components, the same-day payoff path, zero outstanding and every obligation met."
+  },
+  "PR-5102-R15": {
+    "status": "keep",
+    "reason": "The changed refund simulation reconstructs transaction history, so correct ordinary repayment and payoff cannot establish the refund amount or accrual. The refund and COB fixtures provide distinct recorded outcomes for allocation, calculated interest refund, and accrual under both re-age options."
+  },
+  "PR-5102-R16": {
+    "status": "keep",
+    "reason": "The fee and its amortization are independent transactions that could incorrectly increase borrower principal after reconstruction. Paired scenarios support seeing both the separately posted fee treatment and preservation of the effective re-age and schedule."
+  },
+  "PR-5102-R17": {
+    "status": "keep",
+    "reason": "A preview can quote different payment terms or inadvertently affect the live loan, even when a posted re-age is correct. The removed preview fixtures establish the earlier observable interface, and the revised posting fixtures establish the new paid-amount treatment for a same-request comparison."
+  },
+  "PR-1933-R01": {
+    "status": "keep",
+    "reason": "The configurable financial-period boundary is the feature's primary acceptance contract. The deposit test covers one rejection. The withdrawal, exact boundary, relaxation, defaults, and unrestricted cases can independently change which money movements commit."
+  },
+  "PR-1933-R02": {
+    "status": "keep",
+    "reason": "Undo and replacement can change already closed history through a different entry point. A separate two-leg adjustment and rollback check protects the original transaction, linked charges, balance, and journals from a rejected second leg."
+  },
+  "PR-1933-R03": {
+    "status": "keep",
+    "reason": "Hold and release change available funds and preserve their own transaction link. Neither posting a deposit nor settling a withdrawal establishes that a rejected release leaves the hold in place or an accepted release restores funds once."
+  },
+  "PR-1933-R04": {
+    "status": "keep",
+    "reason": "The persisted cutoff governs later acceptance and calculation. The owner fixture establishes a null-to-populated distinction. An observable lifecycle check can establish the effective date, exclusion of reversed postings, and stability when no new live posting exists."
+  },
+  "PR-1933-R05": {
+    "status": "keep",
+    "reason": "Full-history replay gives an independent financial oracle for the optimization. Carried-in balance, ordering and exact-once effects on the cutoff date, and the empty or absent cutoff cases can silently change interest and later balances."
+  },
+  "PR-1933-R06": {
+    "status": "keep",
+    "reason": "Validating a second withdrawal against available funds and reconciling principal, charges, waived totals, and product restrictions after reload catches persisted money errors that an interest replay oracle can miss."
+  },
+  "PR-1933-R07": {
+    "status": "merge",
+    "with": "PR-1933-R04",
+    "reason": "The posting lifecycle fixture can be reused for ordinary, as-of, and scheduled entry points. Preserve a second ordinary posting without a supplied date, explicit-date boundary acceptance and rejection, and independently compare manual and scheduled transactions and the persisted cutoff."
+  },
+  "PR-1933-R08": {
+    "status": "keep",
+    "reason": "An unchanged rerun and correction of an existing period with interest, overdraft interest, or tax probe a separate state transition. The first-post cutoff and calculation tests can pass while net totals or replacement postings are accumulated twice."
+  },
+  "PR-1933-R09": {
+    "status": "keep",
+    "reason": "The journal delta has its own evidence and financial consequence. Correct account transactions and balances can coexist with duplicate ledger entries for preexisting items, omitted reversals, or disagreement between the account and the general ledger."
+  },
+  "PR-1933-R10": {
+    "status": "merge",
+    "with": "PR-1933-R05",
+    "reason": "Use the full-history replay oracle for a history that mixes the two modes. Preserve one accepted full-history correction before the old cutoff or a supported transfer, reconcile its original financial effects, then verify that the next bounded calculation uses the resulting cutoff and ledger without losing or counting those effects again."
+  },
+  "PR-4885-R01": {
+    "status": "keep",
+    "reason": "The scheduled selection crosses multiple accounts and product rules, and the owner test observes an eligible account. Checking the absence of both accruals and journals on ineligible products or accounts protects against recognition outside the accounting policy."
+  },
+  "PR-4885-R02": {
+    "status": "keep",
+    "reason": "The one-run owner test establishes approximate coverage. Same-date reruns and catch-up after the business date advances independently test due-date completeness, boundaries, and duplicate recognition in both histories."
+  },
+  "PR-4885-R03": {
+    "status": "keep",
+    "reason": "The magnitude oracle is distinct from schedule and GL routing. A fixture with differing rates, including zero savings rate and a positive eligible overdraft rate, can detect mispriced or skipped interest that the equal-rate owner examples cannot distinguish."
+  },
+  "PR-4885-R04": {
+    "status": "keep",
+    "reason": "A correct accrual amount can still book the wrong side or ledger. Each accrual's linked debit and credit, balance, and product mappings are independent of the calculation. The owner tests establish configured account IDs and provide a concrete oracle to extend."
+  },
+  "PR-4885-R05": {
+    "status": "merge",
+    "with": "PR-4885-R04",
+    "reason": "Missing optional settings are a parameter of the same accrual recognition and GL-routing obligation. Preserve a due overdraft accrual with absent Interest Receivable, the default account on the missing leg, and the configured account on the other leg."
+  },
+  "PR-4885-R06": {
+    "status": "merge",
+    "with": "PR-4885-R04",
+    "reason": "The recognition scenario already produces an accrual with its journal pair. Independently read the accrual transaction type, available principal and customer interest posting totals before and after the job to preserve the distinction between recognition and applying interest to the customer."
+  },
+  "PR-4885-R07": {
+    "status": "keep",
+    "reason": "A failed journal write followed by retry probes a transaction boundary the success tests cannot establish. A partial transaction can block a legitimate retry or leave unmatched recognition, so failure reporting, rollback, and same-date recovery justify separate verification."
+  },
+  "PR-4886-R01": {
+    "status": "keep",
+    "reason": "The changed feature permits independently payable amounts of both interest types on one date. Counts and dates across sign-direction controls and a zero-ending period make the customer charge and credit independently observable."
+  },
+  "PR-4886-R02": {
+    "status": "merge",
+    "with": "PR-4886-R01",
+    "reason": "The same completed-period scenarios can verify transaction occurrence and exact value. Preserve a day-by-day oracle with repeated sign changes and zero days, independent principal and product-rate inputs for each sign, and reconciliation of the separate credit and charge to the persisted balance."
+  },
+  "PR-4886-R03": {
+    "status": "keep",
+    "reason": "A cross-period carried balance and compounding check tests state the single-period examples cannot isolate. The changed shared compounding helper and period builder can shift principal, interest, or recognition across a month or year boundary."
+  },
+  "PR-4886-R04": {
+    "status": "keep",
+    "reason": "Rerunning or repricing a date with both posting types tests identity, correction, and zero-due removal independently from creating both postings initially. The other type and prior reversal history give observable controls for duplicate or misdirected corrections."
+  },
+  "PR-4886-R05": {
+    "status": "keep",
+    "reason": "The two correctly calculated savings transactions can still have journals swapped, duplicated, or posted to the wrong control. Transaction-linked GL pairs and control-account choice give independent evidence beyond the owner fixtures."
+  },
+  "PR-4886-R06": {
+    "status": "keep",
+    "reason": "Opt-out is an explicit product compatibility commitment. The description and legacy accounting path supply a separate calculation and GL oracle for absent optional mapping, while the new fixtures use the configured path."
+  },
+  "PR-4904-R01": {
+    "status": "keep",
+    "reason": "Immediate invalidation on the effective date is the core commitment. The withdrawal fixture establishes one case. Deposit, both history settings, the inclusive date boundary, and surviving earlier and non-accrual transactions supply additional observable outcomes."
+  },
+  "PR-4904-R02": {
+    "status": "keep",
+    "reason": "A failed withdrawal or cutoff rejection probes commit atomicity. The original accruals and journals can be altered even when no new withdrawal appears, so a failure scenario and before-and-after evidence are independently valuable."
+  },
+  "PR-4904-R03": {
+    "status": "keep",
+    "reason": "The owner fixture reports savings reversal flags. Equal and opposite postings on the original GL accounts, traceability, and exact-once behavior after subsequent processing independently establish reversal of the recognized money."
+  },
+  "PR-4904-R04": {
+    "status": "keep",
+    "reason": "The next job and its rerun complete the correction. Corrected nonzero, corrected zero, and zero closing balance with earned interest test amount, date reuse, and repeat recognition after an earlier successful reversal."
+  },
+  "PR-4904-R05": {
+    "status": "keep",
+    "reason": "An accepted adjustment combines undo and replacement. Moving a transaction later gives a distinct interval between the two dates where old accruals can stay incorrectly live even when the replacement path successfully invalidates later dates."
+  },
+  "PR-4904-R06": {
+    "status": "merge",
+    "with": "PR-4904-R01",
+    "reason": "Use the earlier live accruals in the late-transaction fixture and add a balance-recalculation control. Preserve the original transaction IDs, live flags and net GL recognition of accruals outside the affected interval, and verify no copied transaction or duplicate journal appears."
+  }
+}

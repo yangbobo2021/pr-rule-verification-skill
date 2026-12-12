@@ -1,0 +1,548 @@
+{
+  "pr": 5102,
+  "rules": [
+    {
+      "id": "PR-5102-R01",
+      "applies": "Otherwise eligible progressive loans using advanced payment allocation, including charged-off accounts.",
+      "trigger": "Submit re-aging at an eligible point in the loan cycle or with an effective date earlier than the latest repayment.",
+      "expected": "Re-aging is available before, on, and after original maturity, including on the latest repayment date and on charged-off loans. Reject an effective date earlier than the latest repayment and preserve the current schedule and transaction history on rejection.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 5,
+          "end": 12,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 472,
+          "end": 490,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6216,
+          "end": 6234,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6289,
+          "end": 6307,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6417,
+          "end": 6427,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The ticket sets the date floor and charged-off eligibility. The pre-maturity end-to-end scenario, model tests at and after maturity, and validator show that maturity itself is no barrier for progressive loans. Preserving state on rejection follows from the validation boundary."
+    },
+    {
+      "id": "PR-5102-R02",
+      "applies": "Eligible interest-bearing progressive loans using either equal-amortization option, including multiple disbursements completed before re-aging.",
+      "trigger": "Post either interest-handling option and inspect the resulting re-age transaction and repayment schedule.",
+      "expected": "Carry forward outstanding principal from the effective loan history. PAYABLE_INTEREST includes only unpaid interest payable through the effective transaction date. FULL_INTEREST includes the unpaid interest scheduled through the original maturity. The replacement schedule starts on the requested first due date and contains the requested number of installments at the requested cadence. Spread the carried balances in equal installments subject to currency rounding and applicable installment multiples, put residual amounts in the last installment, and reconcile the transaction components and installment totals to the balances carried. With the loan otherwise unchanged, the replacement term adds no new time-based interest to the carried balance. When there is nothing to carry, create no active re-age obligation.",
+      "basis": [
+        {
+          "file": "PR-5102.diff",
+          "start": 472,
+          "end": 490,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 540,
+          "end": 547,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 613,
+          "end": 642,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2517,
+          "end": 2552,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2622,
+          "end": 2641,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4758,
+          "end": 4787,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4937,
+          "end": 4951,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4966,
+          "end": 4970,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5289,
+          "end": 5314,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5348,
+          "end": 5396,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5427,
+          "end": 5449,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Paired tests demonstrate the distinct interest amounts, requested schedule, and principal across disbursements. The calculation and transaction handling imply conservation for other valid frequencies, counts, and supported rounding configurations. Freezing ordinary time-based interest and suppressing active zero-amount re-aging follow from the model changes and zero-amount reversal."
+    },
+    {
+      "id": "PR-5102-R03",
+      "applies": "Loans with a down payment, paid or partly paid earlier installments, or payments made in advance against installments due on or after the re-age date.",
+      "trigger": "Apply re-aging and inspect the old and replacement periods, transaction allocations, and outstanding balances.",
+      "expected": "The down-payment amount and its payment record are preserved. Amounts paid on prior installments retain their paid status and component amounts, and only their unpaid portions enter the new schedule. Prepaid amounts applied to future installments are retained as paid amounts and remain attributable to the original payments even when their old installments are replaced. They are excluded from debt on the requested replacement installments.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 26,
+          "end": 28,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 155,
+          "end": 178,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1577,
+          "end": 1622,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1668,
+          "end": 1693,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2450,
+          "end": 2476,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 3720,
+          "end": 3745,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4410,
+          "end": 4435,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4804,
+          "end": 4819,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4881,
+          "end": 4910,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4980,
+          "end": 5021,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Tests preserve a partial payment on an earlier installment, carry advance payments into a paid period, and retain a separate down-payment record. Mapping and payment-transfer changes imply that prior allocations stay attributable when former due dates disappear."
+    },
+    {
+      "id": "PR-5102-R04",
+      "applies": "Loans being re-aged with outstanding fees or penalties, including non-interest-bearing loans where the outstanding charge predates re-aging.",
+      "trigger": "Re-age a loan with paid and unpaid charges and then service the replacement installments.",
+      "expected": "Spread the unpaid collectible amount of each eligible fee or penalty across the replacement installments, retaining its charge type and putting any rounding difference in the final installment. Include eligible amounts due before re-aging. Preserve paid portions as paid, apply later payments to the corresponding charge shares, and keep waived amounts out of both the new schedule and the payoff balance.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 20,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 28,
+          "end": 28,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 690,
+          "end": 695,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 713,
+          "end": 731,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1343,
+          "end": 1346,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1363,
+          "end": 1397,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1457,
+          "end": 1472,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1518,
+          "end": 1547,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 3524,
+          "end": 3547,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4569,
+          "end": 4575,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5062,
+          "end": 5068,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5130,
+          "end": 5158,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4783,
+          "end": 4785,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5176,
+          "end": 5186,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The original requirement explicitly includes non-interest-bearing loans. Its blanket future-charge waiver conflicts with both option tests that amortize a July charge after the March transaction and the April replacement start. The common rule verifies eligible unpaid amounts and the exclusion of amounts actually waived. The supplied sources establish no universal future-charge date cutoff. The non-interest split is requirement-led because the changed non-interest strategy defaults leave charge splitting disabled."
+    },
+    {
+      "id": "PR-5102-R05",
+      "applies": "Loans with an eligible full or partial chargeback of a repayment, with default or configured chargeback component allocation.",
+      "trigger": "Post a chargeback before re-aging or post a later chargeback against a pre-re-age repayment.",
+      "expected": "Apply the configured chargeback allocation and recognize exactly the amount charged back. For a chargeback already effective at re-aging, include each restored obligation component in the corresponding eligible balance spread across the new installments. For a chargeback effective after re-aging, apply the restored components to the destination installment under the chargeback date and allocation rules, preserving the base re-aged amounts due on other installments and the original repayment record. Reconcile the affected installment, outstanding totals, and chargeback transaction by component.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 10,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 940,
+          "end": 961,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 3293,
+          "end": 3318,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1768,
+          "end": 1791,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1874,
+          "end": 1897,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1972,
+          "end": 1995,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 3904,
+          "end": 3927,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Tests distinguish full and partial returns, default principal allocation, custom component splits, and chargebacks before and after the re-age. The later cases demonstrate that the chargeback is an additional obligation on the scheduled destination, with the original re-age transaction and unrelated rows preserved."
+    },
+    {
+      "id": "PR-5102-R06",
+      "applies": "Re-aged loans with an eligible new backdated repayment or reversal effective before an already recorded re-age, including loans with an additional N+1 installment.",
+      "trigger": "Post the backdated repayment or reversal and allow affected loan transactions to replay.",
+      "expected": "Accept the eligible backdated operation. Reverse and replay the re-age in effective order with its original mode, start date, frequency, and installment count, calculating amounts from the corrected history. The resulting schedule, allocations, and balances match a calculation using the corrected history once. Recompute any N+1 amount affected by replay. If a separate additional installment still applies, preserve its obligation and give it a due date at least as late as its original due date. Otherwise leave no stale or duplicate additional balance.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 14,
+          "end": 16,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4638,
+          "end": 4660,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4873,
+          "end": 4879,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6389,
+          "end": 6400,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The ticket explicitly requires both backdated replay and adjustment of N+1. Using the stored re-age terms and comparing to one chronological calculation are inferred from the promise to replay the same transaction. The merge and renumbering paths support the additional installment's date and balance checks."
+    },
+    {
+      "id": "PR-5102-R07",
+      "applies": "A loan with an active re-age transaction.",
+      "trigger": "Explicitly undo that re-age while it is the latest transaction, or attempt the same operation after a later transaction exists.",
+      "expected": "When the re-age is the latest transaction on the loan, undo succeeds and restores the schedule, component balances, and allocations implied by the remaining effective history. When it is no longer latest, reject direct undo and preserve the active schedule and ledger.",
+      "basis": [
+        {
+          "file": "FINERACT-2354-feature-description.txt",
+          "start": 18,
+          "end": 18,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6385,
+          "end": 6400,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The ticket states when a direct reversal is allowed. Restoration follows from reversing the transaction that moved the outstanding balances. The supplied service hunk places re-aging processing alongside undo but contains no end-to-end undo assertion."
+    },
+    {
+      "id": "PR-5102-R08",
+      "applies": "Loans on a replacement schedule with normal repayments, payoff, or close-of-business accrual processing.",
+      "trigger": "Service the re-aged loan through due dates, a payoff at or before the next scheduled payment, or a close-of-business run.",
+      "expected": "Allocate payments and determine the payoff amount from current re-aged obligations by component. Payment of the full remaining balance, either in installments or as a payoff, leaves zero outstanding and the loan and every installment satisfied. The product's accrual method recognizes the scheduled amounts on the applicable dates. Previously recognized amounts across all affected installments are accounted for once, and repeated processing neither loses carried accruals nor recognizes them twice.",
+      "basis": [
+        {
+          "file": "PR-5102.diff",
+          "start": 540,
+          "end": 547,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1390,
+          "end": 1410,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 1457,
+          "end": 1472,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2288,
+          "end": 2302,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4236,
+          "end": 4250,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4845,
+          "end": 4856,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4911,
+          "end": 4920,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 5118,
+          "end": 5158,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The scenarios observe component allocations, payoff, closure, and later accrual activity. Preserving already recognized amounts across multiple old installments is inferred from transferring eligible accrued amounts into the replacement schedule."
+    },
+    {
+      "id": "PR-5102-R09",
+      "applies": "Re-aged loans that support merchant-issued refunds or payout refunds, including configurations that also calculate an interest refund.",
+      "trigger": "Post an eligible refund after either equal-amortization re-age and run any required loan reprocessing.",
+      "expected": "Allocate the refund against the re-aged obligations using the configured payment allocation. If the product authorizes a separate interest refund, calculate it using the effective transaction history and the persisted re-age mode and terms. Apply each credit once, and reconcile the surviving transaction components, installment paid and outstanding amounts, and payoff balance.",
+      "basis": [
+        {
+          "file": "PR-5102.diff",
+          "start": 2117,
+          "end": 2135,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2183,
+          "end": 2188,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 2266,
+          "end": 2302,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4114,
+          "end": 4136,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4223,
+          "end": 4250,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4543,
+          "end": 4558,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6345,
+          "end": 6384,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Both refund types are exercised across the modes, including examples with and without separate interest refund transactions. The changed refund simulation copies re-age parameters and replays against a regenerated schedule, supporting the history and single-credit checks."
+    },
+    {
+      "id": "PR-5102-R10",
+      "applies": "Re-aged loans configured for buy-down fees and, where applicable, their amortization.",
+      "trigger": "Post a supported buy-down fee after re-aging and process close of business.",
+      "expected": "Record the buy-down fee under its own transaction and recognize any scheduled amortization under the product configuration. The fee and its amortization do not inflate borrower principal, interest, fees, penalties, or the payoff amount on the replacement schedule.",
+      "basis": [
+        {
+          "file": "PR-5102.diff",
+          "start": 2374,
+          "end": 2400,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 4322,
+          "end": 4359,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The payable-interest test retains all schedule totals after fee posting. The full-interest test also records a buy-down-fee amortization through close of business and verifies payoff closure."
+    },
+    {
+      "id": "PR-5102-R11",
+      "applies": "Eligible re-age requests supported by the existing preview operation, including loans with prior or advance payments.",
+      "trigger": "Preview re-aging, then submit the same request with no change in the effective input history.",
+      "expected": "The preview leaves the current schedule and ledger untouched and predicts the schedule dates and component balances produced by successful posting, including preservation of paid amounts and the installment allocation selected by the applicable option.",
+      "basis": [
+        {
+          "file": "PR-5102.diff",
+          "start": 179,
+          "end": 223,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 257,
+          "end": 307,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 362,
+          "end": 382,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5102.diff",
+          "start": 6392,
+          "end": 6400,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The diff shows previews paired with posting and removes their old numerical assertions when the posted schedule changes. Preview parity and absence of posting effects are inferred from that existing workflow. The removed assertions do not establish new fixture values."
+    }
+  ]
+}

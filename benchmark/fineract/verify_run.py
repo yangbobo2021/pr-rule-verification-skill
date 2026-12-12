@@ -22,6 +22,7 @@ CASES = {
 }
 SUPPLEMENT_RULES = {"BS-01", "BS-04", "BS-06"}
 RESULTS = {"direct", "partial", "none"}
+FINAL_DECISIONS = {"keep", "merge", "drop"}
 RULE_HEADING = re.compile(r"(?m)^### (E3-\d\d-R\d+)(?:[^\n]*)\n")
 OWNER = re.compile(r"(?im)^\s*(?:-\s+)?\*{0,2}Owning PR\*{0,2}:\*{0,2}[ \t]*\*{0,2}#(\d+)")
 
@@ -31,9 +32,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def files_match(manifest, directory):
+def files_match(manifest, directory, *, prefix=""):
     for line in manifest.read_text(encoding="utf-8").splitlines():
         expected, name = line.split("  ", 1)
+        if not name.startswith(prefix):
+            continue
         actual = hashlib.sha256((directory / name).read_bytes()).hexdigest()
         require(actual == expected, f"Digest mismatch: {name}")
 
@@ -91,14 +94,84 @@ def summarize(run, rules, selected):
     }
 
 
+def final_rules(run):
+    packets = {}
+    for case, owners in CASES.items():
+        for pr in owners:
+            # The first listed packet is the primary source for a shared PR.
+            packets.setdefault(pr, case)
+    rules = {}
+    counts = Counter()
+    for pr, case in sorted(packets.items()):
+        document = json.loads((run / "rules" / f"PR-{pr}.json").read_text(encoding="utf-8"))
+        require(document["pr"] == pr, f"Wrong PR in PR-{pr}.json")
+        counts[pr] = 0
+        for rule in document["rules"]:
+            rule_id = rule["id"]
+            require(re.fullmatch(fr"PR-{pr}-R[0-9]+", rule_id), f"Invalid rule ID: {rule_id}")
+            require(rule_id not in rules, f"Repeated rule ID: {rule_id}")
+            for field in ("applies", "trigger", "expected", "rationale"):
+                require(rule[field].strip(), f"Missing {field} for {rule_id}")
+            require(rule["basis"], f"Missing source for {rule_id}")
+            for source in rule["basis"]:
+                source_name = source["file"]
+                require(Path(source_name).name == source_name, f"Invalid source file: {source_name}")
+                packet_file = BENCH / "blind" / case / source_name
+                if not packet_file.is_file():
+                    packet_file = run / "context" / str(pr) / source_name
+                require(source["kind"] in {"requirement", "test", "inference"}, f"Invalid source kind for {rule_id}")
+                line_count = len(packet_file.read_text(encoding="utf-8").splitlines())
+                require(1 <= source["start"] <= source["end"] <= line_count, f"Invalid citation for {rule_id}")
+            rules[rule_id] = pr
+            counts[pr] += 1
+    return rules, dict(counts)
+
+
+def summarize_final(run, rules, counts):
+    decisions = json.loads((run / "concision.json").read_text(encoding="utf-8"))
+    require(set(decisions) == set(rules), "Expected one concision decision per final rule")
+    for rule_id, row in decisions.items():
+        require(row["status"] in FINAL_DECISIONS, f"Invalid concision decision: {rule_id}")
+        require(row["reason"].strip(), f"Missing concision reason: {rule_id}")
+        if row["status"] == "merge":
+            target = row["with"]
+            require(target in rules and target != rule_id, f"Invalid merge target: {rule_id}")
+    reviews = json.loads((run / "coverage.json").read_text(encoding="utf-8"))
+    require(set(reviews) == set(CASES), "Expected one coverage decision per benchmark case")
+    for case, row in reviews.items():
+        require(row["status"] in RESULTS and row["reason"].strip(), f"Invalid coverage decision: {case}")
+        for rule_id in row["rules"]:
+            require(rules.get(rule_id) in CASES[case], f"Invalid cited final rule: {rule_id} for {case}")
+        require(row["status"] != "direct" or row["rules"], f"Missing direct evidence for {case}")
+    direct = sorted(case for case, row in reviews.items() if row["status"] == "direct")
+    return {
+        "cases": len(CASES),
+        "final_rule_count": len(rules),
+        "per_pr": counts,
+        "keep": sum(row["status"] == "keep" for row in decisions.values()),
+        "merge": sum(row["status"] == "merge" for row in decisions.values()),
+        "drop": sum(row["status"] == "drop" for row in decisions.values()),
+        "direct": direct,
+        "partial": sorted(case for case, row in reviews.items() if row["status"] == "partial"),
+        "none": sorted(case for case, row in reviews.items() if row["status"] == "none"),
+        "all_cases_direct": len(direct) == len(CASES),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--selection-only", action="store_true", help="confirm candidate ownership and selection budget")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--selection-only", action="store_true", help="confirm candidate ownership and selection budget")
+    mode.add_argument("--final-rules", action="store_true", help="verify direct rule output and summarize both reviews")
     args = parser.parse_args()
     try:
-        files_match(BENCH / "SHA256SUMS", ROOT)
+        files_match(BENCH / "SHA256SUMS", ROOT, prefix="benchmark/fineract/frozen-v0/")
         files_match(args.run / "FROZEN_OUTPUT_SHA256SUMS", args.run)
+        if args.final_rules:
+            rules, counts = final_rules(args.run)
+            print(json.dumps(summarize_final(args.run, rules, counts), indent=2))
+            return
         rules = candidate_rules(args.run)
         selected = frozen_selection(args.run, rules)
         if args.selection_only:

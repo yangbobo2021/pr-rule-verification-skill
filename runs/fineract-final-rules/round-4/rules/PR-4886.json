@@ -1,0 +1,248 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "applies": "Savings with overdraft enabled and a configured Interest Receivable account, for each posting interval with eligible savings interest, overdraft interest, or both.",
+      "trigger": "Run Post Interest For Savings through the interval's configured posting date.",
+      "expected": "Post one effective ordinary interest credit for the eligible positive-balance portion and one effective overdraft interest debit for the eligible negative-balance portion whenever each amount is due. Post both on the interval's posting date when both are due, whether the closing balance is positive, negative or zero. Compute each amount over the dates to which its actual balance applies using its own rate and the configured calculation basis, day count, compounding, thresholds and currency precision. A period that earns just one kind of interest has just that posting. Apply each amount to the customer's running balance once.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 404,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 446,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 804,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 858,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 906,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 975,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1034,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The distinct positive-only, negative-only and both sign-transition tests assert counts, dates and amounts. Posting both eligible amounts when the period ends at zero follows from their separate earning dates. The change sends the account's existing calculation settings to each portion."
+    },
+    {
+      "id": "PR-4886-R02",
+      "applies": "Savings whose interest calculation passes through multiple posting intervals, including intervals with carried balances or dates that share a calendar month number across years.",
+      "trigger": "Post interest in a run that spans intervals, uses a different supported posting frequency, or encounters an interval with no new deposit or withdrawal.",
+      "expected": "Use the complete configured date interval and the carried balance for that interval, including qualifying days with no transaction. A movement contributes from its effective date for the time its resulting balance applies. Movements in other intervals have no effect except through legitimate carried state. Prior interest contributes to the next calculation only under the account's compounding, transfer and lock rules, so calendar boundaries alone neither compound nor discard it.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 258,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 177,
+          "end": 217,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 404,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 407,
+          "end": 458,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 505,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 927,
+          "end": 935,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 995,
+          "end": 1003,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests measure days between movements and the posting endpoint. The prior interval calculation and transfer guard establish what carries forward. The new transaction partition and month change expose material risks around date boundaries, intervals without movements and valid posting settings outside the test month."
+    },
+    {
+      "id": "PR-4886-R03",
+      "applies": "A period with an existing ordinary or overdraft posting, including one with both types on the same date.",
+      "trigger": "Run posting again with unchanged inputs, or recalculate an eligible period after a balance correction.",
+      "expected": "Match existing effective postings by account, date and type. A repeat leaves a single effective posting and its associated journals for each amount due. If the amount of one type changes or is no longer due, correct or reverse that type and its ledger effect independently. The other type stays effective with its original amount and entries when its calculation is unchanged. A reversed prior posting cannot stand in for an amount that is still due.",
+      "basis": [
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests require distinct postings on one date. The new lookup distinguishes types and excludes reversals. The recalculation path creates the corresponding type of replacement and the journal path associates entries with a persisted posting."
+    },
+    {
+      "id": "PR-4886-R04",
+      "applies": "Savings postings using the periodic-accrual interest mappings, including different savings products processed in a single batch.",
+      "trigger": "Post ordinary interest or an overdraft interest adjustment in a successful batch, or retry after one transaction in the batch fails to persist.",
+      "expected": "Debit Interest Payable and credit Savings Control for ordinary interest. Credit Interest Receivable for overdraft interest and debit Savings Control when the posting's running balance is positive, or Overdraft Portfolio Control when it is zero or negative. The balanced pair uses the posting amount and the actual persisted savings posting's identity, date, currency, office and its own product's mappings, including when another product type has the same numeric product ID. If one posting fails, any committed postings still have their own complete ledger pairs. A successful retry completes the batch without duplicating earlier results.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 535,
+          "end": 562,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 572,
+          "end": 578,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 620,
+          "end": 648,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description requires the receivables treatment for overdraft. The selected account roles depend on the posting type and running balance. Mapping joins and the batch lookup by transaction reference make ownership and correct association observable. The removal of the lookup guard exposes the impact a failed transaction can have on the journals of other persisted postings."
+    },
+    {
+      "id": "PR-4886-R05",
+      "applies": "Savings products without Interest Receivable configured, including products that already post interest with cash accounting or legacy overdraft treatment.",
+      "trigger": "Run Post Interest For Savings with these products, alone or alongside products that use the new mapping.",
+      "expected": "Post the interest and resulting customer balance according to the product's existing calculation and posting rules. Use the previously valid accounting route where journals are required, including the existing Interest on Savings expense debit and Savings Control credit for the ordinary legacy route. Leave products without accounting free of interest journals. An absent optional mapping cannot block or impose a new ledger route on these products.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 454,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 545,
+          "end": 562,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 620,
+          "end": 648,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description explicitly preserves products without the receivables account. The existing single calculation path and removed journal routing establish the compatibility expectation, including the legacy guard for products without accounting accounts."
+    }
+  ]
+}

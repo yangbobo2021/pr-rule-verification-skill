@@ -1,0 +1,515 @@
+{
+  "pr": 1933,
+  "rules": [
+    {
+      "id": "PR-1933-R01",
+      "applies": "A regular savings operation subject to the cutoff, including direct deposit, direct withdrawal, undo by original transaction date, hold or release by operation date, or a dated manual interest posting.",
+      "trigger": "Submit an otherwise valid operation before, on, or after the applicable cutoff. Exercise the permission switch and the optional relaxation in tenant-local dates.",
+      "expected": "If allow-backdated-transaction-before-interest-posting is enabled, as by default, the existing backdating rules apply. If it is disabled and the account has a last interest posting date D, reject a date strictly before D, or strictly before D minus the configured number of days when relaxation is enabled. The cutoff itself is permitted subject to the operation's existing rules. With no recorded D there is no cutoff rejection. A rejected operation creates no transaction, balance change, hold, reversal, or accounting effect and reports the savings date restriction. The direct savings deposit rejection returns HTTP 403 and error.msg.savings.transaction.is.not.allowed.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 25,
+          "end": 46,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 500,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2832,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2864,
+          "end": 2884,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2951,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3029,
+          "end": 3038,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3434,
+          "end": 3449,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3454,
+          "end": 3469,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3830,
+          "end": 3846,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The original feature defines the global permission and the validator supplies the inclusive boundary. A deposit test checks the rejection response. The other listed operations call the same validator and reject before committing their effects."
+    },
+    {
+      "id": "PR-1933-R02",
+      "applies": "A savings account with or without a previously recorded interest posting date, including an existing account upgraded without a populated date.",
+      "trigger": "Calculate interest without posting, post interest through a supported entry point, or read the account summary after a posting.",
+      "expected": "A calculation alone cannot advance the last posting date or create a posting credit. After posting, the public interestPostedTillDate reflects the most recent effective savings interest posting transaction date, distinct from the calculation date and from any relaxation-adjusted cutoff. An account with no stored posting date, including one upgraded with existing history, can start with a null value and is handled by normal calculations.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 2122,
+          "end": 2132,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2233,
+          "end": 2247,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2297,
+          "end": 2303,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2721,
+          "end": 2742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3658,
+          "end": 3662,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3710,
+          "end": 3719,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3754,
+          "end": 3763,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests distinguish posting from calculation. The summary stores the posting transaction's date and the migration allows a missing date. The cutoff subtraction is used to select and validate, not as the date shown in the summary."
+    },
+    {
+      "id": "PR-1933-R03",
+      "applies": "A savings account using restricted mode, with an account history that may begin before the last posting, include multiple transactions on the boundary, or have no transactions or recorded cutoff.",
+      "trigger": "Calculate or post interest against that account, with or without the enabled relaxation.",
+      "expected": "With a cutoff, the calculation reuses the balance and summary carried forward from the earlier history and processes the necessary transactions on and after the effective cutoff, including every qualifying same-day transaction in ledger order. With no cutoff, calculation uses available full history and an empty ledger is valid. For equivalent eligible histories and product settings, derived daily balances and interest are the same as full-history calculation. Earlier ledger entries remain available for normal account history.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1003,
+          "end": 1028,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1048,
+          "end": 1092,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1749,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2094,
+          "end": 2096,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2335,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1244,
+          "end": 1269,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The optimization is in transaction selection and starting balance. Equivalent balances and interest are inferred because the issue changes how much history is processed. The no-cutoff fallback and inclusive date query give concrete verification cases."
+    },
+    {
+      "id": "PR-1933-R04",
+      "applies": "A savings account using restricted mode, including accounts with a nonzero carried balance, later transactions, fees, holds, overdraft, or a required minimum balance.",
+      "trigger": "Commit an allowed deposit, withdrawal, or charge waiver, including after earlier interest postings and at dates inside an enabled relaxation window.",
+      "expected": "After reload, transactions, running and available balances, and cumulative totals agree with the effective ledger. The account retains pre-cutoff contributions, includes each new deposit, withdrawal or fee once, and reflects a waiver in charge state and waiver totals for its type. A withdrawal that would violate the existing balance, hold, or overdraft rules is rejected atomically. A permitted backdate makes subsequent balances and affected interest consistent with the newly dated entry.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1170,
+          "end": 1188,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1275,
+          "end": 1318,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1817,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1896,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2144,
+          "end": 2211,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3208,
+          "end": 3264,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The PR sends these writes through the shortened transaction list. The full-ledger reconciliation and atomic balance result follow from preserving the financial effects of the operations under the calculation optimization."
+    },
+    {
+      "id": "PR-1933-R05",
+      "applies": "A savings account eligible for interest posting, including when the restricted mode is active and there is a previous interest posting, configured overdraft interest, or applicable interest withholding tax.",
+      "trigger": "Post interest through the manual command with or without an as-of date, or through the scheduled job. Repeat the same eligible posting or process an eligible relaxed-date operation that changes previously posted interest.",
+      "expected": "An ordinary post without an explicit date remains valid for eligible accounts and posts through the ordinary processing date. An explicit date remains subject to cutoff and existing activation and transaction-date rules. Manual and scheduled posting at the same effective date produce the same ledger and totals. Each period has one effective posting for the amount due and applicable withholding once. Repeating an unchanged posting leaves both ledger and summary stable. If a permitted backdate changes a posted amount, the corrected interest and applicable tax replace or offset the affected result exactly once.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 813,
+          "end": 875,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 897,
+          "end": 903,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 929,
+          "end": 939,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1244,
+          "end": 1269,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1823,
+          "end": 1835,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1902,
+          "end": 1914,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2216,
+          "end": 2255,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2921,
+          "end": 2957,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2971,
+          "end": 3016,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3598,
+          "end": 3615,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The diff routes manual and scheduled posting through the same configuration and distinguishes new from existing postings. Period uniqueness and total stability are inferred from the existing posting lookup and from preserving its monetary outcome in the new mode."
+    },
+    {
+      "id": "PR-1933-R06",
+      "applies": "A savings write using the restricted transaction list with accounting enabled, including when its ledger changes through a repost, fee, waiver or reversal.",
+      "trigger": "Commit the operation or repeat a calculation or posting that makes no new accounting-relevant change.",
+      "expected": "The journal reflects each newly committed transaction, associated fee or tax, and any new reversal exactly once as required by the account's accounting setup. Reading or recalculating a transaction already represented in the journal does not book it again. A failed operation does not leave journal movements or transaction rows from the failed attempt.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 1322,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1844,
+          "end": 1856,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1917,
+          "end": 1929,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1963,
+          "end": 1982,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2971,
+          "end": 3016,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3253,
+          "end": 3264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3345,
+          "end": 3365,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The changed paths pass pre-operation transaction and reversal IDs with the selected ledger to the accounting bridge. Exactly-once accounting and atomic persistence are the observable purpose of tracking those IDs."
+    },
+    {
+      "id": "PR-1933-R07",
+      "applies": "An existing savings account with a previous posting and a transaction that can otherwise be undone or adjusted under the operation's rules.",
+      "trigger": "Undo a transaction that passes its date check, or adjust a supported deposit or withdrawal.",
+      "expected": "Undo reverses the identified entry with its dependent effects. Adjustment reverses the prior entry and retains one valid replacement. If an accepted change involves a date before an existing posting, the affected interest and subsequent running balances are recomputed from sufficient history. Validations of funds and existing linked-transfer rules still apply, and summary and journal reconcile with the resulting active entries.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 3020,
+          "end": 3064,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3068,
+          "end": 3088,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3089,
+          "end": 3124,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2137,
+          "end": 2146,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Undo and adjustment deliberately retain full-ledger correction after the PR. Both relevant dates participate in the adjustment's interest repost decision. The final reconciliation is inferred from the existing recalculation, balance validation and journal calls."
+    },
+    {
+      "id": "PR-1933-R08",
+      "applies": "An active savings account with sufficient withdrawable funds for an eligible hold, or an existing eligible unreleased hold, including a hold created before the last interest posting.",
+      "trigger": "Place a dated hold or release the existing hold after a subsequent interest posting.",
+      "expected": "A hold obeys its existing latest-transaction-date and balance rules. On success the hold reduces available funds and is represented by its transaction. An eligible release restores the held amount once and links the release to the original hold, even when the original hold date predates the filtered transaction window. A rejected hold or release leaves available funds and the original link unchanged.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 515,
+          "end": 531,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1629,
+          "end": 1647,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3426,
+          "end": 3449,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3452,
+          "end": 3472,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The hold path retains the latest-transaction check. Release resolves its original hold independently and applies the date check to the release transaction, so a pre-cutoff hold can retain its lifecycle."
+    },
+    {
+      "id": "PR-1933-R09",
+      "applies": "A savings account in restricted mode where deposits, withdrawals, hold or release, and interest posting can overlap on the same account.",
+      "trigger": "Execute overlapping writes, including a posting that can change the cutoff seen by another operation.",
+      "expected": "Committed operations reconcile to a valid serial outcome on that account. No accepted debit, credit, hold, reversal, or posting is lost or applied twice. Date and balance decisions use the account state consistent with that outcome, and any losing or rejected operation leaves no partial effect.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 2013,
+          "end": 2019,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2066,
+          "end": 2078,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2335,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2814,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2860,
+          "end": 2886,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2961,
+          "end": 3016,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3426,
+          "end": 3472,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Pessimistic account and ledger reads show intent to protect the summary-based update from competing writers. The serial outcome is an inference about observable balances, accepted dates and ledger effects."
+    },
+    {
+      "id": "PR-1933-R10",
+      "applies": "A transfer workflow that still uses full savings history, including savings-to-savings, savings-to-loan, loan-to-savings, or loan refund by transfer, or a fixed or recurring deposit using its maturity or early-close posting path.",
+      "trigger": "Execute the established workflow with the regular savings cutoff configuration toggled.",
+      "expected": "Both settings preserve the ordinary transfer or contract outcome. For a valid transfer the debit and credit remain paired with their accounting effects. For a valid fixed or recurring deposit posting the running balance and interest follow the product's full-history terms through the relevant maturity or close date.",
+      "basis": [
+        {
+          "file": "PR-1933.diff",
+          "start": 172,
+          "end": 228,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 274,
+          "end": 324,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 600,
+          "end": 671,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 695,
+          "end": 765,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2534,
+          "end": 2551,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The diff explicitly keeps full-history calculation on these callers. Their paired transfer or deposit product outcome is the observable compatibility requirement."
+    }
+  ]
+}

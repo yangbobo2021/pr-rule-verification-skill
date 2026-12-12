@@ -1,0 +1,149 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "applies": "A savings account has live accruals and a customer balance change is submitted for a value date within the accrued range. Cover both full-history and interest-posting cutoff modes, including a configured relaxation window.",
+      "trigger": "Submit a late deposit or withdrawal, or correct or undo an existing deposit or withdrawal in the accrued range.",
+      "expected": "For an accepted change, immediately reverse each live accrual dated on or after the first date whose balance changed and offset its previously recognized journals exactly once, before another accrual run. For a correction that moves a transaction date, use the earlier affected date. An undo that changes the history starts from the original value date. Accruals before that date and accruals for other accounts keep their original effect. Normal running-balance recalculation must leave unaffected accruals intact. In cutoff mode the same reversal applies to any permitted change, including a transaction exactly on the effective cutoff. A change rejected by savings validation, including one before the effective cutoff, leaves the accrual records and journals untouched.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 75,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 24,
+          "end": 42,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 499,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1409,
+          "end": 1415,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1811,
+          "end": 1822,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1844,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1917,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1971,
+          "end": 1981,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3086,
+          "end": 3108,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3765,
+          "end": 3784,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The owning test asserts immediate, date-inclusive reversals after a late withdrawal and checks earlier accruals. The feature hooks deposits and withdrawals and protects accruals from ordinary balance recalculation. The older context establishes that the cutoff filters history and rejects earlier changes, that adjustments replace or undo transactions, and that newly reversed savings transactions flow to accounting. Consistent behavior on any accepted balance change and the corresponding journal effects are inferred."
+    },
+    {
+      "id": "PR-4904-R02",
+      "applies": "An accepted savings balance change reversed accruals within a previously processed date range.",
+      "trigger": "Run Add Accrual Transactions For Savings after the change, then rerun for the same cutoff with unchanged balances.",
+      "expected": "Recalculate each affected date from the corrected balances and retain the reversed originals in history. A reversed accrual must not block a replacement for its date. Each affected date ends with at most one effective accrual, whose amount and journal effect equal what the corrected history would have earned on a first run. Recalculate reversed dates even if the corrected balance closes at zero. When that history earns zero for the date, its net recognition is zero. The rerun creates no duplicate accruals or journals and preserves the unaffected dates.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 7,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 68,
+          "end": 73,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 77,
+          "end": 80,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 153,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The job explicitly examines reversed accrual dates, recalculates interest from the posting period and gives such dates an exception to the zero-closing-balance guard. The test verifies reversal before the next run. Corrected recognition and rerun idempotence are inferred from those changes and the savings accounting bridge."
+    }
+  ]
+}

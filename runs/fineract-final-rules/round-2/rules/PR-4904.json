@@ -1,0 +1,134 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "applies": "Savings accounts with recognized accruals when an otherwise valid deposit or withdrawal changes the balance on or before one or more accrued dates, whether the tenant uses full history or an interest-posting cutoff.",
+      "trigger": "Accept and commit the deposit or withdrawal with its effective transaction date. Also attempt one that is rejected under the existing cutoff or balance validation.",
+      "expected": "As soon as the accepted transaction commits, every live accrual on the account dated on or after its effective date is reversed. Earlier accruals remain live, and the accounting impact of each reversed accrual is offset exactly once. The reversal itself affects only accrual transactions on that account. The cutoff still controls which dates can be accepted, including any configured relaxation. A rejected transaction leaves existing accruals and their journal entries intact.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 499,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1331,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1844,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1917,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2835,
+          "end": 2846,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2864,
+          "end": 2884,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The test establishes immediate withdrawal reversal and an inclusive date boundary, although the description describes the workflow at accrual run time. The deposit hook and the older accepted-transaction workflow support the same effect for either write. The new call sites only invoke reversal on the full-history branch, so preserving the outcome for accepted cutoff-mode transactions is inferred from the description's scope. The older journal bridge includes newly reversed transactions."
+    },
+    {
+      "id": "PR-4904-R02",
+      "applies": "Savings accounts with accrual dates reversed after a balance-changing transaction.",
+      "trigger": "Run Add Accrual Transactions For Savings after the correction and rerun it with the same balance history and cutoff.",
+      "expected": "Each affected due date is reconsidered against the corrected balance history, including a reversed date whose corrected period closes at zero. For each nonzero recalculation, one live accrual and its balanced journal recognize the corrected amount in the appropriate direction. A zero recalculation leaves zero net recognized interest. Previously reversed amounts stay reversed and earlier unaffected amounts retain their journal effects. Further unchanged runs produce no additional effective recognition.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 5,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 141,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1971,
+          "end": 1981,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The changed job considers reversed dates when deciding what to create, even if the closing balance is zero. It also checks a list of dates containing accruals without filtering reversed rows, creating tension with that branch. Replacement follows from the promised adjustment. The test establishes reversal only, and the established accounting workflow supports the inferred matching journal effect."
+    },
+    {
+      "id": "PR-4904-R03",
+      "applies": "Previously recorded savings accruals while daily balances are recalculated after a balance history change or in a later interest operation.",
+      "trigger": "Recalculate daily running balances when overdraft amounts need recomputation.",
+      "expected": "A difference in recalculated overdraft information alone never copies an accrual, creates a replacement, or reverses a live accrual outside the deposit or withdrawal's qualifying date range. The only new live accruals for affected dates come from the accrual job's corrected calculation.",
+      "basis": [
+        {
+          "file": "PR-4904.diff",
+          "start": 5,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 39,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 146,
+          "end": 160,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The daily balance change explicitly excludes accruals from transaction copying. The withdrawal test protects earlier accruals. Taken together with the job's replacement branch, these establish distinct responsibilities for ordinary balance recalculation and accrual recognition."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "Datatable definitions for Working Capital loans and Working Capital loan products.",
+      "trigger": "Create or list a datatable, deregister it, re-register it to its original application table, or delete the datatable definition.",
+      "expected": "Both m_wc_loan and m_wc_loan_product are valid registration targets. A registered datatable appears under its own application-table filter and is excluded under other entity filters, including the corresponding Term Loan filter. The Working Capital filters also exclude Term Loan definitions. Deregistering removes the registration from listings and re-registering restores it. Deleting the datatable removes its registration from listings.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1108,
+          "end": 1125,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 831,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The API documents the new targets and registered-only listing, and the tests check the lifecycle and visibility in both directions."
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "A datatable registered to a Working Capital loan or Working Capital loan product, with an existing owner.",
+      "trigger": "Create a single-row or multi-row table, then create, read, update, or delete the owner's entries.",
+      "expected": "The owner key is wc_loan_id for loans and wc_product_loan_id for products. In single-row mode, including when multiRow is omitted, it is the unique indexed primary key. A second insert for the same owner is rejected and the first entry survives. In multi-row mode the owner key is indexed and non-unique, and multiple entries for that owner can coexist. Owner reads return the stored rows and an entry-ID read returns the specified row under that owner. Updating or deleting one row by entry ID leaves sibling rows intact. Deleting by owner ID removes that owner's rows and a later read is empty.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 803,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 844,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1163,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1247,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1325,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "The tests assert key metadata, CRUD, duplicate rejection and entry-ID reads. Survival of sibling and original rows follows from the single-entry and owner-scoped API contracts."
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "Entry operations for Working Capital loan datatables and Working Capital loan product datatables.",
+      "trigger": "Address a datatable entry by an application-table owner ID and, where applicable, a row ID.",
+      "expected": "The entry must belong to that existing owner in the registered application table. A mismatched row and owner, an ID that exists only in a different type of application table, or an out-of-scope loan cannot expose or change any rows. Working Capital loan access follows the owning client's office hierarchy and the required datatable permission. A Working Capital loan product is scoped by product identity and the required datatable permission.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1247,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1337,
+          "end": 1347,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 540,
+          "end": 570,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The diff resolves the loan through the client office and the product through its own table. The row endpoints bind both owner ID and row ID."
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "Schema changes to Working Capital loan and Working Capital loan product datatables.",
+      "trigger": "Create a definition with custom columns or add, change, rename or drop columns on an existing definition.",
+      "expected": "Valid custom column additions, renames and removals are reflected in the schema. Attempts to use id or the corresponding owner key as a custom column on creation return HTTP 400. Schema updates that add, change, rename to or from, or drop a reserved column are rejected and leave the schema and ownership bindings intact, including when the update omits apptableName.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 13,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 980,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Tests assert ordinary edits and reject reserved names. The update tests document different status codes for rejected owner-key edits, so rejection is the shared outcome. The application-table name is optional on update."
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "A Working Capital loan application with datatable rows, addressable by internal ID or external ID.",
+      "trigger": "Submit an otherwise valid application update that does not edit its datatable entries, or attempt to modify an application outside submitted and pending approval.",
+      "expected": "An allowed update succeeds and the same loan retains its datatable entries with their stored values. An update rejected by the application status leaves the application and its datatable entries unchanged.",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 19,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 45,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 870,
+          "end": 899,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The application API defines the same eligibility for both identifiers. The new datatable links use the loan's internal identity, so retention through a normal owner update is inferred."
+    },
+    {
+      "id": "PR-5776-R06",
+      "applies": "A Working Capital loan application with single-row or multi-row datatable entries, addressable by internal ID or external ID.",
+      "trigger": "Delete an otherwise deletable application, or attempt deletion when its status disallows it.",
+      "expected": "An allowed deletion succeeds and removes the application and all of its linked datatable rows as one operation. The datatable definitions and rows of other loans remain available. A status-rejected deletion leaves the application and all linked rows intact.",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 22,
+          "end": 30,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 48,
+          "end": 56,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 4,
+          "end": 18,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 19,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 31,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 803,
+          "end": 815,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The application contract and existing test establish deletion in the pending state. Cleanup of newly linked rows is inferred from owner-key integrity and transactional owner deletion with dependent records in the comparable Term Loan service."
+    }
+  ]
+}

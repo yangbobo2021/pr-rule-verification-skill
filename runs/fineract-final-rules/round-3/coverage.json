@@ -1,0 +1,37 @@
+{
+  "E3-01": {
+    "status": "direct",
+    "rules": ["PR-5776-R06"],
+    "reason": "CASE_DETAILS.md:7 has an otherwise deletable submitted WC application with datatable rows. The rule says “An allowed deletion succeeds and removes the application and all of its linked datatable rows as one operation.” The 403 fails that check. context/5776/WC-application-API.txt:22–30,48–56 and context/5776/WC-application-CRUD-tests.txt:4–18 establish pending-state deletion. materials/5776/PR-5776.diff:96–101,803–815 establishes ownership. Cleanup is inferred from that ownership and the transactional deletion of dependent records in context/5776/Term-loan-application-service.txt:1–19,31–35."
+  },
+  "E3-02": {
+    "status": "direct",
+    "rules": ["PR-6078-R03"],
+    "reason": "CASE_DETAILS.md:8 has concurrent successful credits to one savings destination. The rule says “The destination reflects each committed credit exactly once, with a matching debit and history row.” That promise applies to committed credits independently of the lock-loser and replay checks. materials/6078/PR-6078.commits.txt:19–24 establishes shared-destination contention, and materials/6078/PR-6078.diff:3550–3585 checks the sum of all paid credits and the source histories. The balance counting only one recorded transfer fails the sum."
+  },
+  "E3-03": {
+    "status": "direct",
+    "rules": ["PR-5102-R07"],
+    "reason": "CASE_DETAILS.md:9 reverses an otherwise permitted earlier repayment after equal-amortization re-aging with a spread unpaid charge. The rule says “Reverse and replay the re-age against the corrected chronological history using the original re-aging parameters.” materials/5102/FINERACT-2354-feature-description.txt:14–24 requires replay after repayment reversal and charge splitting, and materials/5102/PR-5102.diff:1363–1386 shows the split fees in equal-amortization installments. The documented HTTP 500 or 403 fails the promised reversal and replay."
+  },
+  "E3-04": {
+    "status": "partial",
+    "rules": ["PR-4885-R01", "PR-4885-R04"],
+    "reason": "CASE_DETAILS.md:10 requires the other eligible accounts to save their results during the original run despite an account-specific failure. R01 says “Process each eligible account using its own product and account settings.” R04 says “Report processing failures” and specifies already-committed accruals and successful retries. These promises leave open whether any sibling accrual needs to commit in that mixed-outcome run. materials/4885/PR-4885.diff:346–378 shows one transaction around the account loop and an aggregate exception, and lines 1222–1243 assert accrual generation in a successful run."
+  },
+  "E3-05": {
+    "status": "direct",
+    "rules": ["PR-1933-R03", "PR-1933-R05"],
+    "reason": "CASE_DETAILS.md:11 describes a positive carried balance in cutoff mode with no new transactions during the period. R03 says “With a cutoff, the calculation reuses the balance and summary carried forward from the earlier history” and requires equivalent derived interest to full-history calculation. R05 says “Each period has one effective posting for the amount due and applicable withholding once.” materials/1933/PR-1933-feature-description.txt:1 and materials/1933/PR-1933.diff:1003–1028,1716–1749 show that the restriction selects history while using its carried balance. Lines 815–851,3598–3613 connect that calculation to posting. Omitting the due posting fails this check."
+  },
+  "E3-06": {
+    "status": "direct",
+    "rules": ["PR-4886-R01"],
+    "reason": "CASE_DETAILS.md:12 specifies one quarterly all-positive interval. CASES.md:22 attributes the recorded short amount to the original month filter. materials/4886/PR-4886.diff:420–425,448–454,476–490 shows that this filter runs only in the overdraft-enabled branch with Interest Receivable configured, establishing that condition by the documented path. R01 says “Compute each amount over the dates to which its actual balance applies using its own rate and the configured calculation basis, day count, compounding, thresholds and currency precision.” The interval and settings passed at lines 377–394,434–446 support the per-interval expectation. Counting only the first 45-day span (124.03) fails it because the second 45-day balance span also earns interest, bringing the recorded correct amount to 373.64."
+  },
+  "E3-07": {
+    "status": "direct",
+    "rules": ["PR-4904-R01"],
+    "reason": "CASE_DETAILS.md:13 records an accepted balance-changing deposit within the cutoff window followed by active accruals on or after its date. The rule expressly exercises the last-posting-date-limited mode and says “Immediately reverse every previously effective accrual on or after D in the affected range, including D itself.” materials/4904/PR-4904-original-description.txt:5–7 states the reversal requirement, and materials/4904/PR-4904.diff:40–74,132–164 establishes the inclusive range, the cutoff-branch omission, and the immediate reversal test in the existing path. materials/4904/PR-1933.diff:485–501,1896–1927 defines the allowed cutoff and shows the deposit threading that mode. The still-active accruals fail the transaction-history check."
+  }
+}

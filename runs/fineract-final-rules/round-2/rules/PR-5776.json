@@ -1,0 +1,242 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "Datatable definitions for working-capital loans and loan products, alongside equivalent term-loan entities.",
+      "trigger": "Create, list, deregister, re-register, or delete a datatable.",
+      "expected": "A definition can be created and registered against m_wc_loan or m_wc_loan_product. A registered definition appears under its own application table and stays out of the other entity filters, including the corresponding term-loan filter. Deregistration removes the definition from registered listings. Re-registering the same table against the same entity makes the existing definition and entries available again. Deleting the table removes the definition and its entries from subsequent datatable access.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1161,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1113,
+          "end": 1125,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1193,
+          "end": 1203,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 833,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 994,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 398,
+          "end": 414,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The scenarios verify both entity filters and the listing lifecycle. Restoring entries and losing them on table deletion follow from re-registering the same table and from the separate table deletion operation. The scenarios only assert listing outcomes."
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "Single-row datatables registered for either working-capital entity, including when multiRow is omitted.",
+      "trigger": "Create, read, update, or delete an entry for a particular existing parent. Attempt a second create while its row exists.",
+      "expected": "The table allows at most one entry per parent. Its indexed, unique primary key is wc_loan_id for a loan or wc_product_loan_id for a loan product. Creating a row makes its values readable for that parent. Updating replaces the requested values and deleting removes the row. A duplicate create is rejected and preserves the original row. Other parents can have their own rows and keep their values throughout.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1166,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 803,
+          "end": 808,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 817,
+          "end": 822,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 856,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 870,
+          "end": 885,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 902,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 102,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The API documents the default cardinality. Tests show key metadata, stored-value changes, and duplicate rejection for both entities. Preserving the original row and isolating other parents follow from the per-parent unique key."
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "Multi-row datatables registered for working-capital loans or loan products.",
+      "trigger": "Create several entries for one or more parents, list by parent, and fetch, update, or delete an individual entry by parent and entry ID. Delete all rows for a parent through the parent-level operation.",
+      "expected": "Each entry belongs to its own parent. The indexed, nonunique parent key is wc_loan_id for a loan or wc_product_loan_id for a loan product. Listing a parent returns all its rows. An entry ID under the correct parent identifies exactly that row for reads and mutations. A mismatched parent and entry ID yields no row or mutation. Individual updates and deletes preserve siblings. Parent-level deletion removes only the target parent's entries.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 810,
+          "end": 815,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 824,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 858,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1248,
+          "end": 1264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1306,
+          "end": 1317,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1318,
+          "end": 1328,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The scenarios test both entity types, parent listing, and use of a row ID with one fixture row. The parent-and-entry route and the one-to-many relationship imply the cross-row checks for siblings, mismatched parent IDs, and bulk deletion."
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "Datatable entry operations for working-capital loans or loan products, with datatable permission and candidate parent records inside or outside the caller's data scope.",
+      "trigger": "Attempt entry CRUD with an existing or absent parent ID, with permissions granted or withheld and office scope varied.",
+      "expected": "Permissions apply to both entity types. An authorized user can manage a working-capital loan's entries only if its client's office is in the user's permitted hierarchy. Working-capital loan product entries are scoped to an existing product by product ID and require the applicable datatable permission, independent of client office. Missing parents, out-of-scope loan IDs, and IDs that exist only in another entity type yield no row disclosure or mutation.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1255,
+          "end": 1264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1347,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 900,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The Datatables API documents permission and office scoping. The new data-scope queries resolve loans through the client office and resolve products by the registered product table and ID. The authorized scenarios exercise ordinary success."
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "Schemas of working-capital loan and loan-product datatables, with or without an application table name in the update body.",
+      "trigger": "Create a schema, or add, rename, change, or drop columns in an existing schema.",
+      "expected": "Valid custom column additions, renames, and drops take effect on the datatable. The reserved id and entity parent key cannot be supplied as custom creation columns, added, used as rename targets, or dropped or changed as custom columns. A rejected operation preserves the protected columns and the existing parent linkage.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 13,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 66,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 70,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 96,
+          "end": 102,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The tests establish normal edits and reserved-name rejection for both entities. They explicitly document HTTP 400 for id and HTTP 403 for parent keys on PUT without an application table name, despite a referenced uniform 400 expectation. The common guarantee is rejection and preservation of the keys."
+    }
+  ]
+}

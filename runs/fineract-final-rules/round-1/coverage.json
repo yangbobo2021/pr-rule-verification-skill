@@ -1,0 +1,49 @@
+{
+  "E3-01": {
+    "status": "none",
+    "rules": [],
+    "reason": "PR-5776-R03 and R04 check explicit Data Table entry deletion for an existing parent. The working-capital scenarios delete the row via the Data Table API (materials/5776/PR-5776.diff:505–517, 870–900, 1306–1325). No frozen rule triggers deletion of the loan application itself or requires it to succeed and remove its attached entries, so the observed 403 is unchecked."
+  },
+  "E3-02": {
+    "status": "partial",
+    "rules": [
+      "PR-6078-R10"
+    ],
+    "reason": "R10's balance expectation would reject the destination balance missing one of the recorded credits. The same-destination integration test asserts the sum of every paid instruction (materials/6078/PR-6078.diff:3456–3461, 3549–3585). R10's exact trigger calls for forcing a destination write conflict. The fixed observation establishes concurrent successful transfers and a lost balance update, without establishing a forced conflict or a lock failure. The commit describes the optimistic-locking and replay scenario (materials/6078/PR-6078.commits.txt:19–24, 32–44), and the separate lock-policy test supplies an exception directly (materials/6078/PR-6078.diff:3087–3091). Reading 'write conflict' as any competing write to the same balance would give direct coverage, because the outcome check then applies to the observed race."
+  },
+  "E3-03": {
+    "status": "direct",
+    "rules": [
+      "PR-5102-R11"
+    ],
+    "reason": "The rule requires the reversal of an earlier repayment to succeed and replay the original re-age against the revised history. The observed HTTP 500 or 403 violates that success requirement in the case with an unpaid charge spread across replacement installments. The original feature jointly specifies repayment reversal and replay and splitting unpaid pre-re-age charges (materials/5102/FINERACT-2354-feature-description.txt:14–24). Both equal-amortization options use schedule regeneration (materials/5102/PR-5102.diff:6392–6400)."
+  },
+  "E3-04": {
+    "status": "partial",
+    "rules": [
+      "PR-4885-R07"
+    ],
+    "reason": "R07 checks the failed account's atomicity and eventual retry, so the mixed-outcome run can satisfy it even when other accounts lose their accrual records. The original service catches account exceptions inside the batch transaction, reports collected failures, and saves an account with its journal entries (materials/4885/PR-4885.diff:346–378, 455–457). Its integration test checks accrual generation on one successful account (lines 1231–1261). No frozen expectation requires successful sibling accounts' accruals and journals to remain committed after the failure."
+  },
+  "E3-05": {
+    "status": "direct",
+    "rules": [
+      "PR-1933-R05"
+    ],
+    "reason": "R05 covers cutoff mode with no qualifying rows and requires the opening balance carried from previous history to produce earned interest equal to full-history calculation. Omitting interest on the positive balance for the entire quiet period violates that comparison. The contemporaneous feature uses an existing summary to reduce transaction reads (materials/1933/PR-1933-feature-description.txt:1), and the diff seeds interest and running-balance calculation from the cutoff summary and routes scheduled posting through the configured mode (materials/1933/PR-1933.diff:1005–1028, 1078–1094, 3598–3615)."
+  },
+  "E3-06": {
+    "status": "direct",
+    "rules": [
+      "PR-4886-R03"
+    ],
+    "reason": "R03's trigger explicitly allows a run across a month boundary as an alternative to a run through multiple posting periods. The one quarterly posting spans January, February, and March on the configured posting calendar. The rule assigns each eligible balance day to its configured interval, so a posting that drops the second 45-day positive-balance span and returns 124.03 fails the rule. The pre-change calculation passed the ordered transactions to each full posting interval, and the new split path still uses that configured interval after filtering rows to its starting month (materials/4886/PR-4886.diff:407–447, 476–490). The run crossing into March in the original test establishes the positive daily-balance check for one monthly posting (lines 771–817). The configured-interval code supports the quarterly scope."
+  },
+  "E3-07": {
+    "status": "direct",
+    "rules": [
+      "PR-4904-R01"
+    ],
+    "reason": "R01 expressly includes a valid late deposit or withdrawal in cutoff mode and requires live accruals dated on or after the transaction to reverse immediately. The accepted deposit with those accruals still active violates it. The original description states that a balance change inside the accrued period reverses previous accruals (materials/4904/PR-4904-original-description.txt:5–7), and the withdrawal test asserts immediate inclusive reversal (materials/4904/PR-4904.diff:126–164). The companion cutoff implementation accepts transactions inside the window and loads the dated rows inclusively (materials/4904/PR-1933.diff:485–501, 1716–1742, 2329–2332)."
+  }
+}

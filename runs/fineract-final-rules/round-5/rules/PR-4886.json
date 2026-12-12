@@ -1,0 +1,143 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "applies": "Savings accounts handled by scheduled interest posting, including overdraft-enabled products with an Interest Receivable mapping and existing products without that mapping.",
+      "trigger": "Run Post Interest For Savings through one or more due posting periods under the product's interest settings.",
+      "expected": "For an overdraft-enabled product with Interest Receivable configured, post exactly one ordinary interest credit for each due period with positive interest earned and exactly one overdraft interest charge for each due period with overdraft interest incurred. When both occur, both appear on the due posting date regardless of the ending balance. Compute each amount from its own eligible balance days at the applicable rate and preserve the configured compounding, day-count basis and posting dates. Allocate days to the actual dated interval, including carried balances on days with no new transactions, repeated sign changes and intervals spanning calendar boundaries. Each posting has a balanced journal pair for its amount on the account's own savings product. For the new accounting path, ordinary interest debits Interest Payable and credits Savings Control. Overdraft interest credits Interest Receivable and debits Savings Control when the posting's running balance is positive, or Overdraft Portfolio Control otherwise. Products without Interest Receivable retain their existing calculations and journal routing, including the existing Interest on Savings debit and Savings Control credit for ordinary interest where those accounts apply.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 177,
+          "end": 215,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 257,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 401,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 410,
+          "end": 455,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 506,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 535,
+          "end": 551,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 596,
+          "end": 611,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 621,
+          "end": 674,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 804,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 858,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 920,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 988,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1034,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Four fixtures assert individual amounts and counts for single-signed balances and for each direction of a balance change. They use daily balance and annual compounding for one monthly period. The posting interval and running-balance logic support extending the check to other valid histories and intervals. The description preserves compatibility, and the journal diff identifies both the old accounts and the new routing."
+    },
+    {
+      "id": "PR-4886-R02",
+      "applies": "An overdraft-enabled savings account on the split posting path already has one or both posting types recorded on a due date.",
+      "trigger": "Rerun scheduled interest posting for that date without a change, then recalculate after an accepted change to its effective balance history.",
+      "expected": "Match existing postings by account, date and interest type. An unchanged rerun leaves exactly one effective posting and journal pair for each due type and keeps the existing amounts. When the recalculation changes only one type, correct its amount and its journal effect without displacing the other type. When a type is no longer due, remove its effective posting and journal effect without suppressing the remaining due type. Reversed records do not satisfy a due posting.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 7,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 621,
+          "end": 674,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 927,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 995,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The type-specific lookup excludes reversed records, and the adjacent paths create or replace a posting. Both posting types are tested on the same date. Repeating the operation and adjusting either side independently are inferred consequences of identifying two separately posted obligations."
+    }
+  ]
+}

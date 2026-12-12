@@ -1,0 +1,218 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "Datatables registered against Working Capital (WC) loans or WC loan products.",
+      "trigger": "Create, list, deregister, re-register to the same application table, or delete the datatable.",
+      "expected": "A valid create registers the datatable against m_wc_loan or m_wc_loan_product as requested. Listing by application table reflects that exact registration and keeps WC and term loan or product datatables distinct in both directions. Deregistration hides the table, re-registration restores its listing under the selected WC application table, and deletion removes its registration.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 833,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 926,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 984,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1047,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The API lists both WC registration targets. The scenarios assert listing isolation in both directions and visibility after each registration operation."
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "A datatable registered to a WC loan or WC loan product, with a valid owner and the required permissions.",
+      "trigger": "Create, retrieve, modify, or delete entries by application owner ID and, for targeted multi-row operations, by entry ID.",
+      "expected": "The owner column is wc_loan_id for a loan and wc_product_loan_id for a product. With multiRow false or omitted it is the unique primary key and there is at most one entry per owner. Creating a second entry fails and leaves the first intact. With multiRow true the owner column is indexed and non-unique, and multiple entries can coexist for one owner. Reads return the stored data for the addressed owner. A targeted read, update or delete selects exactly the supplied entry of that owner and preserves all sibling rows. An owner-level delete clears that owner's entries. Subsequent reads reflect each successful creation, update and deletion.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 829,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 846,
+          "end": 867,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 871,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1059,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1166,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1248,
+          "end": 1264,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1307,
+          "end": 1325,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 540,
+          "end": 570,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The schema and CRUD assertions cover both owner types. The API and the entry-ID calls establish the owner and row as the operation's units, so duplicate rejection preserves the original entry and targeted writes preserve siblings."
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "Schema definition and updates for both WC datatable owner types.",
+      "trigger": "Create a datatable or add, rename, or drop a column, including an update that omits apptableName.",
+      "expected": "Valid custom columns can be added, renamed and dropped. Reject a user-defined column named id or the table's own owner column at creation. Reject an update that attempts to add, rename from or to, or drop either reserved name. A rejected change leaves the existing column definitions and owner association intact.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 23,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 66,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 70,
+          "end": 88,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 944,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 996,
+          "end": 1044,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The scenarios exercise valid schema changes and rejected reserved-name operations. The update validation covers both ends of a rename. The tests and accompanying note give different rejection status paths, so rejection and schema integrity are the shared business guarantee."
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "Datatable entry operations for WC loans or WC loan products, with or without the required datatable permission.",
+      "trigger": "Address an existing or missing application record by ID when reading or writing datatable entries.",
+      "expected": "A WC loan entry is scoped to the loan's client office and can be accessed only within the caller's permitted office hierarchy. WC loan product eligibility requires an existing WC product and the applicable datatable permission, independent of a client office. Missing IDs, IDs belonging solely to a different owner type, and out-of-scope loan records expose no entry data and permit no entry changes.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1255,
+          "end": 1264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1337,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The published CRUD contract requires permission and office scoping. The added lookup resolves WC loans through the client office and WC products through their own application table without a client-office join."
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "A WC loan application with rows in one or more registered datatables, in either row mode.",
+      "trigger": "Modify or delete the application through its numeric ID or external ID.",
+      "expected": "A valid modification while the application is submitted and pending approval retains its attached rows and their values. A valid deletion in that state succeeds with the attachments present and removes the application and all its attached rows together. Datatable registrations and rows of other owners remain available. An operation rejected because the application is in another state leaves both the application and its attached rows intact.",
+      "basis": [
+        {
+          "file": "WC-application-API.txt",
+          "start": 7,
+          "end": 31,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-API.txt",
+          "start": 33,
+          "end": 57,
+          "kind": "requirement"
+        },
+        {
+          "file": "WC-application-CRUD-tests.txt",
+          "start": 5,
+          "end": 19,
+          "kind": "test"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 1,
+          "end": 18,
+          "kind": "inference"
+        },
+        {
+          "file": "Term-loan-application-service.txt",
+          "start": 30,
+          "end": 35,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 815,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 880,
+          "end": 885,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The WC API preserves the pending-approval modification and deletion workflow, and the existing CRUD test confirms pending deletion. The new rows are owned by the application's key. Their retention on edit and atomic removal on delete are inferred from that ownership and the comparable transactional term-loan deletion of dependent records."
+    }
+  ]
+}

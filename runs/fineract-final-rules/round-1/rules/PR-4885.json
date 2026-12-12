@@ -1,0 +1,308 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "applies": "Savings accounts with an active status and a product configured for periodic accrual accounting.",
+      "trigger": "Run Add Accrual Transactions For Savings alongside accounts on other accounting rules and accounts that are inactive, not yet active, or closed.",
+      "expected": "Generate accrual transactions and their journal entries only for eligible active accounts with interest to accrue under their product rules. Cash-based and no-accounting products and non-active accounts receive no periodic accrual transactions or journal entries from this job.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 209,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 230,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 620,
+          "end": 627,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1215,
+          "end": 1235,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The description ties the job to product accounting configuration. The account selection defines the status and accounting boundaries, and the test activates and funds a periodic-accrual account before running the job."
+    },
+    {
+      "id": "PR-4885-R02",
+      "applies": "An eligible periodic-accrual account with one or more due days of balance history and no edits to dates already accrued.",
+      "trigger": "Run the job for the first time after activation, rerun it at the same business date, or run it after the business date moves forward.",
+      "expected": "The first run covers due accrual dates from activation through the run's business-date cutoff. Later runs cover newly due dates, including days between runs. A date with an existing valid accrual keeps one accrual transaction and one set of journal entries. No accrual is dated before activation or after the run's business date. With daily accrual, the ordinary monthly interest posting schedule does not defer recognition of the due daily accruals.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 363,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 400,
+          "end": 425,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1200,
+          "end": 1206,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1222,
+          "end": 1249,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The test calls the job once after ten elapsed days and checks a near-daily transaction count on a product with monthly interest posting. Exact date completeness and repeat-run behavior are inferred from the business-date cutoff, activation and accrued-through boundaries, and existing-date check."
+    },
+    {
+      "id": "PR-4885-R03",
+      "applies": "An eligible account with interest-bearing positive balances, or an overdraft-enabled account with interest-bearing negative balances.",
+      "trigger": "Recognize periodic interest accrual on the account.",
+      "expected": "Determine each due amount from the applicable balance history and the configured calculation basis, day count, interest rate, and currency precision. Apply the savings rate to eligible positive balances and the overdraft rate to eligible overdrawn balances. Each accrual transaction amount is the nonnegative magnitude of the interest it represents. A zero or inapplicable savings rate does not suppress interest that is due under a positive configured overdraft rate.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 407,
+          "end": 429,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 451,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 620,
+          "end": 625,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 997,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1078,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1099,
+          "end": 1110,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1251,
+          "end": 1261,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The fixtures assert calculated magnitudes and use equal savings and overdraft rates in the negative case. Independent rate behavior follows from the requirement to use product configuration and from the separate rate inputs for savings and overdraft."
+    },
+    {
+      "id": "PR-4885-R04",
+      "applies": "An eligible savings account accruing interest with a configured ordinary or overdraft accounting path.",
+      "trigger": "Persist an accrual transaction for interest owed to the saver or interest owed by the borrower.",
+      "expected": "Recognize each accrual with equal debit and credit entries for its amount, linked to that accrual transaction. Savings interest debits Interest on Savings and credits Interest Payable. Overdraft interest debits Interest Receivable and credits Income from Interest using the mappings for the savings product.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 9,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 86,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 941,
+          "end": 955,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 973,
+          "end": 995,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1014,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1054,
+          "end": 1076,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The integration tests check the debit and credit account IDs for each direction of interest and find the journal entries using the accrual transaction ID. Equal amounts follow from recognition of a single amount on both sides of the journal."
+    },
+    {
+      "id": "PR-4885-R05",
+      "applies": "A periodic-accrual savings product with an optional accrual GL account absent and a default account available.",
+      "trigger": "Run accrual recognition for an account on the product, including an overdraft-enabled product with no explicit Interest Receivable mapping.",
+      "expected": "Recognize any accrual due under the product rules using the corresponding default GL account for the absent mapping. Preserve any applicable configured mappings on the other side of the entry.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 9,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 86,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 355,
+          "end": 369,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 616,
+          "end": 627,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description explicitly requires default accounts for missing configuration. The overdraft-enabled selection branch introduces a specific case to check. The supplied tests configure Interest Receivable for the overdraft case and do not verify its absence."
+    },
+    {
+      "id": "PR-4885-R06",
+      "applies": "A savings account whose periodic interest has accrued and has not yet reached its interest posting operation.",
+      "trigger": "Run the accrual job and inspect the account transaction history, interest posting history, and savings balance.",
+      "expected": "Record an accrual transaction and the associated accounting recognition. Keep the account's available principal and customer interest posting totals unchanged by accrual alone.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 65,
+          "end": 84,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 444,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 660,
+          "end": 685,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1231,
+          "end": 1243,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The new transaction type and recognition journals are separate from the established interest posting transaction. The test verifies the accrual type. The balance and posting consequences follow from the business distinction between recognizing accrued interest and applying it to the customer's balance."
+    },
+    {
+      "id": "PR-4885-R07",
+      "applies": "An eligible periodic-accrual account whose accrual transaction or required journal entries cannot be completed.",
+      "trigger": "Run the accrual job through the failure, fix the underlying error, and rerun for the same due date.",
+      "expected": "Report the account processing failure as a job failure. Failed recognition leaves no partial accrual transaction or unmatched journal entry and does not consume the due date. The retry can complete the due recognition once.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 205,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 378,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The transactional job attempts to save the accrual and post its journal entries together, collects failures, and raises a job exception. The retry commitment follows from the accounting result and existing-date suppression."
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "applies": "An overdraft-enabled savings account on a product with Interest Receivable configured.",
+      "trigger": "Run Post Interest For Savings for a completed monthly posting period.",
+      "expected": "On the configured posting date, create one savings interest posting if eligible credit-balance interest is due and one overdraft interest posting if eligible debit-balance interest is due. Where both amounts are due, both appear independently on that date whether the period went from positive to negative, went from negative to positive, or finished at zero. An interest type with no amount due makes no charge or credit.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 363,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 446,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 798,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 852,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 906,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 974,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests assert the exact transaction count by type for positive-only, negative-only, and both directions of sign change. The zero-ending case follows from the description's period-level balance history and the tests' independent calculation of each amount owed."
+    },
+    {
+      "id": "PR-4886-R02",
+      "applies": "An overdraft-enabled savings account on a product with monthly posting, daily-balance calculation, and Interest Receivable configured.",
+      "trigger": "Calculate and post a period with nonzero positive and negative balance intervals, including repeated sign changes or zero-balance days.",
+      "expected": "Calculate each posting from all eligible daily balances of its own sign within the posting period. Use the savings rate for positive days and the overdraft rate on the outstanding overdrawn balance for negative days, applying the product's thresholds, day-count basis, compounding, and currency precision. Zero-balance days add no interest. Apply the credit and charge separately to the account balance.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 177,
+          "end": 201,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 390,
+          "end": 398,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 423,
+          "end": 438,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 441,
+          "end": 446,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 489,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 927,
+          "end": 935,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 995,
+          "end": 1003,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1034,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Both mixed-period fixtures compute independent amounts on each sign's actual principal and elapsed days. Extending that day-based obligation to repeated sign changes and zero days is an inference, and the product inputs establish which settings govern eligibility and calculation."
+    },
+    {
+      "id": "PR-4886-R03",
+      "applies": "Savings interest posting across successive due periods under a configured posting calendar and compounding rule, including a carried balance with no new transactions.",
+      "trigger": "Run Post Interest For Savings through more than one period or across a month or year boundary.",
+      "expected": "Calculate each period from its own date interval and the correct balance carried into it, including eligible days with no new transaction. Assign each balance day to its own period, process only postings due by the requested cutoff, and carry interest forward for compounding according to the configured compounding and interest-transfer settings. The calendar rollover alone does not change the principal or make prior interest compound early.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 257,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 342,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 402,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 506,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 798,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1034,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The fixtures advance the business date while a balance remains in place and use annual compounding with monthly posting. The change alters balance selection and compounding across periods. Continuity and the full date boundary follow from the period commitment and existing settings, beyond the single-month fixtures."
+    },
+    {
+      "id": "PR-4886-R04",
+      "applies": "An overdraft-enabled savings product with Interest Receivable configured and at least one existing interest posting.",
+      "trigger": "Run posting again for the same due date, with unchanged balances or after an accepted change in the underlying balance history.",
+      "expected": "Identify a live posting by savings account, posting date, and interest type. An unchanged posting remains single. If an amount changes, reverse the stale posting and recognize the corrected amount for that type. If that type now has no amount due, remove the stale amount through reversal. A correct posting of the other type remains in effect. Historical reversals cannot serve as existing live postings.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests and description require that both amounts be independently represented. The new lookup distinguishes posting type and excludes reversed entries. Reversal, replacement, and repeat-run behavior are inferred from that distinction and the requirement that the final postings reflect current period balances."
+    },
+    {
+      "id": "PR-4886-R05",
+      "applies": "Scheduled posting on an accrual-accounted savings product with Interest Receivable and the applicable GL mappings configured.",
+      "trigger": "Persist an overdraft interest charge or a savings interest credit, including a date that has both.",
+      "expected": "For an overdraft interest charge, credit the product's Interest Receivable account and debit Savings Control if the charge posts with a positive running balance or Overdraft Portfolio Control otherwise. For savings interest, debit Interest Payable and credit Savings Control. Each posting gets its own balanced journal pair, for its own amount and linked to its own savings transaction.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 538,
+          "end": 551,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 650,
+          "end": 674,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The description names Interest Receivable. The posting and batch journal paths specify the other accounting legs and tie them to individual transactions. The tests verify the two savings transactions on a shared date but do not assert their ledger entries."
+    },
+    {
+      "id": "PR-4886-R06",
+      "applies": "A savings product that has no configured Interest Receivable account, including products on established cash or accrual accounting.",
+      "trigger": "Run scheduled savings interest posting with ordinary interest due or overdraft interest due where overdraft is enabled.",
+      "expected": "Use the existing interest posting calculation and accounting behavior for the product. Continue to post due amounts to the enabled savings account and its existing mapped GL accounts. A missing optional Interest Receivable mapping cannot make an otherwise valid run fail, create an unconfigured GL entry, or switch the account to the new split posting behavior.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 414,
+          "end": 420,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 448,
+          "end": 454,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 596,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 624,
+          "end": 648,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 651,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Compatibility for products without Interest Receivable is explicit. The prior journal accounts and new per-transaction GL selection identify concrete areas in which the scheduled result could change. The new fixtures use products with the receivable mapping."
+    }
+  ]
+}

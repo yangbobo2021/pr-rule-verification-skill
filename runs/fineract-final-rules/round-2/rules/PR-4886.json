@@ -1,0 +1,218 @@
+{
+  "pr": 4886,
+  "rules": [
+    {
+      "id": "PR-4886-R01",
+      "applies": "Overdraft-enabled savings accounts on products with an Interest Receivable mapping.",
+      "trigger": "Post interest for each configured due period, including a period with a constant balance, a period with one or several changes of balance sign, and a later period with a carried balance but no new transactions.",
+      "expected": "On the configured posting date, recognize each nonzero component once. Credit savings interest from eligible positive balances at the savings rate and charge overdraft interest from eligible negative balances at the overdraft rate. If both components are due, persist two separately typed amounts even when the account ends the period entirely on one side of zero or at zero. Use each balance for the days it applies, including balances carried into a period without new transactions. Each calculation uses the actual dated posting interval and the product's thresholds, day-count basis, and rounding. An exclusively positive or negative period posts only its applicable component.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 351,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 377,
+          "end": 404,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 446,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 463,
+          "end": 505,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 804,
+          "end": 817,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 858,
+          "end": 872,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 918,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 986,
+          "end": 1009,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1044,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Tests check both one-sign cases and a single sign change in each direction. They calculate by the days the respective balances apply. The same dated-balance promise implies treating repeated sign changes and carried balances consistently and bounding the input by the actual calendar interval."
+    },
+    {
+      "id": "PR-4886-R02",
+      "applies": "A savings account with one or both interest components already posted for a date and eligible for recomputation.",
+      "trigger": "Repost for that date, first with unchanged inputs and then after a permitted transaction changes one or both components.",
+      "expected": "Reposting matches the existing live transaction independently by account, posting date, and component. Unchanged components keep their original live transaction and journal effect. A changed component has its old effect reversed and its corrected amount posted once, or only the reversal when the component falls to zero. The other component remains valid if its amount is unchanged.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 335,
+          "end": 372,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 516,
+          "end": 525,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1007,
+          "end": 1009,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The new lookup chooses a live transaction by date and component. The different creation and replacement branches support applying that distinction to recalculation. Zero-component retirement and consistent journal effects are inferred from the need to clear the superseded amount."
+    },
+    {
+      "id": "PR-4886-R03",
+      "applies": "Accounts processed for interest posting with accounting enabled, including products with and without an Interest Receivable mapping.",
+      "trigger": "Persist the scheduled interest posting and its journal lines for each account and component.",
+      "expected": "Each accounting transaction has matching debit and credit amounts linked to the correct savings transaction and product. For products with the receivables mapping, an overdraft-interest charge credits Interest Receivable and debits Savings Control when funded by a positive posting balance or Overdraft Portfolio Control when the posting balance is nonpositive. Accrued savings interest settles with a debit to Interest Payable and a credit to Savings Control. Products without the optional receivables mapping retain their established posting calculation and GL treatment, without requiring a new account or creating an invalid debit or credit.",
+      "basis": [
+        {
+          "file": "PR-4886-original-description.txt",
+          "start": 5,
+          "end": 8,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 420,
+          "end": 425,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 448,
+          "end": 454,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 535,
+          "end": 552,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 620,
+          "end": 674,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The description explicitly preserves products without receivables. The changed routing and per-transaction journal insertion establish the mapped entries. The older scheduled debit and credit path provides evidence for preserving existing treatment where the new mapping is absent."
+    },
+    {
+      "id": "PR-4886-R04",
+      "applies": "Savings accounts being posted for successive periods under a configured compounding schedule, including accounts with interest transfers or a lock-in date.",
+      "trigger": "Post a sequence of due periods, including a transition between months or years after one or both components have been calculated.",
+      "expected": "Each successive period uses the eligible carried interest and balance dictated by the configured compounding schedule, interest transfer status, and lock-in rules. Splitting a posting into savings interest and overdraft interest, or crossing a calendar month, does not make interest compound earlier than configured, reintroduce interest that the transfer rules removed from the calculation base, or count the same interest twice.",
+      "basis": [
+        {
+          "file": "PR-4886.diff",
+          "start": 235,
+          "end": 257,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 305,
+          "end": 313,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 427,
+          "end": 458,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 1030,
+          "end": 1059,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The change carries compounded interest between periods and preserves an existing transfer and lock-in check. The fixture has annual compounding with monthly posting. Preserving those product rules on repeated periods follows from their independent roles."
+    },
+    {
+      "id": "PR-4886-R05",
+      "applies": "A scheduled posting batch with several savings transactions, either across accounts or for both components of one account.",
+      "trigger": "A newly persisted posting cannot be matched to its journal work, or one journal insertion fails, and the batch is retried.",
+      "expected": "A successful batch has a complete balanced journal pair for every committed posting that requires accounting. A posting that cannot be matched or journaled must leave a detectable failure and retriable state, with no orphan posting or entry and no misattachment to another transaction. A retry creates each outstanding posting and its pair once.",
+      "basis": [
+        {
+          "file": "PR-4886.diff",
+          "start": 584,
+          "end": 610,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 620,
+          "end": 678,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4886.diff",
+          "start": 939,
+          "end": 941,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The changed batch logic resolves each new posting by reference and uses its selected accounts. The two-components test establishes a real multi-item case. Failure and retry behavior are inferred from preserving the transaction-to-journal association across the batch."
+    }
+  ]
+}

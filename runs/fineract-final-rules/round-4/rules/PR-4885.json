@@ -1,0 +1,341 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "applies": "Savings accounts evaluated by Add Accrual Transactions For Savings.",
+      "trigger": "The job selects accounts for the tenant's business-date run.",
+      "expected": "Only active accounts on products using periodic accrual accounting can receive savings accruals. The job evaluates deposit interest and permitted overdraft interest using their respective terms. A valid overdraft that earns chargeable interest remains eligible when the ordinary savings rate is zero. An ineligible account receives no new accrual transactions or accrual journal entries.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 230,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 620,
+          "end": 627,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 407,
+          "end": 429,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 546,
+          "end": 559,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1044,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The selector establishes the account status and product accounting scope. Deposit and overdraft rates enter the calculation separately. The test sets those rates equal. Eligibility for a valid overdraft-only rate configuration is inferred from the commitment to honor product terms and the existing independent overdraft-interest check."
+    },
+    {
+      "id": "PR-4885-R02",
+      "applies": "An eligible account with unchanged underlying transactions and interest terms across successful accrual runs.",
+      "trigger": "The job performs a first run, catches up to a later business date, or is retried for a date it has already processed.",
+      "expected": "Start coverage at activation when the account has no recorded accrual progress. Cover each subsequent completed accrual period ending by the tenant's business-date cutoff, with one dated accrual for each period that earns a nonzero amount. After a successful run, the account's accrual progress reflects the periods evaluated and the next run covers the outstanding periods without gaps. Repeating the run for the same completed periods leaves their accruals and journal entries unchanged. If overlapping runs are admitted for the same account and periods, they produce at most one effective accrual and its journal pair per period.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 363,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 401,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 415,
+          "end": 425,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 849,
+          "end": 852,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1215,
+          "end": 1229,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1231,
+          "end": 1249,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The multi-day test verifies catch-up and bounds the transaction count against elapsed tenant days. The business-date cutoff, activation fallback, accrual progress field, period-end dates and existing-date check establish the intended coverage. Durable progress and idempotency across retries or admitted overlap are inferred from those controls."
+    },
+    {
+      "id": "PR-4885-R03",
+      "applies": "Each accrual period evaluated for an eligible account, including periods with changes in balance and valid configurations outside the integration test fixtures.",
+      "trigger": "The job calculates and records the period's interest.",
+      "expected": "Calculate interest from the account's actual balances and the configured calculation method, compounding, day-count basis, applicable minimum balance, and deposit or overdraft rate. Carry forward balances and compounding state across periods and apply the currency's rounding rules. For a day with a constant interest-bearing base under daily-balance calculation, unrounded interest is that base multiplied by the applicable annual rate as a fraction and divided by the configured days in a year. Record the magnitude of nonzero accrued interest and retain its direction for accounting. A closing balance of zero can still yield an accrual when the configured method earns interest on earlier balances in the period. In the daily balance, daily compounding, monthly posting case in the test, record daily accruals and reconcile their total to the interest accrued over the covered days.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 8,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 353,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 435,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 451,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 997,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1078,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1099,
+          "end": 1108,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1200,
+          "end": 1206,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1245,
+          "end": 1261,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests check daily amounts and the multi-day total for fixed balances. The period calculation takes interest settings and transaction history as inputs. Using those inputs across periods, including where a zero closing balance coexists with accrued interest, follows from recognizing interest earned over the period."
+    },
+    {
+      "id": "PR-4885-R04",
+      "applies": "A nonzero periodic savings accrual whose product resolves valid configured or default GL accounts.",
+      "trigger": "The accrual is recognized in the ledger or an existing accrual is reversed through a supported operation.",
+      "expected": "On recognition, post a linked journal pair for the accrual date and amount, with equal debit and credit amounts. For interest owed to the saver, debit Interest on Savings expense and credit Interest Payable. For overdraft interest due from the saver, debit Interest Receivable and credit Overdraft Interest Income. Use the configured mapping where provided and the applicable default when an accrual-specific mapping is omitted, including Interest Receivable. A supported reversal offsets the original debit and credit for the same amount.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 9,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 355,
+          "end": 362,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 974,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1055,
+          "end": 1083,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests assert the linked account roles for both interest directions. The description supplies the fallback for omitted mappings, including the case where an overdraft account lacks the optional receivable mapping. Passing the reversal flag on both journal legs supports the inference that reversing recognition offsets the original pair."
+    },
+    {
+      "id": "PR-4885-R05",
+      "applies": "A savings account with recorded accruals and ordinary account activity or interest posting.",
+      "trigger": "The job records an accrual, or a subsequent account transaction or ordinary interest posting processes the account's history.",
+      "expected": "An accrual recognizes interest in the ledger while leaving the customer's principal and available balance unchanged. Ordinary balance calculations and scheduled or manual interest posting continue to use the underlying account activity and configured interest terms. Given the same activity, dates and terms, prior accrual records do not change the customer's posted interest amount or posting date.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 5,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 409,
+          "end": 425,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 441,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 664,
+          "end": 674,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 684,
+          "end": 694,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 5,
+          "end": 19,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Accrual and interest posting are distinct transaction types. The new accrual writes recognition journals and joins the account history, which subsequent account operations consume. Preserving the customer's balance and ordinary interest-posting result is inferred from the distinct accounting purpose and the existing savings interest workflow."
+    },
+    {
+      "id": "PR-4885-R06",
+      "applies": "A savings accrual job run with several eligible accounts and an account-level calculation, persistence or journal-posting error.",
+      "trigger": "Processing an account fails after the job has started processing the eligible accounts.",
+      "expected": "The run reports failure at the job level. When the failed run finishes, the accrual transactions, journals and accrual progress for the failing account and for accounts processed successfully in that run are all at their pre-run state. Once the error is corrected, a successful retry with the same cutoff and underlying activity produces the same account and aggregate journal results as a successful first run against that starting state.",
+      "basis": [
+        {
+          "file": "PR-4885.diff",
+          "start": 138,
+          "end": 147,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 203,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 377,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 2,
+          "end": 19,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 20,
+          "end": 31,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 45,
+          "end": 63,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 70,
+          "end": 80,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Job failure is explicit. Job-wide rollback is inferred from the single savings accrual transaction boundary and the existing savings interest batch's rollback on error. The supplied loan job shows how separate per-loan transactions can preserve successful items."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "PR-5776-R01": {
+    "status": "keep",
+    "reason": "The new registration targets have a distinct discovery contract. Create, deregister, re-register and delete can each leave stale results across filters, making the registry state observable over a sequence of operations. Verify both Working Capital targets and both directions of Term Loan exclusion. The listing contract and lifecycle scenarios support these checks independently of entry CRUD (PR-5776.diff lines 831–842, 925–941, 983–993, 1046–1056 and 1108–1125)."
+  },
+  "PR-5776-R02": {
+    "status": "keep",
+    "reason": "Protect the cardinality and contents of owner records across writes. Check that a duplicate leaves the original row intact, entry-ID operations preserve siblings, and owner-ID deletion clears only the chosen owner's rows. The API and positive CRUD tests support those stronger state assertions. Index and key metadata can be checked in the existing schema tests (PR-5776.diff lines 803–829, 844–923 and 1247–1264)."
+  },
+  "PR-5776-R03": {
+    "status": "keep",
+    "reason": "The new scope resolution can expose a loan from another office or mutate a row under the wrong owner. Keep checks for mismatched owner and entry IDs, IDs from the other entity type, the loan client's office scope, and the applicable permission. The scoped query and endpoint contract support these independent outcomes. The positive CRUD scenarios use the matching owner (PR-5776.diff lines 1095–1099, 1247–1264 and 1337–1347)."
+  },
+  "PR-5776-R04": {
+    "status": "keep",
+    "reason": "Creating or altering a reserved key can break access to every row that uses it. Verify that a rejected edit leaves schema and row ownership intact, including when apptableName is omitted, alongside a valid edit in the same schema. The validator and the schema scenarios support the boundary. The update tests show different rejection statuses, so the formal check should focus on rejection and unchanged state (PR-5776.diff lines 13–88 and 943–1044)."
+  },
+  "PR-5776-R05": {
+    "status": "merge",
+    "with": "PR-5776-R06",
+    "reason": "Both rules protect attached rows across Working Capital application changes. A shared owner lifecycle can start with existing rows, run an allowed update and then proceed to deletion. Preserve exact row identities and values after a successful update, leave the owner and rows intact after each status-rejected operation, and keep the allowed deletion and isolation checks. Exercise both identifier routes and row modes. The update contract is explicit and row retention follows from linking to the same internal owner ID (WC-application-API.txt lines 7–56 and PR-5776.diff lines 96–101)."
+  },
+  "PR-5776-R06": {
+    "status": "keep",
+    "reason": "Deleting an otherwise deletable owner could be blocked by linked rows or leave orphaned entries. Check the owner and all of its rows disappear together, the definitions and other owners' rows survive, and a status-rejected deletion preserves everything. The application API and existing deletion test establish the status contract. Cleanup of the newly attached rows is supported indirectly by the owner-key tests and transactional cleanup precedent (WC-application-API.txt lines 22–30 and 48–56, WC-application-CRUD-tests.txt lines 4–18, PR-5776.diff lines 803–829 and Term-loan-application-service.txt lines 1–19 and 31–35)."
+  },
+  "PR-6078-R01": {
+    "status": "keep",
+    "reason": "The rewrite explicitly changes whether one bad mandate can undo other transfers or suppress their audit trail. Verify final balances, successful-run dates and one matching history per outcome after preparation and execution failures, including a failed-history write that allows other instructions to continue. The continuation requirement, listener tests and integration balances support this class of failure independently (PR-6078.commits.txt lines 32–59 and PR-6078.diff lines 2181–2239 and 3554–3585)."
+  },
+  "PR-6078-R02": {
+    "status": "keep",
+    "reason": "A reader or infrastructure outage requires truthful failed-run status and durable prior chunks. Fault after a commit and verify that committed transfers and audit rows survive, while rolled-back or untouched due work can execute on a later run. Reader and skip-policy tests support the boundary and leave the cross-run outcome for an independent check (PR-6078.commits.txt lines 46–59 and PR-6078.diff lines 1460–1481, 2515–2535 and 3097–3122)."
+  },
+  "PR-6078-R03": {
+    "status": "keep",
+    "reason": "Force two funded mandates in different partitions to contend for one destination. This can lose or duplicate credits even when ordinary mandate-failure replay succeeds. Verify different outcomes when the conflict clears on the one replay or persists, including both balances, histories and later eligibility. The commit specifies the retry boundary, while the shared-destination integration test asserts totals without forcing either contention outcome (PR-6078.commits.txt lines 19–24 and 32–44 and PR-6078.diff lines 3565–3585)."
+  },
+  "PR-6078-R04": {
+    "status": "keep",
+    "reason": "A repeated or overlapping job can pay the same mandate twice, including a mandate already completed with a partial payment. Verify one transfer and matching history, a clean duplicate no-op, and eligibility after rollback. The claim unit test checks the no-op, while independent verification adds a real race and checks atomicity with balances and history (PR-6078.commits.txt lines 61–66 and PR-6078.diff lines 1590–1615 and 3305–3320)."
+  },
+  "PR-6078-R05": {
+    "status": "keep",
+    "reason": "Successful payments remove candidates while the job is still reading. A verification run must account for every eligible instruction across page and partition boundaries, including equal priorities, and exclude invalid, already completed and nonpayable instructions. Observing transfers and histories across committed pages verifies the omission risk independently of the priority winner or same-day race (PR-6078.commits.txt lines 26–30 and PR-6078.diff lines 1692–1695 and 3550–3585)."
+  },
+  "PR-6078-R06": {
+    "status": "keep",
+    "reason": "Scarce source funds make order observable in which beneficiary is paid. Verify a higher-priority mandate wins ahead of a lower-priority mandate created earlier, then verify the instruction-ID tie breaker and the balance after each payment across page and configuration boundaries. The explicit priority change and same-source balance test give separate support beyond the all-pages coverage (PR-6078.commits.txt lines 19–24 and 86–88 and PR-6078.diff lines 1735–1745 and 3554–3577)."
+  },
+  "PR-6078-R07": {
+    "status": "keep",
+    "reason": "A remote worker using the wrong date can pay early, pay late or use the wrong same-day claim. Verify partition and worker business-date agreement for periodic eligibility, claims and posting, plus the tenant-local timestamp in durable history, with business, COB and local clocks distinguishable. The worker listener test and the separate transfer and history date sources support this check (PR-6078.commits.txt lines 68–73 and 89–92 and PR-6078.diff lines 197–204, 1010–1018, 1283–1291 and 2100–2116)."
+  },
+  "PR-6078-R08": {
+    "status": "keep",
+    "reason": "A missed recurrence or a permanent month-end shift changes when money moves. The separate month-end requirement and recurrence tests support a job-level due and non-due scenario that preserves the configured interval and returns to the prescribed day after a short month. The same verification group can cover eligibility and amount for loan-directed mandates in the alternate timing mode (PR-6078.commits.txt lines 94–99 and PR-6078.diff lines 1038–1067 and 2927–2944)."
+  },
+  "PR-6078-R09": {
+    "status": "merge",
+    "with": "PR-6078-R08",
+    "reason": "Both define when an active mandate becomes payable, using the same processor and observable job result. Use one timing and amount scenario with periodic and as-per-dues variants. Preserve the calendar recurrence checks, fixed amount and calculated loan dues as distinct amount choices, on-time and overdue loan due dates, and no transfer or history for future or missing due dates or nonpositive or missing amounts where applicable. The supplied processor tests independently support the amount and dues branches (PR-6078.diff lines 1010–1067 and 2320–2397)."
+  },
+  "PR-6078-R10": {
+    "status": "keep",
+    "reason": "The amount and history status of a partial payment have a distinct financial consequence. Verify full coverage, fee-reserved and currency-rounded partial coverage, and zero movement when a full transfer fails and a partial transfer is disabled or has zero cover. Check holds, minimum balance and permitted overdraft through the actual account balances and history. The writer and service unit tests establish the calculation and status independently (PR-6078.diff lines 1240–1280, 2674–2730 and 3324–3343)."
+  },
+  "PR-5102-R01": {
+    "status": "keep",
+    "reason": "Date and charge-off eligibility independently decide whether a customer can restructure. Verify acceptance before, at and after maturity, including on the latest repayment date, rejection and unchanged state one date earlier, and acceptance for an otherwise eligible charged-off loan. The ticket defines these boundaries and the calculator scenarios exercise maturity and later posting (FINERACT-2354-feature-description.txt lines 5–12 and PR-5102.diff lines 6216–6234, 6289–6307 and 6417–6427)."
+  },
+  "PR-5102-R02": {
+    "status": "keep",
+    "reason": "The two selected interest cutoffs, collectible principal and component conservation are central monetary outcomes. A single posting fixture can reconcile the ledger and replacement schedule under both interest options, with different recapitalized amounts and no continuing interest on the moved balance. Preserve multiple-disbursement and recalculation variants and the zero-eligible replay result (PR-5102.diff lines 474–490, 615–639, 2525–2552, 4758–4788 and 5774–5799)."
+  },
+  "PR-5102-R03": {
+    "status": "merge",
+    "with": "PR-5102-R02",
+    "reason": "Amount transferred and resulting schedule are two observable parts of the same equal-amortization posting. Use the same ledger-to-schedule reconciliation and keep distinct checks for requested start date, cadence and count, including one installment, changed cadence and a first date between original due dates. Preserve applicable product multiples, equal rounded installments, final per-component residue and the totals under both interest cutoffs (PR-5102.diff lines 474–490, 2527–2543, 4935–4969 and 6143–6161)."
+  },
+  "PR-5102-R04": {
+    "status": "keep",
+    "reason": "Preserving settled amounts and allocations is independent of getting new unpaid totals right. Test down payments, paid components of an earlier installment and advance payments in periods replaced by re-aging. Verify the settled record and paid-in-advance amount are kept once and excluded from new collections. The ticket and separate schedule and ledger examples support this historical-state check (FINERACT-2354-feature-description.txt lines 26–28 and PR-5102.diff lines 1582–1618, 1651–1687 and 2444–2476)."
+  },
+  "PR-5102-R05": {
+    "status": "keep",
+    "reason": "Charge liability and paid charge preservation can fail even when principal and interest reconcile. Verify fee and penalty carry-forward for earlier-due unpaid charges, including on a non-interest-bearing loan, as well as exclusion of paid portions and duplicate collections. The ticket and tests support these checks independently. The snapshot differs on whether a future-due charge is waived or moved, so the frozen rule checks only the shared outcome for that branch (FINERACT-2354-feature-description.txt lines 20–28 and PR-5102.diff lines 1344–1386 and 3372–3390)."
+  },
+  "PR-5102-R06": {
+    "status": "keep",
+    "reason": "Chargebacks can restore a principal, interest or charge component either into the re-aging basis or later as a separate movement. Test both effective-date orderings, the exact default and custom allocation for full and partial chargebacks, and reconciliation through payoff. The ticket and independent ledger and schedule outcomes support these checks (FINERACT-2354-feature-description.txt line 10 and PR-5102.diff lines 1770–1791, 2940–2967, 3010–3043 and 4011–4028)."
+  },
+  "PR-5102-R07": {
+    "status": "keep",
+    "reason": "A historical repayment correction can leave a stale re-age or duplicate collectible balances. Compare the final active ledger, schedule and totals against processing the corrected transactions in effective-date order with the original re-age parameters. Preserve exactly one qualifying active re-age and the recomputed amount and date floor of a separate N+1 installment. The ticket names replay and N+1 and the implementation supports the date-floor check (FINERACT-2354-feature-description.txt lines 14–16 and PR-5102.diff lines 4638–4651 and 6392–6400)."
+  },
+  "PR-5102-R08": {
+    "status": "keep",
+    "reason": "Explicit undo has its own latest-transaction guard and should reconstruct the schedule and outstanding amounts from the remaining history. Verify a successful undo and zero state change after an otherwise equivalent request with a later transaction. The requirement expressly defines the guard independently of automatic reversal and replay (FINERACT-2354-feature-description.txt line 18 and PR-5102.diff lines 6389–6400)."
+  },
+  "PR-5102-R09": {
+    "status": "keep",
+    "reason": "A balanced posting can still leave payments or refunds allocated to retired installments. Follow the loan through a collection and merchant or payout refund, with fees and penalties where applicable, and reconcile the ledger, active installments and final payoff. Separate transaction and payoff assertions support the cross-operation borrower outcome (PR-5102.diff lines 1388–1410, 1457–1472, 2261–2285 and 3461–3476)."
+  },
+  "PR-5102-R10": {
+    "status": "keep",
+    "reason": "Refund interest replay and COB accrual affect the ledger independently of how a refund reduces the remaining loan balance. Compare the computed interest differential with an independent history result and check one posting, then reconcile recognized accruals before and after re-aging across COB. The changed refund simulation and accrual-carrying logic and separate transaction assertions support both checks (PR-5102.diff lines 2255–2302, 4232–4250, 5122–5158 and 6345–6383)."
+  },
+  "PR-5102-R11": {
+    "status": "drop",
+    "reason": "The buy-down scenarios assert compatibility with ordinary fee accounting and amortization, without stating a new buy-down calculation or replay rule. The two direct end-to-end scenarios already pin the fee posting and borrower balances under both interest options, and the full-interest case pins separate amortization and payoff. Keep those checks in ordinary PR coverage (PR-5102.diff lines 2374–2400 and 4322–4359)."
+  },
+  "PR-1933-R01": {
+    "status": "keep",
+    "reason": "The cutoff independently determines whether a customer can transact. The requirement, shared validator and deposit integration test support an operation matrix with permission and grace settings, strict boundary dates, a missing cutoff and rejection without financial effects. A successful balance calculation would not detect a wrongly rejected operation."
+  },
+  "PR-1933-R02": {
+    "status": "merge",
+    "with": "PR-1933-R05",
+    "reason": "The posting lifecycle can verify the public date and monetary effects together. Preserve a migrated or previously unposted account starting with a null date, a calculation-only checkpoint with neither a new credit nor date advancement, and a post-and-reload checkpoint where the date matches the effective, unadjusted posting date. The original tests and migration independently support those assertions."
+  },
+  "PR-1933-R03": {
+    "status": "keep",
+    "reason": "The feature changes the history used to calculate money. A full-history comparison checks carried balance, inclusive same-day order, interest and retained ledger history even when both configurations accept the same operation. The feature description and transaction-selection changes support this comparison, including empty and uninitialized histories."
+  },
+  "PR-1933-R04": {
+    "status": "keep",
+    "reason": "Restricted writes can preserve the calculated interest yet lose an earlier contribution, misstate available funds or fail to persist a waiver. The changed transaction and summary paths support independent assertions after reload on running and available balances, totals, charge state and atomic balance rejection."
+  },
+  "PR-1933-R05": {
+    "status": "keep",
+    "reason": "Posting and reposting can create duplicate credits, tax or corrections across manual and scheduled entry points. The changed posting lookup and both entry points support observing dated and undated posts, repeated runs and a relaxed-date correction. The public posting-date assertions from PR-1933-R02 fit the same lifecycle."
+  },
+  "PR-1933-R06": {
+    "status": "keep",
+    "reason": "Correct savings transactions can still leave an incorrect general ledger. The changed accounting bridge identifies new and reversed IDs from the selected history. Check journal identity and exactly-once booking for new transactions, tax, fees and reversals, as well as absence of entries from recalculation or failed writes."
+  },
+  "PR-1933-R07": {
+    "status": "keep",
+    "reason": "An allowed undo or adjustment changes earlier financial history and can require a repost even when the replacement date passes normal validations. The changed full-history correction paths support explicit assertions for the reversal, single replacement, both affected dates and restored balance and accounting reconciliation."
+  },
+  "PR-1933-R08": {
+    "status": "keep",
+    "reason": "A live hold can predate the filtered window and a valid release must still find and link it, restoring customer access to funds exactly once. The retained hold validation, separate lookup and changed release path support a stateful place-post-release check distinct from a cutoff rejection."
+  },
+  "PR-1933-R09": {
+    "status": "keep",
+    "reason": "A serial test cannot expose a cutoff or balance decision racing with another write. The new pessimistic reads support checking a competing post and savings write against the allowed serial outcomes, including persisted financial effects and no partial rejected write."
+  },
+  "PR-1933-R10": {
+    "status": "keep",
+    "reason": "The changed call sites explicitly preserve full history outside the restricted savings path. A configuration comparison protects paired transfer debits, credits and journals and the separate fixed and recurring deposit maturity or valid early-close amounts. Those workflows do not traverse the direct-operation cutoff checks."
+  },
+  "PR-4885-R01": {
+    "status": "merge",
+    "with": "PR-4885-R02",
+    "reason": "The accrual job scenario can verify eligible calculations and account selection together by including eligible and excluded accounts in the same runs. Preserve the tenant business-date boundary, independent exclusions for application-stage, closed, non-interest-bearing and other accounting modes, and a separately asserted eligible account using the stated default route when the optional mapping is missing."
+  },
+  "PR-4885-R02": {
+    "status": "keep",
+    "reason": "Amount, date and recognition without a customer balance movement are the job's monetary contract. The ten-day test and separately calculated journal amounts support an independent amount oracle. Run across activation and an advanced business date, retaining daily recognition under monthly posting, product settings and separate account eligibility assertions."
+  },
+  "PR-4885-R03": {
+    "status": "keep",
+    "reason": "The accrual can be financially correct on the savings record while using the wrong general ledger accounts. The description and positive and negative journal tests support equal debit and credit amounts, distinct account roles for both interest signs, the product's own mappings and the fallback."
+  },
+  "PR-4885-R04": {
+    "status": "keep",
+    "reason": "Retry or overlapping processing can leave a duplicate accrual or an unmatched journal pair even when one successful run calculates correctly. The existing-date guard, save-before-journal sequence and error aggregation support observing same-date repeats, reported failure and full reconciliation after a successful retry."
+  },
+  "PR-4886-R01": {
+    "status": "keep",
+    "reason": "The feature changes the customer's actual credits and debits. The description and independent amount and date assertions support distinguishing eligible positive and overdrawn exposure, both orders of sign change, zero closing balance and single-kind intervals."
+  },
+  "PR-4886-R02": {
+    "status": "keep",
+    "reason": "A correct single-period split can still lose carryover or introduce interest from another interval. The changed calendar partition and compounding logic support checking the full dated intervals, a no-movement interval, cross-year repeated month numbers and compounding under transfer or lock settings."
+  },
+  "PR-4886-R03": {
+    "status": "keep",
+    "reason": "An unchanged repeat or a recalculation can misidentify one of two same-date posting types. The new type-aware lookup supports a distinct lifecycle that corrects one type while retaining the other, verifies journals and excludes reversed entries from effective matches."
+  },
+  "PR-4886-R04": {
+    "status": "keep",
+    "reason": "Correct posting amounts do not verify who owns each journal, which control account is debited or whether every persisted posting has its pair after a batch failure. The new mapping joins, balance-based selector and persisted reference lookup support the product-collision, sign, identity and failed-batch checks."
+  },
+  "PR-4886-R05": {
+    "status": "merge",
+    "with": "PR-4886-R04",
+    "reason": "The same mixed-product batch can check accounting routing across products with and without the new mapping. Preserve independent assertions that unmapped products still post with their legacy amounts and balances, the ordinary cash route uses Interest on Savings and Savings Control, and products with no accounting produce no journals. The description explicitly requires the legacy branch."
+  },
+  "PR-4904-R01": {
+    "status": "keep",
+    "reason": "The late movement must invalidate the affected accruals before another job run. The feature description, mutation hooks and immediate-withdrawal test support checking the inclusive date boundary, earlier accrual preservation, accounting reversals and atomic rejection under both cutoff modes."
+  },
+  "PR-4904-R02": {
+    "status": "keep",
+    "reason": "Immediate reversal can succeed while the next accrual run leaves a gap or restores the wrong amount. The reversed-date and zero-closing-balance changes support independent verification of the new active accrual, retained reversal history, net journal recognition and no duplicates on a further run."
+  },
+  "PR-4904-R03": {
+    "status": "merge",
+    "with": "PR-4904-R01",
+    "reason": "Adjustment and undo are variants of the same immediate historical-accrual invalidation. Preserve a moved-date case using the earliest affected date, an undo and an independent recalculation-only control that keeps effective accrual entries even when derived overdraft changes. The earlier correction paths support the variant dates by inference, while PR-4904 directly supports the recalculation guard."
+  }
+}

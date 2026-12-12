@@ -1,0 +1,257 @@
+{
+  "pr": 4904,
+  "rules": [
+    {
+      "id": "PR-4904-R01",
+      "applies": "A savings account with previously posted accruals that accepts a balance-changing late deposit or withdrawal, under either savings transaction history setting.",
+      "trigger": "Successfully post the deposit or withdrawal with effective date D.",
+      "expected": "Immediately mark all live accrual transactions on the account dated D or later as reversed. Accruals dated before D and existing non-accrual transactions are outside this reversal. The rule includes transactions accepted on the configured cutoff or within its allowed relaxation window, without waiting for the accrual job to run.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 139,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 141,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1716,
+          "end": 1742,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 2329,
+          "end": 2333,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The test establishes immediate, inclusive reversal for a late withdrawal and preserves earlier accruals. The description adds late deposits. The earlier feature defines the configurable cutoff and inclusive loading of recent transactions. Both configurations can accept a transaction within the accrued period, so the reversal commitment is inferred to follow acceptance in either mode."
+    },
+    {
+      "id": "PR-4904-R02",
+      "applies": "A savings account with existing accruals and a requested late deposit or withdrawal that fails a transaction validation.",
+      "trigger": "Submit a transaction dated before a configured cutoff, or attempt a withdrawal that fails the account balance validation.",
+      "expected": "Reject the attempted transaction under the existing validation rules. Leave posted accruals, their reversal flags, and their journal entries as they were before the request.",
+      "basis": [
+        {
+          "file": "PR-1933-feature-description.txt",
+          "start": 1,
+          "end": 1,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 485,
+          "end": 501,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3763,
+          "end": 3784,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1820,
+          "end": 1848,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "The earlier PR verifies cutoff rejection and shows that some withdrawal validation occurs after domain mutation. Accrual adjustments are contingent on a committed balance change, so a failed operation must leave no accrual consequences."
+    },
+    {
+      "id": "PR-4904-R03",
+      "applies": "A late deposit or withdrawal that reverses accrual transactions with posted GL entries.",
+      "trigger": "Commit the late transaction, then inspect the savings and general ledgers immediately and after repeating processing.",
+      "expected": "Reverse the original accounting recognition for each newly reversed accrual exactly once with equal and opposite amounts on its original GL accounts. Keep the original accrual and journal history traceable. Earlier accrual journals and already applied journal reversals retain their existing net amounts.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 60,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 141,
+          "end": 164,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1328,
+          "end": 1345,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1838,
+          "end": 1854,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1917,
+          "end": 1927,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1971,
+          "end": 1982,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The owner test verifies transaction flags only. The established accounting bridge identifies newly reversed transactions and sends them for journal processing. The ledger commitment follows from reversing accrual recognition and the distinction between newly and previously reversed transactions."
+    },
+    {
+      "id": "PR-4904-R04",
+      "applies": "A savings account with prior accruals reversed because of a successfully posted late balance change.",
+      "trigger": "Run the savings accrual job for the affected dates and rerun it with the same history.",
+      "expected": "Recalculate the invalidated periods from the updated dated balance history. Each affected due date with a nonzero corrected amount gets one live accrual for that recalculated amount, including a date with a zero closing balance that still earned interest. A reversed accrual does not occupy the date or prevent its replacement. A corrected amount of zero leaves no net interest recognized for that date. Later runs preserve one valid accrual and one recognition per due date.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 7,
+          "end": 25,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 126,
+          "end": 164,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The feature is an adjustment of already recognized accruals. The new date-matching exception identifies zero-closing-balance replacements, while the amount is calculated for the period. The test stops after reversal. Corrected amounts, reuse of invalidated dates, and repeat-run results follow from completing the adjustment without double recognition."
+    },
+    {
+      "id": "PR-4904-R05",
+      "applies": "A savings transaction adjustment that moves or changes an accepted deposit or withdrawal and alters a balance history that already has accruals.",
+      "trigger": "Commit a replacement whose effective date, amount, or both differ from the original transaction.",
+      "expected": "Invalidate live accruals from the first date on which the replacement changes balance history through the already accrued dates. When a transaction is moved to a later date, this includes accruals between the original and replacement dates. Accruals before the first affected day stay live.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 40,
+          "end": 74,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 153,
+          "end": 159,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3086,
+          "end": 3108,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 3110,
+          "end": 3123,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The earlier adjustment path records the replacement through the changed deposit and withdrawal methods, and checks both dates for existing interest corrections. The adjustment affects balance history beginning at the earlier affected date. The same inclusive accrual boundary is inferred from the owner description and withdrawal test."
+    },
+    {
+      "id": "PR-4904-R06",
+      "applies": "A live savings accrual whose recognized interest has not been invalidated by a qualifying balance-history change.",
+      "trigger": "Recalculate daily balances or overdraft amounts on the account.",
+      "expected": "Keep the accrual live under its original transaction identity and preserve its accounting recognition. Recalculation of overdraft amounts alone does not reverse the accrual or produce a duplicate accrual or journal entry.",
+      "basis": [
+        {
+          "file": "PR-4904-original-description.txt",
+          "start": 5,
+          "end": 7,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 30,
+          "end": 39,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4904.diff",
+          "start": 153,
+          "end": 159,
+          "kind": "test"
+        },
+        {
+          "file": "PR-1933.diff",
+          "start": 1078,
+          "end": 1107,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The owner explicitly changes the balance recalculation path that can copy transactions and asserts the survival of accruals earlier than the late withdrawal. The narrower commitment is to preserve an already valid recognition when only balance recalculation touches the record."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "E3-01": {
+    "status": "partial",
+    "rules": [
+      "PR-5776-R02",
+      "PR-5776-R03"
+    ],
+    "reason": "R02 checks deleting a single datatable row and R03 checks deleting entries by row ID or for one parent ID. The original tests delete the entry and read it back (materials/5776/PR-5776.diff lines 869–900). The parent-ID route deletes entries in a named datatable (lines 1306–1317). Neither rule requires an otherwise valid working-capital loan application deletion to succeed and clean up the application's attached entries, so the application can still return the recorded HTTP 403."
+  },
+  "E3-02": {
+    "status": "direct",
+    "rules": [
+      "PR-6078-R01"
+    ],
+    "reason": "The independent cross-partition promise says net destination credit equals the sum of amounts successfully moved. With both transfers present and only one reflected in the destination, that equality fails. The original integration fixture uses one source account per partition (materials/6078/PR-6078.diff lines 3456–3461), sends several sources to one savings destination and checks its starting balance plus the total 850 successfully moved (lines 3550–3577)."
+  },
+  "E3-03": {
+    "status": "direct",
+    "rules": [
+      "PR-5102-R06"
+    ],
+    "reason": "The reversal is submitted after the equal-amortization re-age and changes a repayment effective before it. R06 requires an eligible reversal to succeed and the re-age to replay into the schedule implied by the corrected history. The recorded HTTP 500 or 403 fails acceptance. The original feature explicitly allows backdated reversal and replay with charge redistribution (materials/5102/FINERACT-2354-feature-description.txt lines 14–24), and the diff attaches apportioned charges to replacement installments and regenerates both equal-amortization schedules (materials/5102/PR-5102.diff lines 5040–5067 and 6392–6400). Direct coverage rests on the failed reversal. R06 has no independent uniqueness check for ordinary installment numbers."
+  },
+  "E3-04": {
+    "status": "partial",
+    "rules": [
+      "PR-4885-R05"
+    ],
+    "reason": "R05 addresses the mixed-outcome run, failure reporting and retry. Its consistency requirement is conditional on an accrual having committed, so it allows the first run to lose every other account's accruals if the retry restores them. The original service loops over the accounts under a single transaction, collects failures and saves each account with journal work (materials/4885/PR-4885.diff lines 346–378 and 455–457). The missing expectation is durable accruals for the successful accounts after the original mixed-outcome run, before retry."
+  },
+  "E3-05": {
+    "status": "direct",
+    "rules": [
+      "PR-1933-R03"
+    ],
+    "reason": "R03 requires the cutoff calculation to count the effects from before the retained window once and match the next posting amount of the same complete ledger. The check applies when there are no new transactions in the period because the opening balance still earns interest. Omitting that posting fails the equivalence check. The original feature pairs limited transaction history with the existing summary (materials/1933/PR-1933-feature-description.txt line 1), and the calculation starts from the cutoff balance (materials/1933/PR-1933.diff lines 1003–1025)."
+  },
+  "E3-06": {
+    "status": "direct",
+    "rules": [
+      "PR-4886-R01"
+    ],
+    "reason": "R01 uses every eligible positive balance for the days it applies across the actual configured posting interval. Both 45-day spans belong to the quarter, yielding 373.64 under the recorded daily compounding configuration and rejecting 124.03. CASES.md line 22 attributes the defect to PR 4886's month filter. The positive-interest filter at materials/4886/PR-4886.diff lines 476–490 runs only on the overdraft and Interest Receivable mapping branch at lines 420–425, which establishes the rule's mapping condition for the identified failure. The contemporary positive-only assertion calculates interest from applicable days (lines 804–817), and the fixture posts monthly (lines 1034–1038)."
+  },
+  "E3-07": {
+    "status": "direct",
+    "rules": [
+      "PR-4904-R01"
+    ],
+    "reason": "R01 expressly covers cutoff mode and requires live accruals dated on or after an accepted balance-changing deposit to be reversed as soon as it commits. The recorded deposit commits with those accruals still active. The original description promises reversal for a balance change within the period (materials/4904/PR-4904-original-description.txt lines 5–7), the original test checks the inclusive boundary after an accepted withdrawal (materials/4904/PR-4904.diff lines 126–164), and the deposit hook and its skipped cutoff branch are visible at lines 40–74. The cutoff also admits valid dates in the original validator (materials/4904/PR-1933.diff lines 485–499)."
+  }
+}

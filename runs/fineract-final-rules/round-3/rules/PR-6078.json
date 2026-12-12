@@ -1,0 +1,443 @@
+{
+  "pr": 6078,
+  "rules": [
+    {
+      "id": "PR-6078-R01",
+      "applies": "A run with a writable database and one or more instruction-specific preparation or transfer failures, at any supported chunk size.",
+      "trigger": "Execute the standing-instruction job, including a chunk where a failed mandate and independently payable mandates share a source or a destination.",
+      "expected": "The job continues through the partition and can complete regardless of the count of such failures. Every instruction that ultimately succeeds commits its debit and credit once and gets one matching success or partial history row. A skipped instruction commits no transfer amount or successful run date. It leaves one durable failed row for that attempt against the mandate, with zero amount and the cause, when history can be written. A history-write error for a skipped mandate does not stop otherwise payable instructions.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 32,
+          "end": 59,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 89,
+          "end": 92,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 216,
+          "end": 226,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 904,
+          "end": 938,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2181,
+          "end": 2239,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3417,
+          "end": 3447,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3554,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The integration assertions cover both balances and durable history after a failure, including same-source replay, another partition, and the shared destination. The failure listener tests also cover preparation failure and an error saving history."
+    },
+    {
+      "id": "PR-6078-R02",
+      "applies": "A worker that cannot read or advance to a page, or cannot use the database or begin its transaction.",
+      "trigger": "Run a partition that encounters the failure after zero or more chunks have already committed.",
+      "expected": "The affected step and run report failure instead of reporting a skipped mandate for the systemic failure. Earlier committed transfers and their history remain durable. Work rolled back or never performed remains unexecuted and eligible on a later run if then due.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 46,
+          "end": 59,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1460,
+          "end": 1481,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2515,
+          "end": 2535,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3097,
+          "end": 3122,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The skip policy and tests distinguish a reader or database availability failure from a bad instruction. Preservation of already committed work follows from the chunk transaction boundary."
+    },
+    {
+      "id": "PR-6078-R03",
+      "applies": "Otherwise payable instructions from different sources whose concurrent partitions credit the same savings or loan destination.",
+      "trigger": "Execute instructions that contend on the destination, including a conflict that clears on replay and one that recurs.",
+      "expected": "The destination reflects each committed credit exactly once, with a matching debit and history row. A lock loser receives one single-instruction replay opportunity after the failed chunk or attempt. If it succeeds, it contributes exactly one credit. If the replay also conflicts, it contributes no credit, leaves a durable failed record when history is writable, and can be tried on a later eligible run. Other successful credits remain durable.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 19,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 32,
+          "end": 44,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1335,
+          "end": 1342,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3086,
+          "end": 3091,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The commit describes the shared-destination conflict and replay. The integration test checks the shared credit total and mandate histories. A later run remains subject to the normal eligibility rules."
+    },
+    {
+      "id": "PR-6078-R04",
+      "applies": "An instruction that is eligible to execute on a given business date, including a partial payment that successfully commits.",
+      "trigger": "Trigger the same job again or allow two runs on that business date to race on the same instruction.",
+      "expected": "At most one transfer for that mandate and date can commit, and it has exactly one corresponding success or partial history row. Encountering the already-completed instruction causes no transfer, no additional history row, and no mandate failure. A rolled-back attempt leaves the claim available to a valid replay or later eligible execution.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 61,
+          "end": 66,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1590,
+          "end": 1594,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1600,
+          "end": 1615,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3305,
+          "end": 3320,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The claim, movement, and success history are in one transaction. The no-claim test checks that the duplicate does no work. The rollback and replay contract makes a failed attempt distinguishable from a completed payment."
+    },
+    {
+      "id": "PR-6078-R05",
+      "applies": "The job's active standing instructions across configured positive partition and chunk sizes, including validity boundaries and days with no payable work.",
+      "trigger": "Run a job across all source ranges and reader pages while committed instructions drop out of the candidate set.",
+      "expected": "Only active mandates with valid-from on or before the business date and no valid-till or a valid-till later than that date can be considered. Instructions already completed for the date are excluded. The job reaches every remaining eligible mandate without omitting later pages or double-processing rows when earlier pages commit, including equal-priority page boundaries. If nothing is payable, the run completes without transfers or mandate histories.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 26,
+          "end": 30,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 75,
+          "end": 78,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1157,
+          "end": 1169,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1354,
+          "end": 1366,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1695,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1723,
+          "end": 1745,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2476,
+          "end": 2508,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2840,
+          "end": 2847,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3550,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The shared selection predicate defines the validity boundaries. The page cursor and integration checks establish coverage despite earlier rows leaving the due set. The empty partition and processor filtering imply a successful no-work run."
+    },
+    {
+      "id": "PR-6078-R06",
+      "applies": "Multiple payable instructions sharing a funding account, including instructions competing for limited funds or spanning pages.",
+      "trigger": "Run their partition so that one instruction's debit can affect whether a later instruction is payable.",
+      "expected": "All debits from the same source execute serially in the same partition. Among payable instructions sharing that source, higher contractual priority is attempted first, with ascending instruction ID breaking a tie. Each debit uses the balance left after prior committed debits. Selection of priority winners and resulting balances is consistent across supported partition and chunk sizes.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 19,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 88,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1684,
+          "end": 1695,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1710,
+          "end": 1720,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1735,
+          "end": 1745,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3512,
+          "end": 3518,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3554,
+          "end": 3577,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The requirement and query establish priority and the source partition boundary. The same-source test checks that the second instruction cannot consume funds already paid by the first."
+    },
+    {
+      "id": "PR-6078-R07",
+      "applies": "A remote standing-instruction worker, including when the tenant business date and the loan close-of-business date differ.",
+      "trigger": "Process mandates and write their outcomes.",
+      "expected": "Candidate selection, periodic recurrence, the execution claim and the transfer's transaction date use the tenant business date used by the partitioner. Mandate history records the execution timestamp in the tenant's local time.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 89,
+          "end": 92,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 197,
+          "end": 204,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 806,
+          "end": 832,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1010,
+          "end": 1018,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1032,
+          "end": 1035,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1283,
+          "end": 1291,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2100,
+          "end": 2116,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1695,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The worker test checks the date context change, and the transfer and history constructors show the two different date and timestamp observations."
+    },
+    {
+      "id": "PR-6078-R08",
+      "applies": "A valid active mandate with a periodic schedule whose prescribed amount or applicable loan dues are positive.",
+      "trigger": "Evaluate the recurrence for a business date within the validity window.",
+      "expected": "The mandate pays only on its configured schedule. Daily and weekly recurrence uses the configured interval from valid-from. Monthly and yearly recurrence uses its configured interval and calendar day, and its configured month for yearly recurrence. If the prescribed date is absent, the installment falls on that month's last day. A first occurrence before valid-from is skipped and a later month that has the prescribed day uses it.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 99,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1010,
+          "end": 1058,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1061,
+          "end": 1063,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2927,
+          "end": 2944,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The recurrence code and test pin the month-end fallback while retaining interval anchoring. Applying the day independently to each occurrence avoids a permanent shift after a shorter month."
+    },
+    {
+      "id": "PR-6078-R09",
+      "applies": "Loan-directed standing instructions with a fixed or loan-dues amount. For dues-based timing, the tenant local date and business date place the installment on the same side of the due boundary.",
+      "trigger": "Evaluate a periodic mandate or one configured to run as the loan becomes due.",
+      "expected": "A fixed instruction uses the mandated amount. A dues-amount instruction uses the target loan's calculated total due when payable. A periodic instruction still requires its schedule to fall on the business date. An as-per-dues instruction becomes eligible when the loan has a due date on or before the applicable date, including installments already overdue. A missing due date for as-per-dues recurrence or any missing or nonpositive payable amount produces no transfer or history.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1010,
+          "end": 1035,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1065,
+          "end": 1067,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2320,
+          "end": 2397,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The processor assertions cover due amount, elapsed and future due dates, and filtering. The date rule is scoped to the common result because the commit describes the business date and the loan-dues assertions explicitly use the tenant calendar date."
+    },
+    {
+      "id": "PR-6078-R10",
+      "applies": "A payable instruction against a savings source with partial transfer enabled, or an otherwise equivalent mandate with partial transfer disabled.",
+      "trigger": "Attempt the transfer with full coverage, positive partial coverage, or no positive permitted transfer amount.",
+      "expected": "With full coverage the mandated amount moves and history says success. If partial transfer is enabled and full coverage fails, transfer the positive amount remaining from the withdrawable balance after reserving the withdrawal fee on that balance and rounding down to currency precision. The withdrawable balance accounts for holds, the enforced minimum, and any permitted overdraft. Record the result as partial with exactly the amount credited. If partial transfer is disabled or no positive partial payment is coverable, the normal full-payment attempt applies and insufficient funds produce a failed result with zero movement.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 89,
+          "end": 99,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1240,
+          "end": 1280,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2674,
+          "end": 2730,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3324,
+          "end": 3343,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The writer tests pin full, partial, zero-cover, flat-fee and percentage-fee behavior. The mandate history distinguishes the amount actually moved from a failed attempt."
+    }
+  ]
+}

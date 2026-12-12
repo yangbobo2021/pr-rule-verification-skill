@@ -1,0 +1,440 @@
+{
+  "pr": 6078,
+  "rules": [
+    {
+      "id": "PR-6078-R01",
+      "applies": "Standing instructions selected by a scheduler run, including remote workers that enter with the close-of-business context",
+      "trigger": "Partition, read, and execute the run for business date B",
+      "expected": "Each worker uses the same B as the partition manager for the active mandate window, periodic schedule, same-day execution check and transfer date. A mandate is within its window from validFrom inclusive through validTill exclusive, with an open end if validTill is absent. An empty or entirely ineligible run completes without transfers or history entries.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 68,
+          "end": 73,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1692,
+          "end": 1708,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1138,
+          "end": 1163,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2100,
+          "end": 2108,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2320,
+          "end": 2338,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2835,
+          "end": 2848,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The business-date test starts the worker on the preceding COB date. The inclusive start and exclusive end match the prior query. The empty-partition fixture supports a clean scheduler finish with no work."
+    },
+    {
+      "id": "PR-6078-R02",
+      "applies": "Active fixed-amount periodic mandates",
+      "trigger": "Run on a date inside the validity window",
+      "expected": "If the recurrence falls on the business date and the instructed amount is positive, transfer the instructed amount, subject to funds and partial-transfer rules, between the mandated accounts using the mandated transfer type. Off-schedule or nonpositive or missing amounts produce no transfer or outcome history. Monthly and yearly recurrences use the last day when the nominated day is missing, honoring the interval and the nominated month for yearly mandates. Daily and weekly recurrences keep their established schedule.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 99,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 605,
+          "end": 629,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1011,
+          "end": 1058,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2321,
+          "end": 2345,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2624,
+          "end": 2635,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2927,
+          "end": 2945,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The fixed-instruction and recurrence tests establish mandate mapping and filtering. The month-end behavior and remaining interval rules are supported by the prior schedule logic carried forward."
+    },
+    {
+      "id": "PR-6078-R03",
+      "applies": "A standing instruction paying a destination loan by installment due date, due amount, or both",
+      "trigger": "Evaluate the mandate for transfer",
+      "expected": "For an installment-driven recurrence, an installment due today or in the past is eligible and a future or missing installment date is ineligible, judged by the tenant's local date. A due-amount mandate uses the destination loan's positive total due, including on a periodic recurrence, and produces no transfer when nothing is owed. A fixed-amount mandate keeps its instructed amount even when the recurrence is triggered by an installment date.",
+      "basis": [
+        {
+          "file": "PR-6078.diff",
+          "start": 496,
+          "end": 515,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 642,
+          "end": 645,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2348,
+          "end": 2398,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The former tasklet and the specific due-date tests both use tenant-local today for installments. The tests distinguish scheduled loan-dues amounts from fixed amounts paid on a due-driven recurrence."
+    },
+    {
+      "id": "PR-6078-R04",
+      "applies": "Several payable mandates debit the same source account, including when that account cannot fund all of them",
+      "trigger": "Run the job with one or more workers",
+      "expected": "Keep the mandates for one source together and debit that account sequentially. Work through higher priorities first, with URGENT first and lower instruction ID first for a tie. A later debit sees the funds available after earlier completed debits, including when work spans pages or is replayed.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 15,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 88,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1684,
+          "end": 1688,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1735,
+          "end": 1745,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3512,
+          "end": 3517,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3554,
+          "end": 3575,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Priority controls who gets scarce funds. The integration fixture establishes same-source sequencing at equal priority, while the explicit ordering and partition contract establish the other cases."
+    },
+    {
+      "id": "PR-6078-R05",
+      "applies": "A partition has more eligible instructions than fit on one page",
+      "trigger": "Read successive pages as previously transferred mandates cease to qualify",
+      "expected": "Reach every payable mandate in the partition once for its scheduler outcome, including mandates tied in priority at a page boundary and ties or priority changes on later pages. A shrinking due set must leave no payable mandate behind.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 26,
+          "end": 30,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2475,
+          "end": 2489,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3456,
+          "end": 3459,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3549,
+          "end": 3553,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The reader fixture tests continuation from the last priority and ID. The scheduler fixture shows that all three instructions on a two-item page size actually transfer and leave one outcome apiece."
+    },
+    {
+      "id": "PR-6078-R06",
+      "applies": "A batch contains payable instructions and one or more instruction-specific failures in preparation or execution",
+      "trigger": "Run the job with sufficient funds for some mandates and skippable errors for others",
+      "expected": "Successful transfers and their history commit once, including those before and after a failure and those in other partitions. A failed execution leaves no partial debit, credit, or last-run stamp. If a transfer breaks a chunk, the chunk effects roll back before replay in one-instruction transactions. A mandate still failing is skipped and remains eligible on a later run when otherwise due. Instruction-specific exceptions have no skip-count limit.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 32,
+          "end": 59,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 61,
+          "end": 66,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2638,
+          "end": 2652,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3077,
+          "end": 3111,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3417,
+          "end": 3447,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3554,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The cross-page scheduler fixture exercises the funded predecessor in the same failed chunk. The stated replay and skip contract also covers later siblings and multiple failures, which the integration fixture alone does not establish."
+    },
+    {
+      "id": "PR-6078-R07",
+      "applies": "A worker cannot fetch or advance past a page, cannot use the database or obtain a transaction, or encounters a fatal runtime error",
+      "trigger": "Run the scheduler with the infrastructure or reader failure present",
+      "expected": "Report the affected step and scheduler run as failed. Do not turn the fault into a failed mandate or keep reading the same page indefinitely. Previously committed instructions remain committed, and uncompleted mandates remain eligible for the next run when otherwise due.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 46,
+          "end": 59,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1460,
+          "end": 1469,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2515,
+          "end": 2536,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3093,
+          "end": 3100,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3114,
+          "end": 3126,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The documented job failure boundary separates a blocked or unavailable execution environment from a defect in one mandate. Prior committed chunks and next-run eligibility follow from the transaction boundaries."
+    },
+    {
+      "id": "PR-6078-R08",
+      "applies": "A standing instruction produces a committed transfer or is finally skipped for an instruction-specific error",
+      "trigger": "Inspect the persisted history after scheduler execution and any rollback",
+      "expected": "The mandate has one durable outcome for that execution. A full transfer is recorded as success and a reduced transfer as partial, with the precise principal moved and no error text. A skipped preparation or execution is recorded as failed with zero amount and a diagnostic preserved up to 500 characters. History uses tenant-local execution time. If the failure record itself cannot be written, the remaining instructions still run.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 86,
+          "end": 105,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 197,
+          "end": 226,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2180,
+          "end": 2239,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3290,
+          "end": 3303,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3323,
+          "end": 3355,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3436,
+          "end": 3447,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The PR specifies amount and local execution time. Tests cover both skip stages, durable post-rollback recording, the history-write exception boundary, and truncation."
+    },
+    {
+      "id": "PR-6078-R09",
+      "applies": "A mandate already committed a full or partial transfer for the current business date",
+      "trigger": "Present it again through a repeated or overlapping run on that date",
+      "expected": "There is at most one committed transfer and one completed history outcome for the mandate and business date. A duplicate presentation produces no second debit, credit, execution history, or instruction failure and permits subsequent work to proceed. If the first transaction rolled back, a later attempt still has the chance to execute.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 61,
+          "end": 66,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1600,
+          "end": 1615,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2654,
+          "end": 2666,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3305,
+          "end": 3320,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The refused-claim fixture shows no ledger or history action. The transaction contract makes that guarantee meaningful for overlapping runs while allowing replay of work that never committed."
+    },
+    {
+      "id": "PR-6078-R10",
+      "applies": "Different source partitions concurrently credit the same savings or loan destination",
+      "trigger": "Force one eligible transfer to encounter a write conflict on the destination",
+      "expected": "The destination equals its initial position plus each committed transfer exactly once. The conflicting instruction gets one isolated replay attempt in that run. If the replay succeeds, there is one committed transfer and no failure history for the initial conflict. If the replay also fails, there is one failed zero-movement outcome and the mandate remains eligible on a later otherwise-due run.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 19,
+          "end": 24,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 32,
+          "end": 44,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3087,
+          "end": 3091,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3565,
+          "end": 3585,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The PR expressly addresses shared destinations and the bounded replay. The scheduler test establishes credit reconciliation across workers. The lock-policy fixture does not itself force simultaneous writes."
+    },
+    {
+      "id": "PR-6078-R11",
+      "applies": "A positive transfer is due and the source balance or withdrawal fee may limit it",
+      "trigger": "Execute with partial transfer enabled or disabled",
+      "expected": "Without a savings-source opt-in, attempt the full amount under the normal balance rules. With a savings-source opt-in, pay the full amount when it and its fee fit. Otherwise use the positive withdrawable balance less the fee assessed on that balance, rounded down to currency precision and respecting holds, minimum balance and overdraft rules. Record a reduced payment as partial for the amount moved. If no positive transfer is coverable, the ordinary full attempt fails without moving money.",
+      "basis": [
+        {
+          "file": "PR-6078.commits.txt",
+          "start": 94,
+          "end": 98,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 589,
+          "end": 601,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 1243,
+          "end": 1258,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 2673,
+          "end": 2730,
+          "kind": "test"
+        },
+        {
+          "file": "PR-6078.diff",
+          "start": 3323,
+          "end": 3334,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The flat- and percentage-fee fixtures establish the fee reservation, including when principal fits by itself. The no-funds test verifies the attempted amount, and the failure-isolation contract supplies the resulting zero movement."
+    }
+  ]
+}

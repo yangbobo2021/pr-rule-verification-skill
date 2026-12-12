@@ -1,0 +1,112 @@
+{
+  "PR-5776-R01": {
+    "status": "merge",
+    "reason": "Registration and entry operations can use the same working-capital owner scenario. Preserve both directions of listing isolation from the term-loan counterparts, invisibility after deregistration, visibility under the exact owner type after re-registration, and removal on deletion. Assert those results independently from data mutations. The API and end-to-end tests already establish the ordinary listing checks.",
+    "with": "PR-5776-R02"
+  },
+  "PR-5776-R02": {
+    "status": "keep",
+    "reason": "An owner or row routing error can overwrite records or delete siblings. Keep the behavioral cardinality and isolation checks across multiple owners and rows, including persistence after a rejected duplicate and targeted operations that spare siblings. The PR's targeted examples mostly create one row, so verifying independent outcomes across populated owners adds coverage. Schema metadata and indexing can stay with ordinary PR tests."
+  },
+  "PR-5776-R03": {
+    "status": "keep",
+    "reason": "Reserved-column changes can break access to already stored records. Check that a table with entries keeps its owner association and schema after each rejected mutation, especially when apptableName is omitted. The deserializer and schema scenarios independently establish the protected names and valid update path. Exact HTTP status and successful custom-column permutations can stay with ordinary PR tests."
+  },
+  "PR-5776-R04": {
+    "status": "keep",
+    "reason": "Access to another office's loan would expose or modify data. The published permissions contract and new owner lookup give distinct evidence for verifying allowed and denied access, missing or wrong-type owners, and product access without an office join. The PR's administrative CRUD scenarios exercise the allowed path."
+  },
+  "PR-5776-R05": {
+    "status": "keep",
+    "reason": "Attached rows can prevent an otherwise valid parent deletion or outlive it, and an edit can lose submitted data. Verify the application and attachments together for allowed modifications, permitted deletion and a rejected state transition. The WC API and existing deletion test establish the parent behavior. Cleanup and atomicity are inferred from ownership and the analogous term-loan lifecycle, so they need direct verification."
+  },
+  "PR-6078-R01": {
+    "status": "keep",
+    "reason": "An inconsistent calendar between scheduler, worker and posting can miss a collection or date it incorrectly. Verify selection, posting and the absence of history on non-due dates together with a business date distinct from the COB and tenant-local dates, plus a month-end boundary. The commit and the processor and date listener tests support those independently observable results. Routine daily and weekly recurrence examples can stay with ordinary PR tests."
+  },
+  "PR-6078-R02": {
+    "status": "keep",
+    "reason": "Priority controls which mandate gets scarce funds, and a batch failure can erase successful transfers or their histories. The commit describes these distinct risks, and end-to-end balance and history checks support the financial outcomes. Preserve competition for one source, traversal across a shrinking due set, isolated rollback and replay, and exact shared-destination totals. Empty-run smoke coverage can stay with ordinary PR tests."
+  },
+  "PR-6078-R03": {
+    "status": "keep",
+    "reason": "A second running job can double-debit an account even when every individual run records one row. The same-day claim contract and duplicate service test support an independent check with concurrent runs. Compare the claimed instruction's committed money and history, and verify that a rollback permits a later valid attempt."
+  },
+  "PR-6078-R04": {
+    "status": "keep",
+    "reason": "Partial execution changes the collectible amount and history status. Verify the actual debit, credit and fee against withdrawable funds at execution time, including currency rounding and a partially covered mandate. The writer tests provide amount and fee cases, and the execution service tests independently establish the history result."
+  },
+  "PR-6078-R05": {
+    "status": "keep",
+    "reason": "The operator must see a failed run when the job cannot continue and must be able to recover without duplicate debit. This differs from a completed run with a failed mandate. The design and skip policy tests establish failure classification, while durable prior transfers and rollback of current work need a run and recovery check."
+  },
+  "PR-5102-R01": {
+    "status": "keep",
+    "reason": "The effective-date boundary decides whether debt can be rescheduled and whether an earlier repayment remains intact. The ticket and schedule tests support checking acceptance during the cycle, including the last-repayment date, and rejection before that boundary without ledger effects. Charged-off eligibility is separately stated in the ticket and deserves its own fixture."
+  },
+  "PR-5102-R02": {
+    "status": "keep",
+    "reason": "The replacement schedule changes the amount and timing of debt. Component conservation between contract, prior paid amounts, the transaction and installments is a stronger check than duplicating individual schedule examples. Keep separate expected amounts for payable and full interest and cover recalculation variants, advance payments, pre-existing chargebacks, rounding and the zero-balance case."
+  },
+  "PR-5102-R03": {
+    "status": "keep",
+    "reason": "Fees and penalties can appear correct in the replacement schedule while the charge ledger or subsequent repayment collects them again. The ticket, charge-distribution scenarios and later allocation assertions support verifying the charge ledger, accrual balances and repayment together. The future-due disposition still needs a deterministic expectation because the sources diverge."
+  },
+  "PR-5102-R04": {
+    "status": "keep",
+    "reason": "A valid backdated repayment or reversal changes the effective history of an existing re-age. Compare the rebuilt loan with posting the revised history in effective order, including the outstanding amount and due-date floor of any N+1 installment. The ticket requires replay and N+1 adjustment, and the diff supports how the due-date floor becomes observable."
+  },
+  "PR-5102-R05": {
+    "status": "keep",
+    "reason": "Explicit undo has a separate acceptance gate from an automatic replay after a backdated transaction. Verify that a latest re-age can be removed with schedule and balances restored and that rejection after a newer transaction preserves state. The ticket states the gate directly and its replay requirement supports the historical comparison."
+  },
+  "PR-5102-R06": {
+    "status": "keep",
+    "reason": "A later chargeback can restore balances to the wrong installment or alter an already effective re-age. The full and partial custom-allocation scenarios support checking the restored components and unaffected installments. Buy-down coverage also has independent assertions for the later COB amortization and unchanged obligations. Routine repayment and payoff can serve as shared assertions in the charge or chargeback scenarios."
+  },
+  "PR-5102-R07": {
+    "status": "keep",
+    "reason": "An interest refund can be wrong even when a regular repayment allocates correctly. The interest-refund service and refund scenarios independently support replaying the original re-age terms and checking the refund amount, its single posting and the resulting accruals. Payoff can serve as a final reconciliation."
+  },
+  "PR-1933-R01": {
+    "status": "keep",
+    "reason": "The tenant's posting history and configuration determine whether a money-moving command may commit. The validator and rejection fixture support an independent boundary check across modes and command dates. A full-history balance comparison cannot detect an otherwise correctly accounted command that should have been rejected. Preserve inclusive cutoff acceptance, rejection with no effects, and the original and replacement dates for corrections."
+  },
+  "PR-1933-R02": {
+    "status": "keep",
+    "reason": "Accepted cutoff-mode writes and calculations need an independent full-history oracle. The reduced-history loader, summary updates, and accounting bridge affect carried principal, date ordering, posted interest, and new versus unchanged journals. Compare the financial results from both modes, including a permitted change within the grace window and a preexisting account without a cutoff."
+  },
+  "PR-1933-R03": {
+    "status": "keep",
+    "reason": "Calculation, posting, and posting again form separate state transitions. The PR tests the persisted summary date and introduces a cutoff-aware scheduled route. Preserve the difference between accrued and actually credited interest, the effective date on read, tax and transfer effects where applicable, and repeat and scheduler behavior. Two calculation modes could otherwise agree while recognizing income or tax at the wrong step."
+  },
+  "PR-1933-R04": {
+    "status": "keep",
+    "reason": "The new account and transaction locks support a distinct concurrent check. Overlap a posting with a dated write and two withdrawals competing for the same funds. Check admissibility against a valid serial order and reconcile committed balances and journals. Sequential boundary and balance cases cannot establish either result."
+  },
+  "PR-4885-R01": {
+    "status": "keep",
+    "reason": "The new job recognizes financial amounts and changes the product's ledger. Its description and separate positive and overdraft fixtures support signed accounting. An independent amount and journal oracle across a balance sign change, with different rates, mapped and fallback products, and repeated and advanced business dates catches wrong recognition, routing, and duplicate or missing recognition that the initial single-run fixtures leave open."
+  },
+  "PR-4885-R02": {
+    "status": "drop",
+    "reason": "Failure handling has an independent financial consequence, but the frozen rule selects a per-account commit contract without an authoritative savings-accrual requirement. The owning diff supports continuing the loop and reporting the error. The analogous Add Accrual Transactions loan workflow commits per loan, while the supplied periodic loan and savings posting workflows use enclosing or shared transactions. Verify failure signaling, consistent transaction, journal and progress state, and exact-once retry. Evidence for durable successful accounts in a run that reports failure needs a product decision."
+  },
+  "PR-4886-R01": {
+    "status": "keep",
+    "reason": "Initial split settlement affects both customer balances and the product's general ledger. The description, mixed-sign fixtures, and routing changes support a separate amount and account oracle for each posting type. Preserve distinct positive and overdraft results for the same date, actual dated balances and applicable rates, and compatibility for unmapped products. The single-month fixtures leave repeated signs and longer dated intervals worth formal verification."
+  },
+  "PR-4886-R02": {
+    "status": "keep",
+    "reason": "Reconciling two preexisting types on the same date is a different state transition from calculating their first amounts. The new type-specific lookup and replacement path give independent evidence. Check an unchanged rerun and then a correction that changes or eliminates one type, inspecting the untouched other type and the effective journals. The shared fixture can begin with R01's two postings."
+  },
+  "PR-4904-R01": {
+    "status": "keep",
+    "reason": "The description and owning test establish the immediate date-inclusive invalidation that starts reconciliation after a late balance change. Read the accrual ledger immediately after the change, before any job can hide an incorrect reversal. Preserve the journal offsets, unaffected dates and accounts, correction and undo dates, and the rejected and accepted cutoff boundaries. This is the first checkpoint of the reconciliation scenario shared with R02."
+  },
+  "PR-4904-R02": {
+    "status": "merge",
+    "with": "PR-4904-R01",
+    "reason": "The same pre-accrued account and late change can verify reconciliation as one scenario, with separate checks before and after the accrual job. Keep R01's immediate reversal checkpoint and preserve R02's independent outcomes after the next run and an unchanged repeat. Compare each replacement and its journal effect with a first run on corrected history, retain reversed originals and unaffected dates, and include the zero-closing-balance and zero-earned cases."
+  }
+}

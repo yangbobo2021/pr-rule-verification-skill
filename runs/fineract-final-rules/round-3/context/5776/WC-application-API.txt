@@ -1,0 +1,58 @@
+ 138:     public CommandProcessingResult submitLoanApplication(@Parameter(hidden = true) final String apiRequestBodyAsJson) {
+ 139:         final CommandWrapper commandRequest = new CommandWrapperBuilder().createWorkingCapitalLoanApplication()
+ 140:                 .withJson(apiRequestBodyAsJson).build();
+ 141:         return this.commandsSourceWritePlatformService.logCommandSource(commandRequest);
+ 142:     }
+ 143: 
+ 144:     @PUT
+ 145:     @Path("{loanId}")
+ 146:     @Consumes({ MediaType.APPLICATION_JSON })
+ 147:     @Produces({ MediaType.APPLICATION_JSON })
+ 148:     @Operation(operationId = "modifyWorkingCapitalLoanApplicationById", summary = "Modify a Working Capital Loan application", description = "Loan application can only be modified when in 'Submitted and pending approval' state.")
+ 149:     @RequestBody(required = true, content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.PutWorkingCapitalLoansLoanIdRequest.class)))
+ 150:     @ApiResponses({
+ 151:             @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.PutWorkingCapitalLoansLoanIdResponse.class))) })
+ 152:     public CommandProcessingResult modifyLoanApplicationById(
+ 153:             @PathParam("loanId") @Parameter(description = "loanId", required = true) final Long loanId,
+ 154:             @QueryParam("command") @Parameter(description = "command") final String commandParam,
+ 155:             @Parameter(hidden = true) final String apiRequestBodyAsJson) {
+ 156:         return modifyLoanApplication(loanId, null, apiRequestBodyAsJson);
+ 157:     }
+ 158: 
+ 159:     @DELETE
+ 160:     @Path("{loanId}")
+ 161:     @Produces({ MediaType.APPLICATION_JSON })
+ 162:     @Operation(operationId = "deleteWorkingCapitalLoanApplication", summary = "Delete a Working Capital Loan application", description = "Only loans in \"Submitted and awaiting approval\" status can be deleted.")
+ 163:     @ApiResponses({
+ 164:             @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.DeleteWorkingCapitalLoansLoanIdResponse.class))) })
+ 165:     public CommandProcessingResult deleteLoanApplication(
+ 166:             @PathParam("loanId") @Parameter(description = "loanId", required = true) final Long loanId) {
+ 167:         return deleteLoanApplication(loanId, null);
+ 168:     }
+ 169: 
+ 170:     @PUT
+ 171:     @Path("external-id/{loanExternalId}")
+ 172:     @Consumes({ MediaType.APPLICATION_JSON })
+ 173:     @Produces({ MediaType.APPLICATION_JSON })
+ 174:     @Operation(operationId = "modifyWorkingCapitalLoanApplicationByExternalId", summary = "Modify a Working Capital Loan application by external id", description = "Loan application can only be modified when in 'Submitted and pending approval' state.")
+ 175:     @RequestBody(required = true, content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.PutWorkingCapitalLoansLoanIdRequest.class)))
+ 176:     @ApiResponses({
+ 177:             @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.PutWorkingCapitalLoansLoanIdResponse.class))) })
+ 178:     public CommandProcessingResult modifyLoanApplicationByExternalId(
+ 179:             @PathParam("loanExternalId") @Parameter(description = "loanExternalId", required = true) final String loanExternalId,
+ 180:             @QueryParam("command") @Parameter(description = "command") final String commandParam,
+ 181:             @Parameter(hidden = true) final String apiRequestBodyAsJson) {
+ 182:         return modifyLoanApplication(null, loanExternalId, apiRequestBodyAsJson);
+ 183:     }
+ 184: 
+ 185:     @DELETE
+ 186:     @Path("external-id/{loanExternalId}")
+ 187:     @Produces({ MediaType.APPLICATION_JSON })
+ 188:     @Operation(operationId = "deleteWorkingCapitalLoanApplicationByExternalId", summary = "Delete a Working Capital Loan application by external id", description = "Only loans in \"Submitted and awaiting approval\" status can be deleted.")
+ 189:     @ApiResponses({
+ 190:             @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = WorkingCapitalLoanApiResourceSwagger.DeleteWorkingCapitalLoansLoanIdResponse.class))) })
+ 191:     public CommandProcessingResult deleteLoanApplication(
+ 192:             @PathParam("loanExternalId") @Parameter(description = "loanExternalId", required = true) final String loanExternalId) {
+ 193:         return deleteLoanApplication(null, loanExternalId);
+ 194:     }
+ 195: 

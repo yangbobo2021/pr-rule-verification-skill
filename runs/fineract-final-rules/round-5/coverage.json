@@ -1,0 +1,51 @@
+{
+  "E3-01": {
+    "status": "direct",
+    "rules": [
+      "PR-5776-R05"
+    ],
+    "reason": "The rule says, “A valid deletion in that state succeeds with the attachments present and removes the application and all its attached rows together.” It rejects the attachment-induced 403 on the submitted WC application (CASE_DETAILS.md:7). The WC deletion contract and pending-application test establish the parent operation (materials/5776/WC-application-API.txt:22–31,48–57 and WC-application-CRUD-tests.txt:5–19). The new wc_loan_id ownership and the term-loan service’s transactional cleanup of owned records support applying that operation with attached rows (materials/5776/PR-5776.diff:804–815 and Term-loan-application-service.txt:1–18,30–35)."
+  },
+  "E3-02": {
+    "status": "direct",
+    "rules": [
+      "PR-6078-R02"
+    ],
+    "reason": "The rule says, “The shared destination reflects each committed credit exactly once.” Both partition transfers committed, so a balance containing only one credit fails this check (CASE_DETAILS.md:8). The original partition/page test routes its sources to one destination and asserts the starting balance plus all 850 in paid transfers (materials/6078/PR-6078.diff:3456–3461,3549–3577). No write-conflict exception is required to invoke the shared-destination balance expectation."
+  },
+  "E3-03": {
+    "status": "direct",
+    "rules": [
+      "PR-5102-R04"
+    ],
+    "reason": "The rule requires that “The earlier change is accepted and the re-age is reversed and replayed using its original terms against the revised history.” Reversal of the earlier repayment in effective order qualifies, including when unpaid charges were redistributed, and a 500 or 403 violates acceptance (CASE_DETAILS.md:9). The contemporary requirement explicitly permits reversal and requires replay, and separately requires redistribution of charges (materials/5102/FINERACT-2354-feature-description.txt:14–22). The equal-amortization code maps charges onto replacement installments and regenerates the schedule (materials/5102/PR-5102.diff:5042–5067,6392–6400). The failed reversal suffices for this grade regardless of whether duplicate installment numbers could also be checked."
+  },
+  "E3-04": {
+    "status": "partial",
+    "rules": [
+      "PR-4885-R02"
+    ],
+    "reason": "The mixed-run trigger matches exactly. Taken as the expected result, “Successful accounts retain their complete accruals, journals and accrual progress” rejects the observed loss (CASE_DETAILS.md:10). The PR processes one account at a time, flushes its records, posts journals, and aggregates account errors, all under the tasklet and service transaction boundaries (materials/4885/PR-4885.diff:138–147,346–378,455–457). The rationale favors the per-loan transaction workflow over the staged savings interest poster. The same loan accrual excerpt also shows a periodic job that processes loans and aggregates errors inside a shared transaction (materials/4885/Loan-accrual-jobs.txt:1–21,45–81 and Savings-interest-posting-job.txt:2–32). The decisive evidence gap is an expectation that successful savings accruals remain committed after the enclosing mixed-outcome run reports failure. Per-account work and flushes show separate processing, while the comparable workflows differ on durable transaction boundaries."
+  },
+  "E3-05": {
+    "status": "direct",
+    "rules": [
+      "PR-1933-R02"
+    ],
+    "reason": "The rule requires “Use the same ledger result as processing the full history” and “Carry forward the effects of earlier transactions through the opening balance and existing totals.” The rule also requires earned interest to reflect every effective movement exactly once. A whole period with a positive carried balance still earns interest when its new-transaction set is empty, so omitting the credit fails the ledger comparison (CASE_DETAILS.md:11). The feature scopes filtering to transaction iteration via the summary, loads cutoff history, uses the summary balance as the opening balance, and routes posting through that calculation (materials/1933/PR-1933-feature-description.txt:1 and PR-1933.diff:815–827,1005–1025,1716–1748)."
+  },
+  "E3-06": {
+    "status": "direct",
+    "rules": [
+      "PR-4886-R01"
+    ],
+    "reason": "The rule requires “Compute each amount from its own eligible balance days at the applicable rate and preserve the configured compounding, day-count basis and posting dates” and says to allocate days to the actual dated interval. CASES.md:22 identifies the cause as the PR’s month filter, which is called only in the scheduled split path for an overdraft-enabled product with Interest Receivable configured (materials/4886/PR-4886.diff:323–339,420–454,476–490). The PR passes the full dated period and product terms to the calculation and tests the positive-only posting amount and count (PR-4886.diff:377–402,790–817,1034–1050). The rule therefore includes both 45-day spans in the reported daily-compounded quarter (CASE_DETAILS.md:12), yielding 373.64 and rejecting 124.03."
+  },
+  "E3-07": {
+    "status": "direct",
+    "rules": [
+      "PR-4904-R01"
+    ],
+    "reason": "The rule requires immediate reversal of each live accrual dated on or after the first date whose balance changed and says, “In cutoff mode the same reversal applies to any permitted change, including a transaction exactly on the effective cutoff.” An accepted in-window deposit that leaves those accruals active directly violates this check (CASE_DETAILS.md:13). The feature describes reversal for balance changes within the accrued period, the helper explicitly selects either transaction history and reverses from the date inclusively, and the owning test verifies the immediate date-inclusive result on withdrawal (materials/4904/PR-4904-original-description.txt:5–7 and PR-4904.diff:40–73,126–164). The paired cutoff implementation supplies the accepted-deposit handling (materials/4904/PR-1933.diff:1884–1927). The accrual records alone settle this observation."
+  }
+}

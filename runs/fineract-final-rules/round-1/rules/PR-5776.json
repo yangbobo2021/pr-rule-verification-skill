@@ -1,0 +1,290 @@
+{
+  "pr": 5776,
+  "rules": [
+    {
+      "id": "PR-5776-R01",
+      "applies": "Datatable registrations for Working Capital Loan, Working Capital Loan Product, and their term-loan counterparts.",
+      "trigger": "Create or register a datatable, list registrations with or without an apptable filter, deregister or delete a Working Capital datatable, or re-register a deregistered datatable.",
+      "expected": "A Working Capital datatable can be created and registered against m_wc_loan or m_wc_loan_product as appropriate. It is listed under the exact registered entity, and a term-loan or term-loan-product datatable is listed under its own entity. Deregistration and deletion remove the datatable from registered listings. Re-registering the deregistered table restores its listing under the corresponding Working Capital entity.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1113,
+          "end": 1125,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1150,
+          "end": 1162,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 832,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 925,
+          "end": 941,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 983,
+          "end": 993,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1046,
+          "end": 1056,
+          "kind": "test"
+        }
+      ],
+      "rationale": "Both directions of the entity filter and the separate deregistration, re-registration and deletion outcomes are asserted. The list contract also covers the unfiltered registry."
+    },
+    {
+      "id": "PR-5776-R02",
+      "applies": "Datatable schemas attached to m_wc_loan or m_wc_loan_product.",
+      "trigger": "Create a single-row table with multiRow omitted or false, or a multi-row table with multiRow set to true, then inspect its column definitions.",
+      "expected": "The generated parent column is wc_loan_id for a Working Capital Loan or wc_product_loan_id for a Working Capital Loan Product. The parent column is indexed in both modes. It is the unique primary key in single-row mode. In multi-row mode it is non-unique and is outside the primary key so several rows can belong to one parent.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 100,
+          "end": 101,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1166,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 802,
+          "end": 829,
+          "kind": "test"
+        }
+      ],
+      "rationale": "All four test combinations directly assert the parent column and its indexing, primary key and uniqueness. The optional flag defines the default strategy."
+    },
+    {
+      "id": "PR-5776-R03",
+      "applies": "Single-row datatables for an existing Working Capital Loan or Working Capital Loan Product.",
+      "trigger": "Create a row by parent ID, attempt a second create for that parent, update the stored values, and delete the row.",
+      "expected": "The value from the first create is readable under that parent. The second create is rejected and the first row remains readable with its original value. An update changes that row and a subsequent read returns the new value. Deletion leaves the parent with no row.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 856,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 870,
+          "end": 885,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 902,
+          "end": 923,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 469,
+          "end": 481,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 804,
+          "end": 808,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 818,
+          "end": 822,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The tests assert independent CRUD outcomes and require the duplicate create to fail. The unique parent key and create/update distinction imply the rejected duplicate cannot overwrite the existing row."
+    },
+    {
+      "id": "PR-5776-R04",
+      "applies": "Multi-row datatables for existing Working Capital Loans or Working Capital Loan Products.",
+      "trigger": "Create several entries, list them by parent ID, read or update or delete one by both parent and entry ID, or delete all entries by parent ID.",
+      "expected": "Multiple independent entries can be saved for the same parent and a parent read returns that parent's rows. A read by both IDs returns the identified row and a targeted update or deletion affects only that row. An entry ID belonging to another parent cannot select or change that entry. Bulk deletion clears only the requested parent's entries.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 858,
+          "end": 867,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 887,
+          "end": 900,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1058,
+          "end": 1074,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1166,
+          "end": 1168,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1216,
+          "end": 1218,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1248,
+          "end": 1256,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1297,
+          "end": 1325,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "The fixtures demonstrate one row at a time. Multiple rows, isolation, and bulk deletion follow from the documented parent and entry selectors and the API promise for multi-row tables."
+    },
+    {
+      "id": "PR-5776-R05",
+      "applies": "Datatable entries registered to a Working Capital Loan or Working Capital Loan Product.",
+      "trigger": "Use the datatable API to read or write entries with a valid parent, an ID absent from the registered entity, or a loan belonging to a client outside the caller's office hierarchy.",
+      "expected": "Existing Working Capital Loan entries are accessible only with the relevant datatable permission and within the loan client's office hierarchy. A Working Capital Loan Product is resolved by its own product ID under the datatable permissions. An ID absent from the registered parent entity cannot authorize a read or create, update or delete a row even if a corresponding term entity uses the same numeric ID.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 1094,
+          "end": 1099,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 833,
+          "end": 842,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 845,
+          "end": 856,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 870,
+          "end": 885,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1255,
+          "end": 1264,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1333,
+          "end": 1347,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The published CRUD contract requires permissions and office scoping. The Working Capital parent association and the existing product treatment support applying that contract to the client office for loans and to the registered product identity for products. The administrator tests cover authorized success only."
+    },
+    {
+      "id": "PR-5776-R06",
+      "applies": "Existing Working Capital Loan and Working Capital Loan Product datatables.",
+      "trigger": "Submit schema updates to add, rename or drop user-defined columns with the ordinary update request that omits apptableName.",
+      "expected": "A valid add makes the new column visible, a rename makes the new name visible and removes the old name, and a drop removes the requested column from the schema.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 416,
+          "end": 432,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 943,
+          "end": 981,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 53,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1013,
+          "end": 1017,
+          "kind": "requirement"
+        }
+      ],
+      "rationale": "Both entity scenarios explicitly exercise the normal update route. The loan test checks both names after a rename, and the product case relies on the same schema contract. The feature note identifies the ordinary request shape."
+    },
+    {
+      "id": "PR-5776-R07",
+      "applies": "Creation and schema update of Working Capital Loan and Working Capital Loan Product datatables.",
+      "trigger": "Supply id or the registered entity's generated parent column as a custom column on create or add, as a rename source or target, or as a drop target. Include the ordinary update request that omits apptableName.",
+      "expected": "Reject the request as an HTTP 400 validation error and preserve the existing schema and parent relationship. The reserved parent name is wc_loan_id for Working Capital Loan and wc_product_loan_id for Working Capital Loan Product.",
+      "basis": [
+        {
+          "file": "PR-5776.diff",
+          "start": 995,
+          "end": 1011,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1013,
+          "end": 1017,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 1018,
+          "end": 1044,
+          "kind": "test"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 39,
+          "end": 66,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-5776.diff",
+          "start": 70,
+          "end": 88,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "Creation and updates targeting id assert HTTP 400. The test note identifies the current HTTP 403 for parent-key updates as a database fallthrough and explicitly identifies HTTP 400 as the intended response. The protected source and target names follow from the schema validation contract."
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-# Core rule selection task
-
-Use the frozen candidates and the same contemporaneous source packets. Keep a separate context from extraction and historical evaluation. The coordinator supplies the budget per unique owning PR. Choose only existing candidate IDs. Preserve their conditions, operation, result and evidence verbatim. A rule cited in more than one sample consumes one slot at its owning PR. If two candidates express the same promise, prefer the one with clearer scope and stronger evidence.
-
-Prioritize promises central to the feature, observable failures with material business impact, and evidence-backed interactions between the changed behavior and earlier operations, state or configuration. Weigh scope and strength of evidence. A broad rule with an unproven expected result does not displace a concrete rule. Record priorities, useful checks that were not selected, and any open business questions. Output the sample file, candidate ID, owning PR and short reason for each selection. Do not consult defect labels, supplements, fixes, old selections, or earlier scores.

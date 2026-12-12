@@ -1,0 +1,143 @@
+{
+  "pr": 4885,
+  "rules": [
+    {
+      "id": "PR-4885-R01",
+      "applies": "Active savings accounts on products using periodic accrual accounting. Consider positive, zero and overdrawn balances, their configured interest rates, and products with and without the new receivable mapping.",
+      "trigger": "Run Add Accrual Transactions For Savings at a tenant business date, repeat it with unchanged inputs, and run it after advancing the business date.",
+      "expected": "Recognize interest for each eligible accrual date from activation or the last successful accrual through the business cutoff. Use the product's calculation method, compounding and posting settings, day-count basis, balance thresholds and the rate for the applicable balance sign. For daily accrual, calculate each day's amount from its eligible balance, including when the overdraft and savings rates differ. Recognize no future or unearned interest and change neither customer principal nor posted interest. A positive accrual debits Interest on Savings and credits Interest Payable. An overdraft accrual with the new mapping debits Interest Receivable and credits Overdraft Interest Income. Each recognized amount has a balanced pair for its absolute amount tied to the accrual and uses the savings product's accounts. If the optional receivable mapping is absent on an otherwise eligible product, use the established Interest on Savings and Interest Payable defaults. Persist the accrued-through date as recognition advances. A repeat or an extension of the run leaves previously accrued dates with one effective accrual and one effective journal pair, and an extension recognizes the newly due dates.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 10,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 197,
+          "end": 208,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 230,
+          "end": 236,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 611,
+          "end": 627,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 356,
+          "end": 370,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 390,
+          "end": 429,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 684,
+          "end": 693,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 64,
+          "end": 85,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 973,
+          "end": 1002,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1024,
+          "end": 1035,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1054,
+          "end": 1083,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1203,
+          "end": 1206,
+          "kind": "test"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 1231,
+          "end": 1261,
+          "kind": "test"
+        }
+      ],
+      "rationale": "The description requires product settings and fallback accounts, and the replaced posting code identifies the default pair. The tests establish the signed journal pairs and daily amounts, but the negative fixture uses the same value for both rates. The calculation, date check, progress field and accounting write support generalizing to different rates and requiring durable, repeatable recognition without moving principal."
+    },
+    {
+      "id": "PR-4885-R02",
+      "applies": "One savings accrual run selects multiple independently eligible accounts and calculation, saving, or journal posting fails for one account only.",
+      "trigger": "Run the savings accrual job with an account-local failure, inspect durable results, then remove the failure and rerun for the same cutoff.",
+      "expected": "The run reports the failure and continues processing other eligible accounts, including accounts after the failed one. Successful accounts retain their complete accruals, journals and accrual progress. The failed account has no partial accrual, unmatched journals, or progress past uncommitted work. A retry completes the failed work and leaves the successful accounts' committed recognition free of duplicates.",
+      "basis": [
+        {
+          "file": "PR-4885-original-description.txt",
+          "start": 7,
+          "end": 9,
+          "kind": "requirement"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 138,
+          "end": 147,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 346,
+          "end": 378,
+          "kind": "inference"
+        },
+        {
+          "file": "PR-4885.diff",
+          "start": 437,
+          "end": 457,
+          "kind": "inference"
+        },
+        {
+          "file": "Loan-accrual-jobs.txt",
+          "start": 45,
+          "end": 81,
+          "kind": "inference"
+        },
+        {
+          "file": "Savings-interest-posting-job.txt",
+          "start": 2,
+          "end": 32,
+          "kind": "inference"
+        }
+      ],
+      "rationale": "The job already visits accounts independently and aggregates errors, but the tasklet and savings service use an enclosing transaction and each account is saved before its journals are written. The comparable loan accrual workflow commits per account before reporting failures. The existing savings interest poster stages a shared batch and writes it only when every calculation succeeds. Savings accrual uses the former unit of work, so independent durable success and local rollback are inferred."
+    }
+  ]
+}
